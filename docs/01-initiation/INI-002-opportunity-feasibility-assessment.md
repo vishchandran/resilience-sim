@@ -96,14 +96,7 @@ The selected products provide opportunities to reuse common capabilities while p
 | Five-year total | 50 | $2,250,000 |
 | Annual average | 10 | $450,000 |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-xychart-beta
-    title "Historical Annual Financial Loss — CAD"
-    x-axis [2021, 2022, 2023, 2024, 2025]
-    y-axis "Financial Loss ($)" 0 --> 600000
-    bar [360000, 405000, 450000, 495000, 540000]
-```
+![Historical annual financial loss, 2021–2025, in CAD.](historical-financial-loss.svg)
 
 The hypothetical historical model assumes an average financial loss of $45,000 per incident.
 
@@ -175,13 +168,7 @@ The options assessment is preliminary and qualitative. Detailed architecture, co
 | Transaction inconsistency | Technical failure | 5% | 250 |
 | Total | | 100% | 5,000 |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-pie showData
-    title Annual Unsuccessful Transactions — 5,000
-    "Business Rejections" : 2000
-    "Technical Failures" : 3000
-```
+![Annual unsuccessful transactions split between business rejections and technical failures.](transaction-outcomes.svg)
 
 | Classification | Volume | Share |
 |---|---:|---:|
@@ -204,21 +191,14 @@ The financial model assumes a 30% reduction in technical transaction failures.
 | Transaction success rate | 99.50% | 99.59% |
 | Technical failure rate | 0.30% | 0.21% |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-xychart-beta
-    title "Annual Technical Failures — Baseline vs Projected"
-    x-axis ["Baseline", "Projected"]
-    y-axis "Technical Failures" 0 --> 3500
-    bar [3000, 2100]
-```
+![Annual technical failures, baseline versus projected.](technical-failures.svg)
 
 | Expected Improvement | Projection |
 |---|---:|
 | Technical failures avoided annually | 900 |
 | Technical failure reduction | 30% |
 | Overall unsuccessful transaction reduction | 18% |
-| Transaction success rate improvement | 0.09 percentage points |
+| Transaction success rate improvement | 0.09 % |
 
 ### 4.4 Transaction Revenue Protection
 
@@ -247,14 +227,7 @@ Transaction principal values are not treated as financial losses or recovered re
 | Investigation and reconciliation | $74,400 | 30% | $22,320 |
 | Total | $540,000 | 24.72% | $133,500 |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-xychart-beta
-    title "Projected Annual Financial Benefit by Category — CAD"
-    x-axis ["Revenue", "Recovery", "SLA", "Compensation", "Reconciliation"]
-    y-axis "Annual Benefit ($)" 0 --> 65000
-    bar [4680, 60000, 24000, 22500, 22320]
-```
+![Projected annual financial benefit by category, in CAD.](financial-benefits-by-category.svg)
 
 | Financial Indicator | Projection |
 |---|---:|
@@ -327,14 +300,7 @@ Unused contingency shall not be classified as actual expenditure.
 | L0 contingency — 100% | $205,000 |
 | Total L0 implementation investment | $410,000 |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-pie showData
-    title Base Implementation Estimate — $205,000
-    "Technology" : 160000
-    "Business" : 20000
-    "Program Management" : 25000
-```
+![Base implementation estimate by investment component.](investment-breakdown.svg)
 
 The L0 estimate reflects the narrowed International Payments scope and remains subject to detailed bottom-up validation.
 
@@ -370,14 +336,7 @@ The financial model uses cash expenditure without separately adding depreciation
 | Annual net recurring benefit | $83,500 |
 | Projected payback period | 4.91 years |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-xychart-beta
-    title "Projected Cumulative Net Financial Benefit — CAD"
-    x-axis ["Y0", "Y1", "Y2", "Y3", "Y4", "Y5"]
-    y-axis "Cumulative Net Benefit ($)" -450000 --> 50000
-    line [-410000, -326500, -243000, -159500, -76000, 7500]
-```
+![Projected cumulative net financial benefit from year zero through year five.](cumulative-net-benefit.svg)
 
 The baseline assumes constant annual benefits and recurring expenditure, full consumption of the L0 contingency and undiscounted cash flows.
 
@@ -472,13 +431,7 @@ Risks and assumptions shall be maintained within the Program Governance & Contro
 | Transaction integrity and reconciliation | Moderate |
 | Financial impact assessment | High |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-pie showData
-    title Technical Feasibility — 11 Capabilities
-    "High" : 8
-    "Moderate" : 3
-```
+![Technical feasibility across 11 capabilities: eight high and three moderate.](feasibility-capabilities.svg)
 
 The proposed capabilities are achievable using established engineering patterns and open-source technologies.
 
@@ -534,14 +487,7 @@ The platform will operate within a local-first, containerized development enviro
 | Available headroom | 4 GB |
 | Total | 16 GB |
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-pie showData
-    title Indicative Physical Memory Budget — 16 GB
-    "OS and Development" : 6
-    "Simulation Stack" : 6
-    "Headroom" : 4
-```
+![Indicative physical memory budget: six GB for OS and development, six GB for the simulation stack and four GB headroom.](memory-budget.svg)
 
 The memory budget is indicative and does not represent measured application resource consumption.
 
@@ -578,14 +524,7 @@ No additional hardware investment or mandatory cloud expenditure is currently id
 | Warranty | 2 weeks | 40 hours |
 | Total | 8 weeks | 160 hours |
 
-```mermaid
-pie showData
-    title Program Capacity Distribution — 160 Hours
-    "Initiation and Planning" : 30
-    "Execution" : 70
-    "Pre-Production and Production" : 20
-    "Warranty" : 40
-```
+![Program capacity distribution across initiation and planning, execution, pre-production and production, and warranty.](program-capacity.svg)
 
 The 18-hour pre-release contingency is included within the gross 120-hour capacity and is not additional capacity.
 
@@ -663,12 +602,7 @@ Assessment outcome: Conditionally feasible.
 | FE04 | Operational and maintenance | Feasible in principle |
 | FE05 | Financial | Conditionally feasible |
 
-```mermaid
-pie showData
-    title Consolidated Feasibility — 5 Dimensions
-    "Feasible in Principle" : 2
-    "Conditionally Feasible" : 3
-```
+![Consolidated feasibility across five dimensions.](feasibility-summary.svg)
 
 No critical feasibility blocker has been identified.
 

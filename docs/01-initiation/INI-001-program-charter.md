@@ -196,7 +196,7 @@ Detailed measurement methods, baselines and quantitative targets shall be establ
 End-to-end bidirectional traceability shall be established during Initiation and maintained throughout the program lifecycle.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D","pie1":"#64748B","pie2":"#27865D","pie3":"#2878BD","pie4":"#D97706","pie5":"#DC2626","xyChart":{"backgroundColor":"#FFFFFF","plotColorPalette":["#64748B","#27865D","#2878BD"]}},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 flowchart TB
     A[Strategic Priorities] --> B[Business Objectives]
     B --> C[Business and Technical Requirements]
@@ -229,7 +229,7 @@ Traceability shall be reviewed through program governance, change control and st
 The program will follow a phased, incremental and stage-gated delivery lifecycle.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D","pie1":"#64748B","pie2":"#27865D","pie3":"#2878BD","pie4":"#D97706","pie5":"#DC2626","xyChart":{"backgroundColor":"#FFFFFF","plotColorPalette":["#64748B","#27865D","#2878BD"]}},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 flowchart TB
     A[01 - Initiation] --> B[02 - Planning]
     B --> C[03 - Execution]
