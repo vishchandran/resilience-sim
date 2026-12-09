@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as Workforce UI
+    participant C as Command Centre API
+    participant O as Operational Control
+    participant S as Owning Service
+    U->>C: 1. Request operational action
+    C->>C: 2. Validate workforce audience and role
+    C->>O: 3. Forward authorized action request
+    O->>O: 4. Validate action policy and safety
+    O->>S: 5. Invoke permitted recovery operation
+    S->>S: 6. Enforce service-level authorization
+    S-->>O: 7. Return authoritative outcome
+    O-->>C: 8. Return action status

@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant Q as Wire Queue
+    participant W as Wire Worker
+    participant N as Wire Network
+    participant L as Ledger
+    participant P as Wire State
+
+    Q-)W: Durable submission instruction
+    W->>N: Submit stable instruction reference
+    N->>N: Persist instruction
+    N-->>W: Network ACK
+    W->>P: Persist submitted status
+
+    alt Settlement window open
+        N->>N: Process settlement
+    else Settlement window closed
+        N->>N: Retain instruction until eligible window
+        N-)W: Pending settlement window
+        W->>P: Persist scheduled waiting reason
+        Note over N: Wait for eligible settlement window
+        N->>N: Process settlement
+    end
+
+    N-)W: Confirmed settlement outcome
+    W->>L: Complete settlement accounting
+    L-->>W: Durable posting confirmation
+    W->>P: Mark payment completed
+
+    Note over P: Completion requires external success and internal accounting

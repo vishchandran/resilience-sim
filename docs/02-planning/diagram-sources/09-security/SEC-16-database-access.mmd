@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant S as Banking Service
+    participant D as Owned PostgreSQL DB
+    S->>D: 1. Establish protected database connection
+    S->>S: 2. Validate database server identity
+    S->>D: 3. Authenticate scoped database identity
+    D->>D: 4. Validate credentials and privileges
+    S->>D: 5. Execute permitted data operation
+    D-->>S: 6. Return authorized result

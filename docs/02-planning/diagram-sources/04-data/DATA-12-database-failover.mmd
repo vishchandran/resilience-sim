@@ -1,0 +1,30 @@
+flowchart TD
+    A["Primary database failure detected"]
+    B["Suspend affected unsafe writes"]
+    C["Assess standby readiness"]
+    D{"Required durability and consistency proven?"}
+    E["Fence former primary"]
+    F{"Fencing confirmed?"}
+    G["Promote eligible replica"]
+    H["Validate database and application connectivity"]
+    I["Restore eligible writes"]
+    J["Reconcile in-flight operations"]
+    K["Technical and business recovery validation"]
+    X["Block promotion or write restoration"]
+    Y["Alert operator and investigate"]
+
+    A --> B --> C --> D
+    D -->|Yes| E --> F
+    F -->|Yes| G --> H --> I --> J --> K
+    D -->|No| X --> Y
+    F -->|No| X
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,B,C,D,E,F,H,J control
+    class G,I data
+    class X,Y hold
+    class K success

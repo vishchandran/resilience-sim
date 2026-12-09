@@ -1,0 +1,44 @@
+flowchart TD
+    A["Capacity or performance target not met"]
+    B["Identify actual resource bottleneck"]
+    C["Tune application workers and connection pools"]
+    D["Tune database and telemetry resource usage"]
+    E["Optimize standby and temporary runtime footprint"]
+    F["Assess safe Docker resource adjustment"]
+    G["Assess physical deployment consolidation"]
+    H{"Approved requirements satisfied?"}
+    I["Record measured capacity baseline"]
+    J["Escalate material feasibility constraint"]
+    K["Obtain explicit approval for proposed baseline change"]
+
+    A --> B --> C --> H
+    H -->|Yes| I
+    H -->|No| D
+
+    D --> D1{"Target met?"}
+    D1 -->|Yes| I
+    D1 -->|No| E
+
+    E --> E1{"Target met?"}
+    E1 -->|Yes| I
+    E1 -->|No| F
+
+    F --> F1{"Target met?"}
+    F1 -->|Yes| I
+    F1 -->|No| G
+
+    G --> G1{"Target met?"}
+    G1 -->|Yes| I
+    G1 -->|No| J --> K
+
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class B,C,D,E,F,G infra
+    class H,D1,E1,F1,G1,K control
+    class A hold
+    class J fail
+    class I success

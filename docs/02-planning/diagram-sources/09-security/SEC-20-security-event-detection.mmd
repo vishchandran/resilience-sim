@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant S as Security Boundary
+    participant A as Durable Audit
+    participant O as Observability
+    S->>S: 1. Detect security policy violation
+    S->>S: 2. Enforce security decision
+    S->>A: 3. Persist required audit evidence
+    A-->>S: 4. Return audit persistence result
+    S-)O: 5. Publish sanitized security signal
+    O->>O: 6. Correlate and classify event

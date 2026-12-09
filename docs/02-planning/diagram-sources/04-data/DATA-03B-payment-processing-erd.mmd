@@ -1,0 +1,30 @@
+erDiagram
+    PAYMENT ||--o| SUBMISSION_INSTRUCTION : produces
+    PAYMENT ||--o{ OUTBOX_EVENT : generates
+    SUBMISSION_INSTRUCTION ||--o{ PROCESSING_ATTEMPT : tracks
+
+    PAYMENT {
+        uuid transaction_id PK
+    }
+
+    SUBMISSION_INSTRUCTION {
+        uuid instruction_id PK
+        uuid transaction_id FK
+        string external_reference UK
+        string submission_status
+        datetime next_eligible_at
+    }
+
+    PROCESSING_ATTEMPT {
+        uuid attempt_id PK
+        uuid instruction_id FK
+        string outcome
+        datetime attempted_at
+    }
+
+    OUTBOX_EVENT {
+        uuid event_id PK
+        uuid transaction_id FK
+        string event_type
+        string publication_status
+    }

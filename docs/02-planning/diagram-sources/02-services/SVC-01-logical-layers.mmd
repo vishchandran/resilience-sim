@@ -1,0 +1,36 @@
+flowchart TD
+    subgraph APP["Application Layer"]
+        G["GMT orchestration"]
+        W["Wire orchestration"]
+        Q["Account inquiry and history"]
+    end
+
+    subgraph DOM["Domain Layer"]
+        L["Account and ledger"]
+        C["Compliance"]
+        F["Fraud and risk"]
+        X["FX and pricing"]
+        T["Transaction lifecycle"]
+        R["Reconciliation"]
+    end
+
+    subgraph INF["Infrastructure Layer"]
+        DB["Database adapters"]
+        M["Messaging adapters"]
+        N["External network adapters"]
+        CA["Cache adapters"]
+        O["Telemetry adapters"]
+    end
+
+    APP -->|Invokes business capabilities| DOM
+    INF -.->|Implements domain ports| DOM
+    APP -->|Uses infrastructure ports| INF
+
+    style APP fill:#EFF6FF,stroke:#2563EB,color:#172033
+    style DOM fill:#DBEAFE,stroke:#2563EB,color:#172033
+    style INF fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    classDef app fill:#FFFFFF,stroke:#2563EB,color:#172033
+    classDef infra fill:#FFFFFF,stroke:#64748B,color:#172033
+    class G,W,Q,L,C,F,X,T,R app
+    class DB,M,N,CA,O infra

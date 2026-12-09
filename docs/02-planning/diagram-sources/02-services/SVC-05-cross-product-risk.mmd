@@ -1,0 +1,33 @@
+flowchart TD
+    G["GMT transaction history"]
+    W["Wire transaction history"]
+    E["Payment and screening events"]
+
+    G -.-> E
+    W -.-> E
+
+    E --> R["Shared customer risk profile"]
+
+    R --> V["Velocity and frequency"]
+    R --> C["Cumulative transaction value"]
+    R --> H["Historical risk indicators"]
+    R --> X["Cross-product elevated risk"]
+
+    V --> P["Risk assessment"]
+    C --> P
+    H --> P
+    X --> P
+
+    P --> D{"Risk data sufficiently current?"}
+    D -->|Yes| S["Return applicable screening decision"]
+    D -->|No| U["Refresh or hold payment"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class G,W bank
+    class E,R data
+    class V,C,H,X,P,D,S security
+    class U hold

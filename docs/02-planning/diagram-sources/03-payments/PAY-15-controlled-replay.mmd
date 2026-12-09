@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant O as Operator
+    participant C as Operational Control
+    participant P as Owning Service
+    participant R as Reconciliation
+    participant D as Durable Records
+
+    O->>C: Investigate failed recovery instruction
+    C->>C: Validate role and action authorization
+    C->>P: Request recovery eligibility
+    P->>D: Read transaction and operation history
+    D-->>P: Current state and evidence
+    P->>R: Verify uncertain outcomes if applicable
+    R-->>P: Authoritative verification result
+
+    alt Replay is safe and permitted
+        P-->>C: Eligible recovery action
+        O->>C: Authorize controlled replay
+        C->>P: Execute idempotent recovery
+        P->>D: Persist outcome and audit evidence
+        P-->>C: Recovery result
+        C-->>O: Result and remaining assurance checks
+    else Replay unsafe or unresolved
+        P-->>C: Block action with reason
+        C-->>O: Investigation remains open
+    end

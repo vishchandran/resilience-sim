@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as Existing Customer
+    participant G as Gateway
+    participant P as Banking Service
+    participant I as CIAM
+    U->>G: 1. Request with existing access token
+    G->>G: 2. Validate locally using trusted keys
+    G->>P: 3. Forward eligible banking request
+    P->>P: 4. Enforce service authorization
+    P-->>G: 5. Return operation result
+    U->>I: 6. Attempt new login or renewal
+    U->>U: 7. Handle unavailable identity endpoint

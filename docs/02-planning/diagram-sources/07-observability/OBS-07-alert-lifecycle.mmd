@@ -1,0 +1,37 @@
+flowchart TD
+    A["Failure or abnormal condition detected"]
+    B["Correlate, deduplicate and classify"]
+    C["Publish active alert"]
+    D{"Recovery mechanism available?"}
+    E["Execute eligible automatic recovery"]
+    F["Authorized operator intervention"]
+    G["Validate actual recovery"]
+    H{"Resolution criteria satisfied?"}
+    I["Keep alert active"]
+    J["Escalate according to severity and age"]
+    K["Record verified resolution"]
+    L["Publish resolved alert"]
+    M["Retain incident and recovery evidence"]
+
+    A --> B --> C --> D
+    D -->|Automatic| E --> G
+    D -->|Manual required| F --> G
+    C -->|Condition clears independently| G
+
+    G --> H
+    H -->|No or unknown| I --> J
+    J --> D
+
+    H -->|Yes| K --> L --> M
+
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,B,C,G obs
+    class D,E,F,H control
+    class I hold
+    class J fail
+    class K,L,M success

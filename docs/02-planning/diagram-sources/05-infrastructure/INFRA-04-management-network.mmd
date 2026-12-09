@@ -1,0 +1,41 @@
+flowchart TD
+    U["Authorized workforce user"]
+    I["CIAM workforce authentication"]
+    C["Resilience Command Centre"]
+    O["Operational Control Service"]
+
+    U --> I
+    I -->|"Authorized session"| C
+    C -->|"Authorized command"| O
+
+    subgraph M["Restricted management network"]
+        P["Policy and readiness validation"]
+        A["Restricted runtime adapters"]
+        H[("Operational action history")]
+
+        P --> A
+        P --> H
+    end
+
+    O --> P
+
+    A -.-> G["Traffic router and load balancers"]
+    A -.-> S["Banking service instances"]
+    A -.-> D["Database failover interfaces"]
+    A -.-> Q["Consumer scaling interfaces"]
+
+    T["Observability Platform"]
+    T -.-> C
+    T -.-> O
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class C,O,P,A control
+    class U,I security
+    class T obs
+    class G,S,D,Q infra
+    class H data

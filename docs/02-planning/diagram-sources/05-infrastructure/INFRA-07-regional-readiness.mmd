@@ -1,0 +1,36 @@
+flowchart TD
+    A["Continuous standby readiness assessment"]
+
+    A --> H["Service and dependency health"]
+    A --> D["Replication and data consistency"]
+    A --> C["Capacity and projected demand"]
+    A --> S["Identity and security readiness"]
+    A --> M["Messaging and recovery readiness"]
+
+    H --> V{"All required evidence current and safe?"}
+    D --> V
+    C --> V
+    S --> V
+    M --> V
+
+    V -->|Yes| R["Eligible for failover"]
+    V -->|Insufficient capacity| P["Pre-scale or assess partial routing"]
+    V -->|Unsafe data or security| B["Block affected failover"]
+    V -->|Missing or stale evidence| U["Readiness unknown"]
+
+    P --> A
+    B --> O["Alert operator"]
+    U --> O
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef unknown fill:#F3F4F6,stroke:#9CA3AF,color:#374151
+
+    class A,V,P,O control
+    class H,D,C,S,M obs
+    class R success
+    class B fail
+    class U unknown

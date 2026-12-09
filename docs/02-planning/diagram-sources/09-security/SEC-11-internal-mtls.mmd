@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as Calling Service
+    participant B as Receiving Service
+    A->>B: 1. Initiate mutually authenticated TLS
+    B-->>A: 2. Present server certificate
+    A->>A: 3. Validate receiving service identity
+    A->>B: 4. Present client certificate proof
+    B->>B: 5. Validate calling service identity
+    A->>B: 6. Send protected service request
+    B->>B: 7. Authorize requested operation

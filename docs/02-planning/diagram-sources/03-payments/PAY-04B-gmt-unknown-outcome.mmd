@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant C as Customer
+    participant G as Gateway
+    participant P as GMT Service
+    participant Q as Durable Queue
+    participant N as GMT Network
+
+    Note over P: Debit and durable submission intent recorded
+    P->>N: Submit instruction with stable reference
+    Note over P,N: Response missing or outcome uncertain
+
+    P->>P: Persist outcome unknown and recovery intent
+    P-->>G: Bank ACK - under verification
+    G-->>C: Payment under verification
+    P-)Q: Publish outcome verification event
+
+    Note over P,N: Verify external outcome before resubmission
+    Note over P: Do not compensate while outcome remains unknown

@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant Q as Messaging
+    participant C as Product Consumer
+    participant D as Product DB
+
+    Q-)C: Financial event with stable event ID
+    C->>D: Begin transaction and insert inbox record
+
+    alt Event already processed
+        D-->>C: Existing inbox record
+        C->>D: End duplicate transaction
+        C-->>Q: Acknowledge duplicate safely
+    else New event
+        D-->>C: Inbox record accepted
+        C->>D: Update payment state
+        C->>D: Persist required processing intent and outbox
+        C->>D: Commit transaction
+        D-->>C: Durable commit confirmed
+        C-->>Q: Acknowledge processed event
+    end
+
+    Note over C,D: Inbox and state changes commit atomically

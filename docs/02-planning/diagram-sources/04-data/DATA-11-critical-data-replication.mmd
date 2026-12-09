@@ -1,0 +1,28 @@
+flowchart TD
+    subgraph A["Primary simulated region"]
+        P["Owning service"]
+        D[("PostgreSQL primary")]
+        P --> D
+    end
+
+    subgraph B["Standby simulated region"]
+        R[("Synchronous standby replica")]
+        S["Standby service"]
+        R -.-> S
+    end
+
+    D -->|"Replicate WAL"| R
+    R -->|"Durable WAL acknowledgement"| D
+    D -->|"Commit acknowledged"| P
+
+    C["Operational Control"]
+    C -.-> D
+    C -.-> R
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class P,S bank
+    class D,R data
+    class C control

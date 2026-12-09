@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant D as Deployment Controller
+    participant L as Load Balancer
+    participant A as Existing Instance
+    participant B as Replacement Instance
+    participant O as Observability
+
+    D->>O: Assess capacity and current health
+    O-->>D: Readiness evidence
+
+    alt Deployment eligible
+        D->>L: Remove target from new traffic
+        L->>A: Drain in-flight connections
+        A-->>D: Drain confirmed
+        D->>A: Stop drained instance
+        D->>B: Start approved image version
+        D->>B: Validate startup and readiness
+        B-->>D: Readiness result
+
+        alt Replacement healthy
+            D->>L: Register replacement instance
+            L-->>D: Routing eligibility confirmed
+            D->>O: Validate technical and business signals
+            O-->>D: Post-deployment evidence
+            D->>D: Evaluate next rollout batch
+        else Replacement unhealthy
+            D->>D: Halt rollout and initiate safe recovery
+        end
+    else Insufficient capacity or unsafe conditions
+        D->>D: Block deployment and record reason
+    end

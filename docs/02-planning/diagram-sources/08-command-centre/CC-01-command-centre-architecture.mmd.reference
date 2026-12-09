@@ -1,0 +1,42 @@
+flowchart TD
+    U["Authorized workforce user"]
+    I["CIAM workforce identity"]
+    F["React and TypeScript Command Centre"]
+    B["FastAPI Command Centre Backend"]
+
+    U --> I
+    I -->|"Authenticated session"| F
+    F -->|"Authorized REST requests"| B
+    B -.->|"SSE updates"| F
+
+    B --> T["Telemetry query adapters"]
+    B --> P["Business data adapters"]
+    B --> O["Operational command adapter"]
+
+    T --> M[("Prometheus")]
+    T --> L[("Loki")]
+    T --> R[("Tempo")]
+    T --> S["SLO Engine"]
+
+    P --> G["GMT and Wire APIs"]
+    P --> A["Ledger and Reconciliation APIs"]
+
+    O --> C["Operational Control Service"]
+    O -.-> W["Workload Controller"]
+    O -.-> E["Experiment Controller"]
+
+    F -.-> V["Grafana investigation views"]
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef testing fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    class F,B,O,C control
+    class T,S,V obs
+    class P,G,A bank
+    class M,L,R data
+    class U,I security
+    class W,E testing

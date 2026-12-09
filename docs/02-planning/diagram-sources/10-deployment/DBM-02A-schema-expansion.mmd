@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant D as Deployment Controller
+    participant M as Migration Job
+    participant P as PostgreSQL
+    participant A as Application V1
+    participant B as Application V2
+
+    D->>M: Execute approved expansion migration
+    M->>P: Acquire migration lock
+    M->>P: Apply compatible schema expansion
+    P-->>M: Expansion result
+    M-->>D: Migration evidence
+
+    alt Expansion successful
+        A->>P: Continue compatible V1 operations
+        D->>B: Deploy compatible V2 instance
+        B->>P: Validate expanded schema
+        P-->>B: Compatibility result
+        B-->>D: Application readiness
+
+        alt Compatibility confirmed
+            D->>D: Authorize controlled data migration
+        else Compatibility failed
+            D->>D: Halt rollout and assess safe rollback
+        end
+    else Expansion failed
+        D->>D: Block deployment and assess database state
+    end

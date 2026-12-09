@@ -1,0 +1,28 @@
+flowchart TD
+    A["Persist generated record"]
+    B{"Record category"}
+
+    A --> B
+    B -->|Financial or audit| C["Retain for program lifecycle"]
+    B -->|Raw telemetry| D["Retain for 7 days"]
+    B -->|Aggregated metrics| E["Retain for at least 1 year"]
+    B -->|Published outbox| F["Eligible after 7 days"]
+
+    D --> G["Retention eligibility check"]
+    F --> G
+
+    G --> H{"Unresolved case or evidence dependency?"}
+    H -->|Yes| I["Protect required record or evidence"]
+    H -->|No| J["Controlled cleanup"]
+
+    C --> K["Protected evidence and audit history"]
+    E --> K
+    I --> K
+
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class A,B,C,D,E,F,K data
+    class G,H,J control
+    class I hold

@@ -1,0 +1,45 @@
+flowchart TD
+    C["Customer traffic"]
+    G["Global Router"]
+    L["Regional Load Balancer"]
+    A["API Gateway"]
+    P["Banking Services"]
+    D[("Database")]
+    Q[("Messaging")]
+    N["External Network"]
+
+    C --> G --> L --> A --> P
+    P --> D
+    P --> Q
+    P --> N
+
+    G --- G1["Regional isolation and steering"]
+    L --- L1["Unhealthy instance removal"]
+    A --- A1["Rate limiting and admission control"]
+    P --- P1["Timeouts, breakers and retry budgets"]
+    D --- D1["Atomicity, replication and fencing"]
+    Q --- Q1["Backpressure and durable recovery"]
+
+    O["Observability Platform"]
+    R["Operational Control"]
+
+    G1 -.-> O
+    L1 -.-> O
+    A1 -.-> O
+    P1 -.-> O
+    D1 -.-> O
+    Q1 -.-> O
+
+    O -.-> R
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+
+    class C,A,P bank
+    class G,L,N infra
+    class D,Q data
+    class G1,L1,A1,P1,D1,Q1,R control
+    class O obs

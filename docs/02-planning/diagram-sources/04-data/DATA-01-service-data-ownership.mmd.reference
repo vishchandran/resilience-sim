@@ -1,0 +1,27 @@
+flowchart TD
+    subgraph A["Customer and product services"]
+        I["CIAM"] --> ID[("Identity DB")]
+        G["GMT"] --> GD[("GMT DB")]
+        W["Wire"] --> WD[("Wire DB")]
+    end
+
+    subgraph B["Shared banking services"]
+        L["Ledger"] --> LD[("Ledger DB")]
+        C["Compliance"] --> CD[("Compliance DB")]
+        F["Fraud and Risk"] --> FD[("Fraud DB")]
+        X["FX and Pricing"] --> XD[("FX DB")]
+        R["Reconciliation"] --> RD[("Reconciliation DB")]
+    end
+
+    subgraph E["External network simulators"]
+        GN["GMT Network"] --> GND[("GMT Network DB")]
+        WN["Wire Network"] --> WND[("Wire Network DB")]
+    end
+
+    classDef service fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef external fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    class I,G,W,L,C,F,X,R service
+    class ID,GD,WD,LD,CD,FD,XD,RD,GND,WND data
+    class GN,WN external

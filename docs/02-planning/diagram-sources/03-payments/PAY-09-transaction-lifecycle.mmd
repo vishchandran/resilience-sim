@@ -1,0 +1,25 @@
+stateDiagram-v2
+    [*] --> Initiated
+    Initiated --> Validating
+    Validating --> Screening: Valid request
+    Validating --> Rejected: Business validation failure
+    Validating --> Pending: Technical interruption
+    Screening --> UnderReview: Review required
+    Screening --> Pending: Required screening unavailable
+    UnderReview --> Screening: Resume assessment
+    UnderReview --> Rejected: Confirmed rejection
+    Screening --> Rejected: Screening rejection
+    Screening --> FundsReserved: All required checks pass
+    FundsReserved --> Accepted: Debit and durable intent
+    FundsReserved --> Failed: Confirmed failure and reservation released
+    Accepted --> Processing
+    Accepted --> Pending
+    Processing --> Pending: Delay or uncertain outcome
+    Processing --> Completed: Settlement and accounting confirmed
+    Processing --> Failed: Confirmed failure and compensation
+    Pending --> Validating: Resume before financial commitment
+    Pending --> Processing: Resume accepted payment
+    Pending --> Failed: Confirmed unsuccessful and funds resolved
+    Completed --> [*]
+    Rejected --> [*]
+    Failed --> [*]

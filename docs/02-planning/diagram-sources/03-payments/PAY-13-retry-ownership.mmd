@@ -1,0 +1,58 @@
+flowchart TD
+    A["Operation fails or times out"]
+    B{"Outcome known?"}
+    C["Verify authoritative outcome"]
+    D{"Confirmed outcome?"}
+    E["Persist verification intent"]
+    F["Reconcile without resubmission"]
+    G["Continue successful processing"]
+    H{"Failure retryable?"}
+    I["Record definitive outcome"]
+    J{"Current retry owner?"}
+    K{"Sync budget available?"}
+    L["Bounded synchronous retry"]
+    M{"Deferred processing permitted?"}
+    N["Persist recovery intent"]
+    O["Transfer ownership to async consumer"]
+    P{"Async budget and deadline available?"}
+    Q["Backoff and jitter"]
+    R["Retry using same operation identity"]
+    S{"Retry result?"}
+    T["Record exhausted recovery"]
+    U["DLQ and authorized investigation"]
+    V["Apply safe terminal handling"]
+
+    A --> B
+    B -->|Unknown| C --> D
+    D -->|Still unknown| E --> F
+    D -->|Succeeded| G
+    D -->|Confirmed failure| H
+    B -->|Known failure| H
+
+    H -->|No| I --> V
+    H -->|Yes| J
+
+    J -->|Synchronous| K
+    K -->|Yes| L --> S
+    K -->|No| M
+    M -->|Yes| N --> O --> P
+    M -->|No| V
+
+    J -->|Asynchronous| P
+    P -->|Yes| Q --> R --> S
+    P -->|No| T --> U
+
+    S -->|Success| G
+    S -->|Failure or uncertainty| A
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,L,R bank
+    class B,D,H,J,K,M,P,S control
+    class C,E,F,N,O,Q hold
+    class I,T,U,V fail
+    class G success

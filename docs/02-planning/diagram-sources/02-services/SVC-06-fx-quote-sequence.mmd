@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant C as Customer
+    participant P as GMT / Wire
+    participant F as FX Service
+    participant D as FX Store
+
+    C->>P: Request payment quote
+    P->>F: Amount, currency pair, product
+    F->>D: Read current rate and pricing
+    D-->>F: Rate, fees and freshness
+
+    alt Valid rate and pricing
+        F->>D: Persist quote and expiry
+        F-->>P: Quote ID, rate, fees, expiry
+        P-->>C: Display payment quote
+        C->>P: Confirm quote
+        P->>F: Validate quote ID and expiry
+        F-->>P: Valid or expired
+        alt Quote valid
+            Note over P: Continue screening and funds processing
+        else Quote expired
+            P-->>C: Requote and reconfirm
+        end
+    else Rate unavailable or stale
+        F-->>P: Quote temporarily unavailable
+        P-->>C: Payment cannot proceed
+    end

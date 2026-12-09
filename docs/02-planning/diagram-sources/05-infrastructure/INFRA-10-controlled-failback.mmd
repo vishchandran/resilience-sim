@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant U as Operator
+    participant O as Operational Control
+    participant B as Current Active Region
+    participant A as Recovered Region
+    participant G as Global Router
+
+    U->>O: Request controlled failback
+    O->>O: Validate authorization and policy
+    O->>A: Verify resynchronization and readiness
+    A-->>O: Fresh recovery evidence
+
+    alt Recovered region eligible
+        O->>B: Drain affected operations and suspend writes
+        O->>A: Verify final synchronization
+        A-->>O: Consistency evidence
+        O->>B: Fence former write authority
+        B-->>O: Fencing confirmation
+        O->>A: Promote eligible data stores
+        A-->>O: Readiness confirmation
+        O->>G: Restore approved routing
+        G-->>O: Routing confirmation
+        O->>A: Validate technical and business outcomes
+        A-->>O: Recovery evidence
+        O-->>U: Failback result
+    else Unsafe or incomplete readiness
+        O-->>U: Failback blocked with reason
+    end
+
+    Note over U,G: Automatic failback disabled

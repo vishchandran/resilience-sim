@@ -1,0 +1,37 @@
+flowchart TD
+    M["Prometheus service signals"]
+    P["Authoritative product outcomes"]
+    R["Reconciliation evidence"]
+    C["Change registry"]
+    E["Experiment registry"]
+
+    M --> S["Persistent SLO Engine"]
+    P --> S
+    R --> S
+    C --> S
+    E --> S
+
+    S --> A["Classify service availability intervals"]
+    A --> B["Calculate gross availability"]
+    A --> D["Calculate policy-adjusted availability"]
+
+    B --> H[("Availability history")]
+    D --> H
+
+    H --> U["Error budget consumption"]
+    U --> F["Burn rate and exhaustion forecast"]
+    F --> L["Budget and burn-rate alerts"]
+
+    H --> CC["Command Centre"]
+    U --> CC
+    L --> CC
+
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class M,S,A,B,D,U,F,L obs
+    class P,R bank
+    class H data
+    class C,E,CC control

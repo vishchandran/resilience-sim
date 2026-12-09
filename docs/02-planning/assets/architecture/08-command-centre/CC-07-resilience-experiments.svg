@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840" role="img">
+<title>05 Resilience Experiments</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="840" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<rect x="0" y="0" width="800" height="70" rx="0" fill="#172033" stroke="#172033"/>
+<text x="22" y="28" font-size="19" font-weight="700" fill="#FFFFFF">Enterprise Resilience Command Centre</text>
+<text x="22" y="51" font-size="13" font-weight="400" fill="#CBD5E1">Controlled failure injection</text>
+<text x="22" y="103" font-size="24" font-weight="700" fill="#172033">05 Resilience Experiments</text>
+<rect x="22" y="119" width="756" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="35" y="144" font-size="14" font-weight="400" fill="#475569">Product: All    |    Time: Last 15 min    |    Experiment: RS-05</text>
+<rect x="22" y="171" width="756" height="42" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="35" y="197" font-size="14" font-weight="700" fill="#B45309">Active alert: Database recovered - business recovery pending</text>
+<rect x="22" y="230" width="370" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="242" width="4" height="126" rx="2" fill="#9333EA" stroke="#9333EA"/><text x="38" y="257" font-size="17" font-weight="700" fill="#172033">Scenario catalog</text><text x="38" y="284" font-size="14" font-weight="400" fill="#475569">RS-01 Downstream unavailable</text><text x="38" y="307" font-size="14" font-weight="400" fill="#475569">RS-02 Downstream latency</text><text x="38" y="330" font-size="14" font-weight="400" fill="#475569">RS-03 Traffic surge</text><text x="38" y="353" font-size="14" font-weight="400" fill="#475569">RS-04 Application crash</text>
+<rect x="408" y="230" width="370" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="409" y="242" width="4" height="126" rx="2" fill="#9333EA" stroke="#9333EA"/><text x="424" y="257" font-size="17" font-weight="700" fill="#172033">Scenario catalog</text><text x="424" y="284" font-size="14" font-weight="400" fill="#475569">RS-05 Database failure</text><text x="424" y="307" font-size="14" font-weight="400" fill="#475569">RS-06 Messaging backlog</text><text x="424" y="330" font-size="14" font-weight="400" fill="#475569">RS-07 Regional outage</text><text x="424" y="353" font-size="14" font-weight="400" fill="#475569">RS-08 Partial transaction</text>
+<rect x="22" y="395" width="756" height="135" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="407" width="4" height="111" rx="2" fill="#2563EB" stroke="#2563EB"/><text x="38" y="422" font-size="17" font-weight="700" fill="#172033">Selected experiment: RS-05</text><text x="38" y="449" font-size="14" font-weight="400" fill="#475569">Target: Ledger primary database</text><text x="38" y="472" font-size="14" font-weight="400" fill="#475569">Preconditions: Passed</text><text x="38" y="495" font-size="14" font-weight="400" fill="#475569">Duration and safety limit: Configurable</text>
+<rect x="22" y="545" width="150" height="40" rx="6" fill="#F3E8FF" stroke="#9333EA"/>
+<text x="38" y="570" font-size="14" font-weight="700" fill="#9333EA">Start experiment</text>
+<rect x="185" y="545" width="160" height="40" rx="6" fill="#FEE2E2" stroke="#B91C1C"/>
+<text x="201" y="570" font-size="14" font-weight="700" fill="#B91C1C">Emergency stop</text>
+<rect x="22" y="600" width="756" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="612" width="4" height="166" rx="2" fill="#0D9488" stroke="#0D9488"/><text x="38" y="627" font-size="17" font-weight="700" fill="#172033">Experiment execution</text><text x="38" y="654" font-size="14" font-weight="400" fill="#475569">Baseline captured</text><text x="38" y="677" font-size="14" font-weight="400" fill="#475569">Fault injected</text><text x="38" y="700" font-size="14" font-weight="400" fill="#475569">Failure detected and contained</text><text x="38" y="723" font-size="14" font-weight="400" fill="#475569">Fault removed</text><text x="38" y="746" font-size="14" font-weight="400" fill="#475569">Recovery evidence collection in progress</text><text x="38" y="769" font-size="14" font-weight="400" fill="#475569">Only one active experiment permitted</text>
+<text x="22" y="820" font-size="12" font-weight="400" fill="#475569">Illustrative wireframe - synthetic values, not measured results</text>
+</g></svg>

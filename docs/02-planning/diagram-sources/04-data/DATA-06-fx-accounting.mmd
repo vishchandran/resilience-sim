@@ -1,0 +1,24 @@
+flowchart TD
+    Q["Confirmed FX quote"]
+    Q --> C["CAD 5,000 principal"]
+    Q --> U["USD 3,600 destination amount"]
+
+    subgraph CAD["CAD accounting book"]
+        C --> CA["Debit customer liability: CAD 5,000"]
+        CA --> CB["Credit CAD clearing: CAD 5,000"]
+        CB --> CC["Debit CAD clearing: CAD 5,000"]
+        CC --> CD["Credit CAD FX position: CAD 5,000"]
+    end
+
+    subgraph USD["USD accounting book"]
+        U --> UA["Debit USD FX position: USD 3,600"]
+        UA --> UB["Credit USD clearing: USD 3,600"]
+        UB --> UC["Debit USD clearing: USD 3,600"]
+        UC --> UD["Credit USD settlement asset: USD 3,600"]
+    end
+
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+
+    class Q,C,U bank
+    class CA,CB,CC,CD,UA,UB,UC,UD data

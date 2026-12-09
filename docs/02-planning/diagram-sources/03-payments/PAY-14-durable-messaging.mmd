@@ -1,0 +1,31 @@
+flowchart TD
+    G["GMT Service"]
+    W["Wire Service"]
+
+    G --> GO["GMT transactional outbox"]
+    W --> WO["Wire transactional outbox"]
+
+    GO -.-> GQ["GMT submission queue"]
+    WO -.-> WQ["Wire submission queue"]
+
+    GQ --> GC["GMT consumer"]
+    WQ --> WC["Wire consumer"]
+
+    GC -.-> GR["GMT retry and recovery"]
+    WC -.-> WR["Wire retry and recovery"]
+
+    GR -.-> GD["GMT DLQ"]
+    WR -.-> WD["Wire DLQ"]
+
+    GD --> O["Authorized operational investigation"]
+    WD --> O
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class G,W,GC,WC bank
+    class GO,WO,GQ,WQ data
+    class GR,WR,GD,WD hold
+    class O control

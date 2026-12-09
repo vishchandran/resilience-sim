@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant E as Experiment Controller
+    participant F as Fault Adapter
+    participant B as Banking Platform
+    participant O as Observability
+    participant C as Command Centre
+
+    Note over B,O: Permanent resilience controls respond independently
+    B-)O: Emit actual failure and recovery signals
+
+    E->>F: Remove fault at stop condition
+    F->>B: Restore affected fault boundary
+    F-->>E: Fault removal result
+
+    alt Fault removal verified
+        E->>O: Collect disruption and recovery evidence
+        O-->>E: Available evidence and freshness
+        E-)C: Publish experiment outcome
+    else Fault removal failed or uncertain
+        E->>E: Execute bounded safety recovery
+        E-)C: Publish unresolved safety condition
+    end
+
+    Note over B,C: Experiment termination is not proof of business recovery

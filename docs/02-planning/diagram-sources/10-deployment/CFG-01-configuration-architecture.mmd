@@ -1,0 +1,39 @@
+flowchart TD
+    G[("GitHub versioned YAML configuration")]
+    P["Pull request and change review"]
+    V["Schema, dependency and safety validation"]
+    R["Authorized configuration release"]
+    C["Configuration coordinator"]
+
+    G --> P --> V --> R --> C
+
+    C --> A["Gateway and admission policies"]
+    C --> B["Banking service resilience policies"]
+    C --> D["Database and messaging configuration"]
+    C --> E["Regional routing and scaling policies"]
+    C --> F["Risk, pricing and settlement policies"]
+    C --> H["Observability and security policies"]
+
+    A --> S["Runtime configuration evidence"]
+    B --> S
+    D --> S
+    E --> S
+    F --> S
+    H --> S
+
+    G -.-> X["Desired versus effective state comparison"]
+    S --> X
+
+    X --> O["Command Centre drift visibility"]
+
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+
+    class G,D data
+    class P,R,C,E control
+    class V,H security
+    class A,B,F bank
+    class S,X,O obs

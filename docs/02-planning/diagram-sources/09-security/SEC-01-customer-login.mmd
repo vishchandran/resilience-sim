@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as Customer UI
+    participant I as CIAM
+    participant D as Identity DB
+    U->>I: 1. Submit credentials over HTTPS
+    I->>D: 2. Retrieve identity and credential hash
+    D-->>I: 3. Return identity record
+    I->>I: 4. Validate credentials and account status
+    I->>D: 5. Persist refresh session
+    D-->>I: 6. Confirm session persistence
+    I-->>U: 7. Issue access and refresh tokens

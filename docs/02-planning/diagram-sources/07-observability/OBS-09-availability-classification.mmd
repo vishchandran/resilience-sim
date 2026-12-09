@@ -1,0 +1,49 @@
+flowchart TD
+    A["Evaluate service availability interval"]
+    B{"Evidence sufficient and fresh?"}
+    C["Classify as unknown"]
+    D{"Service objective satisfied?"}
+    E["Record available interval"]
+    F["Record gross service impact"]
+    G{"Failed change or maintenance overrun?"}
+    H{"Approved maintenance within window?"}
+    I{"Policy permits exclusion?"}
+    J["Record approved maintenance exclusion"]
+    K{"Isolated authorized experiment?"}
+    L["Record separate experiment impact"]
+    M["Consume applicable operational error budget"]
+    N["Update availability and budget reporting"]
+
+    A --> B
+    B -->|No| C --> N
+    B -->|Yes| D
+
+    D -->|Yes| E --> N
+    D -->|No| F --> G
+
+    G -->|Yes| M
+    G -->|No| H
+
+    H -->|Yes| I
+    I -->|Yes| J --> N
+    I -->|No| M
+
+    H -->|No| K
+    K -->|Yes| L --> N
+    K -->|No| M
+
+    M --> N
+
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef unknown fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    class A,F,N obs
+    class B,D,G,H,I,K control
+    class C unknown
+    class J,L hold
+    class M fail
+    class E success

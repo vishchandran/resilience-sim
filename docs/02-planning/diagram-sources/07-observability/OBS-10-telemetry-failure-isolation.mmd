@@ -1,0 +1,37 @@
+flowchart TD
+    A["Banking operation"]
+    D[("Authoritative financial persistence")]
+    R["Banking response"]
+
+    A --> D --> R
+
+    A -.-> T["Asynchronous telemetry export"]
+    T --> B["Bounded export buffer"]
+    B --> C{"Collector available?"}
+
+    C -->|Yes| O["Normal telemetry processing"]
+    C -->|No| F["Bounded retry and buffering"]
+
+    F --> V{"Buffer capacity available?"}
+    V -->|Yes| C
+    V -->|No| L["Drop eligible telemetry and count loss"]
+
+    W["Independent telemetry watchdog"]
+    W -.-> C
+    W -.-> L
+
+    W --> S["Mark affected visibility stale or unknown"]
+    S --> U["Command Centre"]
+    S --> P["Restrict recovery requiring missing evidence"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class A,R bank
+    class D data
+    class T,B,C,O,F,V,W obs
+    class L,S hold
+    class U,P control

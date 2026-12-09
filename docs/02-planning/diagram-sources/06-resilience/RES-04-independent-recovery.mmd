@@ -1,0 +1,46 @@
+flowchart TD
+    A["Recovery action completed"]
+    B["Technical recovery validation"]
+    C["Business recovery validation"]
+
+    A --> B
+    A --> C
+
+    B --> D{"Technical criteria satisfied?"}
+    C --> E{"Business criteria satisfied?"}
+
+    D -->|Yes| T["Technical recovery confirmed"]
+    D -->|No or unknown| F["Continue technical investigation"]
+
+    E -->|Yes| U["Business recovery confirmed"]
+    E -->|No or unknown| G["Continue reconciliation and recovery"]
+
+    F --> B
+    G --> C
+
+    T --> H{"Both recovery dimensions confirmed?"}
+    U --> H
+
+    H -->|No| I["Keep incident open"]
+    I --> B
+    I --> C
+
+    H -->|Yes| J{"Integrity and closure checks passed?"}
+
+    J -->|No| K["Resolve outstanding issues"]
+    K --> I
+
+    J -->|Yes| L["Record RTO, RPO and recovery evidence"]
+    L --> M["Authorized incident closure"]
+
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class B,D,F obs
+    class C,E,G bank
+    class A,H,J,L control
+    class I,K hold
+    class T,U,M success

@@ -1,0 +1,29 @@
+flowchart TD
+    H["Engineering and Validation Runtime"]
+
+    H --> B["Banking Transaction Plane"]
+    H --> O["Observability Plane"]
+    H --> C["Operational Control Plane"]
+    H --> S["Simulation and Testing Plane"]
+
+    B --> B1["GMT and Wire Processing"]
+    B --> B2["External Network Simulators"]
+
+    O --> O1["Metrics, Logs, Traces and Alerts"]
+    C --> C1["Scaling, Recovery and Assurance"]
+
+    S --> S1["Synthetic Workload Generation"]
+    S --> S2["Controlled Fault Injection"]
+
+    S1 -->|Real banking requests| B
+    S2 -.->|Authorized disruption| B
+
+    classDef banking fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef sim fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    class B,B1,B2 banking
+    class O,O1 obs
+    class C,C1 control
+    class S,S1,S2 sim

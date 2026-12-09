@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant C as Customer
+    participant L as Load Balancer
+    participant A as Instance A
+    participant B as Instance B
+    participant D as Authoritative DB
+    participant O as Operational Control
+
+    C->>L: Banking request
+    L->>A: Route request
+    A->>D: Execute identified operation
+
+    Note over A: Application instance terminated
+
+    L->>A: Health check
+    Note over L,A: Health check fails
+    L->>L: Remove unhealthy instance
+    L-)O: Report instance failure
+
+    C->>L: Retry with original idempotency key
+    L->>B: Route to healthy instance
+    B->>D: Verify existing operation
+    D-->>B: Authoritative operation state
+    B-->>L: Current payment outcome
+    L-->>C: Payment response
+
+    O->>O: Restart or replace failed instance
+    O->>A: Validate replacement readiness
+    A-->>O: Ready
+    O->>L: Register eligible replacement

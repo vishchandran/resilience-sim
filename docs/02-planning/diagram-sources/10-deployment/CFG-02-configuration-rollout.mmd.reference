@@ -1,0 +1,43 @@
+flowchart TD
+    A["Approved configuration version"]
+    B["Validate schema and safety constraints"]
+    C{"Configuration eligible?"}
+    D["Record change identity and previous version"]
+    E["Apply to selected eligible targets"]
+    F["Observe technical and business signals"]
+    G{"Runtime validation passes?"}
+    H{"Additional targets remaining?"}
+    I["Establish new desired baseline"]
+    J["Reject configuration"]
+    K["Halt rollout"]
+    L["Restore safe last-known-good configuration"]
+    M["Verify effective configuration"]
+    N{"Unexpected configuration drift?"}
+    O["Raise drift alert and investigate"]
+    P["Continue monitoring"]
+
+    A --> B --> C
+    C -->|No| J
+    C -->|Yes| D --> E --> F --> G
+
+    G -->|No| K --> L --> M
+    G -->|Yes| H
+    H -->|Yes| E
+    H -->|No| I --> M
+
+    M --> N
+    N -->|Yes| O
+    N -->|No| P
+    P --> M
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,D,E,H,K,L control
+    class B,C security
+    class F,G,M,N,O,P obs
+    class J fail
+    class I success

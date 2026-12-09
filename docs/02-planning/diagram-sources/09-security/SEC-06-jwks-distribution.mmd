@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant I as CIAM
+    participant G as Gateway
+    participant P as Banking Service
+    I->>I: 1. Prepare signing key and key ID
+    G->>I: 2. Retrieve trusted JWKS
+    I-->>G: 3. Return public signing keys
+    P->>I: 4. Retrieve trusted JWKS
+    I-->>P: 5. Return public signing keys
+    G->>G: 6. Cache and validate key freshness
+    P->>P: 7. Cache and validate key freshness

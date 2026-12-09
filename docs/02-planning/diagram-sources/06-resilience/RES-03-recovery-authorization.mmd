@@ -1,0 +1,30 @@
+flowchart TD
+    A["Detected recovery requirement"]
+    P["Evaluate deterministic recovery policy"]
+    D{"Automatic action permitted?"}
+    O["Authorized operator request"]
+    V["Validate role, readiness and safety"]
+    S{"All required checks pass?"}
+    E["Execute eligible recovery action"]
+    H["Persist action and outcome evidence"]
+    R["Validate technical and business result"]
+    B["Block action and record reason"]
+
+    A --> P --> D
+    D -->|Yes| V
+    D -->|No| O --> V
+    V --> S
+    S -->|Yes| E --> H --> R
+    S -->|No| B
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,P,D,E control
+    class O,V,S security
+    class H data
+    class B hold
+    class R success

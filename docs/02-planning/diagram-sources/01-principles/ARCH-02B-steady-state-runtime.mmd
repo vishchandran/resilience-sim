@@ -1,0 +1,25 @@
+flowchart TD
+    H["Production and Warranty Runtime"]
+
+    H --> B["Banking Transaction Plane"]
+    H --> O["Observability Plane"]
+    H --> C["Operational Control Plane"]
+
+    B --> B1["GMT and Wire Processing"]
+    B --> B2["External Network Simulators"]
+    O --> O1["Continuous Monitoring and Alerting"]
+    C --> C1["Operational Recovery and Assurance"]
+    C --> E["Historical Experiment Evidence"]
+
+    S["Simulation and Testing Runtime Removed"]
+    S -.->|Evidence retained| E
+
+    classDef banking fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef removed fill:#F1F5F9,stroke:#64748B,color:#475569,stroke-dasharray:6 4
+
+    class B,B1,B2 banking
+    class O,O1 obs
+    class C,C1,E control
+    class S removed

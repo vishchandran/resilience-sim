@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant C as Customer
+    participant G as Gateway
+    participant W as Wire Service
+    participant L as Ledger
+    participant Q as Durable Queue
+
+    C->>G: Submit confirmed Wire payment
+    G->>W: Authorized request with idempotency key
+    W->>W: Validate and persist transaction identity
+
+    Note over W: Preliminary funds, FX, compliance and fraud checks
+
+    W->>L: Atomically reserve funds
+    L-->>W: Reservation confirmed
+    W->>L: Commit customer debit
+    L->>L: Debit customer and credit Wire clearing
+    L->>L: Consume reservation and persist outbox
+    L-->>W: Durable posting reference
+
+    W->>W: Persist accepted state and submission outbox
+
+    par Customer acknowledgement
+        W-->>G: Bank ACK - accepted
+        G-->>C: Accepted, awaiting submission
+    and Independent outbox publication
+        W-)Q: Publish submission instruction
+    end
+
+    Note over C,Q: Bank ACK does not wait for external Network ACK

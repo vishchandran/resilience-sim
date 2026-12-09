@@ -1,0 +1,41 @@
+flowchart TD
+    subgraph SOURCES["Telemetry sources"]
+        F["Customer Banking UI"]
+        A["Gateway and banking services"]
+        N["Network simulators"]
+        I["Infrastructure exporters"]
+    end
+
+    F -.-> O["OpenTelemetry Collector"]
+    A -.-> O
+    N -.-> O
+
+    O --> M["Metrics endpoint"]
+    O --> L[("Loki - Logs")]
+    O --> T[("Tempo - Traces")]
+
+    P[("Prometheus - Metrics")]
+    P -->|"Scrape"| M
+    P -->|"Scrape"| I
+
+    P --> G["Grafana"]
+    L --> G
+    T --> G
+
+    P --> C["Command Centre Backend"]
+    L --> C
+    T --> C
+
+    C --> U["Resilience Command Centre"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class F,A,N bank
+    class I infra
+    class O,M,G obs
+    class P,L,T data
+    class C,U control

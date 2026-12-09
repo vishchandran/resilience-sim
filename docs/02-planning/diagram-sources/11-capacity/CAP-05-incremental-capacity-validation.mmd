@@ -1,0 +1,50 @@
+flowchart TD
+    A["Initialize ordered benchmark stages"]
+    B["Execute current stage"]
+    C["Measure applicable acceptance criteria"]
+    D{"Stage passed?"}
+    E{"More stages remaining?"}
+    F["Advance to next stage"]
+    G["Identify failed criteria and bottleneck"]
+    H{"Approved remediation available?"}
+    I["Apply remediation"]
+    J["Escalate unresolved feasibility constraint"]
+    K["Record measured capacity baseline"]
+
+    subgraph ORDER["Mandatory benchmark order"]
+        direction TB
+        S1["1. Core infrastructure"]
+        S2["2. Banking services"]
+        S3["3. Observability and controls"]
+        S4["4. Regional topology"]
+        S5["5. Sustained 100 TPS"]
+        S6["6. Peak 250 TPS"]
+        S7["7. Stress 500 TPS"]
+
+        S1 --- S2 --- S3 --- S4 --- S5 --- S6 --- S7
+    end
+
+    A --> B --> C --> D
+    ORDER -.-> A
+
+    D -->|Yes| E
+    E -->|Yes| F --> B
+    E -->|No| K
+
+    D -->|No| G --> H
+    H -->|Yes| I --> B
+    H -->|No| J
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef hold fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class S1,S2,S3,S4,S5,S6,S7,B bank
+    class A,D,E,F control
+    class C obs
+    class G,H,I hold
+    class J fail
+    class K success

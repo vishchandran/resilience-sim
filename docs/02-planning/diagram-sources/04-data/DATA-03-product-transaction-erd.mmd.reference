@@ -1,0 +1,72 @@
+erDiagram
+    PAYMENT ||--o{ STATUS_HISTORY : records
+    PAYMENT ||--o{ SCREENING_REFERENCE : references
+    PAYMENT ||--o{ FINANCIAL_REFERENCE : references
+    PAYMENT ||--o| SUBMISSION_INSTRUCTION : produces
+    PAYMENT ||--o{ OUTBOX_EVENT : generates
+    SUBMISSION_INSTRUCTION ||--o{ PROCESSING_ATTEMPT : tracks
+
+    PAYMENT {
+        uuid transaction_id PK
+        uuid customer_id
+        uuid account_id
+        string idempotency_key
+        string payload_hash
+        string product
+        decimal source_amount
+        string source_currency
+        decimal destination_amount
+        string destination_currency
+        uuid quote_id
+        decimal committed_fx_rate
+        decimal fee_amount
+        string status
+        string pending_reason
+        datetime created_at
+    }
+
+    STATUS_HISTORY {
+        uuid history_id PK
+        uuid transaction_id FK
+        string previous_status
+        string new_status
+        string reason
+        datetime changed_at
+    }
+
+    SCREENING_REFERENCE {
+        uuid reference_id PK
+        uuid transaction_id FK
+        uuid decision_id
+        string screening_type
+        string decision
+    }
+
+    FINANCIAL_REFERENCE {
+        uuid reference_id PK
+        uuid transaction_id FK
+        uuid ledger_operation_id
+        string operation_type
+    }
+
+    SUBMISSION_INSTRUCTION {
+        uuid instruction_id PK
+        uuid transaction_id FK
+        string external_reference UK
+        string submission_status
+        datetime next_eligible_at
+    }
+
+    PROCESSING_ATTEMPT {
+        uuid attempt_id PK
+        uuid instruction_id FK
+        string outcome
+        datetime attempted_at
+    }
+
+    OUTBOX_EVENT {
+        uuid event_id PK
+        uuid transaction_id FK
+        string event_type
+        string publication_status
+    }

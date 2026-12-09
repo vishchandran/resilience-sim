@@ -1,0 +1,20 @@
+flowchart TD
+    C["Customer account"]
+    L["Shared Account and Ledger Service"]
+
+    C --> L
+
+    L --> G[("GMT clearing accounts")]
+    L --> W[("Wire clearing accounts")]
+
+    G --> GS[("GMT settlement accounts")]
+    W --> WS[("Wire settlement accounts")]
+
+    L --> FX[("FX position accounts")]
+    L --> F[("Fee accounting accounts")]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class C,L bank
+    class G,W,GS,WS,FX,F data

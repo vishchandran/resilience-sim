@@ -1,0 +1,25 @@
+flowchart TD
+    U["Customer Banking Simulator"]
+    I["02 — CIAM"]
+    G["01 — API Gateway"]
+    M["03 — GMT Service"]
+    W["04 — Wire Service"]
+    MN["10 — GMT Network Simulator"]
+    WN["11 — Wire Network Simulator"]
+
+    U -->|Direct authentication| I
+    U -->|Authenticated banking requests| G
+    G -.->|Cached JWKS refresh| I
+    G --> M
+    G --> W
+    M -->|Hybrid submission| MN
+    W -.->|Asynchronous submission| WN
+    WN -.->|ACK and settlement outcome| W
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#172033
+    classDef external fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    class U,G,M,W bank
+    class I security
+    class MN,WN external

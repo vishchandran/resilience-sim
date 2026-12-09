@@ -1,0 +1,38 @@
+flowchart TD
+    T["Traffic surge or burst"]
+    G["Gateway admission control"]
+    A{"Within rate and concurrency limits?"}
+    R["Reject excess requests with retry guidance"]
+    P["Admit eligible banking requests"]
+    D{"Downstream capacity available?"}
+    B["Apply bounded backpressure"]
+    S["Shed eligible excess load"]
+    C["Process admitted requests"]
+    O["Observe saturation and business outcomes"]
+    V{"Safe additional capacity available?"}
+    H["Scale eligible instances"]
+    M["Maintain protective limits"]
+
+    T --> G --> A
+    A -->|No| R
+    A -->|Yes| P --> D
+    D -->|Yes| C
+    D -->|No| B --> S
+
+    R --> O
+    C --> O
+    S --> O
+
+    O --> V
+    V -->|Yes| H --> G
+    V -->|No| M --> G
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class T,G,A,P,D,C bank
+    class V,H,M control
+    class O obs
+    class R,B,S hold

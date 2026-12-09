@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant U as Customer Browser
+    participant E as Secured Ingress
+    U->>E: 1. Initiate TLS connection
+    E-->>U: 2. Present server certificate
+    U->>U: 3. Validate trust and server identity
+    U->>E: 4. Complete TLS negotiation
+    U->>E: 5. Send encrypted HTTPS request

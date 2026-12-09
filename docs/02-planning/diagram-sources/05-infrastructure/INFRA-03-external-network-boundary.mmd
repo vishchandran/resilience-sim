@@ -1,0 +1,49 @@
+flowchart TD
+    subgraph BANK["Private banking application network"]
+        G["GMT Service"]
+        W["Wire Service"]
+        GA["GMT integration adapter"]
+        WA["Wire integration adapter"]
+
+        G --> GA
+        W --> WA
+    end
+
+    subgraph DMZ["External payment integration DMZ"]
+        GE["GMT controlled egress"]
+        WE["Wire controlled egress"]
+        GI["GMT secured inbound endpoint"]
+        WI["Wire secured inbound endpoint"]
+    end
+
+    subgraph EXT["External simulator trust boundary"]
+        GN["GMT Network Simulator"]
+        WN["Wire Network Simulator"]
+        GD[("GMT Network DB")]
+        WD[("Wire Network DB")]
+
+        GN --> GD
+        WN --> WD
+    end
+
+    GA --> GE
+    WA --> WE
+
+    GE -->|"Authenticated mTLS"| GN
+    WE -->|"Authenticated mTLS"| WN
+
+    GN -.->|"Authorized outcomes"| GI
+    WN -.->|"Authorized outcomes"| WI
+
+    GI --> GA
+    WI --> WA
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class G,W,GA,WA bank
+    class GE,WE,GI,WI security
+    class GN,WN infra
+    class GD,WD data

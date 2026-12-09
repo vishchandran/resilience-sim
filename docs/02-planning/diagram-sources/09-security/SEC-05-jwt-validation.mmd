@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as Customer UI
+    participant G as API Gateway
+    participant P as Banking Service
+    U->>G: 1. Banking request with JWT
+    G->>G: 2. Validate signature and token claims
+    G->>G: 3. Apply gateway access policy
+    G->>P: 4. Forward authorized request
+    P->>P: 5. Validate identity and operation authority
+    P-->>G: 6. Return authorized operation result
+    G-->>U: 7. Return banking response

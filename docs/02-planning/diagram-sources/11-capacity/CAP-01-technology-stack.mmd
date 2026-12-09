@@ -1,0 +1,71 @@
+flowchart TD
+    subgraph UI["Presentation"]
+        A["React and TypeScript"]
+    end
+
+    subgraph APP["Application and domain"]
+        B["Python and FastAPI"]
+        C["Pydantic and SQLAlchemy"]
+    end
+
+    subgraph DATA["Persistence and messaging"]
+        D["PostgreSQL and Alembic"]
+        E["Redis and Redis Streams"]
+    end
+
+    subgraph INFRA["Infrastructure and security"]
+        F["HAProxy Community"]
+        G["Docker Compose"]
+        H["JWT, JWKS and OpenSSL"]
+    end
+
+    subgraph OBS["Observability"]
+        I["OpenTelemetry"]
+        J["Prometheus and Alertmanager"]
+        K["Loki and Tempo"]
+        L["Grafana"]
+    end
+
+    subgraph TEST["Simulation and validation"]
+        M["k6 and Toxiproxy"]
+        N["Pytest and Playwright"]
+    end
+
+    subgraph DELIVERY["Engineering delivery"]
+        O["VS Code and GitHub"]
+        P["GitHub Actions and GHCR"]
+    end
+
+    A --> B --> C
+    C --> D
+    C --> E
+
+    F --> B
+    H --> B
+    G -.-> B
+    G -.-> D
+    G -.-> E
+
+    B -.-> I
+    I --> J
+    I --> K
+    J --> L
+    K --> L
+
+    M -.-> B
+    N -.-> B
+
+    O --> P
+    P --> G
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+
+    class A,B,C bank
+    class D,E data
+    class F,G,M,N,O,P infra
+    class H security
+    class I,J,K,L obs

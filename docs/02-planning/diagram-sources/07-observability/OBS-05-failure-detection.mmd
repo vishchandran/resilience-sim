@@ -1,0 +1,27 @@
+flowchart TD
+    A["Actual service or dependency failure"]
+
+    A --> E["Direct failure event"]
+    A --> M["Metrics and health signals"]
+
+    E --> C["Alert correlation and classification"]
+    M --> P["Prometheus rule evaluation"]
+    P --> AM["Alertmanager"]
+    AM --> C
+
+    C --> D["Deduplicate and identify affected scope"]
+    D --> S["Determine severity and business exposure"]
+
+    S --> U["Command Centre alert stream"]
+    S --> O["Eligible Operational Control trigger"]
+
+    U --> H["Operator visibility"]
+    O --> V["Independent recovery safety checks"]
+
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class A fail
+    class E,M,C,P,AM,D,S obs
+    class U,O,H,V control

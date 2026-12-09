@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as Authorized Actor
+    participant S as Owning Service
+    participant D as Authoritative Persistence
+    participant O as Observability
+    U->>S: 1. Submit identified privileged operation
+    S->>S: 2. Validate authorization and safety
+    S->>D: 3. Persist action intent and required audit
+    D-->>S: 4. Confirm durable intent
+    S->>S: 5. Execute permitted operation
+    S->>D: 6. Persist authoritative outcome
+    D-->>S: 7. Confirm outcome persistence
+    S-)O: 8. Publish sanitized operational signal

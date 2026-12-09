@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant C as Customer
+    participant G as Gateway
+    participant P as GMT Service
+    participant L as Ledger
+    participant Q as Durable Queue
+
+    Note over P,L: Screening and debit completed
+    P->>P: Persist durable submission intent
+    Note over P: Network unavailable before submission
+
+    P->>P: Evaluate deferred processing policy
+
+    alt Deferred processing permitted
+        P->>P: Persist accepted pending state and outbox
+        P-->>G: Bank ACK - accepted and pending
+        G-->>C: Payment pending
+        P-)Q: Publish durable submission event
+    else Deferred processing prohibited
+        P->>L: Compensate confirmed unsubmitted debit
+        L-->>P: Compensation result
+
+        alt Compensation confirmed
+            P-->>G: Confirmed unsuccessful
+            G-->>C: Payment unsuccessful
+        else Compensation incomplete or uncertain
+            P->>P: Persist accounting recovery intent
+            P-->>G: Recovery pending
+            G-->>C: Payment under review
+        end
+    end

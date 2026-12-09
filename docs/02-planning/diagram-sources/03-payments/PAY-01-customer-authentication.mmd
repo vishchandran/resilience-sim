@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant C as Customer UI
+    participant I as CIAM
+    participant G as Gateway
+    participant P as Payment Service
+
+    C->>I: Authenticate over secured endpoint
+    I->>I: Validate credentials and session policy
+    I-->>C: Access token and refresh session
+
+    C->>G: Payment request with access token
+    G->>G: Validate JWT using cached JWKS
+
+    alt Token valid and request permitted
+        G->>P: Authorized payment request
+        P->>P: Validate identity and account ownership
+        P-->>G: Payment response
+        G-->>C: Payment response
+    else Invalid or expired token
+        G-->>C: Reject unauthorized request
+    end
+
+    Note over I,G: JWKS refreshed independently of payment requests

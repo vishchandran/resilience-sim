@@ -1,0 +1,30 @@
+flowchart TD
+    M["03 — GMT Service"]
+    W["04 — Wire Service"]
+    L["05 — Account and Ledger"]
+    C["06 — Compliance"]
+    F["07 — Fraud and Risk"]
+    X["08 — FX and Pricing"]
+    R["09 — Reconciliation"]
+
+    M --> L
+    M --> C
+    M --> F
+    M --> X
+
+    W --> L
+    W --> C
+    W --> F
+    W --> X
+
+    R -.->|Product API| M
+    R -.->|Product API| W
+    R -.->|Ledger API| L
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class M,W,X,R bank
+    class C,F security
+    class L data

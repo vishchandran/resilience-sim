@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant C as Customer
+    participant G as Gateway
+    participant P as GMT Service
+    participant L as Ledger
+    participant X as FX Service
+
+    C->>G: Submit confirmed quote and idempotency key
+    G->>G: Authenticate, validate and rate limit
+    G->>P: Forward authorized request
+    P->>P: Validate payload and persist transaction identity
+    P->>L: Preliminary funds inquiry
+    L-->>P: Available balance
+    P->>X: Validate confirmed quote
+    X-->>P: Valid rate and fees
+
+    Note over P,L: Preliminary balance is not a funds guarantee
+    Note over P: Continue to mandatory screening

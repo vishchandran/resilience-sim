@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant M as Monitoring
+    participant O as Operational Control
+    participant A as Region A
+    participant B as Region B
+    participant G as Global Router
+
+    M-)O: Regional failure detected
+    O->>A: Contain affected traffic and unsafe writes
+    O->>B: Request fresh readiness assessment
+    B-->>O: Health, capacity and durability evidence
+
+    alt Standby eligible
+        O->>A: Fence affected former primary
+        A-->>O: Fencing evidence
+        O->>B: Promote eligible data stores
+        B-->>O: Promotion and readiness evidence
+        O->>G: Redirect eligible traffic
+        G-->>O: Routing confirmation
+        O->>B: Validate technical and business recovery
+        B-->>O: Recovery evidence
+    else Readiness or fencing cannot be established
+        O->>O: Block unsafe traffic restoration
+        O-)M: Raise operational alert
+    end

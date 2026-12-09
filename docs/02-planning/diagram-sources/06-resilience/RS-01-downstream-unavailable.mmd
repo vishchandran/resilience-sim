@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant P as Payment Service
+    participant B as Circuit Breaker
+    participant N as Downstream Network
+    participant Q as Durable Recovery
+    participant O as Observability
+
+    P->>B: Request downstream operation
+    B->>N: Forward eligible request
+    Note over B,N: Downstream becomes unavailable
+    B-->>P: Bounded technical failure
+    B-)O: Record failure and breaker signals
+
+    Note over B: Failure threshold reached
+    B->>B: Open circuit
+
+    P->>B: Subsequent downstream request
+    B-->>P: Fail fast without downstream call
+    P->>P: Evaluate payment state and recovery eligibility
+    P-)Q: Persist eligible recovery intent
+
+    Note over B,N: Downstream restored
+    B->>N: Limited half-open probe
+    N-->>B: Healthy response
+    B->>B: Close after required successful probes
+    B-)O: Record technical recovery
+
+    Q->>P: Resume eligible payment operation
+    P->>N: Verify uncertain instruction before resend
+    N-->>P: Authoritative outcome
+    P-)O: Record business recovery evidence

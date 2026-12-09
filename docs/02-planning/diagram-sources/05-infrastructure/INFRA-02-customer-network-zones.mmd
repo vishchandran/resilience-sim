@@ -1,0 +1,50 @@
+flowchart TD
+    C["Customer Banking UI"]
+
+    subgraph DMZ["Customer-facing DMZ"]
+        W["DDoS and WAF boundary"]
+        I["Secured CIAM endpoint"]
+        G["Global traffic router"]
+    end
+
+    subgraph APP["Private application network"]
+        IS["CIAM Service"]
+        L["Regional Load Balancer"]
+        A["API Gateway Pool"]
+        B["Internal Load Balancer"]
+        S["Banking Services"]
+    end
+
+    subgraph DATA["Restricted data network"]
+        D[("Service-owned databases")]
+        R[("Redis")]
+        Q[("Durable messaging")]
+    end
+
+    C -->|"HTTPS"| W
+    W -->|"Authentication"| I
+    W -->|"Banking requests"| G
+
+    I --> F["Application network access policies"]
+    G --> F
+
+    F --> IS
+    F --> L
+    L --> A --> B --> S
+
+    IS --> P["Restricted data access policies"]
+    S --> P
+
+    P --> D
+    P --> R
+    P --> Q
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+
+    class C,I,IS,A,S bank
+    class W,F,P security
+    class G,L,B infra
+    class D,R,Q data

@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant C as Customer UI
+    participant G as Gateway
+    participant P as Payment Service
+    participant L as Ledger
+    participant S as Screening
+    participant O as OTel Collector
+
+    C->>G: Banking request with trace context
+    G->>G: Start gateway span
+    G->>P: Propagate trace context
+    P->>P: Start payment span
+
+    P->>L: Preliminary funds inquiry
+    L->>L: Create child span
+    L-->>P: Available funds
+    L-)O: Export completed span
+
+    P->>S: Required screening
+    S->>S: Create child span
+    S-->>P: Screening outcome
+    S-)O: Export completed span
+
+    P-->>G: Current payment response
+    P-)O: Export completed span
+    G-->>C: Banking response
+    G-)O: Export completed span
+
+    Note over C,O: Illustrative synchronous trace segment
+    Note over G,O: Telemetry export does not block banking response

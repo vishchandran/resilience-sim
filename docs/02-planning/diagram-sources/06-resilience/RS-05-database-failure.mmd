@@ -1,0 +1,33 @@
+sequenceDiagram
+    participant O as Operational Control
+    participant P as Ledger Primary
+    participant R as Ledger Replica
+    participant L as Ledger Service
+
+    Note over P,R: Primary failure detected
+    O->>L: Suspend affected financial writes
+    O->>P: Fence former primary
+    O->>R: Assess replication and durability evidence
+    R-->>O: Candidate readiness result
+
+    alt Fencing and durability prerequisites satisfied
+        O->>R: Promote eligible replica
+        R-->>O: Promotion result
+
+        O->>R: Verify authoritative role and protected data
+        O->>L: Validate ledger consistency and readiness
+        L-->>O: Post-promotion validation result
+
+        alt All post-promotion checks passed
+            O->>L: Enable safe financial writes
+            L-->>O: Technical recovery evidence
+            O->>L: Verify outstanding financial operations
+            L-->>O: Business recovery evidence
+        else Readiness or durability uncertain
+            O->>L: Keep affected writes suspended
+            O->>O: Escalate and investigate
+        end
+    else Unsafe promotion conditions
+        O->>L: Maintain write suspension
+        O->>O: Record blocked recovery
+    end

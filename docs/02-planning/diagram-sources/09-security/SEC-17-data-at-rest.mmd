@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant S as Owning Service
+    participant D as PostgreSQL
+    participant V as Protected Host Storage
+    S->>D: 1. Submit authorized durable transaction
+    D->>D: 2. Validate constraints and commit policy
+    D->>V: 3. Persist database and WAL records
+    V->>V: 4. Apply configured storage protection
+    V-->>D: 5. Return storage operation result
+    D-->>S: 6. Return eligible commit result

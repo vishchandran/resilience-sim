@@ -1,0 +1,28 @@
+flowchart TD
+    A["Reserve principal and applicable fees"]
+    B["Commit customer debit"]
+    C["Credit product clearing"]
+    D["Submit external instruction"]
+    E{"Authoritative outcome"}
+    F["Debit clearing and credit settlement asset"]
+    G["Completed"]
+    H["Debit clearing and credit customer"]
+    I["Failed after compensation"]
+    J["Retain committed debit"]
+    K["Verify and reconcile"]
+
+    A --> B --> C --> D --> E
+    E -->|Settled| F --> G
+    E -->|Rejected| H --> I
+    E -->|Unknown| J --> K
+    K --> E
+
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+    class A,B,C,D,E,F,H data
+    class G success
+    class J,K hold
+    class I fail

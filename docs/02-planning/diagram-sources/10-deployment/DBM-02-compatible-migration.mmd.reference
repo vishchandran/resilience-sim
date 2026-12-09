@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant D as Deployment Controller
+    participant M as Alembic Migration Job
+    participant P as PostgreSQL
+    participant A as Application V1
+    participant B as Application V2
+
+    D->>M: Execute approved expansion migration
+    M->>P: Acquire migration lock
+    M->>P: Apply backward-compatible schema expansion
+    P-->>M: Expansion result
+    M-->>D: Migration evidence
+
+    A->>P: Continue compatible V1 operations
+    D->>B: Deploy compatible V2 instance
+    B->>P: Validate expanded schema
+    P-->>B: Compatibility confirmed
+
+    D->>M: Start controlled data migration
+    M->>P: Backfill eligible records in batches
+    P-->>M: Batch outcomes
+    M->>P: Validate migrated records and constraints
+    P-->>M: Validation evidence
+    M-->>D: Migration result
+
+    Note over A,B: Preserve compatibility during rollback window
+
+    D->>D: Confirm V1 retirement and authorize contract
+    D->>M: Execute separately approved contract migration
+    M->>P: Remove obsolete schema elements
+    P-->>M: Contract migration result

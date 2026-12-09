@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as Customer UI
+    participant G as Gateway
+    participant P as Banking Service
+    participant D as Authoritative Data
+    U->>G: 1. Request account or payment resource
+    G->>P: 2. Forward validated identity and request
+    P->>D: 3. Resolve resource ownership
+    D-->>P: 4. Return ownership evidence
+    P->>P: 5. Compare identity and resource authority
+    P-->>G: 6. Return permitted resource result
+    G-->>U: 7. Return customer response

@@ -1,0 +1,60 @@
+flowchart TD
+    C["Customer Banking Simulator"]
+    U["Enterprise Resilience Command Centre"]
+
+    subgraph B["01 — Banking Transaction Plane"]
+        G["Secure Banking Ingress"]
+        P["GMT and Wire Services"]
+        D["Domain Services"]
+        F["Financial Data and Messaging"]
+        G --> P --> D --> F
+    end
+
+    subgraph O["02 — Observability Plane"]
+        T["Telemetry Collection"]
+        M["Metrics, Logs and Traces"]
+        A["Alerting and SLO Engine"]
+        T --> M --> A
+    end
+
+    subgraph R["03 — Operational Control Plane"]
+        E["Policy and Readiness Evaluation"]
+        X["Scaling, Failover and Recovery"]
+        V["Recovery Assurance"]
+        E --> X --> V
+    end
+
+    subgraph S["04 — Simulation and Testing Plane"]
+        W["Workload Controller"]
+        I["Experiment Controller"]
+    end
+
+    C --> G
+    P -.->|Telemetry| T
+    D -.->|Telemetry| T
+    F -.->|Health signals| T
+    A --> U
+    A -.->|Recovery signals| E
+    U -->|Authorized commands| E
+    X -->|Restricted control APIs| G
+    X -->|Recovery actions| D
+    V --> U
+    W -->|Synthetic traffic| G
+    I -.->|Controlled faults| P
+
+    classDef banking fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef sim fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class C,G,P,D banking
+    class F data
+    class T,M,A obs
+    class U,E,X,V control
+    class W,I sim
+
+    style B fill:#EFF6FF,stroke:#2563EB,color:#172033
+    style O fill:#F0FDFA,stroke:#0D9488,color:#172033
+    style R fill:#FAF5FF,stroke:#9333EA,color:#172033
+    style S fill:#F8FAFC,stroke:#64748B,color:#172033,stroke-dasharray:6 4

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="100%" role="img" aria-labelledby="title desc">
+<title id="title">Four-plane architecture</title>
+<desc id="desc">Banking, observability, operational control and removable simulation planes with their interaction boundaries.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0 0 L8 4 L0 8 Z" fill="#475569"/>
+  </marker>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+    .heading { font-size: 20px; font-weight: 700; }
+    .body { font-size: 17px; }
+    .small { font-size: 14px; }
+    .label { font-size: 14px; fill: #475569; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+    .async { stroke-dasharray: 7 5; }
+    .node { fill: #FFFFFF; stroke-width: 1; rx: 6; }
+  </style>
+</defs>
+
+<rect width="720" height="880" fill="#FFFFFF"/>
+<text x="360" y="34" text-anchor="middle" font-size="24" font-weight="700">Four-plane architecture</text>
+
+<rect x="28" y="60" width="300" height="72" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="178" y="89" text-anchor="middle" class="heading">Customer Banking</text>
+<text x="178" y="113" text-anchor="middle" class="body">Simulator</text>
+
+<rect x="392" y="60" width="300" height="72" rx="8" fill="#FAF5FF" stroke="#9333EA" stroke-width="2"/>
+<text x="542" y="89" text-anchor="middle" class="heading">Enterprise Resilience</text>
+<text x="542" y="113" text-anchor="middle" class="body">Command Centre</text>
+
+<rect x="28" y="190" width="300" height="280" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="48" y="218" font-size="15" font-weight="700" style="fill:#2563EB">01 — PERMANENT</text>
+<text x="48" y="246" class="heading">Banking Transaction</text>
+
+<rect x="46" y="264" width="264" height="38" class="node" stroke="#93C5FD"/>
+<text x="178" y="289" text-anchor="middle" class="body">Secure banking ingress</text>
+<rect x="46" y="312" width="264" height="38" class="node" stroke="#93C5FD"/>
+<text x="178" y="337" text-anchor="middle" class="body">GMT / Wire services</text>
+<rect x="46" y="360" width="264" height="38" class="node" stroke="#93C5FD"/>
+<text x="178" y="385" text-anchor="middle" class="body">Domain services</text>
+<rect x="46" y="408" width="264" height="38" rx="6" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="178" y="433" text-anchor="middle" class="body">Financial data and messaging</text>
+
+<rect x="392" y="190" width="300" height="280" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="412" y="218" font-size="15" font-weight="700" style="fill:#0D9488">02 — PERMANENT</text>
+<text x="412" y="246" class="heading">Observability</text>
+
+<rect x="410" y="264" width="264" height="38" class="node" stroke="#5EEAD4"/>
+<text x="542" y="289" text-anchor="middle" class="body">Telemetry collection</text>
+<rect x="410" y="312" width="264" height="38" class="node" stroke="#5EEAD4"/>
+<text x="542" y="337" text-anchor="middle" class="body">Metrics, logs and traces</text>
+<rect x="410" y="360" width="264" height="38" class="node" stroke="#5EEAD4"/>
+<text x="542" y="385" text-anchor="middle" class="body">Alerting</text>
+<rect x="410" y="408" width="264" height="38" class="node" stroke="#5EEAD4"/>
+<text x="542" y="433" text-anchor="middle" class="body">SLO engine</text>
+
+<rect x="28" y="560" width="300" height="210" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="48" y="588" font-size="15" font-weight="700" style="fill:#475569">04 — TEMPORARY</text>
+<text x="48" y="616" class="heading">Simulation and Testing</text>
+<rect x="46" y="634" width="264" height="38" class="node" stroke="#CBD5E1"/>
+<text x="178" y="659" text-anchor="middle" class="body">Workload controller</text>
+<rect x="46" y="682" width="264" height="38" class="node" stroke="#CBD5E1"/>
+<text x="178" y="707" text-anchor="middle" class="body">Experiment controller</text>
+<text x="178" y="748" text-anchor="middle" class="small">Removable runtime profile</text>
+
+<rect x="392" y="560" width="300" height="210" rx="10" fill="#FAF5FF" stroke="#9333EA" stroke-width="2"/>
+<text x="412" y="588" font-size="15" font-weight="700" style="fill:#9333EA">03 — PERMANENT</text>
+<text x="412" y="616" class="heading">Operational Control</text>
+<rect x="410" y="634" width="264" height="34" class="node" stroke="#D8B4FE"/>
+<text x="542" y="657" text-anchor="middle" class="body">Policy and readiness</text>
+<rect x="410" y="676" width="264" height="34" class="node" stroke="#D8B4FE"/>
+<text x="542" y="699" text-anchor="middle" class="body">Scaling and failover</text>
+<rect x="410" y="718" width="264" height="34" class="node" stroke="#D8B4FE"/>
+<text x="542" y="741" text-anchor="middle" class="body">Recovery assurance</text>
+
+<path d="M178 132 V188" class="arrow"/>
+<text x="190" y="164" class="label">Banking requests</text>
+
+<path d="M328 332 H390" class="arrow async"/>
+<text x="360" y="319" text-anchor="middle" class="label" transform="rotate(-90 360 319)">Telemetry</text>
+
+<path d="M542 190 V134" class="arrow async"/>
+<text x="554" y="164" class="label">Health and alerts</text>
+
+<path d="M542 470 V558" class="arrow async"/>
+<text x="554" y="520" class="label">Recovery signals</text>
+
+<path d="M178 560 V472" class="arrow"/>
+<text x="166" y="510" text-anchor="end" class="label">Traffic and faults</text>
+
+<path d="M392 650 H360 V492 H280 V472" class="arrow"/>
+<text x="365" y="546" text-anchor="end" class="label">Control APIs</text>
+
+<path d="M692 96 H706 V600 H694" class="arrow"/>
+<path d="M692 740 H714 V112 H694" class="arrow async"/>
+
+<text x="686" y="550" text-anchor="end" class="label">Authorized actions</text>
+<text x="686" y="792" text-anchor="end" class="label">Assurance evidence</text>
+
+<path d="M38 820 H84" class="arrow"/>
+<text x="96" y="825" class="small">Requests / control</text>
+<path d="M392 820 H438" class="arrow async"/>
+<text x="450" y="825" class="small">Asynchronous signals</text>
+
+<text x="360" y="856" text-anchor="middle" font-size="15" font-weight="700" style="fill:#475569">Banking remains independent of telemetry and testing availability.</text>
+</svg>

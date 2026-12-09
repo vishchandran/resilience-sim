@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant P as GMT Service
+    participant S as Compliance
+    participant F as Fraud and Risk
+
+    P->>S: Mandatory compliance screening
+    S-->>P: Compliance decision
+
+    alt Compliance passed
+        P->>F: Mandatory baseline fraud screening
+        F-->>P: Risk decision
+
+        opt Enhanced screening required
+            P->>F: Enhanced risk assessment
+            F-->>P: Enhanced screening decision
+        end
+
+        alt All required checks passed
+            P->>P: Proceed to atomic funds reservation
+        else Rejected, held or unavailable
+            P->>P: Record outcome and prevent financial execution
+        end
+    else Rejected, held or unavailable
+        P->>P: Record outcome and stop progression
+    end

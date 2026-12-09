@@ -1,0 +1,30 @@
+flowchart TD
+    A["Successful required screening"]
+    R["Atomic funds reservation"]
+    D["Durable debit and clearing credit"]
+    S["External submission"]
+    O{"Authoritative outcome"}
+    C["Settlement accounting"]
+    P["Payment completed"]
+    F["Compensating credit"]
+    X["Payment failed"]
+    U["Retain debit and verify outcome"]
+    V["Reconciliation and recovery"]
+
+    A --> R --> D --> S --> O
+    O -->|Confirmed success| C --> P
+    O -->|Confirmed rejection| F --> X
+    O -->|Unknown| U --> V
+    V --> O
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+    class A,S,O bank
+    class R,D,C,F data
+    class P success
+    class U,V hold
+    class X fail

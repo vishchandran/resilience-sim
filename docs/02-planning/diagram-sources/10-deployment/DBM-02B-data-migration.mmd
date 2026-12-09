@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant D as Deployment Controller
+    participant M as Migration Job
+    participant P as PostgreSQL
+
+    Note over D,P: V1 and V2 remain compatible
+    D->>M: Start controlled data migration
+
+    loop Eligible data batches
+        M->>P: Backfill without overwriting newer records
+        P-->>M: Batch outcome
+    end
+
+    M->>P: Validate migrated records and constraints
+    P-->>M: Validation evidence
+    M-->>D: Migration result
+
+    alt Migration and integrity validated
+        Note over D,P: Preserve compatibility through rollback window
+        D->>D: Confirm V1 retirement and authorize contract
+        D->>M: Execute approved contract migration
+        M->>P: Remove obsolete schema elements
+        P-->>M: Contract result
+        M-->>D: Final migration evidence
+    else Migration or integrity validation failed
+        D->>D: Stop progression and assess safe recovery
+    end

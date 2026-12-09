@@ -1,0 +1,27 @@
+flowchart TD
+    M["Demand and resource signals"]
+    P["Scaling policy evaluation"]
+    D{"Scaling required?"}
+    V{"Downstream capacity sufficient?"}
+    B["Apply backpressure or restrict admission"]
+    S["Start or drain eligible instances"]
+    R["Validate readiness and registration"]
+    C["Observe capacity and business outcomes"]
+    H["Cooldown and reassessment"]
+    O["Authorized manual scaling request"]
+
+    M --> P --> D
+    O --> P
+    D -->|Yes| V
+    D -->|No| H
+    V -->|Yes| S --> R --> C --> H
+    V -->|No| B --> H
+    H --> M
+
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class M,C obs
+    class P,D,V,S,R,H,O control
+    class B hold

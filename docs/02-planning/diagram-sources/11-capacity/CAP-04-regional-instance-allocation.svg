@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 820" width="760" height="820" role="img">
+<title>Regional application allocation</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="760" height="820" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="28" y="42" font-size="25" fill="#172033" font-weight="700" text-anchor="start">Regional application allocation</text>
+<text x="28" y="70" font-size="16" fill="#475569" font-weight="400" text-anchor="start">Provisional active-passive deployment</text>
+<rect x="28" y="94" width="704" height="55" rx="5" fill="#F1F5F9" stroke="none"/>
+<text x="42" y="128" font-size="17" fill="#172033" font-weight="700" text-anchor="start">Component</text>
+<text x="480" y="128" font-size="16" fill="#172033" font-weight="700" text-anchor="middle">Active</text>
+<text x="580" y="128" font-size="16" fill="#172033" font-weight="700" text-anchor="middle">Standby</text>
+<text x="690" y="128" font-size="16" fill="#172033" font-weight="700" text-anchor="middle">Shared</text>
+<rect x="28" y="154" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="180" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Global Router</text>
+<text x="480" y="180" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">0</text>
+<text x="580" y="180" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">0</text>
+<text x="690" y="180" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">1</text>
+<text x="42" y="220" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Regional Load Balancer</text>
+<text x="480" y="220" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="220" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="220" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<rect x="28" y="234" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="260" font-size="17" fill="#172033" font-weight="400" text-anchor="start">API Gateway</text>
+<text x="480" y="260" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">2</text>
+<text x="580" y="260" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="260" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<text x="42" y="300" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Internal Load Balancer</text>
+<text x="480" y="300" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="300" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="300" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<rect x="28" y="314" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="340" font-size="17" fill="#172033" font-weight="400" text-anchor="start">CIAM</text>
+<text x="480" y="340" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="340" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="340" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<text x="42" y="380" font-size="17" fill="#172033" font-weight="400" text-anchor="start">GMT Service</text>
+<text x="480" y="380" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">2</text>
+<text x="580" y="380" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="380" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<rect x="28" y="394" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="420" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Wire Service</text>
+<text x="480" y="420" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">2</text>
+<text x="580" y="420" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="420" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<text x="42" y="460" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Account and Ledger</text>
+<text x="480" y="460" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">2</text>
+<text x="580" y="460" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="460" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<rect x="28" y="474" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="500" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Compliance</text>
+<text x="480" y="500" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="500" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="500" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<text x="42" y="540" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Fraud and Risk</text>
+<text x="480" y="540" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="540" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="540" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<rect x="28" y="554" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="580" font-size="17" fill="#172033" font-weight="400" text-anchor="start">FX and Pricing</text>
+<text x="480" y="580" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="580" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="580" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<text x="42" y="620" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Reconciliation</text>
+<text x="480" y="620" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">1</text>
+<text x="580" y="620" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">1</text>
+<text x="690" y="620" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">0</text>
+<rect x="28" y="634" width="704" height="40" rx="0" fill="#F8FAFC" stroke="none"/>
+<text x="42" y="660" font-size="17" fill="#172033" font-weight="400" text-anchor="start">GMT Network Simulator</text>
+<text x="480" y="660" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">0</text>
+<text x="580" y="660" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">0</text>
+<text x="690" y="660" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">1</text>
+<text x="42" y="700" font-size="17" fill="#172033" font-weight="400" text-anchor="start">Wire Network Simulator</text>
+<text x="480" y="700" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">0</text>
+<text x="580" y="700" font-size="18" fill="#9333EA" font-weight="700" text-anchor="middle">0</text>
+<text x="690" y="700" font-size="18" fill="#64748B" font-weight="700" text-anchor="middle">1</text>
+<rect x="28" y="730" width="704" height="48" rx="5" fill="#DBEAFE" stroke="none"/>
+<text x="42" y="760" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Total instances</text>
+<text x="480" y="760" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">15</text>
+<text x="580" y="760" font-size="20" fill="#9333EA" font-weight="700" text-anchor="middle">11</text>
+<text x="690" y="760" font-size="20" fill="#64748B" font-weight="700" text-anchor="middle">3</text>
+<text x="28" y="802" font-size="16" fill="#475569" font-weight="400" text-anchor="start">Banking and routing allocation: 2,368 MiB</text>
+</g></svg>

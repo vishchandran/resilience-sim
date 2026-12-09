@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img">
+<title>Memory feasibility</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="760" height="420" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="28" y="42" font-size="25" fill="#172033" font-weight="700" text-anchor="start">Memory feasibility</text>
+<text x="28" y="70" font-size="16" fill="#475569" font-weight="400" text-anchor="start">Provisional design estimates - MiB</text>
+<text x="28" y="115" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Initial architecture estimate</text>
+<text x="732" y="115" font-size="18" fill="#172033" font-weight="700" text-anchor="end">9,728 MiB</text>
+<rect x="28" y="129" width="704" height="22" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="129" width="704.0" height="22" rx="5" fill="#B91C1C" stroke="none"/>
+<text x="28" y="200" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Docker memory allocation</text>
+<text x="732" y="200" font-size="18" fill="#172033" font-weight="700" text-anchor="end">7,936 MiB</text>
+<rect x="28" y="214" width="704" height="22" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="214" width="574.3157894736843" height="22" rx="5" fill="#64748B" stroke="none"/>
+<text x="28" y="285" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Optimized architecture estimate</text>
+<text x="732" y="285" font-size="18" fill="#172033" font-weight="700" text-anchor="end">6,816 MiB</text>
+<rect x="28" y="299" width="704" height="22" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="299" width="493.2631578947369" height="22" rx="5" fill="#2563EB" stroke="none"/>
+<rect x="28" y="360" width="704" height="38" rx="5" fill="#DCFCE7" stroke="none"/>
+<text x="42" y="385" font-size="18" fill="#15803D" font-weight="700" text-anchor="start">Estimated headroom: 1,120 MiB (14.1%)</text>
+</g></svg>

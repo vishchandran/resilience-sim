@@ -1,0 +1,34 @@
+flowchart TD
+    A["Production validation completed"]
+    B["Stop active workloads and experiments"]
+    C["Verify all injected faults removed"]
+    D["Preserve source, configuration and evidence"]
+    E["Disable simulation and testing runtime profile"]
+    F["Revoke temporary execution permissions"]
+    G["Validate permanent operating architecture"]
+
+    A --> B --> C --> D --> E --> F --> G
+
+    G --> P["Banking Transaction Plane"]
+    G --> O["Observability Plane"]
+    G --> R["Operational Control Plane"]
+
+    P --> V["Steady-state validation"]
+    O --> V
+    R --> V
+
+    V --> H["Traffic and experiment history remain read-only"]
+    V --> N["External network simulators remain available"]
+    V --> W["Warranty operating baseline"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef testing fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class P,N bank
+    class O obs
+    class A,D,F,G,R,V,H control
+    class B,C,E testing
+    class W success

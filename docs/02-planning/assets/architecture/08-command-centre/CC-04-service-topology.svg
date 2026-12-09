@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" width="800" height="760" role="img">
+<title>02 Service Topology</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="760" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<rect x="0" y="0" width="800" height="70" rx="0" fill="#172033" stroke="#172033"/>
+<text x="22" y="28" font-size="19" font-weight="700" fill="#FFFFFF">Enterprise Resilience Command Centre</text>
+<text x="22" y="51" font-size="13" font-weight="400" fill="#CBD5E1">Failure origin and dependency health</text>
+<text x="22" y="103" font-size="24" font-weight="700" fill="#172033">02 Service Topology</text>
+<rect x="22" y="119" width="756" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="35" y="144" font-size="14" font-weight="400" fill="#475569">Product: All    |    Time: Last 15 min    |    Experiment: RS-05</text>
+<rect x="22" y="171" width="756" height="42" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="35" y="197" font-size="14" font-weight="700" fill="#B45309">Active alert: Database recovered - business recovery pending</text>
+<line x1="400" y1="283" x2="400" y2="310" stroke="#64748B" stroke-width="2"/>
+<line x1="400" y1="358" x2="215" y2="395" stroke="#64748B" stroke-width="2"/>
+<line x1="400" y1="358" x2="585" y2="395" stroke="#64748B" stroke-width="2"/>
+<line x1="215" y1="443" x2="400" y2="485" stroke="#64748B" stroke-width="2"/>
+<line x1="585" y1="443" x2="400" y2="485" stroke="#64748B" stroke-width="2"/>
+<line x1="400" y1="533" x2="400" y2="565" stroke="#64748B" stroke-width="2"/>
+<rect x="280" y="235" width="240" height="48" rx="8" fill="#F8FAFC" stroke="#15803D"/>
+<circle cx="296" cy="259" r="5" fill="#15803D"/>
+<text x="310" y="265" font-size="15" font-weight="700" fill="#172033">Global Router</text>
+<rect x="280" y="310" width="240" height="48" rx="8" fill="#F8FAFC" stroke="#15803D"/>
+<circle cx="296" cy="334" r="5" fill="#15803D"/>
+<text x="310" y="340" font-size="15" font-weight="700" fill="#172033">API Gateway</text>
+<rect x="75" y="395" width="280" height="48" rx="8" fill="#F8FAFC" stroke="#15803D"/>
+<circle cx="91" cy="419" r="5" fill="#15803D"/>
+<text x="105" y="425" font-size="15" font-weight="700" fill="#172033">GMT Service</text>
+<rect x="445" y="395" width="280" height="48" rx="8" fill="#F8FAFC" stroke="#B45309"/>
+<circle cx="461" cy="419" r="5" fill="#B45309"/>
+<text x="475" y="425" font-size="15" font-weight="700" fill="#172033">Wire Service</text>
+<rect x="280" y="485" width="240" height="48" rx="8" fill="#F8FAFC" stroke="#15803D"/>
+<circle cx="296" cy="509" r="5" fill="#15803D"/>
+<text x="310" y="515" font-size="15" font-weight="700" fill="#172033">Ledger Service</text>
+<rect x="280" y="565" width="240" height="48" rx="8" fill="#F8FAFC" stroke="#15803D"/>
+<circle cx="296" cy="589" r="5" fill="#15803D"/>
+<text x="310" y="595" font-size="15" font-weight="700" fill="#172033">Ledger Database</text>
+<rect x="22" y="640" width="756" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="652" width="4" height="56" rx="2" fill="#0D9488" stroke="#0D9488"/><text x="38" y="667" font-size="17" font-weight="700" fill="#172033">Selected dependency</text><text x="38" y="694" font-size="14" font-weight="400" fill="#475569">Ledger DB: Failure origin / recovered / business impact remains</text>
+<text x="22" y="740" font-size="12" font-weight="400" fill="#475569">Illustrative wireframe - synthetic values, not measured results</text>
+</g></svg>

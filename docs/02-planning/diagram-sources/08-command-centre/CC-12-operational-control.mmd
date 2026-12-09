@@ -1,0 +1,43 @@
+flowchart TD
+    A["Authorized operator command"]
+    S["Eligible monitoring signal"]
+
+    A --> O["Operational Control Service"]
+    S --> O
+
+    O --> V["Authorization and policy validation"]
+    V --> R["Readiness, safety and concurrency checks"]
+
+    R --> D{"Action eligible?"}
+
+    D -->|No| B["Block and record reason"]
+    D -->|Yes| H[("Durable action record")]
+
+    H --> C["Scaling coordinator"]
+    H --> F["Failover coordinator"]
+    H --> P["Recovery coordinator"]
+    H --> Q["Assurance coordinator"]
+
+    C --> I["Restricted runtime interfaces"]
+    F --> I
+    P --> W["Owning-service recovery APIs"]
+    Q --> E["Authoritative evidence interfaces"]
+
+    I --> T["Track execution and outcome"]
+    W --> T
+    E --> T
+
+    T --> U["Technical and business validation"]
+    U --> J["Persist outcome and publish status"]
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class A,O,C,F,P,Q,I,W,T,J control
+    class V,R,D security
+    class H data
+    class S,E,U obs
+    class B hold

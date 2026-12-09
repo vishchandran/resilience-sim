@@ -1,0 +1,38 @@
+flowchart TD
+    L["Internal Load Balancer"]
+
+    subgraph BEFORE["Initial service pool"]
+        A["Service instance 1"]
+        B["Service instance 2"]
+    end
+
+    L --> A
+    L --> B
+
+    D[("Authoritative service database")]
+    A --> D
+    B --> D
+
+    O["Operational Control"]
+    O --> V["Validate capacity and scaling policy"]
+    V --> N["Start additional service instance"]
+    N --> H{"Readiness checks pass?"}
+
+    H -->|Yes| R["Register instance with load balancer"]
+    R --> L
+    L -.-> N
+    N --> D
+
+    H -->|No| F["Keep instance out of traffic"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class A,B,N bank
+    class O,V,H,R control
+    class L infra
+    class D data
+    class F hold

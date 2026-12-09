@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant A as Authorized Administrator
+    participant D as Owned Database
+    participant B as Backup Process
+    participant V as Protected Backup Storage
+    A->>B: 1. Authorize backup operation
+    B->>D: 2. Read consistent backup data
+    D-->>B: 3. Return backup data
+    B->>B: 4. Encrypt and verify backup
+    B->>V: 5. Persist encrypted backup
+    V-->>B: 6. Confirm backup persistence
+    B-->>A: 7. Return backup verification evidence

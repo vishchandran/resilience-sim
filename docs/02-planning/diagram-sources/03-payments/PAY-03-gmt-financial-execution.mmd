@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant C as Customer
+    participant G as Gateway
+    participant P as GMT Service
+    participant L as Ledger
+    participant N as GMT Network
+
+    Note over P: Validation and screening completed
+
+    P->>L: Reserve principal and applicable fees
+    L->>L: Lock account, recheck funds and reserve
+    L-->>P: Reservation confirmed
+
+    P->>L: Commit debit using operation ID
+    L->>L: Debit customer, credit clearing
+    L->>L: Consume reservation and persist outbox
+    L-->>P: Durable posting reference
+
+    P->>P: Persist submission intent
+    P->>N: Submit instruction with stable reference
+    N->>N: Persist idempotent instruction
+    N-->>P: Confirmed settlement outcome
+
+    P->>L: Complete settlement accounting
+    L->>L: Clear product settlement obligation
+    L-->>P: Durable accounting confirmation
+    P->>P: Persist completed state
+    P-->>G: Completed payment
+    G-->>C: Payment confirmation

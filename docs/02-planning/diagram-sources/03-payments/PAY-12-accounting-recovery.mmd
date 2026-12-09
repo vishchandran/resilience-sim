@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant N as External Network
+    participant P as Payment Service
+    participant L as Ledger
+    participant R as Reconciliation
+
+    N-->>P: Settlement confirmed
+    P->>L: Complete settlement accounting
+    Note over P,L: Accounting request fails or response is lost
+    P->>P: Persist pending accounting recovery
+    P-)R: Raise reconciliation case
+
+    R->>N: Verify settlement reference
+    N-->>R: Settlement confirmed
+    R->>L: Query accounting operation ID
+
+    alt Accounting already committed
+        L-->>R: Existing posting reference
+        R->>P: Confirm durable accounting evidence
+    else Accounting definitively not committed
+        L-->>R: Posting absent
+        R->>P: Request accounting retry
+        P->>L: Retry same accounting operation ID
+        L-->>P: Durable posting confirmation
+    else Ledger outcome uncertain
+        L-->>R: Unable to verify
+        R->>R: Continue controlled investigation
+    end
+
+    Note over P,N: Never resubmit externally to repair internal accounting

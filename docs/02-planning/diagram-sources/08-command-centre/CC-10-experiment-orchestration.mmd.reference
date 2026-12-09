@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant U as Operator
+    participant C as Command Centre
+    participant E as Experiment Controller
+    participant F as Restricted Fault Adapter
+    participant B as Banking Platform
+    participant O as Observability
+
+    U->>C: Select scenario and configuration
+    C->>E: Authorized experiment request
+    E->>E: Validate scope, readiness and safety
+
+    alt Preconditions satisfied
+        E->>E: Persist experiment and arm safety timer
+        E->>O: Establish baseline evidence
+        E->>F: Apply allowlisted fault
+        F->>B: Inject controlled failure
+        F-->>E: Injection result
+        E-)C: Publish active experiment status
+        B-)O: Emit actual failure and recovery signals
+
+        Note over B,O: Permanent resilience controls respond independently
+
+        E->>F: Remove fault at stop condition
+        F-->>E: Fault removal confirmation
+        E->>O: Collect disruption and recovery evidence
+        E-)C: Publish experiment outcome
+    else Preconditions failed
+        E-->>C: Block experiment with reason
+        C-->>U: Display failed preconditions
+    end

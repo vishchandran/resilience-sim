@@ -1,0 +1,35 @@
+flowchart TD
+    P["Accepted payment instructions"]
+    Q[("Durable product queue")]
+    C["Consumer pool"]
+    N["Downstream processing"]
+
+    P --> Q --> C --> N
+
+    F["Consumer suspension or slowdown"]
+    F -.-> C
+
+    Q --> M["Queue depth, age and processing lag"]
+    M --> A{"Backlog exceeds policy?"}
+    A -->|Yes| B["Apply admission control and backpressure"]
+    A -->|No| O["Continue monitoring"]
+
+    B --> V{"Downstream capacity available?"}
+    V -->|Yes| S["Restore or scale consumers"]
+    V -->|No| H["Maintain bounded intake"]
+
+    S --> C
+    C --> D["Controlled backlog clearance"]
+    D --> R["Verify outcomes and financial integrity"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class P,C,N bank
+    class Q data
+    class F,A,V,S,D,R control
+    class M,O obs
+    class B,H hold

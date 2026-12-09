@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as Command Centre UI
+    participant I as CIAM
+    participant D as Identity DB
+    U->>I: 1. Submit workforce credentials
+    I->>D: 2. Retrieve workforce identity and roles
+    D-->>I: 3. Return workforce identity
+    I->>I: 4. Validate credentials and workforce policy
+    I->>D: 5. Persist workforce refresh session
+    D-->>I: 6. Confirm persistence
+    I-->>U: 7. Issue workforce-audience token

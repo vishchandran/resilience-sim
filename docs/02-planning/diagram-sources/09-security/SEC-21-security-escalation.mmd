@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant O as Observability
+    participant C as Command Centre
+    participant U as Authorized Operator
+    participant S as Owning Service
+    O->>O: 1. Evaluate security severity and scope
+    O-)C: 2. Publish classified security alert
+    C-)U: 3. Push security alert
+    U->>C: 4. Request investigation evidence
+    C->>C: 5. Validate investigation permissions
+    C->>S: 6. Retrieve permitted authoritative evidence
+    S-->>C: 7. Return restricted evidence
+    C-->>U: 8. Present investigation context

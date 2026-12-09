@@ -1,0 +1,31 @@
+flowchart TD
+    A["Durably accepted Wire payment"]
+    B["Submission worker"]
+    N["Wire Network Simulator"]
+    D{"Network instruction accepted?"}
+    Q{"Settlement window open?"}
+    H["Pending scheduled settlement"]
+    T["Next eligible settlement window"]
+    S["Execute settlement"]
+    O["Return settlement outcome"]
+    R["Confirmed rejection"]
+    U["Outcome unknown — verify"]
+
+    A --> B --> N --> D
+    D -->|Accepted| Q
+    D -->|Rejected| R
+    D -->|Unknown| U
+    Q -->|Yes| S --> O
+    Q -->|No| H --> T --> Q
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+    class A,B bank
+    class N,D,Q,T,S infra
+    class H,U hold
+    class O success
+    class R fail

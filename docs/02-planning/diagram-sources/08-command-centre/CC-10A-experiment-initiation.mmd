@@ -1,0 +1,32 @@
+sequenceDiagram
+    participant U as Operator
+    participant C as Command Centre
+    participant E as Experiment Controller
+    participant F as Fault Adapter
+    participant O as Observability
+
+    U->>C: Select scenario and configuration
+    C->>E: Authorized experiment request
+    E->>E: Validate scope, readiness and safety
+
+    alt Preconditions satisfied
+        E->>O: Establish baseline evidence
+        O-->>E: Baseline result
+
+        alt Baseline and safety controls ready
+            E->>E: Persist experiment and arm safety timer
+            E->>F: Apply allowlisted fault
+            F-->>E: Injection result
+
+            alt Injection confirmed
+                E-)C: Publish active experiment status
+            else Injection failed or uncertain
+                E->>E: Initiate safe termination
+            end
+        else Baseline or safety control unavailable
+            E-->>C: Block experiment with reason
+        end
+    else Preconditions failed
+        E-->>C: Block experiment with reason
+        C-->>U: Display failed preconditions
+    end

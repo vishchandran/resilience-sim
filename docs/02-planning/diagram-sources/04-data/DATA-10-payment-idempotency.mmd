@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant C as Customer
+    participant G as Gateway
+    participant P as Product Service
+    participant D as Product DB
+
+    C->>G: Submit payment with idempotency key
+    G->>G: Validate key presence and request identity
+    G->>P: Forward authorized request
+    P->>D: Atomically register customer and key
+
+    alt First request
+        D-->>P: New transaction identity
+        P->>P: Process payment
+        P-->>G: Current payment outcome
+        G-->>C: Payment response
+    else Existing key and matching payload
+        D-->>P: Existing transaction identity and status
+        P-->>G: Existing payment outcome
+        G-->>C: Original payment status
+    else Existing key and different payload
+        D-->>P: Payload conflict
+        P-->>G: Reject conflicting request
+        G-->>C: Idempotency conflict
+    end

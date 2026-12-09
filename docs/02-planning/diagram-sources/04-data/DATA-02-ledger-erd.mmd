@@ -1,0 +1,61 @@
+erDiagram
+    ACCOUNT ||--|| ACCOUNT_BALANCE : maintains
+    ACCOUNT ||--o{ RESERVATION : holds
+    ACCOUNT ||--o{ JOURNAL_LINE : receives
+    JOURNAL_ENTRY ||--|{ JOURNAL_LINE : contains
+    RESERVATION ||--o| JOURNAL_ENTRY : consumed_by
+    JOURNAL_ENTRY ||--o{ OUTBOX_EVENT : generates
+    JOURNAL_ENTRY ||--o{ JOURNAL_ENTRY : compensates
+
+    ACCOUNT {
+        uuid account_id PK
+        uuid customer_id
+        string currency
+        string account_type
+        string status
+    }
+
+    ACCOUNT_BALANCE {
+        uuid account_id PK
+        decimal posted_balance
+        decimal reserved_amount
+        decimal available_balance
+        bigint version
+    }
+
+    RESERVATION {
+        uuid reservation_id PK
+        uuid account_id FK
+        uuid transaction_id
+        decimal amount
+        string currency
+        string status
+        datetime expires_at
+    }
+
+    JOURNAL_ENTRY {
+        uuid journal_id PK
+        uuid transaction_id
+        uuid operation_id UK
+        string product
+        string posting_type
+        uuid original_journal_id FK
+        datetime posted_at
+    }
+
+    JOURNAL_LINE {
+        uuid line_id PK
+        uuid journal_id FK
+        uuid account_id FK
+        string debit_credit
+        decimal amount
+        string currency
+    }
+
+    OUTBOX_EVENT {
+        uuid event_id PK
+        uuid journal_id FK
+        string event_type
+        string publication_status
+        datetime created_at
+    }

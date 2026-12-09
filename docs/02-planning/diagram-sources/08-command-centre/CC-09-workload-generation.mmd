@@ -1,0 +1,39 @@
+flowchart TD
+    U["Authorized operator"]
+    C["Traffic Management module"]
+    W["Workload Controller"]
+    V["Validate workload profile and safety limits"]
+    K["k6 workload runner"]
+    I["Customer authentication"]
+    G["Actual banking ingress"]
+    B["Banking services"]
+
+    U --> C --> W --> V --> K
+    K --> I
+    I -->|"Customer access tokens"| K
+    K -->|"Actual banking API requests"| G
+    G --> B
+
+    K -.-> M["Attempted traffic metrics"]
+    G -.-> A["Admitted and throttled traffic"]
+    B -.-> P["Accepted and completed outcomes"]
+
+    M --> O["Observability"]
+    A --> O
+    P --> O
+
+    O --> C
+    O -.-> W
+    W -.->|"Safety stop"| K
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef testing fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+
+    class U,C,W,V control
+    class G,B bank
+    class M,A,P,O obs
+    class K testing
+    class I security

@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant A as Administrator
+    participant C as Internal CA
+    participant S as Service Runtime
+    participant O as Operational Control
+    A->>C: 1. Request approved replacement certificate
+    C-->>A: 2. Return replacement certificate
+    A->>S: 3. Stage replacement identity material
+    S->>S: 4. Validate certificate and key pairing
+    S-->>O: 5. Report replacement readiness
+    O->>S: 6. Activate through controlled change
+    S-->>O: 7. Return post-change health evidence

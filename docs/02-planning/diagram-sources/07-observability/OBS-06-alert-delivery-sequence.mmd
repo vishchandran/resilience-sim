@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant S as Monitored Service
+    participant A as Alert Pipeline
+    participant C as Command Centre Backend
+    participant U as Operator UI
+    participant O as Operational Control
+
+    S-)A: Emit directly detectable failure event
+    A->>A: Correlate, classify and deduplicate
+    A-)C: Publish active incident alert
+    C-)U: Push alert through SSE
+
+    opt Eligible automated recovery policy
+        A-)O: Submit recovery trigger
+        O->>O: Validate readiness and safety
+        O-)C: Publish recovery action status
+        C-)U: Push recovery update
+    end
+
+    U->>C: Acknowledge alert
+    C->>C: Record operator acknowledgement
+    C-->>U: Updated alert state
+
+    Note over A,U: Acknowledgement does not resolve the incident

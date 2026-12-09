@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant P as Payment Adapter
+    participant E as Controlled Egress
+    participant N as External Network
+    P->>E: 1. Request approved external destination
+    E->>E: 2. Validate egress destination policy
+    E->>N: 3. Establish permitted connection
+    P->>N: 4. Establish authenticated TLS session
+    P->>N: 5. Submit authorized payment instruction
+    N->>N: 6. Validate caller and instruction identity
+    N-->>P: 7. Return authenticated network outcome

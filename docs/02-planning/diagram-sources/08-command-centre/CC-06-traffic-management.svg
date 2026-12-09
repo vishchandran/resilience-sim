@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+<title>04 Traffic Management</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="800" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<rect x="0" y="0" width="800" height="70" rx="0" fill="#172033" stroke="#172033"/>
+<text x="22" y="28" font-size="19" font-weight="700" fill="#FFFFFF">Enterprise Resilience Command Centre</text>
+<text x="22" y="51" font-size="13" font-weight="400" fill="#CBD5E1">Controlled workload configuration</text>
+<text x="22" y="103" font-size="24" font-weight="700" fill="#172033">04 Traffic Management</text>
+<rect x="22" y="119" width="756" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="35" y="144" font-size="14" font-weight="400" fill="#475569">Product: All    |    Time: Last 15 min    |    Experiment: RS-05</text>
+<rect x="22" y="171" width="756" height="42" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="35" y="197" font-size="14" font-weight="700" fill="#B45309">Active alert: Database recovered - business recovery pending</text>
+<rect x="22" y="230" width="756" height="160" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="242" width="4" height="136" rx="2" fill="#9333EA" stroke="#9333EA"/><text x="38" y="257" font-size="17" font-weight="700" fill="#172033">Workload profile</text><text x="38" y="284" font-size="14" font-weight="400" fill="#475569">Profile: Steady / Ramp / Surge / Burst</text><text x="38" y="307" font-size="14" font-weight="400" fill="#475569">Target: 100 TPS</text><text x="38" y="330" font-size="14" font-weight="400" fill="#475569">Product mix: GMT / Wire / Inquiry</text><text x="38" y="353" font-size="14" font-weight="400" fill="#475569">Duration: Configurable</text>
+<rect x="22" y="405" width="130" height="40" rx="6" fill="#F3E8FF" stroke="#9333EA"/>
+<text x="38" y="430" font-size="14" font-weight="700" fill="#9333EA">Start workload</text>
+<rect x="165" y="405" width="130" height="40" rx="6" fill="#FEE2E2" stroke="#B91C1C"/>
+<text x="183" y="430" font-size="14" font-weight="700" fill="#B91C1C">Stop workload</text>
+<rect x="22" y="460" width="370" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="472" width="4" height="126" rx="2" fill="#2563EB" stroke="#2563EB"/><text x="38" y="487" font-size="17" font-weight="700" fill="#172033">Traffic rates</text><text x="38" y="514" font-size="14" font-weight="400" fill="#475569">Attempted: 100 TPS</text><text x="38" y="537" font-size="14" font-weight="400" fill="#475569">Admitted: 96 TPS</text><text x="38" y="560" font-size="14" font-weight="400" fill="#475569">Throttled: 4 TPS</text><text x="38" y="583" font-size="14" font-weight="400" fill="#475569">Completed: 90 TPS</text>
+<rect x="408" y="460" width="370" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="409" y="472" width="4" height="126" rx="2" fill="#0D9488" stroke="#0D9488"/><text x="424" y="487" font-size="17" font-weight="700" fill="#172033">Payment processing</text><text x="424" y="514" font-size="14" font-weight="400" fill="#475569">Bank ACK: 40 TPS</text><text x="424" y="537" font-size="14" font-weight="400" fill="#475569">Completion: 34 TPS</text><text x="424" y="560" font-size="14" font-weight="400" fill="#475569">Outstanding work: 6 TPS</text><text x="424" y="583" font-size="14" font-weight="400" fill="#475569">Measure rates independently</text>
+<rect x="22" y="625" width="756" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="23" y="637" width="4" height="106" rx="2" fill="#B45309" stroke="#B45309"/><text x="38" y="652" font-size="17" font-weight="700" fill="#172033">Safety and execution history</text><text x="38" y="679" font-size="14" font-weight="400" fill="#475569">Downstream saturation and admission limits</text><text x="38" y="702" font-size="14" font-weight="400" fill="#475569">Automatic safety stop</text><text x="38" y="725" font-size="14" font-weight="400" fill="#475569">Workload history and experiment correlation</text>
+<text x="22" y="780" font-size="12" font-weight="400" fill="#475569">Illustrative wireframe - synthetic values, not measured results</text>
+</g></svg>

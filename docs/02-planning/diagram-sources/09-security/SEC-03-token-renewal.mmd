@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as Browser
+    participant I as CIAM
+    participant D as Identity DB
+    U->>I: 1. Submit protected refresh cookie
+    I->>D: 2. Retrieve refresh-session state
+    D-->>I: 3. Return session state
+    I->>I: 4. Validate refresh token and session
+    I->>D: 5. Atomically rotate refresh token
+    D-->>I: 6. Confirm rotation
+    I-->>U: 7. Return renewed access token

@@ -1,0 +1,41 @@
+flowchart TD
+    A["Validated payment request"]
+    C["Mandatory compliance screening"]
+    D{"Compliance result"}
+    F["Mandatory baseline fraud screening"]
+    E{"Fraud result"}
+    P{"Enhanced screening required?"}
+    H["Enhanced fraud and risk assessment"]
+    J{"Enhanced result"}
+    S["Proceed to atomic funds reservation"]
+    R["Business rejection"]
+    Q["Hold for review"]
+    U["Hold — required screening unavailable"]
+
+    A --> C --> D
+    D -->|Pass| F --> E
+    D -->|Reject| R
+    D -->|Review| Q
+    D -->|Unavailable| U
+    E -->|Pass| P
+    E -->|Reject| R
+    E -->|Review| Q
+    E -->|Unavailable| U
+    P -->|No| S
+    P -->|Yes| H --> J
+    J -->|Pass| S
+    J -->|Reject| R
+    J -->|Review| Q
+    J -->|Unavailable| U
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+    class A bank
+    class C,D,F,E,P,H,J security
+    class S success
+    class Q,U hold
+    class R fail

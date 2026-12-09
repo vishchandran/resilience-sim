@@ -1,0 +1,37 @@
+sequenceDiagram
+    participant P as Payment Service
+    participant L as Ledger
+    participant N as External Network
+    participant R as Reconciliation
+    participant O as Observability
+
+    P->>L: Commit customer debit
+    L-->>P: Durable posting confirmed
+    P->>N: Submit stable external instruction
+    N->>N: Persist accepted instruction
+
+    Note over P,N: Interrupt response after network acceptance
+
+    P->>P: Record outcome unknown
+    P-)O: Raise incomplete transaction signal
+    P-)R: Request authoritative verification
+
+    R->>N: Query original instruction
+    N-->>R: Authoritative instruction outcome
+
+    alt Settlement confirmed
+        R->>P: Request accounting recovery
+        P->>L: Complete settlement idempotently
+        L-->>P: Durable settlement posting
+        P->>P: Mark completed
+    else Definitive rejection
+        R->>P: Request applicable compensation
+        P->>L: Execute linked compensating credit
+        L-->>P: Compensation confirmed
+        P->>P: Mark failed
+    else Still pending or unknown
+        R->>R: Continue controlled verification
+        Note over P,L: Retain debit and prohibit blind resend
+    end
+
+    P-)O: Record current business recovery status

@@ -1,0 +1,38 @@
+flowchart TD
+    A["Versioned Alembic migration"]
+    B["Review compatibility and financial impact"]
+    C["Verify backup and migration readiness"]
+    D{"Migration eligible?"}
+    E["Acquire service-owned migration lock"]
+    F["Expand schema without breaking existing version"]
+    G["Deploy compatible application version"]
+    H["Migrate existing data in controlled batches"]
+    I["Validate counts, constraints and financial integrity"]
+    J{"Migration validated?"}
+    K["Maintain compatibility through rollback window"]
+    L["Authorize destructive contract phase"]
+    M["Remove obsolete schema elements"]
+    N["Record final migration evidence"]
+    X["Block migration"]
+    Y["Stop and assess safe recovery"]
+
+    A --> B --> C --> D
+    D -->|No| X
+    D -->|Yes| E --> F --> G --> H --> I --> J
+
+    J -->|No| Y
+    J -->|Yes| K --> L --> M --> N
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,E,G,K,L control
+    class B,C,D security
+    class F,H,M data
+    class I,J obs
+    class X,Y fail
+    class N success

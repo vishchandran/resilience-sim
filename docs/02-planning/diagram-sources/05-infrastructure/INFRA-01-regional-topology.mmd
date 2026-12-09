@@ -1,0 +1,47 @@
+flowchart TD
+    C["Customer Banking UI"]
+    G["Global Traffic Router"]
+
+    C --> G
+
+    subgraph A["Region A - Active"]
+        AL["Regional Load Balancer"]
+        AG["API Gateway Pool"]
+        AI["Internal Load Balancer"]
+        AS["Banking Service Pools"]
+        AD[("Primary Data Stores")]
+
+        AL --> AG --> AI --> AS --> AD
+    end
+
+    subgraph B["Region B - Warm Standby"]
+        BL["Regional Load Balancer"]
+        BG["Standby API Gateway"]
+        BI["Internal Load Balancer"]
+        BS["Standby Banking Services"]
+        BD[("Eligible Database Replicas")]
+
+        BL --> BG --> BI --> BS --> BD
+    end
+
+    G -->|"Normal traffic"| AL
+    G -.->|"Authorized failover"| BL
+    AD -->|"Critical data replication"| BD
+
+    AS --> N["External Network Simulators"]
+    BS -.-> N
+
+    O["Operational Control"]
+    O -.-> G
+    O -.-> AS
+    O -.-> BS
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+
+    class C,AG,AS,BG,BS bank
+    class AD,BD data
+    class G,AL,AI,BL,BI,N infra
+    class O control

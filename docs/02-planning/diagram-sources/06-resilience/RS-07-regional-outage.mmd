@@ -1,0 +1,33 @@
+sequenceDiagram
+    participant O as Operational Control
+    participant G as Global Router
+    participant A as Active Region
+    participant S as Standby Region
+
+    Note over A: Simulated regional failure detected
+    O->>G: Isolate affected regional routing
+    O->>A: Suspend affected writes and fence ownership
+    O->>S: Validate capacity, dependencies and durability
+    S-->>O: Regional readiness evidence
+
+    alt All mandatory prerequisites satisfied
+        O->>S: Promote eligible data and service boundaries
+        S-->>O: Promotion result
+
+        O->>S: Revalidate post-promotion readiness
+        S-->>O: Effective regional eligibility
+
+        alt Post-promotion readiness confirmed
+            O->>G: Redirect eligible product traffic
+            G-->>O: Effective routing result
+            O->>S: Validate technical recovery
+            O->>S: Validate business recovery and integrity
+            S-->>O: Independent recovery evidence
+        else Post-promotion validation failed
+            O->>G: Keep affected traffic blocked
+            O->>O: Contain and escalate recovery
+        end
+    else Readiness or fencing prerequisites failed
+        O->>G: Prevent unsafe regional redirection
+        O->>O: Assess safe selective recovery
+    end

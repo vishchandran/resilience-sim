@@ -1,0 +1,40 @@
+flowchart TD
+    A["VS Code development"]
+    B["GitHub feature branch"]
+    C["Pull request"]
+    D["GitHub Actions CI"]
+
+    A --> B --> C --> D
+
+    D --> T["Unit and integration tests"]
+    D --> S["Security and dependency scans"]
+    D --> V["Configuration and migration validation"]
+
+    T --> Q{"Quality gates satisfied?"}
+    S --> Q
+    V --> Q
+
+    Q -->|No| F["Block merge and remediate"]
+    F --> A
+
+    Q -->|Yes| M["Authorized merge"]
+    M --> I["Build immutable release images"]
+    I --> R[("GitHub Container Registry")]
+    I --> L["Versioned release manifest"]
+
+    R --> P["Controlled environment promotion"]
+    L --> P
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,B,C,D,I infra
+    class T,S,V,Q security
+    class F fail
+    class R data
+    class M,L control
+    class P success

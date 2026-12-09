@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as Authorized Administrator
+    participant S as Service Identity
+    participant C as Internal CA
+    A->>S: 1. Authorize service certificate preparation
+    S->>S: 2. Generate private key and CSR
+    S->>C: 3. Submit CSR for approved identity
+    C->>C: 4. Validate issuance policy
+    C-->>S: 5. Return signed certificate
+    S->>S: 6. Install protected identity material

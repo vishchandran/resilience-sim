@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant C as Customer
+    participant B as Bank
+    participant N as External Network
+
+    C->>B: Submit payment
+    B->>B: Screen, debit and durably accept
+    B-->>C: Bank ACK
+
+    Note over C,B: Bank accepted responsibility for processing
+
+    B->>N: Submit payment instruction
+    N-->>B: Network ACK
+
+    Note over B,N: Network received instruction, settlement not implied
+
+    N-)B: Settlement confirmation
+    B->>B: Complete internal accounting
+    C->>B: Request payment status
+    B-->>C: Completed
+
+    Note over C,N: Illustrative asynchronous Wire journey

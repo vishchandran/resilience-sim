@@ -1,0 +1,38 @@
+flowchart TD
+    subgraph T["Reconciliation triggers"]
+        E["Financial or processing event"]
+        S["Scheduled cycle"]
+        W["End-of-cycle settlement"]
+        O["Authorized on-demand request"]
+        R["Post-recovery validation"]
+    end
+
+    E --> C["Reconciliation Service"]
+    S --> C
+    W --> C
+    O --> C
+    R --> C
+
+    C --> P["Product service API"]
+    C --> L["Ledger service API"]
+    C --> N["External network API"]
+
+    P --> V["Compare authoritative records"]
+    L --> V
+    N --> V
+
+    V --> M{"Records consistent?"}
+    M -->|Yes| A["Record assurance evidence"]
+    M -->|No| D["Create discrepancy case"]
+    D --> X["Request owning-service recovery"]
+    X --> C
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class P,L,N bank
+    class E,S,W,O,R,C,V,M,X control
+    class D hold
+    class A success

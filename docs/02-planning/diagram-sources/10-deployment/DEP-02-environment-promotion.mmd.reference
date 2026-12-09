@@ -1,0 +1,37 @@
+flowchart TD
+    A["Versioned release candidate"]
+
+    A --> D["DEV"]
+    D --> D1["Component and developer validation"]
+    D1 --> G1{"Development checks pass?"}
+
+    G1 -->|Yes| S["SIT"]
+    S --> S1["Integration and critical journey regression"]
+    S1 --> G2{"Integration checks pass?"}
+
+    G2 -->|Yes| P["PRE-PROD"]
+    P --> P1["Performance, resilience and security validation"]
+    P1 --> G3{"Release acceptance satisfied?"}
+
+    G3 -->|Yes| O["Authorized production deployment"]
+    O --> V["Technical and business verification"]
+    V --> G4{"Production validation passes?"}
+
+    G4 -->|Yes| W["Approved operating baseline"]
+
+    G1 -->|No| F["Remediate and create new candidate"]
+    G2 -->|No| F
+    G3 -->|No| F
+    G4 -->|No| R["Contain and execute safe recovery"]
+
+    classDef infra fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,D,S,P infra
+    class G1,G2,G3,G4,O control
+    class D1,S1,P1,V obs
+    class F,R fail
+    class W success

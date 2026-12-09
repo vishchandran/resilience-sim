@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant P as Payment Service
+    participant S as Screening Service
+    participant L as Ledger
+    participant C as Customer
+
+    P->>S: Required screening request
+
+    alt Business rejection
+        S-->>P: Reject with decision reference
+        P->>P: Persist rejected outcome
+        P-->>C: Payment rejected
+    else Review required
+        S-->>P: Review decision
+        P->>P: Persist under-review state
+        P-->>C: Payment under review
+    else Screening unavailable
+        Note over P,S: Timeout or dependency failure
+        P->>P: Persist pending screening reason
+        P-->>C: Processing temporarily delayed
+    else Screening passes
+        S-->>P: Successful decision
+        P->>L: Request funds reservation
+        L-->>P: Reservation result
+    end
+
+    Note over P,L: No debit or external submission without required screening

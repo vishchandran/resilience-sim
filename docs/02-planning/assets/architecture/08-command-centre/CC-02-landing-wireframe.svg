@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650" role="img">
+<title>Operational workspace</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="650" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<rect x="0" y="0" width="800" height="70" rx="0" fill="#172033" stroke="#172033"/>
+<text x="22" y="28" font-size="19" font-weight="700" fill="#FFFFFF">Enterprise Resilience Command Centre</text>
+<text x="22" y="51" font-size="13" font-weight="400" fill="#CBD5E1">Overview of all six modules</text>
+<text x="22" y="103" font-size="24" font-weight="700" fill="#172033">Operational workspace</text>
+<rect x="22" y="119" width="756" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="35" y="144" font-size="14" font-weight="400" fill="#475569">Product: All    |    Time: Last 15 min    |    Experiment: RS-05</text>
+<rect x="22" y="171" width="756" height="42" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="35" y="197" font-size="14" font-weight="700" fill="#B45309">Active alert: Database recovered - business recovery pending</text>
+<rect x="22" y="230" width="244" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="23" y="242" width="4" height="146" rx="2" fill="#2563EB" stroke="#2563EB"/>
+<text x="37" y="257" font-size="17" font-weight="700" fill="#172033">01 Executive</text>
+<text x="37" y="278" font-size="17" font-weight="700" fill="#172033">Overview</text>
+<text x="37" y="307" font-size="13" font-weight="400" fill="#475569">GMT: Available</text>
+<text x="37" y="330" font-size="13" font-weight="400" fill="#475569">Wire: Degraded</text>
+<text x="37" y="353" font-size="13" font-weight="400" fill="#475569">8 outstanding</text>
+<text x="37" y="381" font-size="13" font-weight="700" fill="#2563EB">Open workspace</text>
+<rect x="278" y="230" width="244" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="279" y="242" width="4" height="146" rx="2" fill="#0D9488" stroke="#0D9488"/>
+<text x="293" y="257" font-size="17" font-weight="700" fill="#172033">02 Service</text>
+<text x="293" y="278" font-size="17" font-weight="700" fill="#172033">Topology</text>
+<text x="293" y="307" font-size="13" font-weight="400" fill="#475569">Region A: Active</text>
+<text x="293" y="330" font-size="13" font-weight="400" fill="#475569">Region B: Standby</text>
+<text x="293" y="353" font-size="13" font-weight="400" fill="#475569">Ledger: Recovered</text>
+<text x="293" y="381" font-size="13" font-weight="700" fill="#0D9488">Open workspace</text>
+<rect x="534" y="230" width="244" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="535" y="242" width="4" height="146" rx="2" fill="#0D9488" stroke="#0D9488"/>
+<text x="549" y="257" font-size="17" font-weight="700" fill="#172033">03 Observability</text>
+<text x="549" y="307" font-size="13" font-weight="400" fill="#475569">P95: 420 ms</text>
+<text x="549" y="330" font-size="13" font-weight="400" fill="#475569">2 active alerts</text>
+<text x="549" y="353" font-size="13" font-weight="400" fill="#475569">Metrics / logs / traces</text>
+<text x="549" y="381" font-size="13" font-weight="700" fill="#0D9488">Open workspace</text>
+<rect x="22" y="414" width="244" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="23" y="426" width="4" height="146" rx="2" fill="#9333EA" stroke="#9333EA"/>
+<text x="37" y="441" font-size="17" font-weight="700" fill="#172033">04 Traffic</text>
+<text x="37" y="462" font-size="17" font-weight="700" fill="#172033">Management</text>
+<text x="37" y="491" font-size="13" font-weight="400" fill="#475569">Target: 100 TPS</text>
+<text x="37" y="514" font-size="13" font-weight="400" fill="#475569">Admitted: 96 TPS</text>
+<text x="37" y="537" font-size="13" font-weight="400" fill="#475569">Workload controls</text>
+<text x="37" y="565" font-size="13" font-weight="700" fill="#9333EA">Open workspace</text>
+<rect x="278" y="414" width="244" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="279" y="426" width="4" height="146" rx="2" fill="#9333EA" stroke="#9333EA"/>
+<text x="293" y="441" font-size="17" font-weight="700" fill="#172033">05 Resilience</text>
+<text x="293" y="462" font-size="17" font-weight="700" fill="#172033">Experiments</text>
+<text x="293" y="491" font-size="13" font-weight="400" fill="#475569">RS-05 active</text>
+<text x="293" y="514" font-size="13" font-weight="400" fill="#475569">Fault removed</text>
+<text x="293" y="537" font-size="13" font-weight="400" fill="#475569">Evidence capture</text>
+<text x="293" y="565" font-size="13" font-weight="700" fill="#9333EA">Open workspace</text>
+<rect x="534" y="414" width="244" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="535" y="426" width="4" height="146" rx="2" fill="#2563EB" stroke="#2563EB"/>
+<text x="549" y="441" font-size="17" font-weight="700" fill="#172033">06 Recovery</text>
+<text x="549" y="462" font-size="17" font-weight="700" fill="#172033">&amp; Assurance</text>
+<text x="549" y="491" font-size="13" font-weight="400" fill="#475569">Technical: Recovered</text>
+<text x="549" y="514" font-size="13" font-weight="400" fill="#475569">Business: In progress</text>
+<text x="549" y="537" font-size="13" font-weight="400" fill="#475569">5 reconcile / 3 manual</text>
+<text x="549" y="565" font-size="13" font-weight="700" fill="#2563EB">Open workspace</text>
+<text x="22" y="630" font-size="12" font-weight="400" fill="#475569">Illustrative wireframe - synthetic values, not measured results</text>
+</g></svg>

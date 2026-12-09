@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant U as Operator
+    participant C as Command Centre
+    participant O as Operational Control
+    participant D as Action Store
+    participant S as Owning Service
+
+    U->>C: Request authorized recovery action
+    C->>O: Action identity and justification
+    O->>O: Validate role, policy and readiness
+
+    alt Action eligible
+        O->>D: Persist action intent and identity
+        D-->>O: Durable action record
+        O-->>C: Action accepted for execution
+        C-->>U: Display action tracking reference
+
+        O->>S: Execute idempotent recovery command
+        S-->>O: Authoritative operation result
+        O->>O: Validate applicable recovery evidence
+        O->>D: Persist action outcome
+        O-)C: Publish action status
+        C-)U: Push updated recovery status
+    else Action prohibited
+        O->>D: Record rejected action
+        O-->>C: Rejection and reason
+        C-->>U: Display blocked action
+    end

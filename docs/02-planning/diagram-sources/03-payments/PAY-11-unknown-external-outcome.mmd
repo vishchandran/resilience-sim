@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant P as Payment Service
+    participant N as External Network
+    participant R as Reconciliation
+    participant L as Ledger
+
+    P->>N: Submit stable instruction reference
+    N->>N: Persist and accept instruction
+    Note over P,N: Response lost or timed out
+    P->>P: Persist outcome unknown
+    P-)R: Request authoritative verification
+    R->>N: Query original instruction reference
+
+    alt Settlement confirmed
+        N-->>R: Settled
+        R->>P: Request accounting recovery
+        P->>L: Idempotent settlement posting
+        L-->>P: Accounting confirmed
+        P->>P: Mark completed
+    else Definitive rejection
+        N-->>R: Confirmed rejected
+        R->>P: Request compensation
+        P->>L: Idempotent compensating credit
+        L-->>P: Compensation confirmed
+        P->>P: Mark failed
+    else Outcome remains unknown
+        N-->>R: Inconclusive
+        R->>R: Retain investigation and schedule verification
+        Note over P,L: No blind resend or refund
+    end

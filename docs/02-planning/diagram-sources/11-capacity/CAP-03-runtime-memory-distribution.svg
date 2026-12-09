@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" width="760" height="660" role="img">
+<title>Runtime memory allocation</title>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="760" height="660" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="28" y="42" font-size="25" fill="#172033" font-weight="700" text-anchor="start">Runtime memory allocation</text>
+<text x="28" y="70" font-size="16" fill="#475569" font-weight="400" text-anchor="start">Optimized provisional estimate - 6,816 MiB</text>
+<text x="28" y="115" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Banking and routing</text>
+<text x="732" y="115" font-size="18" fill="#172033" font-weight="700" text-anchor="end">2,368 MiB</text>
+<rect x="28" y="129" width="704" height="20" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="129" width="210.06451612903226" height="20" rx="5" fill="#2563EB" stroke="none"/>
+<text x="28" y="197" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Data and messaging</text>
+<text x="732" y="197" font-size="18" fill="#172033" font-weight="700" text-anchor="end">1,760 MiB</text>
+<rect x="28" y="211" width="704" height="20" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="211" width="156.1290322580645" height="20" rx="5" fill="#0891B2" stroke="none"/>
+<text x="28" y="279" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Observability</text>
+<text x="732" y="279" font-size="18" fill="#172033" font-weight="700" text-anchor="end">1,344 MiB</text>
+<rect x="28" y="293" width="704" height="20" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="293" width="119.2258064516129" height="20" rx="5" fill="#0D9488" stroke="none"/>
+<text x="28" y="361" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Operations and testing</text>
+<text x="732" y="361" font-size="18" fill="#172033" font-weight="700" text-anchor="end">832 MiB</text>
+<rect x="28" y="375" width="704" height="20" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="375" width="73.80645161290323" height="20" rx="5" fill="#9333EA" stroke="none"/>
+<text x="28" y="443" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Runtime and security</text>
+<text x="732" y="443" font-size="18" fill="#172033" font-weight="700" text-anchor="end">512 MiB</text>
+<rect x="28" y="457" width="704" height="20" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="457" width="45.41935483870968" height="20" rx="5" fill="#64748B" stroke="none"/>
+<text x="28" y="550" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Total allocated estimate</text>
+<text x="732" y="550" font-size="18" fill="#172033" font-weight="700" text-anchor="end">6,816 MiB</text>
+<rect x="28" y="570" width="704" height="28" rx="5" fill="#E2E8F0" stroke="none"/>
+<rect x="28" y="570" width="210.06451612903226" height="28" rx="0" fill="#2563EB" stroke="none"/>
+<rect x="238.06451612903226" y="570" width="156.1290322580645" height="28" rx="0" fill="#0891B2" stroke="none"/>
+<rect x="394.19354838709677" y="570" width="119.2258064516129" height="28" rx="0" fill="#0D9488" stroke="none"/>
+<rect x="513.4193548387096" y="570" width="73.80645161290323" height="28" rx="0" fill="#9333EA" stroke="none"/>
+<rect x="587.2258064516129" y="570" width="45.41935483870968" height="28" rx="0" fill="#64748B" stroke="none"/>
+<text x="28" y="630" font-size="17" fill="#172033" font-weight="700" text-anchor="start">Utilization: 85.9%</text>
+<text x="732" y="630" font-size="17" fill="#15803D" font-weight="700" text-anchor="end">Headroom: 1,120 MiB</text>
+</g></svg>

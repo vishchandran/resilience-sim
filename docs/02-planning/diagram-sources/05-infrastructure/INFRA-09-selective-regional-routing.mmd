@@ -1,0 +1,24 @@
+flowchart TD
+    F["Regional failure"]
+    R["Assess standby capacity and dependencies"]
+    D{"All workloads eligible?"}
+    A["Redirect all eligible banking traffic"]
+    P["Evaluate each product and operation"]
+    E{"Safe and within capacity?"}
+    S["Redirect eligible workload"]
+    H["Restrict or defer affected workload"]
+    V["Validate technical and business outcomes"]
+
+    F --> R --> D
+    D -->|Yes| A --> V
+    D -->|No| P --> E
+    E -->|Yes| S --> V
+    E -->|No| H --> V
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class F,R,D,P,E,V control
+    class A,S success
+    class H hold

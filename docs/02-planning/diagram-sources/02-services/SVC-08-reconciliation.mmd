@@ -1,0 +1,35 @@
+flowchart TD
+    E["Event-driven trigger"]
+    S["Scheduled trigger"]
+    O["Authorized on-demand trigger"]
+    C["End-of-cycle trigger"]
+    P["Post-recovery trigger"]
+
+    E --> R["Reconciliation Service"]
+    S --> R
+    O --> R
+    C --> R
+    P --> R
+
+    R --> G["GMT reconciliation worker"]
+    R --> W["Wire reconciliation worker"]
+
+    G --> A["Product, ledger and network APIs"]
+    W --> A
+
+    A --> D{"Records consistent?"}
+    D -->|Yes| V["Record assurance evidence"]
+    D -->|No| X["Persist discrepancy and recovery case"]
+    X --> Y["Owning service recovery API"]
+    Y --> Z["Verify recovered outcome"]
+    Z --> D
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class E,S,O,C,P,R,G,W control
+    class A,D,Y,Z bank
+    class V success
+    class X hold

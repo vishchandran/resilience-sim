@@ -1,0 +1,46 @@
+flowchart TD
+    ID["Persistent Transaction ID"]
+
+    subgraph A["Trace A - Customer acceptance"]
+        A1["Gateway span"]
+        A2["Payment validation span"]
+        A3["Financial commitment span"]
+        A1 --> A2 --> A3
+    end
+
+    Q[("Durable payment instruction")]
+    A3 --> Q
+
+    subgraph B["Trace B - External submission"]
+        B1["Consumer processing span"]
+        B2["External submission span"]
+        B1 --> B2
+    end
+
+    Q --> B1
+
+    E["Later settlement outcome"]
+    B2 -.-> E
+
+    subgraph C["Trace C - Settlement and recovery"]
+        C1["Outcome processing span"]
+        C2["Settlement accounting span"]
+        C1 --> C2
+    end
+
+    E --> C1
+
+    ID -.-> A2
+    ID -.-> B1
+    ID -.-> C1
+
+    A3 -.->|"Trace link"| B1
+    B2 -.->|"Trace link"| C1
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class A1,A2,A3,B1,B2,C1,C2 bank
+    class ID,E obs
+    class Q data

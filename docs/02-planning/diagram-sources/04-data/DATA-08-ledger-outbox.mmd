@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant P as Product Service
+    participant L as Ledger
+    participant D as Ledger DB
+    participant O as Outbox Publisher
+    participant Q as Messaging
+
+    P->>L: Commit debit with stable operation ID
+    L->>D: Begin database transaction
+
+    Note over L,D: Debit customer and credit clearing
+    Note over L,D: Consume reservation and persist journal
+    Note over L,D: Insert outbox event in same transaction
+
+    L->>D: Commit all financial changes
+    D-->>L: Durable commit confirmed
+    L-->>P: Financial posting reference
+
+    O->>D: Read unpublished outbox event
+    D-->>O: Event and stable event ID
+    O->>Q: Publish event
+    Q-->>O: Required durable acknowledgement
+    O->>D: Mark event published
+
+    Note over O,Q: Interrupted publication may produce duplicate delivery

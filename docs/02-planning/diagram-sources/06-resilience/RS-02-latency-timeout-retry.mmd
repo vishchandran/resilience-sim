@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant G as Gateway
+    participant P as Payment Service
+    participant D as Downstream Service
+    participant Q as Durable Recovery
+    participant O as Observability
+
+    G->>P: Request with remaining timeout budget
+    P->>D: Operation with stable identity
+
+    Note over P,D: Inject downstream latency
+
+    P->>P: Dependency timeout expires
+    P-)O: Record latency and timeout
+
+    alt Outcome uncertain
+        P-)Q: Persist verification intent
+        P-->>G: Return appropriate pending outcome
+    else Retry safe and budget available
+        P->>P: Apply bounded backoff and jitter
+        P->>D: Retry same operation identity
+        D-->>P: Operation result
+        P-->>G: Return current payment outcome
+    else Synchronous retry budget exhausted
+        P->>P: Evaluate deferred recovery policy
+        P-)Q: Persist recovery if permitted
+        P-->>G: Return policy-appropriate outcome
+    end
+
+    Note over G,P: Gateway does not independently retry payment
+    Note over P,Q: One retry owner per operation

@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant U as Browser
+    participant I as CIAM
+    participant D as Identity DB
+    U->>I: 1. Request logout
+    I->>D: 2. Revoke refresh session
+    D-->>I: 3. Confirm revocation
+    I-->>U: 4. Clear refresh cookie
+    U->>U: 5. Remove local access token

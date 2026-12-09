@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant G as GMT Service
+    participant W as Wire Service
+    participant L as Ledger
+    participant D as Ledger DB
+
+    Note over G,D: Available balance CAD 1,000
+
+    G->>L: Reserve CAD 700
+    L->>D: Begin transaction and lock account row
+    D-->>L: Lock acquired
+
+    W->>L: Reserve CAD 600
+    L->>D: Second transaction requests same row lock
+
+    Note over L,D: Second transaction waits within lock budget
+
+    L->>D: First transaction rechecks funds and reserves CAD 700
+    L->>D: Commit first transaction
+    D-->>L: Durable reservation confirmed
+    L-->>G: Reservation successful
+
+    D-->>L: Second transaction acquires row lock
+    L->>D: Recheck available balance
+    D-->>L: CAD 300 available
+    L->>D: End second transaction without reservation
+    L-->>W: Insufficient available funds
+
+    Note over G,D: No negative balance and no duplicate funds commitment

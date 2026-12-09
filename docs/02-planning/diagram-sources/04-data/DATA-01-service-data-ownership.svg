@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1030" width="760" height="1030">
+<title>Service-owned databases</title>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#64748B"/>
+</marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="760" height="1030" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="28" y="38" font-size="25" fill="#172033" font-weight="700" text-anchor="start">Service-owned databases</text>
+<text x="28" y="65" font-size="16" fill="#64748B" font-weight="400" text-anchor="start">Ten authoritative persistence boundaries</text>
+<rect x="24" y="90" width="712" height="263" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="38" y="115" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Customer and product services</text>
+<rect x="42" y="128" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="162.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">CIAM</text>
+<path d="M330 156 L426 156" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="128" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="162.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Identity DB</text>
+<rect x="42" y="201" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="235.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">GMT Service</text>
+<path d="M330 229 L426 229" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="201" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="235.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">GMT DB</text>
+<rect x="42" y="274" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="308.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Wire Service</text>
+<path d="M330 302 L426 302" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="274" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="308.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Wire DB</text>
+<rect x="24" y="369" width="712" height="409" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="38" y="394" font-size="18" fill="#172033" font-weight="700" text-anchor="start">Shared banking services</text>
+<rect x="42" y="407" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="441.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Account and Ledger</text>
+<path d="M330 435 L426 435" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="407" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="441.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Ledger DB</text>
+<rect x="42" y="480" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="514.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Compliance</text>
+<path d="M330 508 L426 508" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="480" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="514.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Compliance DB</text>
+<rect x="42" y="553" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="587.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Fraud and Risk</text>
+<path d="M330 581 L426 581" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="553" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="587.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Fraud DB</text>
+<rect x="42" y="626" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="660.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">FX and Pricing</text>
+<path d="M330 654 L426 654" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="626" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="660.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">FX DB</text>
+<rect x="42" y="699" width="288" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="186.0" y="733.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Reconciliation</text>
+<path d="M330 727 L426 727" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="699" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="733.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Reconciliation DB</text>
+<rect x="24" y="794" width="712" height="190" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="38" y="819" font-size="18" fill="#172033" font-weight="700" text-anchor="start">External network simulators</text>
+<rect x="42" y="832" width="288" height="56" rx="8" fill="#F1F5F9" stroke="#64748B"/>
+<text x="186.0" y="866.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">GMT Network</text>
+<path d="M330 860 L426 860" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="832" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="866.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">GMT Network DB</text>
+<rect x="42" y="905" width="288" height="56" rx="8" fill="#F1F5F9" stroke="#64748B"/>
+<text x="186.0" y="939.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Wire Network</text>
+<path d="M330 933 L426 933" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="430" y="905" width="288" height="56" rx="8" fill="#CFFAFE" stroke="#0891B2"/>
+<text x="574.0" y="939.12" font-size="18" fill="#172033" font-weight="700" text-anchor="middle">Wire Network DB</text>
+<text x="380" y="1005" font-size="16" fill="#172033" font-weight="700" text-anchor="middle">Service-owned access only - no cross-service database queries</text>
+</g></svg>

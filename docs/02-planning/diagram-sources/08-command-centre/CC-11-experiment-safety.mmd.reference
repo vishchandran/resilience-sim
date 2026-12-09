@@ -1,0 +1,45 @@
+flowchart TD
+    A["Experiment requested"]
+    B{"Authorized and allowlisted?"}
+    C{"No other active experiment?"}
+    D{"Baseline and safety checks pass?"}
+    E["Persist experiment and arm safety timer"]
+    F["Inject controlled fault"]
+    G["Monitor experiment and safety conditions"]
+    H{"Stop condition reached?"}
+    I["Remove injected fault"]
+    J{"Fault removal verified?"}
+    K["Observe permanent recovery mechanisms"]
+    L["Preserve experiment evidence"]
+    X["Reject request and record reason"]
+    Y["Raise critical operational alert"]
+    Z["Independent emergency stop"]
+
+    A --> B
+    B -->|Yes| C
+    C -->|Yes| D
+    D -->|Yes| E --> F --> G --> H
+
+    B -->|No| X
+    C -->|No| X
+    D -->|No| X
+
+    H -->|No| G
+    H -->|Yes| I --> J
+    Z --> I
+
+    J -->|Yes| K --> L
+    J -->|No| Y
+    Y --> I
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef security fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef testing fill:#F1F5F9,stroke:#64748B,color:#172033
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef fail fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+    class A,E,G,H,K,L control
+    class B,C,D,J security
+    class F,I testing
+    class X hold
+    class Y,Z fail

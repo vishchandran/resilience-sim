@@ -1,0 +1,29 @@
+flowchart TD
+    A["Detect failure or degradation"]
+    B["Contain failure propagation"]
+    C["Execute eligible recovery"]
+    D{"Technical recovery validated?"}
+    E{"Business recovery validated?"}
+    F["Record recovery and integrity evidence"]
+    G["Authorized incident closure"]
+    H["Continue technical investigation"]
+    I["Reconcile outstanding transactions"]
+    J["Authorized operational intervention"]
+
+    A --> B --> C --> D
+    D -->|Yes| E
+    D -->|No| H --> C
+    E -->|Yes| F --> G
+    E -->|No| I
+    I --> E
+    I -->|Manual action required| J --> I
+
+    classDef control fill:#F3E8FF,stroke:#9333EA,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,D,E obs
+    class B,C,F,J control
+    class H,I hold
+    class G success

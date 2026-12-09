@@ -1,0 +1,30 @@
+flowchart TD
+    A["Instrumented application operation"]
+    B["OpenTelemetry SDK"]
+    C["Bounded asynchronous export buffer"]
+    D["OpenTelemetry Collector"]
+
+    A -.-> B --> C --> D
+
+    D --> P["Process and sanitize telemetry"]
+    P --> M["Metrics"]
+    P --> L["Structured logs"]
+    P --> T["Distributed traces"]
+
+    M --> PM[("Prometheus")]
+    L --> LM[("Loki")]
+    T --> TM[("Tempo")]
+
+    PM --> V["Operational visualization"]
+    LM --> V
+    TM --> V
+
+    A --> R["Return banking response"]
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef obs fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef data fill:#CFFAFE,stroke:#0891B2,color:#172033
+
+    class A,R bank
+    class B,C,D,P,M,L,T,V obs
+    class PM,LM,TM data

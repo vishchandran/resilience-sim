@@ -1,0 +1,29 @@
+flowchart TD
+    A["FX-dependent quote request"]
+    B{"Valid rate available?"}
+    C["Return valid rate"]
+    D["Join single refresh per currency pair"]
+    E{"Refresh within bounded wait?"}
+    F["Publish refreshed rate"]
+    G["Throttle or reject new quote request"]
+    H["Request requote when available"]
+    I["Existing committed payment"]
+    J["Preserve committed exchange rate"]
+    K["Account and status inquiry"]
+    L["Continue independently"]
+
+    A --> B
+    B -->|Yes| C
+    B -->|No| D --> E
+    E -->|Yes| F --> C
+    E -->|No| G --> H
+    I --> J
+    K --> L
+
+    classDef bank fill:#DBEAFE,stroke:#2563EB,color:#172033
+    classDef success fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef hold fill:#FFEDD5,stroke:#D97706,color:#78350F
+
+    class A,B,D,E,F,I,K bank
+    class C,J,L success
+    class G,H hold
