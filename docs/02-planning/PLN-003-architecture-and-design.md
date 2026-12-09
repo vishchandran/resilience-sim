@@ -2,8 +2,10 @@
 
 **Program:** Enterprise Resilience Simulation Program\
 **Phase:** 02 — Planning\
-**Version:** 0.1\
-**Status:** Draft — Architecture documentation under review\
+**Version:** 0.2\
+**Status:** Conditionally Approved\
+**Approval Date:** December 9, 2026\
+**Approving Authority:** Program Owner\
 **Stage Gate:** G2 — Planning Baseline Review\
 **Requirements Baseline:** PLN-002 — Requirements Specification\
 
@@ -4632,7 +4634,7 @@ program planning.
 | Action ID | Required action | Proposed owner | Required checkpoint |
 |---|---|---|---|
 | PA-001 | Align PLN-002 with approved financial lifecycle and related architecture refinements | Program Owner | Before G2 |
-| PA-002 | Complete consolidated PLN-003 technical and visual review | Program Owner | Before PLN-003 publication |
+| PA-002 | Complete consolidated PLN-003 technical review; visual review passed December 9, 2026 | Program Owner | Before G2 |
 | PA-003 | Reconcile architecture coverage against individual PLN-002 requirements | Program Owner | Before G2 |
 | PA-004 | Resolve GOV-001 governance exception EXC-001 | Program Owner | Before G2 |
 | PA-005 | Incorporate architecture dependencies and feasibility risks into PLN-001 | Program Owner | Before G2 |
@@ -4733,32 +4735,65 @@ before engineering execution is authorized.
 | Review area | Current status |
 |---|---|
 | Architecture decisions 2.1–2.11 | Approved |
-| Architecture document generation | Awaiting structural verification |
-| Requirements-family coverage | Drafted |
+| Architecture document generation | Complete |
+| Requirements-family coverage | Documented |
 | Individual requirements reconciliation | Pending |
 | Technical consistency review | Pending |
-| Diagram structural validation | Pending consolidated verification |
-| Desktop diagram readability | Pending |
-| Mobile diagram readability | Pending |
-| Light and dark theme readability | Pending |
+| Diagram structural validation | Complete |
+| Desktop diagram readability | Passed |
+| Mobile diagram readability | Passed |
+| Light and dark theme readability | Not separately confirmed |
 | Diagram-to-text consistency | Pending |
-| Architecture risk consolidation | Drafted |
-| Outstanding action confirmation | Pending |
-| Final Program Owner document approval | Pending |
-| GitHub publication | On hold |
+| Architecture risk consolidation | Documented |
+| Outstanding action confirmation | Tracked |
+| Program Owner document approval | Conditional Approval |
+| GitHub publication | Complete |
 
-##### Document approval conditions
+##### Conditional approval record
 
-Before PLN-003 publication:
+| Approval field | Record |
+|---|---|
+| Document | PLN-003 Architecture & Design |
+| Version | 0.2 |
+| Approval date | December 9, 2026 |
+| Approving authority | Program Owner |
+| Architecture decisions | Sections 2.1–2.11 approved |
+| Approval decision | Conditional Approval |
+| Publication status | Published |
+| Final approval checkpoint | G2 Planning Baseline Review |
+| G2 authorization | Pending |
 
-1. Verify all architecture sections are present.
-2. Verify all referenced SVG assets exist.
-3. Verify diagram source and rendered asset consistency.
-4. Review diagrams for readability, clipping and overlap.
-5. Review technical consistency across architecture sections.
-6. Reconcile the document against approved architecture decisions.
-7. Confirm outstanding risks and validation activities.
-8. Obtain explicit Program Owner publication approval.
+The Program Owner conditionally approves PLN-003 as the
+technical baseline for continued program planning,
+acknowledging the documented architecture decisions,
+residual risks, assumptions and limitations.
+
+Desktop and mobile rendering validation was successfully
+completed and confirmed by the Program Owner on
+December 9, 2026.
+
+##### Conditions for final approval
+
+| ID | Approval condition | Status |
+|---|---|---|
+| CON-01 | Complete consolidated technical consistency validation across architecture decisions, diagrams and documented design. | Open |
+| CON-02 | Complete PA-001 and align PLN-002 with the approved architecture. | Open |
+| CON-03 | Establish individual requirements, architecture and test traceability. | Open |
+| CON-04 | Incorporate all 14 architecture risks into PLN-001 with ratings, ownership, mitigation plans and target dates. | Open |
+| CON-05 | Establish and assess the integrated delivery, resource, schedule and financial baseline. | Open |
+| CON-06 | Incorporate outstanding engineering validation activities into PLN-001 and PLN-004 with measurable acceptance criteria. | Open |
+
+All conditions must be addressed before final architecture
+approval at G2 Planning Baseline Review.
+
+##### Approval boundaries
+
+- Conditional approval authorizes continued program planning.
+- Conditional approval does not authorize engineering execution.
+- Architecture approval does not establish demonstrated technical feasibility or production readiness.
+- Engineering validation will occur during the applicable delivery phases.
+- Financial integrity, security and mandatory resilience requirements cannot be relaxed without formal change approval.
+- All residual architecture risks remain subject to active program governance.
 
 ##### Planning gate relationship
 
@@ -4768,25 +4803,10 @@ PLN-003 is one of four mandatory Planning artifacts.
 |---|---|
 | PLN-001 Integrated Program Plan | Delivery baseline, workstreams, schedule, financials and governance |
 | PLN-002 Requirements Specification | Authoritative business, functional and non-functional requirements |
-| PLN-003 Architecture & Design | Approved technical design and architecture decisions |
+| PLN-003 Architecture & Design | Technical design and architecture decisions |
 | PLN-004 Integrated Test Strategy | Verification, validation and acceptance approach |
 
-Publication of PLN-003 does not independently
-authorize engineering execution.
-
-Engineering execution remains subject to
-G2 Planning Baseline Review authorization.
-
-##### Approval record
-
-| Approval field | Status |
-|---|---|
-| Document | PLN-003 Architecture & Design |
-| Architecture decisions | Sections 2.1–2.11 approved |
-| Document status | Draft pending consolidated review |
-| Approving authority | Program Owner |
-| Final document approval | Pending |
-| Publication authorization | Pending |
-| G2 authorization | Pending |
+Engineering execution remains subject to G2 Planning
+Baseline Review authorization.
 
 ---
