@@ -22,7 +22,7 @@ The Enterprise Resilience Simulation Program proposes an integrated resilience c
 
 The opportunity is to strengthen business continuity, customer experience, operational visibility, transaction integrity and recovery assurance through proactive detection, automated resilience mechanisms and timely operational intervention.
 
-![Projected financial impact of resilience improvements: $540,000 baseline annual loss compared with $406,500 projected loss and $133,500 projected benefit after implementation.](financial-impact-summary.svg)
+![Projected financial impact of resilience improvements: $540,000 baseline annual loss compared with $406,500 projected loss and $133,500 projected benefit after implementation.](assets/financial-impact-summary.svg)
 
 ### Supporting financial indicators
 
@@ -96,7 +96,7 @@ The selected products provide opportunities to reuse common capabilities while p
 | Five-year total | 50 | $2,250,000 |
 | Annual average | 10 | $450,000 |
 
-![Historical annual financial loss, 2021–2025, in CAD.](historical-financial-loss.svg)
+![Historical annual financial loss, 2021–2025, in CAD.](assets/historical-financial-loss.svg)
 
 The hypothetical historical model assumes an average financial loss of $45,000 per incident.
 
@@ -168,7 +168,7 @@ The options assessment is preliminary and qualitative. Detailed architecture, co
 | Transaction inconsistency | Technical failure | 5% | 250 |
 | Total | | 100% | 5,000 |
 
-![Annual unsuccessful transactions split between business rejections and technical failures.](transaction-outcomes.svg)
+![Annual unsuccessful transactions split between business rejections and technical failures.](assets/transaction-outcomes.svg)
 
 | Classification | Volume | Share |
 |---|---:|---:|
@@ -191,7 +191,7 @@ The financial model assumes a 30% reduction in technical transaction failures.
 | Transaction success rate | 99.50% | 99.59% |
 | Technical failure rate | 0.30% | 0.21% |
 
-![Annual technical failures, baseline versus projected.](technical-failures.svg)
+![Annual technical failures, baseline versus projected.](assets/technical-failures.svg)
 
 | Expected Improvement | Projection |
 |---|---:|
@@ -227,7 +227,7 @@ Transaction principal values are not treated as financial losses or recovered re
 | Investigation and reconciliation | $74,400 | 30% | $22,320 |
 | Total | $540,000 | 24.72% | $133,500 |
 
-![Projected annual financial benefit by category, in CAD.](financial-benefits-by-category.svg)
+![Projected annual financial benefit by category, in CAD.](assets/financial-benefits-by-category.svg)
 
 | Financial Indicator | Projection |
 |---|---:|
@@ -300,7 +300,7 @@ Unused contingency shall not be classified as actual expenditure.
 | L0 contingency — 100% | $205,000 |
 | Total L0 implementation investment | $410,000 |
 
-![Base implementation estimate by investment component.](investment-breakdown.svg)
+![Base implementation estimate by investment component.](assets/investment-breakdown.svg)
 
 The L0 estimate reflects the narrowed International Payments scope and remains subject to detailed bottom-up validation.
 
@@ -336,7 +336,7 @@ The financial model uses cash expenditure without separately adding depreciation
 | Annual net recurring benefit | $83,500 |
 | Projected payback period | 4.91 years |
 
-![Projected cumulative net financial benefit from year zero through year five.](cumulative-net-benefit.svg)
+![Projected cumulative net financial benefit from year zero through year five.](assets/cumulative-net-benefit.svg)
 
 The baseline assumes constant annual benefits and recurring expenditure, full consumption of the L0 contingency and undiscounted cash flows.
 
@@ -431,7 +431,7 @@ Risks and assumptions shall be maintained within the Program Governance & Contro
 | Transaction integrity and reconciliation | Moderate |
 | Financial impact assessment | High |
 
-![Technical feasibility across 11 capabilities: eight high and three moderate.](feasibility-capabilities.svg)
+![Technical feasibility across 11 capabilities: eight high and three moderate.](assets/feasibility-capabilities.svg)
 
 The proposed capabilities are achievable using established engineering patterns and open-source technologies.
 
@@ -487,7 +487,7 @@ The platform will operate within a local-first, containerized development enviro
 | Available headroom | 4 GB |
 | Total | 16 GB |
 
-![Indicative physical memory budget: six GB for OS and development, six GB for the simulation stack and four GB headroom.](memory-budget.svg)
+![Indicative physical memory budget: six GB for OS and development, six GB for the simulation stack and four GB headroom.](assets/memory-budget.svg)
 
 The memory budget is indicative and does not represent measured application resource consumption.
 
@@ -524,7 +524,7 @@ No additional hardware investment or mandatory cloud expenditure is currently id
 | Warranty | 2 weeks | 40 hours |
 | Total | 8 weeks | 160 hours |
 
-![Program capacity distribution across initiation and planning, execution, pre-production and production, and warranty.](program-capacity.svg)
+![Program capacity distribution across initiation and planning, execution, pre-production and production, and warranty.](assets/program-capacity.svg)
 
 The 18-hour pre-release contingency is included within the gross 120-hour capacity and is not additional capacity.
 
@@ -602,7 +602,7 @@ Assessment outcome: Conditionally feasible.
 | FE04 | Operational and maintenance | Feasible in principle |
 | FE05 | Financial | Conditionally feasible |
 
-![Consolidated feasibility across five dimensions.](feasibility-summary.svg)
+![Consolidated feasibility across five dimensions.](assets/feasibility-summary.svg)
 
 No critical feasibility blocker has been identified.
 
