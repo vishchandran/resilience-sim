@@ -9,7 +9,7 @@
 | Business Domain | International Payments |
 | Document Owner | Program Owner / Staff TPM |
 | Content Status | Approved |
-| Formal Authorization | Pending G1 |
+| Formal Authorization | G1 Conditional GO — Planning authorized (2026-12-08) |
 | Currency | CAD |
 
 *Disclaimer: The Enterprise Resilience Simulation Program is an independently developed personal engineering project applying enterprise architecture and technical program management practices. All business scenarios, historical financial figures, transaction volumes, cost estimates and projected benefits are hypothetical and do not represent any actual financial institution. Technical measurements and test results, where reported, are derived from actual simulation execution unless explicitly stated otherwise.*
@@ -22,21 +22,30 @@ The Enterprise Resilience Simulation Program proposes an integrated resilience c
 
 The opportunity is to strengthen business continuity, customer experience, operational visibility, transaction integrity and recovery assurance through proactive detection, automated resilience mechanisms and timely operational intervention.
 
-| Key Indicator | Baseline / Projection |
-|---|---:|
-| Annual payment transaction volume | 1,000,000 |
-| Current transaction success rate | 99.50% |
-| Projected transaction success rate | 99.59% |
-| Annual historical financial loss — 2025 | $540,000 |
-| Targeted technical failure reduction | 30% |
-| Projected annual gross financial benefit | $133,500 |
-| L0 implementation investment | $410,000 |
-| Projected annual net recurring benefit | $83,500 |
-| Projected cumulative ROI — 5 years | 1.14% |
-| Projected payback period | 4.91 years |
-| Overall feasibility | Conditionally feasible |
+![Projected financial impact of resilience improvements: $540,000 baseline annual loss compared with $406,500 projected loss and $133,500 projected benefit after implementation.](financial-impact-summary.svg)
 
-The assessment supports progression to Planning, subject to completion of Initiation and G1 authorization.
+### Supporting financial indicators
+
+**L0 implementation investment — $410,000**<br>
+*$205K base + $205K contingency*
+
+**Annual operating cost — $50,000**
+
+**Projected annual net financial benefit — $83,500**<br>
+*$133,500 − $50,000*
+
+**Projected payback period — 4.91 years**<br>
+*$410,000 ÷ $83,500*
+
+**Projected cumulative ROI — 5 years: 1.14%**<br>
+*($667,500 − $660,000) ÷ $660,000 × 100*
+
+**Overall feasibility assessment — Feasible in principle**<br>
+*Subject to detailed planning and technical validation.*
+
+Annual payment transaction volume remains 1,000,000; current and projected transaction success rates remain 99.50% and 99.59%, respectively. The targeted technical failure reduction remains 30% and is detailed in the transaction and benefit sections below.
+
+The assessment supported progression to Planning. G1 Conditional GO was approved on 2026-12-08; Initiation is closed and Planning is authorized. GOV-001 remains deferred under accepted EXC-001 and is required before G2.
 
 ---
 
@@ -88,6 +97,7 @@ The selected products provide opportunities to reuse common capabilities while p
 | Annual average | 10 | $450,000 |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 xychart-beta
     title "Historical Annual Financial Loss — CAD"
     x-axis [2021, 2022, 2023, 2024, 2025]
@@ -166,6 +176,7 @@ The options assessment is preliminary and qualitative. Detailed architecture, co
 | Total | | 100% | 5,000 |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 pie showData
     title Annual Unsuccessful Transactions — 5,000
     "Business Rejections" : 2000
@@ -194,6 +205,7 @@ The financial model assumes a 30% reduction in technical transaction failures.
 | Technical failure rate | 0.30% | 0.21% |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 xychart-beta
     title "Annual Technical Failures — Baseline vs Projected"
     x-axis ["Baseline", "Projected"]
@@ -236,6 +248,7 @@ Transaction principal values are not treated as financial losses or recovered re
 | Total | $540,000 | 24.72% | $133,500 |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 xychart-beta
     title "Projected Annual Financial Benefit by Category — CAD"
     x-axis ["Revenue", "Recovery", "SLA", "Compensation", "Reconciliation"]
@@ -315,6 +328,7 @@ Unused contingency shall not be classified as actual expenditure.
 | Total L0 implementation investment | $410,000 |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 pie showData
     title Base Implementation Estimate — $205,000
     "Technology" : 160000
@@ -357,6 +371,7 @@ The financial model uses cash expenditure without separately adding depreciation
 | Projected payback period | 4.91 years |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 xychart-beta
     title "Projected Cumulative Net Financial Benefit — CAD"
     x-axis ["Y0", "Y1", "Y2", "Y3", "Y4", "Y5"]
@@ -404,7 +419,7 @@ Transaction growth, operating cost implications and revised benefit projections 
 
 ### 6.1 Business Recommendation
 
-Proceed with OP03 — Integrated Resilience for the International Payments line of business, subject to feasibility assessment and G1 authorization.
+Proceed with OP03 — Integrated Resilience for the International Payments line of business. G1 Conditional GO was approved on 2026-12-08 and Planning is authorized.
 
 The investment demonstrates positive long-term financial potential under conservative baseline assumptions.
 
@@ -458,6 +473,7 @@ Risks and assumptions shall be maintained within the Program Governance & Contro
 | Financial impact assessment | High |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 pie showData
     title Technical Feasibility — 11 Capabilities
     "High" : 8
@@ -519,6 +535,7 @@ The platform will operate within a local-first, containerized development enviro
 | Total | 16 GB |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
 pie showData
     title Indicative Physical Memory Budget — 16 GB
     "OS and Development" : 6
@@ -655,13 +672,13 @@ pie showData
 
 No critical feasibility blocker has been identified.
 
-The program is assessed as conditionally feasible and is recommended to proceed to Planning following completion of remaining Initiation activities and G1 authorization.
+The program is assessed as conditionally feasible. Initiation is closed and Planning is authorized under the G1 Conditional GO approved on 2026-12-08.
 
 ### 7.7 Outstanding Validation Activities
 
 | Validation Activity | Target Phase |
 |---|---|
-| Repository readiness and synchronization | Initiation |
+| Repository readiness and synchronization | Complete — Initiation |
 | Detailed architecture and technology selection | Planning |
 | Bottom-up effort and schedule estimation | Planning |
 | L2 implementation investment estimate | Planning |
@@ -880,9 +897,9 @@ Docker Compose version v5.6.1
 | Docker resource allocation | Complete |
 | Local repository initialization | Complete |
 | Repository directory structure | Complete |
-| GitHub remote creation | Pending |
-| Initial artifact publication | Pending |
-| Local and remote synchronization | Pending |
+| GitHub remote creation | Complete |
+| Initial artifact publication | Complete |
+| Local and remote synchronization | Complete |
 
 The essential local development environment has been verified. Full application-stack compatibility and actual concurrent resource consumption remain subject to development validation.
 
@@ -902,7 +919,7 @@ The essential local development environment has been verified. Full application-
 
 | Version | Date | Description |
 |---|---|---|
-| 1.0 | 2026-12-08 | Initial approved Opportunity & Feasibility Assessment incorporating International Payments scope, financial justification, investment assessment, five feasibility dimensions and verified environment specifications. Formal G1 authorization pending. |
+| 1.1 | 2026-12-08 | Status aligned to G1 Conditional GO: Initiation closed and Planning authorized; repository publication and synchronization complete; GOV-001 deferred under accepted EXC-001 before G2. |
 
 ---
 

@@ -9,7 +9,7 @@
 | Business Domain | International Payments |
 | Document Owner | Program Owner / Staff TPM |
 | Content Status | Approved |
-| Formal Authorization | Pending G1 |
+| Formal Authorization | G1 Conditional GO — Planning authorized (2026-12-08) |
 
 *Disclaimer: The Enterprise Resilience Simulation Program is an independently developed personal engineering project applying enterprise architecture and technical program management practices. All business scenarios, historical financial figures, transaction volumes, cost estimates and projected benefits are hypothetical and do not represent any actual financial institution. Technical measurements and test results, where reported, are derived from actual simulation execution unless explicitly stated otherwise.*
 
@@ -196,7 +196,8 @@ Detailed measurement methods, baselines and quantitative targets shall be establ
 End-to-end bidirectional traceability shall be established during Initiation and maintained throughout the program lifecycle.
 
 ```mermaid
-flowchart TD
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
+flowchart TB
     A[Strategic Priorities] --> B[Business Objectives]
     B --> C[Business and Technical Requirements]
     C --> D[Architecture and Design Decisions]
@@ -228,7 +229,8 @@ Traceability shall be reviewed through program governance, change control and st
 The program will follow a phased, incremental and stage-gated delivery lifecycle.
 
 ```mermaid
-flowchart TD
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D"},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
+flowchart TB
     A[01 - Initiation] --> B[02 - Planning]
     B --> C[03 - Execution]
     C --> D[04 - Pre-Production]
@@ -332,16 +334,16 @@ Each stage gate shall include documented readiness assessment, outstanding depen
 
 The Program Charter establishes the strategic direction, business objectives, scope, success criteria, delivery constraints and governance framework for the Enterprise Resilience Simulation Program.
 
-Formal authorization is subject to completion of the Opportunity & Feasibility Assessment, environment readiness and remaining Initiation activities.
+Formal authorization was granted at G1 on 2026-12-08 as a Conditional GO. Initiation is closed and Planning is authorized, subject to the accepted EXC-001 deferral for GOV-001 before G2.
 
 G1 approval authorizes progression to Planning only. Authorization to commence Execution shall be obtained separately at G2 following approval of the detailed program baseline.
 
 | Authorization Record | Status |
 |---|---|
 | Charter Content Approval | Approved |
-| Initiation Exit Review | Pending |
-| G1 Authorization | Pending |
-| Planning Authorization | Pending |
+| Initiation Exit Review | Complete — approved 2026-12-08 |
+| G1 Authorization | Conditional GO — approved 2026-12-08 |
+| Planning Authorization | Authorized — 2026-12-08 |
 | Execution Authorization | Not Authorized |
 
 ---
@@ -360,7 +362,7 @@ G1 approval authorizes progression to Planning only. Authorization to commence E
 
 | Version | Date | Description |
 |---|---|---|
-| 1.0 | 2026-12-08 | Initial approved Charter content incorporating International Payments scope, business objectives, success criteria, delivery constraints and governance framework. Formal G1 authorization pending. |
+| 1.1 | 2026-12-08 | Status aligned to G1 Conditional GO: Initiation closed and Planning authorized; GOV-001 deferred under accepted EXC-001 before G2. |
 
 ---
 

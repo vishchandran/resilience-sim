@@ -88,8 +88,12 @@ The program will evaluate resilience effectiveness through measurable business a
 
 ## Program Status
 
-Current phase: Initiation
+Overall status: Green<br>
+Current phase: Planning (authorized at G1)<br>
+G1: Conditional GO approved 2026-12-08; Initiation closed; Planning authorized.
 
-The platform will be delivered incrementally through a structured program lifecycle, from business justification and planning through engineering, resilience validation, production release and operational stabilization.
+Repository readiness: GitHub remote creation, initial artifact publication and local/remote synchronization completed. GOV-001 — Program Governance & Control Workbook is deferred under accepted EXC-001 and must be completed before G2.
+
+The platform will be delivered incrementally through a structured program lifecycle, from planning through engineering, resilience validation, production release and operational stabilization.
 
 Supporting program and engineering documentation will be maintained in the `docs/` directory.

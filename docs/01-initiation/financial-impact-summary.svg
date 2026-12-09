@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Projected financial impact of resilience improvements</title>
+  <desc id="desc">Annual 2025 financial loss was 540,000 Canadian dollars. Post implementation, projected annual loss is 406,500 dollars and projected benefit is 133,500 dollars, a 24.72 percent reduction.</desc>
+  <rect x="0" y="0" width="360" height="300" rx="10" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" fill="#173650">
+    <text x="18" y="28" font-size="16" font-weight="700">Projected financial impact</text>
+    <text x="18" y="48" font-size="12">Same scale: $540,000 annual loss baseline</text>
+
+    <text x="18" y="78" font-size="13" font-weight="700">Annual financial loss — 2025</text>
+    <rect x="18" y="88" width="324" height="26" rx="4" fill="#64748B"/>
+    <text x="180" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">$540,000</text>
+
+    <text x="18" y="142" font-size="13" font-weight="700">Projected annual impact — post implementation</text>
+    <rect x="18" y="152" width="243" height="26" rx="4 0 0 4" fill="#64748B"/>
+    <rect x="261" y="152" width="81" height="26" rx="0 4 4 0" fill="#27865D"/>
+    <text x="139" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Loss $406,500</text>
+    <text x="301" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Benefit</text>
+    <text x="18" y="196" font-size="12">Loss: $406,500 (75.28%)</text>
+    <text x="18" y="214" font-size="12">Benefit: $133,500 (24.72%)</text>
+
+    <text x="18" y="246" font-size="14" font-weight="700">Projected annual financial benefit</text>
+    <text x="18" y="268" font-size="22" font-weight="700" fill="#27865D">$133,500</text>
+    <text x="152" y="265" font-size="12" font-weight="700" fill="#27865D">24.72% reduction</text>
+    <text x="152" y="281" font-size="11" font-style="italic">$540,000 − $406,500 = $133,500</text>
+  </g>
+</svg>
