@@ -1,0 +1,811 @@
+# PLN-002 — Requirements Specification
+
+| Document control | Value |
+|---|---|
+| Program | Enterprise Resilience Simulation Program |
+| Phase / step | 02 — Planning / Step 1 — Baseline & Requirements |
+| Version | 1.0 |
+| Date | 2026-12-09 |
+| Owner / approver | Program Owner |
+| Status | Approved requirements consolidated; publication authorized |
+| Authorization boundary | Requirements publication only; Execution requires separate G2 authorization |
+| Source | [02 — Planning](https://chatgpt.com/c/6b184b7d-0618-83ea-ae95-5d4deb7fddbf), complete 50-turn accessible history |
+| Upstream baseline | [INI-001](../01-initiation/INI-001-program-charter.md) and [INI-002](../01-initiation/INI-002-opportunity-feasibility-assessment.md) |
+
+This independently developed personal simulation uses synthetic customer and financial data. Business-case figures are hypothetical; approved engineering targets are obligations to validate, not measured capabilities or banking industry standards. Illustrative visuals are not runtime evidence.
+
+## 1. Purpose and business objectives
+
+Define the approved V1 requirements for a functional Customer Banking Simulator and the Enterprise Resilience Command Centre, the program's primary product. Demonstrate actual transaction processing, runtime failures, telemetry, intervention and recovery against simulated payment dependencies.
+
+| Objective | Required outcome | Principal requirement / acceptance coverage |
+|---|---|---|
+| BO01 | Business service continuity through failure isolation and protection | FR-C01–08; FR-T01–10; NFR-AV01–25; NFR-SC01–10; RS01–07; AC01–05 |
+| BO02 | Proactive detection and timely intervention to reduce impact | FR-CC01–09; FR-O01–14; NFR-OB01–21; AC07–09 |
+| BO03 | Transaction integrity, controlled recovery and reconciliation | BI-01–08; FR-R01–07; FR-RA01–18; NFR-DI01–12; RS08; AC06, AC14 |
+| BO04 | Correlated business and technical observability | FR-E01–16; FR-T01–10; FR-O01–14; NFR-AV01–25; AC08–09 |
+| BO05 | Independent technical and business recovery assurance | FR-RA01–18; NFR-RC01–10; AC05–07, AC13 |
+| BO06 | Controlled experiments and evidence-based validation | FR-TM01–14; FR-RE01–16; RS01–08; AC03, AC12–14 |
+
+This is a coverage map, not a completed requirements-to-test matrix. PLN-004 and GOV-001 must provide individual requirement, test and evidence links.
+
+## 2. Scope and exclusions
+
+### 2.1 Mandatory V1 scope
+
+- International Payments only: Global Money Transfer (GMT) and International Wire.
+- Two identifiable experiences: Customer Banking Simulator and unified six-module Command Centre.
+- Preconfigured synthetic customers and accounts; persistent transactions and actual balance updates.
+- Shared account validation, FX, fraud/compliance screening, funds reservation and transaction management, with product-specific rules.
+- Synthetic external networks with real backend interactions and independently controllable failures.
+- All eight resilience scenarios, all approved functional requirements, eight NFR categories and acceptance criteria.
+- Automated resilience and recovery complemented by authorized human operational intervention.
+- Local-first Docker Compose execution with GitHub version control, reproducible setup and controlled deployment.
+
+### 2.2 Exclusions and boundaries
+
+No live banking systems, real customer data, actual external payment network or correspondent-bank connectivity, actual SWIFT messaging implementation, regulatory certification, actual geographically distributed disaster recovery, unrelated banking lines of business or mandatory cloud infrastructure. Kubernetes orchestration, automatic database sharding and AI predictive scaling are excluded from V1.
+
+Customer registration, account opening, password recovery and beneficiary management are excluded. Fraud remains a simplified rules-based dependency: no machine-learning fraud engine, complex fraud scoring or full fraud investigation platform. Recovery excludes full enterprise case management, multi-level approval hierarchies, direct balance adjustments and mandatory-screening bypass. A lightweight production change registry is required, not a full ITSM platform.
+
+Security excludes MFA, enterprise identity-provider integration, full privileged access management and enterprise SIEM integration. These exclusions do not remove the mandatory authentication, authorization, TLS, secrets, audit and scanning requirements.
+
+Impacted payment value is not financial loss. Runtime reporting must not invent revenue-loss estimates. The initiation business case and financial impact assessment remain in scope for PLN-001; the Step 1 recommendation to omit runtime estimated revenue loss without a defensible model does not cancel that charter commitment.
+
+## 3. Customer Banking Simulator
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-C01 | Customer login and logout | Must have |
+| FR-C02 | View accounts and balances | Must have |
+| FR-C03 | Initiate Global Money Transfer | Must have |
+| FR-C04 | Initiate International Wire Payment | Must have |
+| FR-C05 | Payment validation and confirmation | Must have |
+| FR-C06 | View transaction status | Must have |
+| FR-C07 | View transaction history | Must have |
+| FR-C08 | Customer-visible failure, degradation and recovery | Must have |
+
+Provide Accounts, Payments and History sections, meaningful payment validation and customer-visible successful, pending, rejected and failed outcomes. Show disruption and recovery accurately without treating an uncertain payment as a confirmed failure.
+
+## 4. Payment journeys and business rules
+
+### 4.1 Distinct payment journeys
+
+| Capability | GMT | International Wire |
+|---|---|---|
+| Customer / source currency | Retail / CAD | Retail / CAD |
+| Intended simulator use | Everyday international transfer | Higher-value international transfer |
+| Recipient information | Simplified bank details | Detailed bank and SWIFT/BIC details |
+| Destination / FX | Foreign currency; FX required | Foreign currency; FX for cross-currency transfer |
+| Processing | Near-real-time simulation | Asynchronous processing |
+| Acknowledgement | Completed or pending | Accepted for processing, not final settlement |
+| Downstream | Simulated GMT network | Simulated Wire network |
+| Screening | Applicable mandatory controls and product-specific risk policy | Applicable mandatory controls and product-specific risk policy |
+| Tracking | Persistent status and history | Persistent status and history |
+
+Both journeys collect recipient/amount, obtain an FX quote (and Wire fees), allow review and confirmation, validate account/funds/payment, perform applicable fraud and compliance controls, reserve funds and process through their network. GMT resolves or reports pending; Wire accepts and queues before asynchronous processing and final status. Final debit follows confirmed success. FX is synthetic and configurable; no live-market integration is implied.
+
+![GMT journey: logical business sequence, not deployment architecture.](assets/gmt-payment-journey.svg)
+
+![Wire journey: acknowledgement is distinct from asynchronous completion.](assets/wire-payment-journey.svg)
+
+### 4.2 Transaction lifecycle
+
+| Status | Meaning |
+|---|---|
+| Initiated | Request received |
+| Validating | Account and payment details validated |
+| Screening | Fraud and compliance checks in progress |
+| Under Review | Screening requires investigation |
+| Funds Reserved | Amount held against available balance |
+| Processing | Submitted or being processed |
+| Pending | Final outcome not confirmed |
+| Completed | Completion confirmed and debit finalized |
+| Rejected | Business or screening rules not satisfied |
+| Failed | Confirmed unsuccessful |
+
+Reconciliation is a recovery activity, not a customer-facing status. These are business states, not a finalized state-machine implementation; permitted transition guards and atomic boundaries belong in PLN-003.
+
+![Transaction lifecycle with uncertain outcomes retained as pending.](assets/transaction-lifecycle.svg)
+
+### 4.3 Business invariants
+
+| ID | Requirement |
+|---|---|
+| BI-01 | A payment must not cause an unintended duplicate debit. |
+| BI-02 | Available balance must not become negative. |
+| BI-03 | No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity. |
+| BI-04 | A payment must not be marked completed before its completion conditions are satisfied. |
+| BI-05 | An uncertain downstream outcome must not be treated as a confirmed failure. |
+| BI-06 | Reserved funds must be released following a confirmed unsuccessful payment. |
+| BI-07 | Recovery must preserve transaction and account consistency. |
+| BI-08 | Every financial state change must be auditable. |
+
+### 4.4 Product screening and customer risk
+
+| ID | Requirement |
+|---|---|
+| FR-R01 | GMT and Wire shall maintain independent screening thresholds and risk assessment rules. |
+| FR-R02 | Low-value payments may qualify for simplified screening, subject to mandatory controls. |
+| FR-R03 | Each product shall independently monitor transaction velocity and cumulative payment values. |
+| FR-R04 | Repeated low-value payments shall trigger enhanced screening when configured thresholds are breached. |
+| FR-R05 | A consolidated customer risk profile shall maintain transaction, screening and flagging history across both products. |
+| FR-R06 | An elevated customer risk status originating from either product shall trigger enhanced screening across both products. |
+| FR-R07 | All screening decisions and risk status changes shall be auditable. |
+
+Basic fraud assessment, sanctions controls and transaction velocity monitoring apply to all transactions; enhanced fraud/AML screening is risk-based. Simplified screening never removes applicable mandatory controls. Product thresholds, velocity and cumulative-value assessments are independent; transaction/screening/flag history and elevated customer risk are consolidated across GMT and Wire to prevent cross-product circumvention.
+
+Illustrative thresholds in the discussion ($500, five payments in ten minutes, $2,000 per day) are **not approved values**. Risk-flag expiry, failure-handling detail, concurrency controls and physical screening service boundaries remain open. The approved non-bypass invariant governs degraded operation.
+
+![Independent product screening with consolidated customer risk.](assets/customer-risk-screening.svg)
+
+### 4.5 Funds reservation, financial outcomes and retries
+
+| Stage | Financial action |
+|---|---|
+| Validation and screening | No debit |
+| Screening approved | Reserve funds |
+| Processing | Maintain reservation |
+| Confirmed success | Convert reservation to posted debit |
+| Confirmed failure | Release reservation |
+| Unknown outcome | Retain reservation and reconcile |
+| Prolonged uncertainty | Escalate for authorized operational investigation |
+
+Book balance is the posted balance; available balance excludes reserved funds. A reservation is a hold, not a debit. Completion and the financial update must remain consistent. Acceptance requires zero unintended duplicate debits, lost accepted transactions or unexplained balance discrepancies; successful reconciliation after restoration; and accurate customer-visible status.
+
+![Funds management with simulated CAD values and separate verified outcomes.](assets/funds-management.svg)
+
+| Failure boundary | Required retry behavior |
+|---|---|
+| Fraud or compliance timeout | Controlled retry |
+| FX timeout | Controlled retry with quote-expiry validation |
+| Transient database failure | Idempotent retry |
+| Network unavailable before submission | Retry where safe |
+| Response lost after submission | Reconcile before resubmission |
+| Wire processing failure | Controlled message reprocessing with duplicate prevention |
+| Business rejection | No automatic retry |
+| Retry limit exhausted | Hold or fail only according to confirmed state; escalate as necessary |
+
+Retries require exponential backoff with jitter, configurable limits/timeouts, idempotency, explicit ownership to prevent retry amplification, and observable attempts/outcomes. Never release reserved funds while the payment outcome is uncertain. Exact counts, intervals, ownership and implementation patterns remain PLN-003 decisions.
+
+## 5. Enterprise Resilience Command Centre
+
+### 5.1 Unified dashboard and common behavior
+
+All six modules appear on one desktop screen as three columns by two rows. Each tile exposes live summary indicators and expands into an operational workspace. Shared filters cover payment product, time and experiment; active experiment status persists, critical alerts remain visible, and users can return to the dashboard or switch modules.
+
+| Module | Responsibility |
+|---|---|
+| Executive Overview | Business health, impact, availability, error budgets and recovery summary |
+| Service Topology | Component health, dependencies and failure propagation |
+| Observability | Metrics, logs, traces and prioritized alerts |
+| Traffic Management | Demand generation and capacity management |
+| Resilience Experiments | Controlled runtime failure injection |
+| Recovery & Assurance | Recovery validation, reconciliation and manual Ops intervention |
+
+| ID | Requirement |
+|---|---|
+| FR-CC01 | Display a dynamic severity indicator on each functional tile. |
+| FR-CC02 | Display the reason why a functional domain requires attention. |
+| FR-CC03 | Display a consolidated count of domains by severity. |
+| FR-CC04 | Allow users to filter domains requiring attention. |
+| FR-CC05 | Enable direct navigation from an alert to the relevant operational workspace. |
+| FR-CC06 | Automatically reassess severity as system conditions change. |
+| FR-CC07 | Distinguish unavailable telemetry from healthy system behavior. |
+| FR-CC08 | Retain outstanding business recovery alerts after technical recovery. |
+| FR-CC09 | Correlate related alerts to the originating incident or experiment. |
+
+| Indicator | Meaning |
+|---|---|
+| Red — Urgent | Immediate intervention required |
+| Amber — Warning | Degradation or emerging risk |
+| Green — Normal | Within agreed thresholds |
+| Grey — Unknown | Insufficient/unavailable telemetry; never assume healthy |
+
+Correlate multiple domain alerts to their originating incident/experiment; do not count each tile as a separate incident. Exact severity and escalation rules remain configurable architecture decisions.
+
+![Approved six-tile desktop arrangement; conceptual layout, no live telemetry.](assets/command-centre-layout.svg)
+
+![Modular detail of Command Centre tile behavior and shared context.](assets/command-centre-tile.svg)
+
+### 5.2 Executive Overview
+
+| ID | Requirement |
+|---|---|
+| FR-E01 | Display independent GMT and Wire business service health. |
+| FR-E02 | Display business service availability against agreed targets. |
+| FR-E03 | Display transaction volumes and outcome distribution. |
+| FR-E04 | Distinguish business rejections from technical failures. |
+| FR-E05 | Display the number and monetary value of impacted payments. |
+| FR-E06 | Display active disruptions and affected business services. |
+| FR-E07 | Display availability and transaction outcome trends. |
+| FR-E08 | Display recovery status against agreed recovery objectives. |
+| FR-E09 | Support filtering by payment product, time range and experiment. |
+| FR-E10 | Display technical and business recovery status independently. |
+| FR-E11 | Display automated recovery progress and outstanding impacted transactions. |
+| FR-E12 | Display transactions requiring manual operational review. |
+| FR-E13 | Display reconciliation backlog and unresolved transaction outcomes. |
+| FR-E14 | Display outstanding operational actions and their ageing. |
+| FR-E15 | Display recovery completion against agreed technical and business recovery objectives. |
+| FR-E16 | Display post-recovery transaction and financial integrity validation status. |
+
+Distinguish legitimate business rejections from technical failures and impacted payment value from loss. Show independently technical restoration, business recovery, outstanding payments, reconciliation and manual Ops review. Executive Overview summarizes; Recovery & Assurance performs controlled intervention.
+
+### 5.3 Service Topology
+
+| ID | Requirement |
+|---|---|
+| FR-T01 | Visualize application, domain and infrastructure layers. |
+| FR-T02 | Display component-level health indicators. |
+| FR-T03 | Visualize service dependencies and communication paths. |
+| FR-T04 | Highlight the originating failure component where identifiable. |
+| FR-T05 | Highlight observed failure propagation across dependencies. |
+| FR-T06 | Identify impacted and unaffected business services. |
+| FR-T07 | Allow users to select individual components for detailed investigation. |
+| FR-T08 | Display component recovery status. |
+| FR-T09 | Correlate topology changes with active resilience experiments. |
+| FR-T10 | Distinguish logical components from physical runtime instances. |
+
+A predefined logical topology with dynamic actual telemetry supports investigation without requiring automated discovery. The illustration below expresses business dependencies only; service counts, physical containers and deployment boundaries are not approved.
+
+![Logical shared and product-specific dependencies, not a physical architecture.](assets/service-topology.svg)
+
+### 5.4 Observability
+
+| ID | Requirement |
+|---|---|
+| FR-O01 | Display request throughput, latency (P50/P95/P99) and technical error rates. |
+| FR-O02 | Display CPU, memory, connection pool and infrastructure saturation metrics. |
+| FR-O03 | Display database health, replication lag and connection utilization. |
+| FR-O04 | Display messaging queue depth, consumer lag and processing rates. |
+| FR-O05 | Display retry, timeout, circuit breaker and rate-limiting activity. |
+| FR-O06 | Capture and display structured application and infrastructure logs. |
+| FR-O07 | Capture end-to-end distributed transaction traces. |
+| FR-O08 | Correlate metrics, logs and traces using transaction, trace and experiment identifiers where applicable. |
+| FR-O09 | Display threshold breaches, alert severity and affected components. |
+| FR-O10 | Support filtering by service, transaction, time range and experiment. |
+| FR-O11 | Display historical telemetry before, during and after failure injection. |
+| FR-O12 | Detect missing or stale telemetry. |
+| FR-O13 | Prevent sensitive customer information from appearing in telemetry. |
+| FR-O14 | Provide navigation to detailed Grafana dashboards. |
+
+Use a custom resilience experience integrated with established technical observability tools, including required navigation to Grafana. Detailed tool combinations, collection paths and deployment remain subject to PLN-003. Operational metrics must come from actual behavior, not dashboard sample data.
+
+### 5.5 Traffic Management
+
+| ID | Requirement |
+|---|---|
+| FR-TM01 | Generate synthetic payment requests against actual application APIs. |
+| FR-TM02 | Start and stop workload generation from the Command Centre. |
+| FR-TM03 | Configure target transaction throughput. |
+| FR-TM04 | Configure independent GMT and Wire traffic distribution. |
+| FR-TM05 | Support steady, ramp-up, surge and intermittent burst traffic patterns. |
+| FR-TM06 | Configure workload duration. |
+| FR-TM07 | Generate transactions using synthetic customer and account data. |
+| FR-TM08 | Display target, attempted, admitted and completed transaction throughput independently. |
+| FR-TM09 | Display rate limiting, throttling, load shedding and backpressure activity. |
+| FR-TM10 | Allow workload generation to continue during failure injection and recovery. |
+| FR-TM11 | Enforce configurable workload safety limits and emergency termination. |
+| FR-TM12 | Retain workload configuration and execution history for repeatable experiments. |
+| FR-TM13 | Correlate workload execution with resilience experiments and recovery evidence. |
+| FR-TM14 | Highlight capacity breaches and conditions requiring urgent attention. |
+
+Generated and customer-initiated requests use the same application entry point, authentication, validation and business controls. No direct database insertion or bypass is permitted. Display target, attempted, admitted and completed throughput separately; prototype sliders and example throughput are not capacity commitments. Scaling additionally follows §7.5.
+
+### 5.6 Resilience Experiments
+
+| ID | Requirement |
+|---|---|
+| FR-RE01 | Provide a catalog of supported resilience experiments. |
+| FR-RE02 | Configure target component, failure type, intensity and duration. |
+| FR-RE03 | Perform pre-experiment health and safety checks. |
+| FR-RE04 | Require explicit operator authorization before failure injection. |
+| FR-RE05 | Inject actual controlled runtime failures. |
+| FR-RE06 | Display active experiment status and elapsed duration. |
+| FR-RE07 | Support immediate manual termination of failure injection. |
+| FR-RE08 | Automatically terminate injection at its configured time limit. |
+| FR-RE09 | Capture baseline, disruption and recovery telemetry. |
+| FR-RE10 | Correlate experiments with impacted business services and transactions. |
+| FR-RE11 | Record experiment configuration, operator actions and outcomes. |
+| FR-RE12 | Support repeatable execution of previously configured experiments. |
+| FR-RE13 | Compare expected resilience behavior against observed behavior. |
+| FR-RE14 | Highlight uncontrolled failures and safety threshold breaches as urgent. |
+| FR-RE15 | Restrict failure injection to explicitly authorized simulation components. |
+| FR-RE16 | Initiate recovery validation following failure termination. |
+
+Exactly one active failure experiment at a time; concurrent payment workload is allowed. Require prechecks, operator authorization, target allowlist, maximum duration, emergency stop, automatic termination and an audit trail. The controller stays outside the payment path and must not receive unrestricted Docker-host access.
+
+Ending injection does not establish recovery or permit automatic incident closure without validation. Actual failure mechanisms must affect authorized simulation components and produce measured behavior.
+
+![Independent workload and experiment controls with recovery validation.](assets/workload-and-experiments.svg)
+
+### 5.7 Recovery & Assurance
+
+| ID | Requirement |
+|---|---|
+| FR-RA01 | Measure technical and business recovery independently. |
+| FR-RA02 | Measure actual recovery times against agreed recovery objectives. |
+| FR-RA03 | Validate recovery point objectives where applicable. |
+| FR-RA04 | Track automatically recovered and outstanding impacted transactions. |
+| FR-RA05 | Support controlled automated retries and recovery processing. |
+| FR-RA06 | Reconcile internal transaction records with downstream payment outcomes. |
+| FR-RA07 | Validate funds reservations, debits and account balances. |
+| FR-RA08 | Detect duplicate debits, lost transactions and unexplained financial discrepancies. |
+| FR-RA09 | Provide a manual Ops review queue with exception reasons and ageing. |
+| FR-RA10 | Provide transaction-level investigation and correlated telemetry. |
+| FR-RA11 | Support controlled manual retries and reconciliation. |
+| FR-RA12 | Record operator investigation notes and resolution evidence. |
+| FR-RA13 | Maintain an audit trail of automated and manual recovery actions. |
+| FR-RA14 | Prevent unauthorized financial adjustments and screening bypass. |
+| FR-RA15 | Validate experiment-specific recovery acceptance criteria. |
+| FR-RA16 | Prevent incident closure until mandatory recovery checks are satisfied. |
+| FR-RA17 | Retain recovery evidence and experiment results. |
+| FR-RA18 | Highlight unresolved recovery exceptions requiring urgent attention. |
+
+| Milestone | Completion rule |
+|---|---|
+| Technical recovery | Affected services restored within agreed health thresholds |
+| Business recovery | Processing restored and impacted transactions verified to acceptable outcomes |
+| Incident closure | Outstanding actions resolved, mandatory integrity checks passed and evidence recorded |
+
+The milestones can overlap and must be measured independently. RPO is independently validated where applicable.
+
+| Condition | Recovery response |
+|---|---|
+| Temporary dependency failure | Controlled automated retry |
+| Application crash | Automated traffic redistribution |
+| Backlog | Consumer recovery |
+| Unknown downstream outcome | Reconciliation before resubmission |
+| Retry exhaustion | Manual Ops review |
+| Screening exception | Authorized review without mandatory-control bypass |
+| Financial discrepancy | Investigation and controlled resolution |
+| Duplicate detected | Prevent duplicate posting and investigate |
+
+Manual Ops supports exception reasons/ageing, transaction and retry history, correlated telemetry, controlled eligible retry/reconciliation, notes, evidence-based resolution and audit. All actions call authorized backend services enforcing normal business rules; the UI cannot directly manipulate financial records.
+
+![Independent recovery milestones and evidence-based closure.](assets/recovery-assurance.svg)
+
+## 6. Resilience scenarios
+
+All eight are mandatory V1 (P0). The proposed optional/feasibility-based treatment of RS05 and RS07 was explicitly rejected by the instruction to retain all eight.
+
+| ID | Scenario | Runtime disruption / required capability |
+|---|---|---|
+| RS01 | Downstream unavailability | Block a dependency; circuit breaker, graceful degradation and isolation |
+| RS02 | Downstream latency | Add latency; timeouts, controlled retries and circuit breaker |
+| RS03 | Traffic surge | Increase actual API workload; rate limiting, load shedding and backpressure |
+| RS04 | Application instance failure | Terminate an instance; health checks, redundancy and load balancing |
+| RS05 | Database failure and failover | Stop/isolate primary; replication, failover and integrity |
+| RS06 | Messaging backlog | Suspend consumer; queue management, backpressure and recovery |
+| RS07 | Simulated regional outage | Isolate logical regional services; failover, RTO and RPO |
+| RS08 | Partial transaction failure | Lose response after downstream acceptance; idempotency and reconciliation |
+
+For every scenario record business objective, baseline, injection, detection, resilience response, customer/transaction/financial impact, technical recovery, business recovery, manual intervention and acceptance evidence. Detailed test procedures belong in PLN-004; technology and parameters in PLN-003. RS07 is logical isolation on local infrastructure, not geographic disaster recovery.
+
+## 7. Non-functional requirements
+
+### 7.1 Performance
+
+No performance requirement IDs were assigned in Step 1; preserve these targets without inventing an approved ID series.
+
+| Workload / metric | Approved target |
+|---|---|
+| Normal sustained workload | 100 TPS |
+| Peak workload | 250 TPS |
+| Stress workload | 500 TPS |
+| Technical error rate at normal load | ≤ 0.1% |
+| Command Centre refresh | ≤ 5 seconds |
+
+| Operation | P95 | P99 |
+|---|---|---|
+| Balance inquiry | ≤ 50 ms | ≤ 100 ms |
+| Transaction status inquiry | ≤ 50 ms | ≤ 100 ms |
+| Paginated transaction history | ≤ 100 ms | ≤ 200 ms |
+| GMT processing | ≤ 1,000 ms | ≤ 2,000 ms |
+| Wire submission acknowledgement | ≤ 500 ms | ≤ 1,000 ms |
+
+Measure the complete server request path, including authentication, authorization and retrieval, at normal sustained load. Exclude browser rendering and external network latency. Define workload mix and test durations in PLN-004; benchmark the full concurrent local stack. Wire acknowledgement is not settlement. Stress workload is a test demand, not a promise of 500 successful completions per second. Do not trade balance accuracy or consistency for latency; caching requires evidence.
+
+### 7.2 Availability and error budgets
+
+| ID | Requirement |
+|---|---|
+| NFR-AV01 | Measure business and technical availability independently. |
+| NFR-AV02 | Measure GMT and Wire availability independently. |
+| NFR-AV03 | Prevent a product-specific failure from unnecessarily disrupting other business services. |
+| NFR-AV04 | Eliminate single points of failure within the mandatory resilience scenario boundaries. |
+| NFR-AV05 | Ensure observability or Command Centre failures do not interrupt banking services. |
+| NFR-AV06 | Distinguish available, degraded, unavailable and unknown service states. |
+| NFR-AV07 | Record availability breaches, disruption duration and business impact. |
+| NFR-AV08 | Maintain separate availability measurements for normal operations and controlled resilience experiments. |
+| NFR-AV09 | Maintain independent error budgets for each business service. |
+| NFR-AV10 | Support monthly and annual error budget views. |
+| NFR-AV11 | Display allocated, consumed and remaining error budgets. |
+| NFR-AV12 | Track error budget burn rate and projected exhaustion. |
+| NFR-AV13 | Generate proactive alerts for excessive consumption and burn rates. |
+| NFR-AV14 | Correlate budget consumption with originating incidents and failures. |
+| NFR-AV15 | Maintain historical availability and error budget consumption records. |
+| NFR-AV16 | Distinguish operational downtime from controlled experiment downtime. |
+| NFR-AV17 | Support both time-based and request-based availability measurements. |
+| NFR-AV18 | Classify downtime by originating cause. |
+| NFR-AV19 | Maintain separate planned and unplanned downtime records. |
+| NFR-AV20 | Correlate change-induced disruptions with production change records. |
+| NFR-AV21 | Track approved maintenance windows and downtime overruns. |
+| NFR-AV22 | Support configurable error budget inclusion and exclusion policies. |
+| NFR-AV23 | Report gross customer-facing availability and policy-adjusted SLO availability independently. |
+| NFR-AV24 | Track change failure rate and change-induced business impact. |
+| NFR-AV25 | Prevent unauthorized or unaudited downtime reclassification. |
+
+| Service | SLO design objective | 30-day budget | 365-day budget |
+|---|---|---|---|
+| Balance inquiry | 99.99% | 4.32 min | 52.56 min |
+| Transaction inquiry | 99.99% | 4.32 min | 52.56 min |
+| GMT | 99.95% | 21.60 min | 262.80 min (4.38 h) |
+| International Wire | 99.95% | 21.60 min | 262.80 min (4.38 h) |
+| Command Centre | 99.9% | 43.20 min | 525.60 min (8.76 h) |
+
+Time budget = eligible reporting duration × (1 − SLO). The examples assume continuous 30/365-day periods; calendar periods and eligible denominators must be explicit. Support request-based measurements too. Report actual observed coverage, unknown/unmonitored periods and simulated history separately. Short local runs cannot certify monthly/annual SLO attainment.
+
+![Availability objectives and illustrative GMT monthly budget.](assets/availability-error-budget.svg)
+
+| Budget consumed | Status / response |
+|---|---|
+| 0–49% | Normal operations |
+| 50–79% | Warning; investigate trends |
+| 80–99% | Critical; prioritize resilience remediation |
+| ≥ 100% | Breached; review release restrictions and corrective action |
+
+Burn-rate alerts operate independently of consumption thresholds. Show allocated, consumed, remaining budget, burn rate, projected exhaustion, historical trends and originating incidents in monthly/yearly views.
+
+| Downtime category | Required treatment |
+|---|---|
+| Unplanned incident | Consumes operational budget |
+| Change-induced failure / rollback / overrun | Consumes operational budget; correlate to change |
+| Approved planned maintenance | Separate record; exclusion only under explicit SLO policy |
+| Controlled experiment | Separate experiment reporting/budget; keep total impact visible |
+| Unmonitored period | Unknown, never successful uptime |
+
+A production change is not automatically planned downtime. Report gross customer-facing availability independently of policy-adjusted availability. Maintenance exclusion policy and overlapping-incident aggregation remain unresolved, not blanket approved exclusions.
+
+The change registry captures ID, description, approved window, planned/actual/additional downtime, affected services and transactions, outcome and consumed budget. Track change failure rate; prevent unaudited reclassification.
+
+![Downtime classification with policy boundaries made explicit.](assets/downtime-classification.svg)
+
+### 7.3 Recoverability
+
+| ID | Requirement |
+|---|---|
+| NFR-RC01 | Measure time to detect and contain failures. |
+| NFR-RC02 | Measure technical and business recovery independently. |
+| NFR-RC03 | Track recovery objective breaches by scenario. |
+| NFR-RC04 | Prevent loss of acknowledged financial transactions. |
+| NFR-RC05 | Prevent duplicate financial processing during recovery. |
+| NFR-RC06 | Support automated recovery wherever safe and feasible. |
+| NFR-RC07 | Escalate unresolved recovery exceptions to manual Ops review. |
+| NFR-RC08 | Validate transaction and financial integrity after recovery. |
+| NFR-RC09 | Retain measurable recovery evidence for every experiment. |
+| NFR-RC10 | Track historical recovery performance and trends. |
+
+| Scenario | Technical RTO | Business RTO |
+|---|---|---|
+| RS01 | 30 sec* | 2 min* |
+| RS02 | 30 sec* | 2 min* |
+| RS03 | 15 sec | 60 sec |
+| RS04 | 10 sec | 30 sec |
+| RS05 | 30 sec | 2 min |
+| RS06 | 30 sec | 5 min |
+| RS07 | 60 sec | 5 min |
+| RS08 | 30 sec* | 5 min* |
+
+*When recovery depends on an unavailable downstream, separately measure restoration after dependency recovery and total disruption duration. Detection and containment are measured from original disruption. Do not hide dependency downtime by resetting all clocks.*
+
+| Data | RPO |
+|---|---|
+| Account balances and ledger | Zero |
+| Accepted payments | Zero |
+| Funds reservations | Zero |
+| Fraud/compliance decisions | Zero |
+| Durable payment messages | Zero |
+| Recovery/operational audit | Zero |
+| Metrics, logs and traces | ≤ 30 sec |
+
+Zero RPO protects acknowledged durably committed records; it does not promise every in-flight request succeeds. These approved targets still require feasibility and execution evidence.
+
+### 7.4 Data integrity
+
+| ID | Requirement | Acceptance target |
+|---|---|---|
+| NFR-DI01 | Prevent duplicate financial debits | Zero |
+| NFR-DI02 | Prevent loss of acknowledged payment transactions | Zero |
+| NFR-DI03 | Prevent unauthorized negative available balances | Zero |
+| NFR-DI04 | Prevent unexplained financial discrepancies | Zero |
+| NFR-DI05 | Ensure idempotent payment processing and retries | 100% of applicable operations |
+| NFR-DI06 | Maintain consistency between ledger, balance and funds reservations | 100% |
+| NFR-DI07 | Reconcile internal and downstream payment outcomes | 100% accounted for before incident closure |
+| NFR-DI08 | Prevent invalid transaction state transitions | Zero |
+| NFR-DI09 | Prevent mandatory fraud and compliance screening bypass | Zero |
+| NFR-DI10 | Maintain an auditable history of financial state changes | 100% |
+| NFR-DI11 | Preserve committed financial records during failover | Zero data loss |
+| NFR-DI12 | Prevent stale balance information from authorizing payments against unavailable funds | Zero |
+
+Integrity takes precedence over availability: hold or reject unsafe processing. Unknown outcomes remain reserved and unresolved until verified. An unresolved payment is not necessarily an integrity violation, but it prevents claiming complete integrity assurance.
+
+### 7.5 Scalability
+
+| ID | Requirement |
+|---|---|
+| NFR-SC01 | Support horizontal scaling of stateless application services. |
+| NFR-SC02 | Distribute incoming traffic across healthy application instances. |
+| NFR-SC03 | Support adding and removing application instances without interrupting normal operations. |
+| NFR-SC04 | Detect resource saturation and emerging capacity bottlenecks. |
+| NFR-SC05 | Support rate limiting, load shedding and backpressure when capacity is exhausted. |
+| NFR-SC06 | Support independent scaling of asynchronous message consumers. |
+| NFR-SC07 | Maintain financial integrity during scaling operations. |
+| NFR-SC08 | Measure throughput and latency before and after scaling. |
+| NFR-SC09 | Support configurable resource and concurrency limits. |
+| NFR-SC10 | Identify maximum sustainable throughput through performance testing. |
+
+Automatic horizontal scale-out/scale-in and consumer scaling are primary. Retain manual instance adjustment and temporary suspension/resumption as an operational safeguard, using the same underlying mechanism. The earlier proposal that a manual interface was unnecessary was superseded by the final approval retaining both.
+
+Require configurable thresholds, min/max counts, cooldowns, resource/concurrency limits, health validation and graceful draining. Show healthy/unhealthy/active instances, distribution, CPU/memory/pool use, triggers, time, counts changed, measured improvements, remaining capacity and bottlenecks. Audit automatic and manual actions. Backpressure and load shedding remain necessary when the database or host is saturated. Scaling does not add physical host capacity.
+
+### 7.6 Security
+
+| ID | Requirement |
+|---|---|
+| NFR-SE01 | Authenticate all customer and Command Centre users. |
+| NFR-SE02 | Enforce role-based access control. |
+| NFR-SE03 | Prevent customers from accessing other customers' accounts and transactions. |
+| NFR-SE04 | Enforce authorization at the backend, not just the UI. |
+| NFR-SE05 | Encrypt sensitive communications in transit. |
+| NFR-SE06 | Protect stored credentials and sensitive configuration. |
+| NFR-SE07 | Prevent secrets from being committed to GitHub. |
+| NFR-SE08 | Use synthetic customer and financial data exclusively. |
+| NFR-SE09 | Validate API inputs and protect against common application vulnerabilities. |
+| NFR-SE10 | Protect privileged experiment, scaling and recovery endpoints. |
+| NFR-SE11 | Maintain an audit trail of privileged operational actions. |
+| NFR-SE12 | Prevent sensitive information from appearing in logs, metrics and traces. |
+| NFR-SE13 | Enforce session expiry and secure logout. |
+| NFR-SE14 | Restrict infrastructure and container management access. |
+| NFR-SE15 | Perform dependency and vulnerability scanning. |
+| NFR-SE16 | Prevent unauthorized modification of SLOs, error budgets and historical incident records. |
+| NFR-SE17 | Restrict network access to internal services and databases. |
+| NFR-SE18 | Enforce authentication and authorization during degraded operations and failover. |
+
+| Capability | Customer | Observer | Operator | Administrator |
+|---|---|---|---|---|
+| Own accounts, payments and transactions | Yes | No | No | No |
+| Command Centre / metrics / logs / traces | No | Yes | Yes | Yes |
+| Generate traffic; run/stop experiments | No | No | Yes | Yes |
+| Override scaling; authorized recovery | No | No | Yes | Yes |
+| Configure SLOs/thresholds/security | No | No | No | Yes |
+| Direct balance changes / screening bypass | No | No | No | No |
+
+Authenticate all users and enforce authorization at the backend, including during degradation/failover. Mandatory V1 controls include session management, RBAC, TLS, secrets protection, audit logging and vulnerability scanning. Mechanisms and encryption boundaries are not finalized.
+
+![Logical security responsibilities, not a finalized network or deployment design.](assets/security-boundaries.svg)
+
+### 7.7 Alert-first observability
+
+| ID | Requirement |
+|---|---|
+| NFR-OB01 | Collect real runtime metrics, logs and distributed traces. |
+| NFR-OB02 | Instrument all critical payment processing components. |
+| NFR-OB03 | Maintain end-to-end transaction trace correlation across synchronous and asynchronous processing. |
+| NFR-OB04 | Meet agreed telemetry freshness targets. |
+| NFR-OB05 | Detect missing, delayed or stale telemetry. |
+| NFR-OB06 | Prevent telemetry collection failures from interrupting payment processing. |
+| NFR-OB07 | Maintain bounded telemetry resource consumption. |
+| NFR-OB08 | Enforce configurable retention and storage limits. |
+| NFR-OB09 | Preserve historical incident and recovery evidence independently of raw telemetry retention. |
+| NFR-OB10 | Support configurable alert thresholds and severity classifications. |
+| NFR-OB11 | Synchronize component timestamps for reliable event correlation. |
+| NFR-OB12 | Monitor the health of the observability platform itself. |
+| NFR-OB13 | Prevent excessive metric cardinality and uncontrolled telemetry growth. |
+| NFR-OB14 | Detect and report telemetry loss or incomplete transaction traces. |
+| NFR-OB15 | Prioritize critical alert processing over routine telemetry processing. |
+| NFR-OB16 | Support event-driven alerting for directly detectable critical failures. |
+| NFR-OB17 | Push critical alerts to the Command Centre without waiting for periodic dashboard refresh. |
+| NFR-OB18 | Support alert deduplication, correlation and suppression to prevent alert storms. |
+| NFR-OB19 | Monitor alert delivery latency and alerting pipeline health. |
+| NFR-OB20 | Protect critical alert processing during high-volume telemetry ingestion. |
+| NFR-OB21 | Support alert acknowledgement, escalation and resolution tracking. |
+
+| Metric | Approved target / priority |
+|---|---|
+| Directly detectable critical failure detection | ≤ 5 sec / P0 |
+| Alert visibility after detection | ≤ 1 sec / P0 |
+| Failure-to-alert visibility | ≤ 6 sec / P0 |
+| Missing telemetry detection | ≤ 10 sec / P0 |
+| Metrics collection interval | 5 sec / P1 |
+| Dashboard refresh | ≤ 5 sec / P1 |
+| Log ingestion latency P95 | ≤ 3 sec / P1 |
+| Trace availability latency P95 | ≤ 5 sec / P1 |
+| Payment transaction trace coverage | 100% |
+| Instrumentation latency overhead P95 | ≤ 5 ms |
+
+Processing priority P1 does not mean optional V1 scope. These targets supersede the earlier 10-second detection, 5-second alert visibility, 15-second total and 15-second missing-telemetry proposals.
+
+Critical event evaluation/push must not wait for periodic refresh. Sustained latency, saturation and budget burn still need metric-based windows and scenario-specific thresholds. Prioritize alerting within observability, never block payment execution.
+
+| Severity | Example / response |
+|---|---|
+| Critical — P0 | Database unavailable or integrity violation; immediate |
+| High — P1 | Sustained latency or excessive burn; prompt |
+| Medium — P2 | Growing resource use; early warning |
+| Low — P3 | Routine scaling; informational |
+
+![Alert-first logical information flow with approved timing targets.](assets/alert-first-observability.svg)
+
+| Data type | Retention |
+|---|---|
+| Raw metrics | 7 days |
+| Aggregated metrics | 1 year |
+| Application logs / traces | 7 days each |
+| Incident records / experiment results | Entire program lifecycle |
+| Security and operational audit | Entire program lifecycle |
+| Availability and error-budget history | Minimum 1 year |
+| Financial transaction records | Entire program lifecycle |
+
+Collector failure must not interrupt banking; buffer within safe resource bounds, show incomplete telemetry, resume collection automatically and identify loss. Benchmark full tracing at 500 TPS demand; any reduction in coverage must be visible and explicitly approved. Sampling is an open design question, not authorization to weaken 100% coverage.
+
+### 7.8 Maintainability and controlled deployment
+
+| ID | Requirement |
+|---|---|
+| NFR-MA01 | Maintain clear separation between application, domain and infrastructure layers. |
+| NFR-MA02 | Support independent deployment of components where appropriate. |
+| NFR-MA03 | Externalize configurable thresholds, timeouts, retry policies and resource limits. |
+| NFR-MA04 | Maintain version-controlled application code, infrastructure configuration and dashboards in GitHub. |
+| NFR-MA05 | Support reproducible environment setup through Docker Compose. |
+| NFR-MA06 | Automate build, test and validation through CI/CD pipelines. |
+| NFR-MA07 | Support controlled deployment and rollback. |
+| NFR-MA08 | Maintain backward compatibility during incremental deployments where required. |
+| NFR-MA09 | Maintain operational runbooks and troubleshooting guides. |
+| NFR-MA10 | Support database schema migration and safe recovery from unsuccessful migrations. |
+| NFR-MA11 | Maintain automated regression tests for critical business journeys. |
+| NFR-MA12 | Support dependency upgrades without unnecessary changes to business logic. |
+| NFR-MA13 | Maintain traceability between requirements, architecture, implementation and test evidence. |
+| NFR-MA14 | Support configuration validation, versioning and rollback. |
+| NFR-MA15 | Detect unauthorized configuration changes and configuration drift. |
+
+| Metric | Approved target |
+|---|---|
+| Clean setup, excluding initial image downloads | ≤ 15 min |
+| Individual application deployment | ≤ 2 min |
+| Application rollback | ≤ 2 min |
+| Critical domain logic coverage | ≥ 90% |
+| Overall backend unit test coverage | ≥ 80% |
+| Critical journey regression coverage | 100% |
+| Infrastructure configuration in version control | 100% |
+| Requirements-to-test traceability | 100% |
+
+Demonstrate rolling deployment, health validation before admitting traffic, graceful draining, automated rollback for defined failures, versioned configuration/last-known-good recovery, and deployment-event correlation with incidents, alerts and impact. Feasibility in Docker Compose remains to be demonstrated; approved targets are not silently relaxed.
+
+## 8. Acceptance criteria
+
+| ID | Requirement |
+|---|---|
+| AC01 | Both GMT and International Wire journeys are fully functional end to end. |
+| AC02 | All six Command Centre modules are operational. |
+| AC03 | All eight resilience scenarios are successfully executed and validated. |
+| AC04 | Approved performance targets are demonstrated under defined workloads. |
+| AC05 | Technical and business recovery objectives are independently achieved. |
+| AC06 | Zero duplicate debits, lost acknowledged transactions or unexplained financial discrepancies. |
+| AC07 | Automated recovery and manual operational intervention are demonstrated. |
+| AC08 | Real metrics, logs, traces and prioritized alerts are available. |
+| AC09 | Availability, error budgets and production change impacts are measurable. |
+| AC10 | Approved security controls are implemented and validated. |
+| AC11 | Automatic scaling, manual override and controlled deployment are demonstrated. |
+| AC12 | All mandatory requirements have corresponding test evidence. |
+| AC13 | Operational runbooks, recovery procedures and support documentation are complete. |
+| AC14 | No unresolved critical defects or financial integrity violations at production authorization. |
+
+All approved baseline requirements are mandatory V1. Out-of-scope items are explicitly excluded; deferral requires formal approval through change control. No scenario or NFR is downgraded because implementation is difficult.
+
+Acceptance principles:
+
+- Technical recovery alone does not establish business recovery.
+- A green dashboard does not establish financial integrity.
+- Implementation without evidence is not acceptance.
+- Unresolved financial integrity or critical security violations cannot be waived for production authorization.
+- Other exceptions require explicit Program Owner approval, residual-risk documentation and mitigation.
+- Monthly/annual availability cannot be conclusively demonstrated within the eight-week lifecycle; validate measurement, budget calculations and observed test/operational periods.
+
+## 9. Requirements governance and traceability
+
+### 9.1 Baseline and approval provenance
+
+The planning discussion approved FR-C01–08, payment journeys, the funds reservation model with controlled retries, FR-R01–07, BI-01–08 with revised BI-03, all six Command Centre modules, RS01–08, all eight NFR categories and AC01–14. The final “publish the doc” instruction and current publication request authorize consolidation and publication.
+
+| Approval topic | Source anchor in planning chat |
+|---|---|
+| Customer scope / journeys | Questions 2–3; subsequent explicit approval summaries |
+| Screening | Question 4B; cross-product elevated-risk approval |
+| Funds / retries | Question 4C; “yes with an assumption that retries are considered” |
+| Command Centre | Questions 5–11; six-module completion summary |
+| Scenarios | Question 12; “retain all 8” |
+| Performance | Question 13 revisions; approved target table |
+| Availability | Question 14 revisions; NFR-AV01–25 approval |
+| Recovery / integrity | Questions 15–16 approvals |
+| Scaling | Question 17 discussion; final automatic-primary/manual-safeguard approval |
+| Security / observability / maintainability | Questions 18–20 approvals; revised alert-first targets |
+| Acceptance / publication | Questions 21–22; final publication authorization |
+
+Original IDs are preserved. Unnumbered approved rules and numerical targets remain normative; no invented source IDs have been assigned. Architecture must map each requirement to design and implementation; PLN-004 must map each to tests and evidence; GOV-001 maintains consolidated bidirectional traceability, gaps and exceptions.
+
+### 9.2 Initiation and planning consistency review
+
+| Check | Finding / treatment |
+|---|---|
+| Objectives and scope | BO01–06, two products and all RS01–08 retained |
+| G1 status | Current upstream files record Conditional GO on 2026-12-08; kickoff's statement that files still said pending is historical and superseded |
+| Authorization | Planning only; G2 still required for application development |
+| Capacity | 160 total − 8 actual Initiation = 152 remaining; 120 pre-release − 8 = 112 gross; less 18 reserve = 94 net; 40 Warranty retained |
+| Financial baseline | CAD $410,000 L0, $83,500 annual net benefit, 1.14% five-year ROI, 4.91-year payback remain hypothetical and unchanged |
+| Error-rate distinction | 0.30% → 0.21% initiation business-case projections are not the approved ≤ 0.1% normal-load engineering target |
+| Benefit scope | Impacted transaction value does not equal loss; runtime loss model remains unresolved; PLN-001 retains financial reassessment |
+| Operational targets | INI-002 proposed startup ≤ 5 min, shutdown ≤ 2 min, reset ≤ 2 min, recurring hosting $0 and maintenance ≤ 2 h/month; carry forward for explicit planning validation, not silently merge with approved ≤ 15 min clean setup |
+| Governance | GOV-001 remains deferred under EXC-001 and required before G2 |
+| Document versions | Upstream headers say 1.0 while revision histories include 1.1; reviewed content is identified by blob SHA below; upstream files are not altered |
+| Original planning prompt | Attachment contents unavailable through accessible chat; absent from repository/local workspace. Kickoff text and full subsequent approvals reviewed, but attachment-level consistency is unverified |
+
+Reviewed source blobs: INI-001 `899a39da1c22ec6f576cdefabc78dd78983f1bbd`; INI-002 `cc48d4ef5290664a060c8fa4c12a339e77ebcda8`. The original attachment review remains a source limitation, not a claim of completed verification.
+
+## 10. Constraints and unresolved decisions
+
+### 10.1 Delivery constraints
+
+Remaining net pre-release capacity is 94 hours for Planning, Execution, Pre-Production and Production, plus 18 hours reserve and 40 hours Warranty. The six-week release/eight-week closure goals remain. Detailed effort and sequencing belong in PLN-001; no refreshed actual-hours estimate is inferred here.
+
+Initiation hardware baseline: Apple M1 ARM64, 16 GB physical RAM, 112 GB available storage, Docker 8 CPUs / 7.75 GiB memory. These are historical readiness values, not current measurements. Full concurrent-stack capacity remains unvalidated.
+
+The principal planning risk is delivering all eight scenarios and approved NFRs within capacity. Resolve through architecture optimization and bottom-up estimation; scope or target changes need explicit approval.
+
+![Remaining lifecycle, pre-release and Warranty capacity.](assets/program-capacity.svg)
+
+### 10.2 Decision register — not finalized by requirements or visuals
+
+The following labels are document tracking labels, not approved requirement IDs.
+
+| Open decision | Resolution artifact / required consideration |
+|---|---|
+| Service boundaries and technology selection | PLN-003: application/domain/infrastructure separation does not imply microservices; select compatible ARM64 components |
+| Observability integration | PLN-003: Grafana navigation/hybrid approach required; Prometheus, Loki, Tempo, OpenTelemetry topology, versions and integration remain design choices |
+| Workload and fault tools | PLN-003: k6, Toxiproxy, Docker controls and application hooks are proposed mechanisms, not finalized selections |
+| Risk policy detail | PLN-003: product thresholds, windows, flag expiry, degraded risk-profile handling and concurrency-safe enforcement |
+| Retries and transaction control | PLN-003: retry ownership/counts/backoff/timeouts; idempotency keys, isolation, state guards, atomic posting and reconciliation |
+| Persistence and failover | PLN-003: replication, durability, acknowledgement, outbox/deduplication choices and regional isolation consistent with zero RPO |
+| Scaling and resources | PLN-003 / PLN-001: min/max counts, cooldowns, thresholds, resource allocations and full-stack benchmarking |
+| Security mechanisms | PLN-003: authentication/session implementation, TLS boundaries, roles and operational authorizations |
+| Availability policy | PLN-003 / PLN-004: denominators, overlap handling, maintenance/experiment exclusions, change-failure-rate definition and thresholds |
+| Alert evaluation | PLN-003 / PLN-004: severity/escalation thresholds, metric windows, event paths and scenario-specific detection |
+| Trace retention and buffering | PLN-003: storage capacity, safe buffers and any proposed sampling; coverage reduction requires approval |
+| Deployment controls | PLN-003: feasible rolling deployment, draining and rollback implementation in Compose |
+| Recovery measurement | PLN-004: start/stop boundaries, dependency-restoration clocks, stability windows and evidence |
+| Workload and test methodology | PLN-004: mixes, durations, peak/stress expectations, test cases and acceptance evidence |
+| Delivery and investment | PLN-001: bottom-up hours, sequencing, critical path, L2 cost, financial model and benefit validation |
+| Initiation operational proposals | PLN-001 / PLN-004: explicitly validate startup/shutdown/reset and maintenance targets |
+| Missing original prompt | Review attachment when available; record any discrepancy through change control |
+| Governance exception | Complete GOV-001 / EXC-001 before G2 |
+
+## 11. Visual publication requirements
+
+Standalone SVGs under `assets/` use relative Markdown image paths, responsive viewBox sizing, preserved aspect ratios, accessible titles/descriptions, system fonts and explicit high-contrast colors on an opaque white canvas consistent with Initiation. No JavaScript, external fonts, foreignObject or external dependencies are permitted.
+
+Diagrams are modular so mobile rendering does not require shrinking a full architecture onto one canvas. Desktop layout is represented separately from tile detail. All sample dashboard values are explicitly simulated; logical diagrams do not approve technology or deployment decisions. Adjacent tables/prose remain the authoritative accessible text.
+
+Every asset must be rendered and inspected at desktop and mobile widths before publication. GitHub mobile-app rendering cannot be claimed verified without a direct client test; publication verification records the actual test conditions and remaining limitations.
+
+### 11.1 Pre-publication validation record
+
+All 15 SVG assets were rendered in headless Chrome at viewport widths of 1280, 390 and 320 CSS pixels, in both light and dark surroundings (90 render cases). Automated geometry checks found no text overlap, clipped labels or card overflow. Desktop and mobile previews were visually inspected; the six-tile overview was simplified to improve small-screen label readability. Assets use a fixed white canvas so text contrast is preserved in both host themes. All relative image references and SVG XML were checked.
+
+This is browser-based validation of SVGs under representative Markdown image sizing, not a direct test of GitHub's production desktop/mobile renderer or native iOS/Android app. Those client-specific rendering conditions remain unverified. The SVGs contain only self-contained standard vector/text elements, and all substantive information is also available in adjacent Markdown text. No live or measured dashboard results are claimed.
+
+## 12. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-09 | Consolidated approved Step 1 baseline, preserved IDs/revised targets, separated open decisions, reconciled initiation sources and added responsive SVG visuals under publication authorization |
+
