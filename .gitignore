@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+
+# Logs and runtime data
+*.log
+logs/
+runtime-data/
+docker-data/
+
+# Testing and coverage
+coverage/
+.coverage
+test-results/
+playwright-report/
+
+# Temporary files
+tmp/
+*.tmp
+*.swp
+~$*
