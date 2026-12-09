@@ -195,26 +195,7 @@ Detailed measurement methods, baselines and quantitative targets shall be establ
 
 End-to-end bidirectional traceability shall be established during Initiation and maintained throughout the program lifecycle.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D","pie1":"#64748B","pie2":"#27865D","pie3":"#2878BD","pie4":"#D97706","pie5":"#DC2626","xyChart":{"backgroundColor":"#FFFFFF","plotColorPalette":["#64748B","#27865D","#2878BD"]}},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-flowchart TB
-    A[Strategic Priorities] --> B[Business Objectives]
-    B --> C[Business and Technical Requirements]
-    C --> D[Architecture and Design Decisions]
-    D --> E[Engineering Deliverables]
-    E --> F[Acceptance Criteria and Test Cases]
-    F --> G[Validation Evidence]
-    G --> H[Business and Operational Outcomes]
-    H -. Outcome Validation .-> B
-
-    classDef strategic fill:#64748B,color:#FFFFFF,stroke:#64748B
-    classDef technical fill:#2878BD,color:#FFFFFF,stroke:#2878BD
-    classDef outcome fill:#27865D,color:#FFFFFF,stroke:#27865D
-
-    class A,B strategic
-    class C,D,E,F technical
-    class G,H outcome
-```
+![Program traceability from strategic priorities through outcomes, with outcome validation returning to objectives.](assets/program-traceability.svg)
 
 The Program Traceability Matrix, maintained within the Program Governance & Control Workbook, shall provide a consolidated record of traceability coverage, validation evidence, gaps and exceptions.
 
@@ -228,25 +209,7 @@ Traceability shall be reviewed through program governance, change control and st
 
 The program will follow a phased, incremental and stage-gated delivery lifecycle.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter,Arial,sans-serif","fontSize":"14px","primaryColor":"#E8F1FA","primaryTextColor":"#102A43","primaryBorderColor":"#2878BD","lineColor":"#52606D","pie1":"#64748B","pie2":"#27865D","pie3":"#2878BD","pie4":"#D97706","pie5":"#DC2626","xyChart":{"backgroundColor":"#FFFFFF","plotColorPalette":["#64748B","#27865D","#2878BD"]}},"flowchart":{"useMaxWidth":true,"htmlLabels":true,"nodeSpacing":24,"rankSpacing":28}}}%%
-flowchart TB
-    A[01 - Initiation] --> B[02 - Planning]
-    B --> C[03 - Execution]
-    C --> D[04 - Pre-Production]
-    D --> E[05 - Production]
-    E --> F[06 - Warranty]
-
-    classDef baseline fill:#64748B,color:#FFFFFF,stroke:#64748B
-    classDef delivery fill:#2878BD,color:#FFFFFF,stroke:#2878BD
-    classDef readiness fill:#D97706,color:#FFFFFF,stroke:#D97706
-    classDef release fill:#27865D,color:#FFFFFF,stroke:#27865D
-
-    class A,B baseline
-    class C delivery
-    class D readiness
-    class E,F release
-```
+![Program lifecycle from Initiation through Planning, Execution, Pre-Production, Production and Warranty.](assets/program-lifecycle.svg)
 
 | Phase | Primary Outcome |
 |---|---|
