@@ -44,3 +44,4 @@ tmp/
 *.swp
 ~$*
 *_tmp.html
+/output/
