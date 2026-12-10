@@ -43,3 +43,4 @@ tmp/
 *.tmp
 *.swp
 ~$*
+*_tmp.html
