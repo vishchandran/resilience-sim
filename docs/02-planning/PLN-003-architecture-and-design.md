@@ -9,9 +9,53 @@
 **Stage Gate:** G2 — Planning Baseline Review\
 **Requirements Baseline:** PLN-002 — Requirements Specification\
 
+
+**Editorial amendment — December 9, 2026:** Added business context
+and technology solution overview. Architecture decisions, technical
+design and conditional approval remain unchanged.
+
 ---
 
-## 1. Document Purpose
+## 1. Business Context & Architecture Overview
+
+### 1.1 Business Problem
+
+International payment services depend on interconnected applications,
+databases, infrastructure and external payment networks. Failures within
+these dependencies can disrupt customer journeys, delay transactions,
+create financial exposure and undermine customer trust.
+
+Traditional infrastructure and application monitoring often identifies
+individual component failures without providing a complete understanding
+of their business impact.
+
+Furthermore, restoring technical services does not necessarily mean that
+affected transactions have been recovered, outstanding payments have
+been reconciled or financial integrity has been restored.
+
+The business therefore requires an integrated resilience capability
+that connects technical health, customer experience, transaction
+integrity and business recovery.
+
+### 1.2 Proposed Technology Solution
+
+The Enterprise Resilience Simulation Platform demonstrates how a
+financial institution can proactively detect disruptions, contain
+failure propagation, maintain critical payment services and recover
+affected transactions without compromising financial integrity.
+
+The architecture combines:
+
+- Resilient payment processing and distributed failure containment.
+- Real-time, correlated metrics, logs, traces and business outcomes.
+- Automated and authorized operational recovery.
+- Transaction reconciliation and financial integrity assurance.
+- Controlled failure simulation to validate resilience effectiveness.
+
+The Enterprise Resilience Command Centre provides a unified view of
+technical health, business impact and recovery progress.
+
+### 1.3 Document Purpose
 
 Define the target architecture, technical design, resilience mechanisms,
 security boundaries, deployment model and capacity assumptions supporting
