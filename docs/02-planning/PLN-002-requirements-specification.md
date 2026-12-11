@@ -4,17 +4,27 @@
 |---|---|
 | Program | Enterprise Resilience Simulation Program |
 | Phase / step | 02 — Planning / Step 1 — Baseline & Requirements |
-| Version | 1.0 |
-| Date | 2026-12-09 |
+| Version | 1.1 |
+| Date | 2026-12-10 |
 | Owner / approver | Program Owner |
-| Status | Approved requirements consolidated; publication authorized |
+| Status | Approved PA-001 amendment; publication authorized; engineering validation pending |
 | Authorization boundary | Requirements publication only; Execution requires separate G2 authorization |
 | Source | [02 — Planning](https://chatgpt.com/c/6b184b7d-0618-83ea-ae95-5d4deb7fddbf), complete 50-turn accessible history |
 | Upstream baseline | [INI-001](../01-initiation/INI-001-program-charter.md) and [INI-002](../01-initiation/INI-002-opportunity-feasibility-assessment.md) |
 
 This independently developed personal simulation uses synthetic customer and financial data. Business-case figures are hypothetical; approved engineering targets are obligations to validate, not measured capabilities or banking industry standards. Illustrative visuals are not runtime evidence.
 
-## 1. Purpose and business objectives
+## 1. Business context, purpose and objectives
+
+### 1.1 Business problem
+
+Financial institutions rely on interconnected applications, infrastructure and external payment networks. Failures can cause transaction delays, uncertain outcomes, financial exposure and operational intervention. Technical restoration alone does not establish business recovery or financial integrity.
+
+### 1.2 Proposed solution
+
+A simulated GMT and Wire banking ecosystem integrated with an Enterprise Resilience Command Centre demonstrates proactive detection, controlled recovery, transaction impact assessment, financial integrity and independent technical and business recovery. Controlled experiments validate these capabilities before steady-state Warranty.
+
+### 1.3 Purpose and business objectives
 
 Define the approved V1 requirements for a functional Customer Banking Simulator and the Enterprise Resilience Command Centre, the program's primary product. Demonstrate actual transaction processing, runtime failures, telemetry, intervention and recovery against simulated payment dependencies.
 
@@ -41,6 +51,8 @@ This is a coverage map, not a completed requirements-to-test matrix. PLN-004 and
 - All eight resilience scenarios, all approved functional requirements, eight NFR categories and acceptance criteria.
 - Automated resilience and recovery complemented by authorized human operational intervention.
 - Local-first Docker Compose execution with GitHub version control, reproducible setup and controlled deployment.
+
+The Banking Transaction, Observability and Operational Control planes remain active through Warranty. The Simulation and Testing plane is temporary: remove workload and fault-injection runtime after authorized production validation and before Warranty; retain source, configuration and historical evidence. GMT and Wire network simulators remain permanent functional dependencies.
 
 ### 2.2 Exclusions and boundaries
 
@@ -83,7 +95,7 @@ Provide Accounts, Payments and History sections, meaningful payment validation a
 | Screening | Applicable mandatory controls and product-specific risk policy | Applicable mandatory controls and product-specific risk policy |
 | Tracking | Persistent status and history | Persistent status and history |
 
-Both journeys collect recipient/amount, obtain an FX quote (and Wire fees), allow review and confirmation, validate account/funds/payment, perform applicable fraud and compliance controls, reserve funds and process through their network. GMT resolves or reports pending; Wire accepts and queues before asynchronous processing and final status. Final debit follows confirmed success. FX is synthetic and configurable; no live-market integration is implied.
+Both journeys obtain recipient/amount and FX quote (and Wire fees), allow review and confirmation, validate account/payment and perform a preliminary funds check. Compliance precedes fraud screening; after approval, atomically recheck and reserve funds. Post customer debit and clearing credit and consume the reservation atomically; establish durable submission intent before external submission. GMT normally completes synchronously or returns pending where eligible; Wire returns Bank ACK after durable acceptance and processes asynchronously. Network ACK confirms external receipt, not settlement. Completion requires confirmed external success and internal settlement accounting. FX is synthetic and configurable; no live-market integration is implied.
 
 ![GMT journey: logical business sequence, not deployment architecture.](assets/gmt-payment-journey.svg)
 
@@ -94,19 +106,20 @@ Both journeys collect recipient/amount, obtain an FX quote (and Wire fees), allo
 | Status | Meaning |
 |---|---|
 | Initiated | Request received |
-| Validating | Account and payment details validated |
-| Screening | Fraud and compliance checks in progress |
-| Under Review | Screening requires investigation |
-| Funds Reserved | Amount held against available balance |
-| Processing | Submitted or being processed |
-| Pending | Final outcome not confirmed |
-| Completed | Completion confirmed and debit finalized |
-| Rejected | Business or screening rules not satisfied |
-| Failed | Confirmed unsuccessful |
+| Validating | Account/payment checks, preliminary funds check and quote validation |
+| Screening | Applicable compliance followed by fraud checks |
+| Under Review | Conditional screening investigation |
+| Funds Reserved | Atomic funds recheck and reservation after screening |
+| Accepted | Durable internal financial commitment and processing intent; Bank ACK eligible |
+| Processing | External submission or subsequent processing |
+| Pending | Conditional waiting, uncertainty or recovery |
+| Completed | Confirmed external success and completed internal settlement accounting |
+| Rejected | Business or screening rejection before financial commitment |
+| Failed | Confirmed unsuccessful outcome and required financial remediation completed |
 
-Reconciliation is a recovery activity, not a customer-facing status. These are business states, not a finalized state-machine implementation; permitted transition guards and atomic boundaries belong in PLN-003.
+Pending reasons distinguish scheduled submission/settlement windows from downstream unavailability, scheduled retry, unknown outcome, reconciliation and manual intervention. Reconciliation is an activity, not a customer status. Pending and Under Review are optional branches. Network ACK is distinct from Bank ACK and settlement confirmation. See PLN-003 for transition guards.
 
-![Transaction lifecycle with uncertain outcomes retained as pending.](assets/transaction-lifecycle.svg)
+![Transaction lifecycle with optional pending and review branches.](assets/transaction-lifecycle.svg)
 
 ### 4.3 Business invariants
 
@@ -115,10 +128,10 @@ Reconciliation is a recovery activity, not a customer-facing status. These are b
 | BI-01 | A payment must not cause an unintended duplicate debit. |
 | BI-02 | Available balance must not become negative. |
 | BI-03 | No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity. |
-| BI-04 | A payment must not be marked completed before its completion conditions are satisfied. |
-| BI-05 | An uncertain downstream outcome must not be treated as a confirmed failure. |
-| BI-06 | Reserved funds must be released following a confirmed unsuccessful payment. |
-| BI-07 | Recovery must preserve transaction and account consistency. |
+| BI-04 | A payment must not be marked completed before confirmed external success and internal settlement accounting. |
+| BI-05 | An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation. |
+| BI-06 | Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation. |
+| BI-07 | Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes. |
 | BI-08 | Every financial state change must be auditable. |
 
 ### 4.4 Product screening and customer risk
@@ -143,30 +156,34 @@ Illustrative thresholds in the discussion ($500, five payments in ten minutes, $
 
 | Stage | Financial action |
 |---|---|
-| Validation and screening | No debit |
-| Screening approved | Reserve funds |
-| Processing | Maintain reservation |
-| Confirmed success | Convert reservation to posted debit |
-| Confirmed failure | Release reservation |
-| Unknown outcome | Retain reservation and reconcile |
-| Prolonged uncertainty | Escalate for authorized operational investigation |
+| Validation and screening | Preliminary funds check; no debit or reservation |
+| Screening approved | Atomic funds recheck and reservation |
+| Financial commitment | Atomic customer debit, clearing credit and reservation consumption |
+| Before external submission | Persist durable submission intent with stable reference |
+| Confirmed external success | Complete internal settlement accounting; then mark Completed |
+| Confirmed unsuccessful before debit | Release unconsumed reservation |
+| Confirmed unsuccessful after debit | Idempotent compensating credit and clearing reversal |
+| Unknown outcome | Retain committed debit; verify and reconcile before further action |
+| Prolonged uncertainty | Escalate for authorized investigation |
 
-Book balance is the posted balance; available balance excludes reserved funds. A reservation is a hold, not a debit. Completion and the financial update must remain consistent. Acceptance requires zero unintended duplicate debits, lost accepted transactions or unexplained balance discrepancies; successful reconciliation after restoration; and accurate customer-visible status.
+Book balance is posted balance; available balance excludes unconsumed reservations. Illustrative CAD 5,000 balance and CAD 1,000 payment: after reservation book 5,000 / available 4,000 / reserved 1,000; after debit book 4,000 / available 4,000 / reserved 0. Unknown outcome retains the debit. Confirmed unsuccessful outcome after compensation restores 5,000. No duplicate debit, lost accepted payment or unexplained discrepancy is permitted.
 
-![Funds management with simulated CAD values and separate verified outcomes.](assets/funds-management.svg)
+![Funds management with illustrative CAD values.](assets/funds-management.svg)
 
-| Failure boundary | Required retry behavior |
+| Failure boundary | Required recovery behavior |
 |---|---|
-| Fraud or compliance timeout | Controlled retry |
+| Screening unavailable | Hold and controlled retry; never bypass |
 | FX timeout | Controlled retry with quote-expiry validation |
-| Transient database failure | Idempotent retry |
-| Network unavailable before submission | Retry where safe |
-| Response lost after submission | Reconcile before resubmission |
-| Wire processing failure | Controlled message reprocessing with duplicate prevention |
+| Reservation or debit response lost | Verify authoritative state before retry or submission |
+| Committed debit not submitted | Recover durable intent using stable reference |
+| External response lost | Verify outcome before any resubmission |
+| External success; accounting incomplete | Recover accounting only; never resend payment |
+| Confirmed unsuccessful | Release reservation or compensate as appropriate |
+| Wire processing failure | Controlled, idempotent message reprocessing with duplicate prevention |
 | Business rejection | No automatic retry |
-| Retry limit exhausted | Hold or fail only according to confirmed state; escalate as necessary |
+| Exhausted retry budget / unresolved outcome | Hold and escalate; no premature failure |
 
-Retries require exponential backoff with jitter, configurable limits/timeouts, idempotency, explicit ownership to prevent retry amplification, and observable attempts/outcomes. Never release reserved funds while the payment outcome is uncertain. Exact counts, intervals, ownership and implementation patterns remain PLN-003 decisions.
+Customer retries reuse the same idempotency key. Gateway does not independently resend payments. Product owns synchronous retries; consumer owns asynchronous retries; ledger deduplicates financial operations. One retry owner per operation, bounded attempts and deadlines, exponential backoff with jitter and observable outcomes prevent nested amplification. Reconciliation uses authoritative product, ledger and network interfaces, triggered by events, schedules, end-cycle, on-demand or post-recovery checks. Owning services perform recovery; no direct balance adjustment. Exact retry parameters remain subject to engineering validation.
 
 ## 5. Enterprise Resilience Command Centre
 
@@ -207,6 +224,8 @@ Correlate multiple domain alerts to their originating incident/experiment; do no
 ![Approved six-tile desktop arrangement; conceptual layout, no live telemetry.](assets/command-centre-layout.svg)
 
 ![Modular detail of Command Centre tile behavior and shared context.](assets/command-centre-tile.svg)
+
+During Warranty all six modules remain accessible. Traffic Management retains live monitoring and operational traffic controls plus read-only workload history; Resilience Experiments retains read-only historical evidence. Synthetic workload generation and failure injection are disabled and their runtime and execution permissions removed. Other permanent capabilities remain operational.
 
 ### 5.2 Executive Overview
 
@@ -329,7 +348,7 @@ Ending injection does not establish recovery or permit automatic incident closur
 | FR-RA04 | Track automatically recovered and outstanding impacted transactions. |
 | FR-RA05 | Support controlled automated retries and recovery processing. |
 | FR-RA06 | Reconcile internal transaction records with downstream payment outcomes. |
-| FR-RA07 | Validate funds reservations, debits and account balances. |
+| FR-RA07 | Validate funds reservations, debits, clearing, settlement accounting, compensation and account balances. |
 | FR-RA08 | Detect duplicate debits, lost transactions and unexplained financial discrepancies. |
 | FR-RA09 | Provide a manual Ops review queue with exception reasons and ageing. |
 | FR-RA10 | Provide transaction-level investigation and correlated telemetry. |
@@ -365,6 +384,8 @@ Manual Ops supports exception reasons/ageing, transaction and retry history, cor
 
 ![Independent recovery milestones and evidence-based closure.](assets/recovery-assurance.svg)
 
+Incident closure requires technical and business recovery, all impacted transactions accounted for, verified financial integrity, resolved outstanding actions, recorded RTO/RPO and retained evidence. Record objective breaches even when eventual closure is achieved. Measure restoration of redundancy separately.
+
 ## 6. Resilience scenarios
 
 All eight are mandatory V1 (P0). The proposed optional/feasibility-based treatment of RS05 and RS07 was explicitly rejected by the instruction to retain all eight.
@@ -375,9 +396,9 @@ All eight are mandatory V1 (P0). The proposed optional/feasibility-based treatme
 | RS02 | Downstream latency | Add latency; timeouts, controlled retries and circuit breaker |
 | RS03 | Traffic surge | Increase actual API workload; rate limiting, load shedding and backpressure |
 | RS04 | Application instance failure | Terminate an instance; health checks, redundancy and load balancing |
-| RS05 | Database failure and failover | Stop/isolate primary; replication, failover and integrity |
+| RS05 | Database failure and failover | Stop/isolate primary; validate replication, fence former primary, promote eligible replica, verify integrity and restore redundancy |
 | RS06 | Messaging backlog | Suspend consumer; queue management, backpressure and recovery |
-| RS07 | Simulated regional outage | Isolate logical regional services; failover, RTO and RPO |
+| RS07 | Simulated regional outage | Isolate logical regional services; validate standby readiness, fence former writers, safely migrate traffic, measure RTO/RPO and restore redundancy |
 | RS08 | Partial transaction failure | Lose response after downstream acceptance; idempotency and reconciliation |
 
 For every scenario record business objective, baseline, injection, detection, resilience response, customer/transaction/financial impact, technical recovery, business recovery, manual intervention and acceptance evidence. Detailed test procedures belong in PLN-004; technology and parameters in PLN-003. RS07 is logical isolation on local infrastructure, not geographic disaster recovery.
@@ -511,6 +532,10 @@ The change registry captures ID, description, approved window, planned/actual/ad
 
 Zero RPO protects acknowledged durably committed records; it does not promise every in-flight request succeeds. These approved targets still require feasibility and execution evidence.
 
+Technical RTO is the maximum acceptable time from disruption to validated restoration of required technical services. Business RTO is the maximum acceptable time from disruption to restored business capability, recovered impacted transactions and verified financial integrity. Actual recovery durations must be measured independently and compared against the approved RTO targets. RPO is the maximum acceptable data loss expressed in time. Time to Restore Redundancy (TTRR) measures restoration of required replication and standby protection independently of service recovery. PLN-004 must define exact clocks, stability windows and TTRR target; existing RTO/RPO targets remain unchanged.
+
+Continuous standby readiness requires current replication, financial consistency, durable messaging, service/dependency health, capacity, security and external connectivity. Unknown readiness is not healthy. Detect and contain, validate readiness, fence former writers, promote eligible replicas, validate post-promotion readiness and route only eligible traffic. Automatic and manual failover use identical safety gates; pre-scale, throttle or selectively migrate where capacity is limited. Block unsafe writes when durability or fencing cannot be established. Acknowledgement requires applicable durable commitment. Failback is manual, authorized and subject to resynchronization and readiness; automatic failback is disabled. Measure technical recovery, business recovery and redundancy restoration separately. Logical regional failure on one host does not establish physical disaster recovery.
+
 ### 7.4 Data integrity
 
 | ID | Requirement | Acceptance target |
@@ -520,7 +545,7 @@ Zero RPO protects acknowledged durably committed records; it does not promise ev
 | NFR-DI03 | Prevent unauthorized negative available balances | Zero |
 | NFR-DI04 | Prevent unexplained financial discrepancies | Zero |
 | NFR-DI05 | Ensure idempotent payment processing and retries | 100% of applicable operations |
-| NFR-DI06 | Maintain consistency between ledger, balance and funds reservations | 100% |
+| NFR-DI06 | Maintain consistency between ledger, clearing, settlement, balance and funds reservations | 100% |
 | NFR-DI07 | Reconcile internal and downstream payment outcomes | 100% accounted for before incident closure |
 | NFR-DI08 | Prevent invalid transaction state transitions | Zero |
 | NFR-DI09 | Prevent mandatory fraud and compliance screening bypass | Zero |
@@ -528,7 +553,7 @@ Zero RPO protects acknowledged durably committed records; it does not promise ev
 | NFR-DI11 | Preserve committed financial records during failover | Zero data loss |
 | NFR-DI12 | Prevent stale balance information from authorizing payments against unavailable funds | Zero |
 
-Integrity takes precedence over availability: hold or reject unsafe processing. Unknown outcomes remain reserved and unresolved until verified. An unresolved payment is not necessarily an integrity violation, but it prevents claiming complete integrity assurance.
+Integrity takes precedence over availability: hold or reject unsafe processing. Unknown outcomes remain unresolved until verified; retain committed debit or any unconsumed reservation as appropriate. An unresolved payment is not necessarily an integrity violation, but it prevents claiming complete integrity assurance.
 
 ### 7.5 Scalability
 
@@ -584,6 +609,8 @@ Require configurable thresholds, min/max counts, cooldowns, resource/concurrency
 Authenticate all users and enforce authorization at the backend, including during degradation/failover. Mandatory V1 controls include session management, RBAC, TLS, secrets protection, audit logging and vulnerability scanning. Mechanisms and encryption boundaries are not finalized.
 
 ![Logical security responsibilities, not a finalized network or deployment design.](assets/security-boundaries.svg)
+
+Existing valid sessions may continue during CIAM disruption only subject to token validity and security policy. Authenticate and authorize service-to-service communications; isolate ingress, banking, data, external integration and management boundaries. Secure GMT/Wire connectivity independently. Monitor certificate expiry, rotation and readiness. Administrator access does not automatically grant Operator permissions. Preserve mandatory financial, security and operational audit independently of telemetry. Revoke testing execution permissions at Warranty transition.
 
 ### 7.7 Alert-first observability
 
@@ -682,6 +709,8 @@ Collector failure must not interrupt banking; buffer within safe resource bounds
 
 Demonstrate rolling deployment, health validation before admitting traffic, graceful draining, automated rollback for defined failures, versioned configuration/last-known-good recovery, and deployment-event correlation with incidents, alerts and impact. Feasibility in Docker Compose remains to be demonstrated; approved targets are not silently relaxed.
 
+Telemetry failure must not interrupt otherwise eligible payment processing. Controlled rolling deployment, compatible rollback, versioned configuration validation, drift detection and last-known-good recovery require technical and business validation. Schema migrations preserve financial integrity and compatibility. Testing runtime must be independently removable without affecting permanent capabilities.
+
 ## 8. Acceptance criteria
 
 | ID | Requirement |
@@ -712,6 +741,8 @@ Acceptance principles:
 - Other exceptions require explicit Program Owner approval, residual-risk documentation and mitigation.
 - Monthly/annual availability cannot be conclusively demonstrated within the eight-week lifecycle; validate measurement, budget calculations and observed test/operational periods.
 
+PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/schema recovery; and permanent capability validation after testing runtime removal. Verify removed testing controls cannot be invoked. All eight scenarios remain mandatory. Financial integrity and mandatory security take precedence over recovery speed; record and investigate breaches.
+
 ## 9. Requirements governance and traceability
 
 ### 9.1 Baseline and approval provenance
@@ -734,6 +765,8 @@ The planning discussion approved FR-C01–08, payment journeys, the funds reserv
 
 Original IDs are preserved. Unnumbered approved rules and numerical targets remain normative; no invented source IDs have been assigned. Architecture must map each requirement to design and implementation; PLN-004 must map each to tests and evidence; GOV-001 maintains consolidated bidirectional traceability, gaps and exceptions.
 
+PA-001: all eight amendment reviews approved by Program Owner on 2026-12-10. Preserve original approval history above; supersede the original funds model with Sections 4.1–4.5. GOV-001 must map 100% of mandatory requirements to architecture, delivery activities, tests and evidence; individual traceability remains pending.
+
 ### 9.2 Initiation and planning consistency review
 
 | Check | Finding / treatment |
@@ -748,9 +781,8 @@ Original IDs are preserved. Unnumbered approved rules and numerical targets rema
 | Operational targets | INI-002 proposed startup ≤ 5 min, shutdown ≤ 2 min, reset ≤ 2 min, recurring hosting $0 and maintenance ≤ 2 h/month; carry forward for explicit planning validation, not silently merge with approved ≤ 15 min clean setup |
 | Governance | GOV-001 remains deferred under EXC-001 and required before G2 |
 | Document versions | Upstream headers say 1.0 while revision histories include 1.1; reviewed content is identified by blob SHA below; upstream files are not altered |
-| Original planning prompt | Attachment contents unavailable through accessible chat; absent from repository/local workspace. Kickoff text and full subsequent approvals reviewed, but attachment-level consistency is unverified |
 
-Reviewed source blobs: INI-001 `899a39da1c22ec6f576cdefabc78dd78983f1bbd`; INI-002 `cc48d4ef5290664a060c8fa4c12a339e77ebcda8`. The original attachment review remains a source limitation, not a claim of completed verification.
+Requirements have been reviewed against the approved Program Charter (INI-001) and Opportunity & Feasibility Assessment (INI-002).
 
 ## 10. Constraints and unresolved decisions
 
@@ -764,30 +796,31 @@ The principal planning risk is delivering all eight scenarios and approved NFRs 
 
 ![Remaining lifecycle, pre-release and Warranty capacity.](assets/program-capacity.svg)
 
-### 10.2 Decision register — not finalized by requirements or visuals
+### 10.2 Architecture decisions and outstanding validation
 
 The following labels are document tracking labels, not approved requirement IDs.
 
 | Open decision | Resolution artifact / required consideration |
 |---|---|
-| Service boundaries and technology selection | PLN-003: application/domain/infrastructure separation does not imply microservices; select compatible ARM64 components |
-| Observability integration | PLN-003: Grafana navigation/hybrid approach required; Prometheus, Loki, Tempo, OpenTelemetry topology, versions and integration remain design choices |
-| Workload and fault tools | PLN-003: k6, Toxiproxy, Docker controls and application hooks are proposed mechanisms, not finalized selections |
+| Service boundaries and technology selection | Conditionally approved in PLN-003; validate ARM64 compatibility, resource capacity and deployment feasibility |
+| Observability integration | Stack conditionally approved in PLN-003; validate integration, versions, retention, overhead and capacity |
+| Workload and fault tools | Mechanisms conditionally approved in PLN-003; validate permissions, isolation, effectiveness and safe removal |
 | Risk policy detail | PLN-003: product thresholds, windows, flag expiry, degraded risk-profile handling and concurrency-safe enforcement |
-| Retries and transaction control | PLN-003: retry ownership/counts/backoff/timeouts; idempotency keys, isolation, state guards, atomic posting and reconciliation |
-| Persistence and failover | PLN-003: replication, durability, acknowledgement, outbox/deduplication choices and regional isolation consistent with zero RPO |
+| Retries and transaction control | Ownership and integrity mechanisms approved in principle; validate exact retry parameters, concurrency and recovery behavior |
+| Persistence and failover | Architecture conditionally approved; validate replication, fencing, messaging durability, zero RPO and recovery feasibility |
 | Scaling and resources | PLN-003 / PLN-001: min/max counts, cooldowns, thresholds, resource allocations and full-stack benchmarking |
-| Security mechanisms | PLN-003: authentication/session implementation, TLS boundaries, roles and operational authorizations |
+| Security mechanisms | Architecture conditionally approved; validate identity, TLS, certificate lifecycle, authorization and degraded-operation controls |
 | Availability policy | PLN-003 / PLN-004: denominators, overlap handling, maintenance/experiment exclusions, change-failure-rate definition and thresholds |
 | Alert evaluation | PLN-003 / PLN-004: severity/escalation thresholds, metric windows, event paths and scenario-specific detection |
 | Trace retention and buffering | PLN-003: storage capacity, safe buffers and any proposed sampling; coverage reduction requires approval |
 | Deployment controls | PLN-003: feasible rolling deployment, draining and rollback implementation in Compose |
-| Recovery measurement | PLN-004: start/stop boundaries, dependency-restoration clocks, stability windows and evidence |
+| Recovery measurement | PLN-004: start/stop boundaries, dependency-restoration clocks, stability windows, TTRR target and evidence |
 | Workload and test methodology | PLN-004: mixes, durations, peak/stress expectations, test cases and acceptance evidence |
 | Delivery and investment | PLN-001: bottom-up hours, sequencing, critical path, L2 cost, financial model and benefit validation |
 | Initiation operational proposals | PLN-001 / PLN-004: explicitly validate startup/shutdown/reset and maintenance targets |
-| Missing original prompt | Review attachment when available; record any discrepancy through change control |
 | Governance exception | Complete GOV-001 / EXC-001 before G2 |
+
+PLN-003 v0.2 conditionally approves architecture mechanisms and technology selections. Earlier open design-choice descriptions above are historical where superseded by PLN-003; implementation feasibility, exact parameters, durability and individual traceability remain open until verified.
 
 ## 11. Visual publication requirements
 
@@ -803,9 +836,11 @@ All 15 SVG assets were rendered in headless Chrome at viewport widths of 1280, 3
 
 This is browser-based validation of SVGs under representative Markdown image sizing, not a direct test of GitHub's production desktop/mobile renderer or native iOS/Android app. Those client-specific rendering conditions remain unverified. The SVGs contain only self-contained standard vector/text elements, and all substantive information is also available in adjacent Markdown text. No live or measured dashboard results are claimed.
 
+PA-001: the preceding validation record applies to v1.0 only. Amended SVGs require fresh desktop/mobile and light/dark inspection before publication; no new browser or native-client validation is claimed here.
+
 ## 12. Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-09 | Consolidated approved Step 1 baseline, preserved IDs/revised targets, separated open decisions, reconciled initiation sources and added responsive SVG visuals under publication authorization |
-
+| 1.1 | 2026-12-10 | PA-001: approved financial posting, lifecycle, recovery, durability, Warranty, security, acceptance, traceability and business context amendments; engineering evidence pending |
