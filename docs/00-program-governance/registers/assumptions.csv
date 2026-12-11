@@ -1,0 +1,8 @@
+id,description,impact_if_invalid,validation_method,owner,due_date,status,resolution
+ASM-001,20 hours per week available for delivery,Schedule and capacity constraints,PLN-001 capacity planning,Program Owner,,Open,
+ASM-002,Eight-week program lifecycle remains achievable,Schedule rebaseline may be required,Bottom-up WBS estimation,Program Owner,,Open,
+ASM-003,Local Docker resources can support the architecture,Resource optimization or design revision,Incremental benchmarking,Program Owner,,Open,
+ASM-004,Selected technology stack requires no additional licensing expenditure,Additional investment or component substitution,License verification,Program Owner,,Open,
+ASM-005,Synthetic payment dependencies represent required failure scenarios,Reduced scenario validity,Integrated test design,Program Owner,,Open,
+ASM-006,Hypothetical financial benefits support the simulated business case,Reduced projected ROI,L2 financial assessment,Program Owner,,Open,
+ASM-007,Logical regional isolation supports intended resilience experiments,Reduced resilience validation coverage,Regional failure testing,Program Owner,,Open,

@@ -1,0 +1,15 @@
+id,gate,criterion,evidence,owner,due_date,status,approval_date,authority,record_type
+G1-C01,G1,Initiation closure and Planning authorization,INI-001 / INI-002,Program Owner,,Conditional GO,2026-12-08,Program Owner,Authorization
+G2-C01,G2,Requirements baseline and PA-001 alignment,PLN-002 v1.1,Program Owner,,Complete,,Program Owner,Acceptance condition
+G2-C02,G2,Consolidated architecture technical review,PLN-003 / PA-002,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C03,G2,Individual requirements traceability,PLN-003 / PA-003,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C04,G2,Resolve governance exception EXC-001,GOV-001 / PA-004,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C05,G2,Architecture risks and dependencies integrated,PLN-001 / PA-005,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C06,G2,Architecture validation strategy integrated,PLN-004 / PA-006,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C07,G2,Integrated delivery and L2 investment baseline,PLN-001,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C08,G2,Integrated test strategy approval,PLN-004,Program Owner,,Pending,,Program Owner,Acceptance condition
+G2-C09,G2,Formal Execution authorization,G2 decision,Program Owner,,Pending,,Program Owner,Authorization
+G3-C01,G3,Execution closure,,Program Owner,,Not started,,Program Owner,Gate placeholder
+G4-C01,G4,Production readiness,,Program Owner,,Not started,,Program Owner,Gate placeholder
+G5-C01,G5,Production validation and Warranty entry,,Program Owner,,Not started,,Program Owner,Gate placeholder
+G6-C01,G6,Warranty closure,,Program Owner,,Not started,,Program Owner,Gate placeholder

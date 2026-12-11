@@ -1,0 +1,45 @@
+{
+  "program": "Enterprise Resilience Simulation Program",
+  "governance_version": "0.1",
+  "reporting_date": "2026-12-11",
+  "owner": "Program Owner",
+  "overall_rag": "GREEN",
+  "current_phase": "02 — Planning",
+  "previous_gate": "G1 — Conditional GO",
+  "next_gate": "G2 — Planning Baseline Review",
+  "execution_authorized": false,
+  "wbs_baselined": false,
+  "traceability_baselined": false,
+  "lifecycle": [
+    {
+      "phase": "01",
+      "name": "Initiation",
+      "status": "Closed"
+    },
+    {
+      "phase": "02",
+      "name": "Planning",
+      "status": "Active"
+    },
+    {
+      "phase": "03",
+      "name": "Execution",
+      "status": "Pending"
+    },
+    {
+      "phase": "04",
+      "name": "Pre-Production",
+      "status": "Pending"
+    },
+    {
+      "phase": "05",
+      "name": "Production",
+      "status": "Pending"
+    },
+    {
+      "phase": "06",
+      "name": "Warranty",
+      "status": "Pending"
+    }
+  ]
+}

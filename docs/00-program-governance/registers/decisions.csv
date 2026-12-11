@@ -1,0 +1,11 @@
+id,description,options,outcome,rationale,authority,due_date,approval_date,status,source
+DEC-001,G1 Conditional GO,,Authorize Planning only,,Program Owner,,2026-12-08,Approved,INI-001 / INI-002
+DEC-002,Resilience scenario scope,,Retain all eight scenarios,,Program Owner,,,Approved,PLN-002
+DEC-003,Recovery measurement,,Measure technical and business recovery independently,,Program Owner,,,Approved,PLN-002
+DEC-004,Architecture approval,,Conditional approval subject to G2 conditions,,Program Owner,,2026-12-09,Approved with conditions,PLN-003
+DEC-005,Financial lifecycle amendment,,Approve PA-001 requirements amendment,,Program Owner,,2026-12-10,Approved,PLN-002 v1.1
+DEC-006,Redundancy restoration,,Introduce independent TTRR measurement,,Program Owner,,2026-12-10,Approved,PLN-002 v1.1
+DEC-007,Governance exceptions,,Approve EXC-001 through EXC-008,,Program Owner,,2026-12-10,Approved,PLN-005
+DEC-008,Governance platform,,GitHub-native CSV and Markdown registers,,Program Owner,,2026-12-10,Approved,02 Planning
+DEC-009,Detailed WBS ownership,,Maintain detailed WBS in GOV-001,,Program Owner,,2026-12-10,Approved,02 Planning
+DEC-010,Progress measurement,,Use effort-weighted delivery progress,,Program Owner,,2026-12-10,Approved,02 Planning

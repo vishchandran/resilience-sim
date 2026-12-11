@@ -45,3 +45,4 @@ tmp/
 ~$*
 *_tmp.html
 /output/
+*.pyc

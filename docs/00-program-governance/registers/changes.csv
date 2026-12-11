@@ -1,0 +1,3 @@
+id,description,type,affected_baseline,scope_impact,schedule_impact,cost_impact,authority,approval_date,status,source
+PA-001,"Financial lifecycle, recovery, durability, Warranty and related requirements amendments",Substantive,PLN-002,Approved requirements refinement,Pending integrated planning,Pending L2 assessment,Program Owner,2026-12-10,Implemented,PLN-002 v1.1
+CHG-001,Business context and architecture overview,Editorial,PLN-003,None,None,None,Program Owner,,Implemented,PLN-003
