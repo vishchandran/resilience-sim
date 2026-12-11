@@ -1,7 +1,7 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Governance Command Centre
 
-**Version:** 0.1
+**Version:** 0.2
 
 **Reporting date:** 2026-12-11
 
@@ -70,7 +70,7 @@ No upcoming items with assigned due dates.
 | [PLN-003 — Architecture & Design](../../docs/02-planning/PLN-003-architecture-and-design.md) | 0.2 | Conditionally approved |
 | PLN-004 — Integrated Test Strategy | Pending | Pending |
 | [PLN-005 — TPMO Exception Register](../../docs/02-planning/PLN-005-tpmo-exception-register.md) | 1.0 | Approved |
-| [GOV-001 — Governance Command Centre](../../docs/00-program-governance/GOV-001-command-centre.md) | 0.1 | Ready for publication |
+| [GOV-001 — Governance Command Centre](../../docs/00-program-governance/GOV-001-command-centre.md) | 0.2 | Automation validation pending |
 
 ## 5. G2 readiness
 

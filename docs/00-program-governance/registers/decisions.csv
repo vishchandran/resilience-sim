@@ -9,3 +9,4 @@ DEC-007,Governance exceptions,,Approve EXC-001 through EXC-008,,Program Owner,,2
 DEC-008,Governance platform,,GitHub-native CSV and Markdown registers,,Program Owner,,2026-12-10,Approved,02 Planning
 DEC-009,Detailed WBS ownership,,Maintain detailed WBS in GOV-001,,Program Owner,,2026-12-10,Approved,02 Planning
 DEC-010,Progress measurement,,Use effort-weighted delivery progress,,Program Owner,,2026-12-10,Approved,02 Planning
+DEC-011,Automate Governance Command Centre publication,Manual local generation; GitHub Actions,Event-driven GitHub Actions publication,Reduce governance administration while retaining local ownership of authoritative source registers,Program Owner,,2026-12-11,Approved,GOV-001 v0.2 automation review
