@@ -6,4 +6,4 @@ PLN-002,Requirements Specification,1.1,02,Program Owner,2026-12-10,Approved,docs
 PLN-003,Architecture & Design,0.2,02,Program Owner,2026-12-09,Conditionally approved,docs/02-planning/PLN-003-architecture-and-design.md
 PLN-004,Integrated Test Strategy,,02,Program Owner,,Pending,
 PLN-005,TPMO Exception Register,1.0,02,Program Owner,2026-12-10,Approved,docs/02-planning/PLN-005-tpmo-exception-register.md
-GOV-001,Governance Command Centre,0.2,00,Program Owner,,Automated publication testing,docs/00-program-governance/GOV-001-command-centre.md
+GOV-001,Governance Command Centre,0.2,00,Program Owner,2026-12-11,Operational,docs/00-program-governance/GOV-001-command-centre.md
