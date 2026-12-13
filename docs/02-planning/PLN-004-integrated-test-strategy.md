@@ -1,9 +1,9 @@
 # PLN-004 — Integrated Test Strategy
 
-**Version:** 0.1 — Consolidated review draft  
+**Version:** 1.1  
 **Accountable assurance functions:** Quality Engineering / Information Security  
 **Approval authority:** Program Owner  
-**Status:** Strategy decisions approved; document approval and G2 alignment pending.
+**Status:** Approved — December 13, 2026; G2 authorization pending.
 
 ## 1. Objectives and principles
 
@@ -20,7 +20,7 @@ Validate continuity, financial integrity, detection, recovery, capacity, securit
 | Operational acceptance (OAT) | SRE / Production Support |
 | Production validation | Quality Engineering, with Security and SRE endorsements |
 
-Test types TT-01–14: functional, financial integrity, negative/boundary, integration, resilience, recovery assurance, performance, security, observability, deployment/configuration/schema, regression, usability, operations and production readiness. Mandatory traceability and critical journey regression coverage 100%; critical domain code coverage ≥90%; backend unit coverage ≥80%; eight operational scenarios passed; zero critical defects.
+Test types TT-01–14: functional, financial integrity, negative/boundary, integration, resilience, recovery assurance, performance, security, observability, deployment/configuration/schema, regression, usability, operations and production readiness. Mandatory traceability and critical journey regression coverage 100%; critical domain code coverage ≥90%; backend unit coverage ≥80%; all 19 mandatory scenarios passed; zero critical defects.
 
 ![Integrated delivery](assets/test-strategy/delivery.svg)
 
@@ -45,7 +45,7 @@ DEV, SIT, PRE-PROD and PROD are logically isolated and sequentially reuse the lo
 | RS07 Region failure | 60 / 300 |
 | RS08 External unknown outcome | 30 / 300* |
 
-*External unavailability accounted separately under requirements; retain total disruption. Minimum three valid formal SIT executions per scenario (24), excluding engineering trials and retests; all applicable conditions pass on accepted release. One active fault, continuous workload, bounded duration, independent stop, restore before next. Measure detection T1−T0, initiation T2−T1, technical T3−T0, business T4−T0 and recovery gap T4−T3. Alert publication and visibility measured separately. Eventual recovery does not erase target breaches.
+*External unavailability accounted separately under requirements; retain total disruption. Minimum three valid formal SIT executions per operational scenario (24), excluding engineering trials and retests; all applicable conditions pass on accepted release. One active fault, continuous workload, bounded duration, independent stop, restore before next. Measure detection T1−T0, initiation T2−T1, technical T3−T0, business T4−T0 and recovery gap T4−T3. Alert publication and visibility measured separately. Eventual recovery does not erase target breaches.
 
 Validate zero lost acknowledged payments, duplicate postings, imbalance, unauthorized actions or unexplained discrepancies. Check before reservation, after reservation, after debit before submission, unknown external outcome, confirmed failure, external success with incomplete accounting and completed replay. Release reservation only when safe; compensate only confirmed unsuccessful outcome; unknown retains commitment; recover accounting without resubmission. Validate readiness rejection, fencing, manual/automatic authorization, conflicting actions, fallback and manual failback. Independent assurance must not accept recovery status without evidence.
 
@@ -101,7 +101,7 @@ Tools subject to licensing, compatibility and resource validation. Cover authent
 
 ![Cyber assurance](assets/test-strategy/security.svg)
 
-**Cyber enhancement — strategy approved; requirements/design/effort alignment pending before G2.** Separate from eight operational scenarios:
+**Cybersecurity resilience — approved scope.** Separate from eight operational scenarios:
 
 | ID | Threat | Expected control outcome |
 |---|---|---|
@@ -115,8 +115,11 @@ Tools subject to licensing, compatibility and resource validation. Cover authent
 | CYB08 | Privileged recovery abuse | Deny and audit |
 | CYB09 | Security monitoring disruption | Unknown posture; restrict unsafe recovery |
 | CYB10 | Destructive data incident | Contain and recover with integrity |
+| CYB11 | CI/CD and deployment identity compromise | Suspend deployments, revoke credentials, assess both regions and independently restore trusted deployment |
 
-Isolated synthetic tests only. Validate supply chain inventory, pinned dependencies/actions, least privilege, image integrity and authorized deployment. Measure incident-to-detection, containment, technical and business restoration separately. Validate trusted destination, credential/image/configuration integrity and independent security clearance for cyber recovery. Dashboard posture Normal, Elevated, Critical, Contained, Unknown; stale telemetry must not appear healthy; contained requires validation before normal. Actual backend events, not UI-only simulation. No autonomous destructive actions or dedicated security platform assumed. Thresholds, repeat counts, storage and architecture pending alignment.
+Isolated synthetic tests only. Validate supply chain inventory, pinned dependencies/actions, least privilege, image integrity and authorized deployment. Measure incident-to-detection, containment, technical and business restoration separately. Validate trusted destination, credential/image/configuration integrity and independent security clearance for cyber recovery. Dashboard posture Normal, Elevated, Critical, Contained, Unknown; stale telemetry must not appear healthy; contained requires validation before normal. Actual backend events, not UI-only simulation. No autonomous destructive actions or dedicated security platform assumed. Minimum three valid formal SIT executions per cybersecurity scenario (33); combined with 24 operational executions, total 57. Specialist assessments, feasibility tests and retests are additional. Direct critical detection ≤5s and alert visibility ≤1s after publication; stale posture ≤10s. Record onset (known or estimated), detection, verified containment, verified remediation, recovery authorization, restoration and final clearance. Independently validate technical, business, financial and security outcomes.
+
+Validate scoped short-lived CI credentials, separate build/publish/release/deploy authorities, protected environments, untrusted workflow restrictions, runner network restrictions subject to feasibility, independent release eligibility, emergency suspension and durable CI audit. Require zero unauthorized deployments, postings or privileged actions, zero acknowledged mandatory audit loss, 100% mandatory audit evidence, release artifact verification and SBOM coverage, and zero unresolved critical vulnerabilities. Independent InfoSec clearance is mandatory. Continuous assurance ownership and evidence transfer at G6.
 
 ## 9. Acceptance and stage gates
 
@@ -124,16 +127,21 @@ Isolated synthetic tests only. Validate supply chain inventory, pinned dependenc
 
 | Gate | Mandatory testing evidence |
 |---|---|
-| G2 | Approved strategy, mandatory requirement mapping, all 15 engineering validation areas, environment/data, effort/dependencies, cyber alignment |
-| G3 | Mandatory SIT, integrity, eight scenarios/24 valid executions, capacity, observability, security/cyber tests, UAT/OAT, coverage, defects, evidence, draft handbook |
+| G2 | Approved strategy, mandatory requirement mapping, all 20 engineering validation areas (EV-001–020), environment/data, effort/dependencies, cyber alignment |
+| G3 | Mandatory SIT, integrity, 19 scenarios/57 valid executions, capacity, observability, security/cyber tests, UAT/OAT, coverage, defects, evidence, draft handbook |
 | G4 | Release verification, critical regression, data initialization, deployment/rollback, migrations, security clearance, supply chain, handbook, knowledge transfer/reverse transfer, SRE takeover |
 | G5 | Production journeys, reconciliation, authorized recovery checks, security verification, temporary simulation runtime/privileges removed, post-removal regression |
-| G6 | Minimum 14 calendar days, stability/error budget, reconciliation, Warranty regression, accepted permissible risks, handbook, evidence archive and ongoing support |
+| G6 | Minimum 14 calendar days, stability/error budget, reconciliation, Warranty regression, accepted permissible risks, handbook, evidence archive and ongoing support and continuous cybersecurity assurance |
 
 GO: mandatory conditions met. Conditional GO: mandatory conditions met with accepted permissible residuals. NO GO: mandatory failure, missing evidence, unsafe recovery or critical defect. Quality recommends integrated acceptance; Security independently clears security; Business and SRE retain acceptance; Owner authorizes. Gate summaries reference evidence in GOV-001, not a parallel gate structure.
 
 ## 10. Consolidation and approval
 
-Following document review, align PLN-002 requirements, PLN-003 architecture, PLN-001 WBS/effort/cost and GOV-001 change/risk/dependency/traceability before G2. Reassess Initiation business case if materially affected. Existing 220-hour estimate not reconciled with expanded test scope. Logical team separation on a shared resource does not constitute independent professional certification. No engineering execution authorized by this document.
+Following document review, align PLN-002 requirements, PLN-003 architecture, PLN-001 WBS/effort/cost and GOV-001 change/risk/dependency/traceability before G2. Reassess Initiation business case if materially affected. Approved planning estimate: ten weeks from G2 including fourteen calendar days of Warranty; 336 hours including contingency. Detailed WBS scheduling and costing remain G2 obligations. EV-016–020 cover independent alert/audit, containment, trusted pipeline, protected restoration and monitoring/recovery assurance respectively. Logical team separation on a shared resource does not constitute independent professional certification. No engineering execution authorized by this document.
 
-**Approval:** Pending Program Owner document review. Cross-artifact alignment remains a separate G2 prerequisite.
+**Approval:** Program Owner approved v1.1 on December 13, 2026. Individual traceability, detailed cases and execution scheduling remain G2 prerequisites.
+
+| Version | Change |
+|---|---|
+| 1.0 | Original strategy approved |
+| 1.1 | Cybersecurity and program baseline alignment approved |
