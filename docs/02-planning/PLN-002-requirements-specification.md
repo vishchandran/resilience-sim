@@ -4,10 +4,10 @@
 |---|---|
 | Program | Enterprise Resilience Simulation Program |
 | Phase / step | 02 — Planning / Step 1 — Baseline & Requirements |
-| Version | 1.1 |
-| Date | 2026-12-10 |
+| Version | 1.2 |
+| Date | 2026-12-13 |
 | Owner / approver | Program Owner |
-| Status | Approved PA-001 amendment; publication authorized; engineering validation pending |
+| Status | Cybersecurity requirements approved; consolidated artifact pending review; engineering validation pending |
 | Authorization boundary | Requirements publication only; Execution requires separate G2 authorization |
 | Source | [02 — Planning](https://chatgpt.com/c/6b184b7d-0618-83ea-ae95-5d4deb7fddbf), complete 50-turn accessible history |
 | Upstream baseline | [INI-001](../01-initiation/INI-001-program-charter.md) and [INI-002](../01-initiation/INI-002-opportunity-feasibility-assessment.md) |
@@ -39,6 +39,8 @@ Define the approved V1 requirements for a functional Customer Banking Simulator 
 
 This is a coverage map, not a completed requirements-to-test matrix. PLN-004 and GOV-001 must provide individual requirement, test and evidence links.
 
+Trusted banking operations and continuous cybersecurity assurance extend BO01–06; see Section 7.9.
+
 ## 2. Scope and exclusions
 
 ### 2.1 Mandatory V1 scope
@@ -53,6 +55,8 @@ This is a coverage map, not a completed requirements-to-test matrix. PLN-004 and
 - Local-first Docker Compose execution with GitHub version control, reproducible setup and controlled deployment.
 
 The Banking Transaction, Observability and Operational Control planes remain active through Warranty. The Simulation and Testing plane is temporary: remove workload and fault-injection runtime after authorized production validation and before Warranty; retain source, configuration and historical evidence. GMT and Wire network simulators remain permanent functional dependencies.
+
+Cybersecurity scope includes prevention, detection, containment, trusted recovery, posture visibility and supply chain assurance, with ten additional scenarios.
 
 ### 2.2 Exclusions and boundaries
 
@@ -403,6 +407,25 @@ All eight are mandatory V1 (P0). The proposed optional/feasibility-based treatme
 
 For every scenario record business objective, baseline, injection, detection, resilience response, customer/transaction/financial impact, technical recovery, business recovery, manual intervention and acceptance evidence. Detailed test procedures belong in PLN-004; technology and parameters in PLN-003. RS07 is logical isolation on local infrastructure, not geographic disaster recovery.
 
+### Cyber resilience scenarios (additional to RS01–08)
+
+| ID | Mandatory requirement |
+|---|---|
+| CYB-01 | Credential abuse: detect and throttle. |
+| CYB-02 | Compromised customer session: restrict and revoke. |
+| CYB-03 | Compromised application service: prevent lateral movement and isolate. |
+| CYB-04 | Compromised service credentials: revoke and restore trust. |
+| CYB-05 | Untrusted dependency or artifact: block deployment. |
+| CYB-06 | Unauthorized configuration: reject or detect and remediate drift. |
+| CYB-07 | Payment API abuse: prevent unauthorized financial transactions. |
+| CYB-08 | Unauthorized privileged recovery: deny and audit. |
+| CYB-09 | Security monitoring disruption: unknown posture and restrict unsafe recovery. |
+| CYB-10 | Destructive data incident: contain, preserve evidence and validate integrity. |
+
+![Integrated validation scope. Conceptual, not runtime evidence.](assets/cyber-validation.svg)
+
+Three valid formal executions per cyber scenario; 30 additional executions, 54 combined minimum, excluding dry runs, invalid runs, retests and specialist assessments.
+
 ## 7. Non-functional requirements
 
 ### 7.1 Performance
@@ -711,6 +734,133 @@ Demonstrate rolling deployment, health validation before admitting traffic, grac
 
 Telemetry failure must not interrupt otherwise eligible payment processing. Controlled rolling deployment, compatible rollback, versioned configuration validation, drift detection and last-known-good recovery require technical and business validation. Schema migrations preserve financial integrity and compatibility. Testing runtime must be independently removable without affecting permanent capabilities.
 
+## 7.9 Cybersecurity enhancement — mandatory V1 requirements
+
+
+![Cybersecurity control framework. Conceptual, not runtime evidence.](assets/cyber-framework.svg)
+
+### 7.9.1 Security detection and alerting
+
+| ID | Mandatory requirement |
+|---|---|
+| SD-01 | Detect repeated authentication failures using configured thresholds. |
+| SD-02 | Correlate suspicious session and identity events. |
+| SD-03 | Detect automated API abuse using request frequency and access patterns. |
+| SD-04 | Detect unauthorized service access. |
+| SD-05 | Detect unauthorized database access. |
+| SD-06 | Detect unauthorized messaging access. |
+| SD-07 | Detect unauthorized privileged operations. |
+| SD-08 | Detect unauthorized configuration changes. |
+| SD-09 | Detect vulnerable or untrusted release artifacts. |
+| SD-10 | Detect security monitoring disruption. |
+| SD-11 | Correlate suspicious payment activity using AML and Fraud signals. |
+
+![Security detection flow. Conceptual, not runtime evidence.](assets/cyber-detection.svg)
+
+### 7.9.2 Threat containment and isolation
+
+| ID | Mandatory requirement |
+|---|---|
+| CT-01 | Revoke compromised customer sessions and associated tokens. |
+| CT-02 | Temporarily restrict compromised customer identities. |
+| CT-03 | Apply targeted API rate limiting or blocking. |
+| CT-04 | Revoke compromised service credentials and restrict access. |
+| CT-05 | Remove compromised instances from routing and isolate inbound and outbound access. |
+| CT-06 | Revoke compromised database credentials and terminate affected connections. |
+| CT-07 | Restrict compromised messaging identities. |
+| CT-08 | Reject unauthorized configuration or restore verified trusted configuration. |
+| CT-09 | Block untrusted artifacts and isolate affected instances. |
+| CT-10 | Restrict affected regional traffic and recovery eligibility. |
+
+![Targeted containment. Conceptual, not runtime evidence.](assets/cyber-containment.svg)
+
+### 7.9.3 Continuous cybersecurity assurance
+
+| ID | Mandatory requirement |
+|---|---|
+| CCA-01 | Periodically reassess evolving threats after production. |
+| CCA-02 | Assess emerging threats, vulnerabilities and industry incidents for applicability. |
+| CCA-03 | Evaluate preventive, detective, containment and recovery control effectiveness. |
+| CCA-04 | Strengthen controls where gaps are identified. |
+| CCA-05 | Manage new threats requiring baseline changes through formal change requests. |
+| CCA-06 | Update requirements, architecture, scope, testing and operational procedures. |
+| CCA-07 | Independently validate changes and obtain applicable Information Security clearance. |
+
+![Continuous security assurance. Conceptual, not runtime evidence.](assets/cyber-continuous.svg)
+
+### 7.9.4 Cyber-aware recovery
+
+| ID | Mandatory requirement |
+|---|---|
+| CRR-01 | Distinguish operational failures from suspected or confirmed security incidents. |
+| CRR-02 | Assess security readiness of recovery destinations. |
+| CRR-03 | Prevent recovery into compromised or unverified affected environments. |
+| CRR-04 | Verify artifact and configuration integrity before recovery. |
+| CRR-05 | Verify compromised credentials are revoked or replaced. |
+| CRR-06 | Preserve forensic and incident evidence before destructive remediation where feasible. |
+| CRR-07 | Require authorized human approval for cyber recovery. |
+| CRR-08 | Independently validate technical, business, financial and security outcomes. |
+| CRR-09 | Prevent premature security incident closure. |
+| CRR-10 | Durably audit recovery decisions, approvals and actions. |
+
+![Cyber-aware recovery. Conceptual, not runtime evidence.](assets/cyber-recovery.svg)
+
+### 7.9.5 Cyber Security Posture Dashboard
+
+| ID | Mandatory requirement |
+|---|---|
+| CSP-01 | Display persistent posture across all six modules. |
+| CSP-02 | Display independent technical, business and security status. |
+| CSP-03 | Display active incidents by severity and component. |
+| CSP-04 | Display detection, containment and recovery metrics. |
+| CSP-05 | Display security trends and control effectiveness. |
+| CSP-06 | Display recovery readiness and failed mandatory conditions. |
+| CSP-07 | Identify stale or unavailable security telemetry. |
+| CSP-08 | Restrict sensitive incident details by role. |
+| CSP-09 | Derive posture from actual backend events and verified controls. |
+| CSP-10 | Retain historical incident and recovery evidence. |
+| CSP-11 | Expose authorized containment and recovery workflows. |
+| CSP-12 | Support new threat categories through approved changes. |
+
+![Security posture dashboard. Conceptual, not runtime evidence.](assets/cyber-posture.svg)
+
+### 7.9.6 Software supply chain security
+
+| ID | Mandatory requirement |
+|---|---|
+| SSC-01 | Maintain dependency and container inventory. |
+| SSC-02 | Pin approved dependencies, images and workflows using immutable references where supported. |
+| SSC-03 | Scan source code for vulnerabilities. |
+| SSC-04 | Scan dependencies and images for known vulnerabilities. |
+| SSC-05 | Detect exposed secrets. |
+| SSC-06 | Restrict unauthorized source and pipeline changes. |
+| SSC-07 | Enforce least privilege for build and deployment identities. |
+| SSC-08 | Generate a Software Bill of Materials (SBOM) for each approved release. |
+| SSC-09 | Sign artifacts and verify authenticity and integrity before deployment. |
+| SSC-10 | Block untrusted or unauthorized artifacts. |
+| SSC-11 | Trace source, build, security assessment and deployed release. |
+| SSC-12 | Reassess deployed software against newly disclosed vulnerabilities. |
+| SSC-13 | Detect unauthorized production configuration changes. |
+| SSC-14 | Support controlled restoration to verified trusted releases. |
+
+![Secure software supply chain. Conceptual, not runtime evidence.](assets/cyber-supply.svg)
+
+### 7.9.7 Cross-cutting controls and targets
+
+Reuse existing inline preventive controls and asynchronous observability. P0 confirmed compromise or critical control failure: immediate containment assessment; P1 suspected compromise: immediate investigation; P2 repeated denied access: investigate; P3 isolated denied access: record and correlate. Directly detectable critical events ≤5 s; alert visibility ≤1 s after detection; total ≤6 s; correlated threats measured from sufficient evidence. Posture refresh ≤5 s; stale telemetry detection ≤10 s; instrumentation overhead within existing 5 ms P95 budget. No exposed secrets in telemetry; durable mandatory audit independent of telemetry with zero acknowledged loss and 100% privileged action coverage.
+
+Configured access denial, rate limiting and untrusted deployment blocking are automatic. Disruptive session or credential revocation, instance isolation and cyber failover require authorized human action. Verify both inbound and outbound isolation, preserve evidence and financial commitments; release or compensate only on confirmed unsuccessful outcomes under PA-001. Unknown external outcomes require reconciliation, never blind reversal or resubmission. Verify unaffected instances before redirecting traffic.
+
+Recovery requires trusted software, configuration, credentials, network isolation, data integrity, containment, fresh monitoring and applicable authorization. Failed or unknown mandatory conditions block affected recovery, not independently safe unrelated services. Measure incident onset (estimated if unknown), detection, authorization, verified containment, remediation, recovery authorization, technical restoration, business restoration and final security clearance separately. Scenario-specific cyber time targets remain open; existing operational targets remain unchanged. Security clearance is independent of technical and business restoration.
+
+Posture: Normal (no known active threat and current monitoring), Elevated (suspicious activity), Critical (confirmed compromise or critical control failure), Contained (verified isolation pending assurance), Unknown (insufficient or stale information). Contained cannot automatically become Normal. Display blocked requests, incident severity, detection/containment time, unauthorized postings and recovery readiness; business view shows affected customers, held payments, confirmed loss and financial integrity. No invented savings or hardcoded runtime metrics.
+
+Supply chain: approved digest, signature and build provenance; mandatory scans and independent security clearance. Candidate tools remain subject to architecture feasibility: Bandit/Semgrep, Trivy, Gitleaks, OWASP ZAP, Syft, Cosign and Checkov. Application Engineering owns static scanning; Platform/DevOps dynamic scanning and build controls; Information Security specialist penetration testing and clearance. Engineering remediates; Quality Engineering validates integrated controls; SRE coordinates operations.
+
+Post-production assessment: ongoing advisory monitoring, proposed quarterly formal threat review, immediate critical vulnerability assessment, proposed weekly and release dependency scans, material-change architecture reassessment, risk-based penetration testing and proposed annual comprehensive reassessment. Information Security accountable; TPM coordinates program changes, Technology and Information Security assume BAU ownership after Warranty. Assess threats before local exploitation; emergency containment and emergency change followed by retrospective validation and approval. No waiver of mandatory security or financial integrity.
+
+No standalone SIEM, autonomous AI remediation, cyber vault or enterprise forensic platform. Same-host logical regions cannot demonstrate independent physical host compromise recovery. Reuse existing Command Centre, observability and Operational Control Service; persistence, roles, token revocation, isolation mechanisms, thresholds, capacity and costs remain subject to PLN-003/001 review.
+
 ## 8. Acceptance criteria
 
 | ID | Requirement |
@@ -742,6 +892,28 @@ Acceptance principles:
 - Monthly/annual availability cannot be conclusively demonstrated within the eight-week lifecycle; validate measurement, budget calculations and observed test/operational periods.
 
 PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/schema recovery; and permanent capability validation after testing runtime removal. Verify removed testing controls cannot be invoked. All eight scenarios remain mandatory. Financial integrity and mandatory security take precedence over recovery speed; record and investigate breaches.
+
+### Cybersecurity acceptance extensions
+
+| ID | Mandatory requirement |
+|---|---|
+| CYAC-01 | 100% mandatory cybersecurity requirements validated. |
+| CYAC-02 | All 10 adversarial scenarios pass. |
+| CYAC-03 | Zero unauthorized access across tested boundaries. |
+| CYAC-04 | Zero unauthorized financial postings. |
+| CYAC-05 | Zero unauthorized privileged operations. |
+| CYAC-06 | Directly detectable critical security event detection ≤5 seconds. |
+| CYAC-07 | Critical alert visibility ≤1 second after detection. |
+| CYAC-08 | 100% mandatory security audit coverage. |
+| CYAC-09 | Zero acknowledged mandatory security audit loss. |
+| CYAC-10 | Zero unauthorized recovery into compromised environments. |
+| CYAC-11 | 100% approved artifact signature and digest verification. |
+| CYAC-12 | 100% approved releases with SBOM. |
+| CYAC-13 | Zero unresolved critical security vulnerabilities at production authorization. |
+| CYAC-14 | Independent Information Security clearance mandatory. |
+| CYAC-15 | Continuous cybersecurity assurance handover complete. |
+
+G2: baseline scope/design/effort/test coverage and risks. G3: mandatory scenarios and independent evidence. G4: trusted release and Security clearance. G5: production controls and removal of temporary privileges. G6: continuous assurance handover. Mandatory failures cannot be waived.
 
 ## 9. Requirements governance and traceability
 
@@ -783,6 +955,10 @@ PA-001: all eight amendment reviews approved by Program Owner on 2026-12-10. Pre
 | Document versions | Upstream headers say 1.0 while revision histories include 1.1; reviewed content is identified by blob SHA below; upstream files are not altered |
 
 Requirements have been reviewed against the approved Program Charter (INI-001) and Opportunity & Feasibility Assessment (INI-002).
+
+### Cybersecurity amendment governance
+
+Map all new IDs to existing requirements, architecture, WBS, tests and evidence in GOV-001; overlapping controls are complementary refinements, not separate implementation obligations. Preserve all original IDs. Formal planning change ID pending. Before G2 reconcile scope, capacity, costs, schedule, recurring assessment effort and test strategy; after G2 use formal CR for baseline changes. Historical capacity and financial figures below remain historical pending reconciliation.
 
 ## 10. Constraints and unresolved decisions
 
@@ -838,9 +1014,12 @@ This is browser-based validation of SVGs under representative Markdown image siz
 
 PA-001: the preceding validation record applies to v1.0 only. Amended SVGs require fresh desktop/mobile and light/dark inspection before publication; no new browser or native-client validation is claimed here.
 
+Cyber amendment: eight new conceptual SVGs require desktop/mobile visual inspection; previous validation does not cover these assets.
+
 ## 12. Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-09 | Consolidated approved Step 1 baseline, preserved IDs/revised targets, separated open decisions, reconciled initiation sources and added responsive SVG visuals under publication authorization |
 | 1.1 | 2026-12-10 | PA-001: approved financial posting, lifecycle, recovery, durability, Warranty, security, acceptance, traceability and business context amendments; engineering evidence pending |
+| 1.2 | 2026-12-13 | Approved cybersecurity requirements and consolidation approach; artifact review and cross-baseline reconciliation pending |
