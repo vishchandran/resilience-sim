@@ -1,9 +1,9 @@
 # PLN-004 — Integrated Test Strategy
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Accountable assurance functions:** Quality Engineering / Information Security  
 **Approval authority:** Program Owner  
-**Status:** Approved — December 13, 2026; G2 authorization pending.
+**Status:** v1.2 Approved — December 13, 2026; G2 authorization pending
 
 ## 1. Objectives and principles
 
@@ -20,7 +20,17 @@ Validate continuity, financial integrity, detection, recovery, capacity, securit
 | Operational acceptance (OAT) | SRE / Production Support |
 | Production validation | Quality Engineering, with Security and SRE endorsements |
 
-Test types TT-01–14: functional, financial integrity, negative/boundary, integration, resilience, recovery assurance, performance, security, observability, deployment/configuration/schema, regression, usability, operations and production readiness. Mandatory traceability and critical journey regression coverage 100%; critical domain code coverage ≥90%; backend unit coverage ≥80%; all 19 mandatory scenarios passed; zero critical defects.
+| Test type | Responsible function |
+|---|---|
+| TT-01 Functional; TT-02 Financial integrity; TT-03 Negative/boundary | Quality / Banking / Database |
+| TT-04 Integration; TT-05 Resilience; TT-06 Recovery assurance | Quality / Resilience |
+| TT-07 Performance; TT-09 Observability | Quality / Infrastructure / Observability |
+| TT-08 Security | Information Security / Quality |
+| TT-10 Deployment/configuration/schema | DevOps / Database / Quality |
+| TT-11 Regression; TT-12 Usability | Quality / Business |
+| TT-13 Operations; TT-14 Production readiness | SRE / Quality |
+
+Mandatory traceability and critical journey regression coverage 100%; critical domain code coverage ≥90%; backend unit coverage ≥80%; all 19 mandatory scenarios passed; zero critical defects.
 
 ![Integrated delivery](assets/test-strategy/delivery.svg)
 
@@ -33,6 +43,8 @@ DEV, SIT, PRE-PROD and PROD are logically isolated and sequentially reuse the lo
 ## 4. Resilience and recovery
 
 ![Recovery timeline](assets/test-strategy/recovery.svg)
+
+![Cybersecurity recovery timeline](assets/test-strategy/cyber-recovery.svg)
 
 | Scenario | Technical / business target (seconds) |
 |---|---:|
@@ -64,7 +76,9 @@ Workload mix: balance 40%, history 25%, GMT 20%, Wire 15%; login, refresh and po
 | Payment-heavy | 250 | 15 |
 | Total machine execution | | 205 |
 
-Exclude setup, warmup, cooldown, analysis and retests from machine total. P95/P99 milliseconds: balance/status 50/100; history 100/200; GMT 1000/2000; Wire durable bank acknowledgement 500/1000. Normal technical errors ≤0.1%; telemetry overhead P95 ≤5ms; Command Centre refresh ≤5s; payment traces 100%; zero loss/duplicates. Separate intentional throttling, business rejection and technical error. CPU normal/peak ≤70/85%; memory ≤80/90%; disk free ≥20GB; zero out-of-memory kills. Observe pools, locks, replication lag, I/O, stream backlog, gateway rejection, telemetry drops and recovery concurrency. Independent stress stop; tune or rebaseline if infeasible. Two-hour endurance is limited evidence.
+Exclude setup, warmup, cooldown, analysis and retests from machine total. P95/P99 milliseconds: balance/status 50/100; history 100/200; GMT 1000/2000; Wire durable bank acknowledgement 500/1000. Normal technical errors ≤0.1%; telemetry overhead P95 ≤5ms; Command Centre refresh ≤5s; payment traces 100%; zero loss/duplicates. Separate intentional throttling, business rejection and technical error. CPU normal/peak ≤70/85%; memory ≤80/90%; disk free ≥20GB; zero out-of-memory kills. Measure Docker aggregate CPU and memory against allocated resources; separately record physical host pressure and per-container/service utilization, limits, throttling and hotspots. Measure free disk on the backing filesystem. Record sampling windows and peak values. Observe pools, locks, replication lag, I/O, stream backlog, gateway rejection, telemetry drops and recovery concurrency.
+
+![Performance workload](assets/test-strategy/workload.svg) Independent stress stop; tune or rebaseline if infeasible. Two-hour endurance is limited evidence.
 
 ## 6. Execution, automation and accountability
 
@@ -121,14 +135,29 @@ Isolated synthetic tests only. Validate supply chain inventory, pinned dependenc
 
 Validate scoped short-lived CI credentials, separate build/publish/release/deploy authorities, protected environments, untrusted workflow restrictions, runner network restrictions subject to feasibility, independent release eligibility, emergency suspension and durable CI audit. Require zero unauthorized deployments, postings or privileged actions, zero acknowledged mandatory audit loss, 100% mandatory audit evidence, release artifact verification and SBOM coverage, and zero unresolved critical vulnerabilities. Independent InfoSec clearance is mandatory. Continuous assurance ownership and evidence transfer at G6.
 
+### Mandatory cybersecurity acceptance checks
+
+These strategy checks group existing requirements; canonical requirement IDs remain in PLN-002 and are mapped in GOV-001.
+
+| Check | Acceptance |
+|---|---|
+| TS-CY-01 | All eleven cyber scenarios pass with three valid executions each; all mandatory controls validated |
+| TS-CY-02 | Zero unauthorized access, financial postings, privileged actions or deployments in tested scope |
+| TS-CY-03 | Direct critical detection ≤5s; alert visibility ≤1s after publication; stale posture ≤10s |
+| TS-CY-04 | 100% mandatory audit evidence; zero acknowledged mandatory audit loss |
+| TS-CY-05 | No unsafe recovery; independent technical, business, financial and security validation |
+| TS-CY-06 | 100% mandatory release verification and SBOM coverage; zero unresolved critical vulnerabilities |
+| TS-CY-07 | Independent InfoSec clearance; continuous assurance ownership and evidence transferred at G6 |
+
+
 ## 9. Acceptance and stage gates
 
 ![Acceptance gates](assets/test-strategy/gates.svg)
 
 | Gate | Mandatory testing evidence |
 |---|---|
-| G2 | Approved strategy, mandatory requirement mapping, all 20 engineering validation areas (EV-001–020), environment/data, effort/dependencies, cyber alignment |
-| G3 | Mandatory SIT, integrity, 19 scenarios/57 valid executions, capacity, observability, security/cyber tests, UAT/OAT, coverage, defects, evidence, draft handbook |
+| G2 | Approved strategy, mandatory requirement mapping, plans, owners and acceptance criteria for all 20 engineering validation areas (EV-001–020), environment/data, effort/dependencies, cyber alignment |
+| G3 | Applicable engineering feasibility evidence, mandatory SIT, integrity, 19 scenarios/57 valid executions, capacity, observability, security/cyber tests, UAT/OAT, coverage, defects, evidence, draft handbook |
 | G4 | Release verification, critical regression, data initialization, deployment/rollback, migrations, security clearance, supply chain, handbook, knowledge transfer/reverse transfer, SRE takeover |
 | G5 | Production journeys, reconciliation, authorized recovery checks, security verification, temporary simulation runtime/privileges removed, post-removal regression |
 | G6 | Minimum 14 calendar days, stability/error budget, reconciliation, Warranty regression, accepted permissible risks, handbook, evidence archive and ongoing support and continuous cybersecurity assurance |
@@ -139,9 +168,10 @@ GO: mandatory conditions met. Conditional GO: mandatory conditions met with acce
 
 Following document review, align PLN-002 requirements, PLN-003 architecture, PLN-001 WBS/effort/cost and GOV-001 change/risk/dependency/traceability before G2. Reassess Initiation business case if materially affected. Approved planning estimate: ten weeks from G2 including fourteen calendar days of Warranty; 336 hours including contingency. Detailed WBS scheduling and costing remain G2 obligations. EV-016–020 cover independent alert/audit, containment, trusted pipeline, protected restoration and monitoring/recovery assurance respectively. Logical team separation on a shared resource does not constitute independent professional certification. No engineering execution authorized by this document.
 
-**Approval:** Program Owner approved v1.1 on December 13, 2026. Individual traceability, detailed cases and execution scheduling remain G2 prerequisites.
+**Approval:** Program Owner approved v1.1 on December 13, 2026. Individual requirements-to-test coverage mapping, ownership, planned execution windows and estimates remain G2 prerequisites. Detailed executable cases and engineering evidence are developed during Execution before the relevant tests and gates.
 
 | Version | Change |
 |---|---|
 | 1.0 | Original strategy approved |
 | 1.1 | Cybersecurity and program baseline alignment approved |
+| 1.2 | Presentation, acceptance checks and planning/execution boundary clarified; review pending |
