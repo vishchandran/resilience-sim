@@ -1,20 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 313" role="img" aria-label="Pre-Warranty capacity">
-<rect width="560" height="313" rx="12" fill="#F5F8FC"/>
-<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Pre-Warranty capacity</text>
-<text x="20" y="57" font-size="15" fill="#172B42">Baseline capacity</text>
-<text x="540" y="57" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">240h</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 251" role="img" aria-label="Overall delivery capacity">
+<rect width="560" height="251" rx="12" fill="#F5F8FC"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Overall delivery capacity</text>
+<text x="20" y="57" font-size="15" fill="#172B42">Gross capacity</text>
+<text x="540" y="57" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">400h</text>
 <rect x="20" y="67" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="67" width="472.73" height="16" rx="4" fill="#64748B"/>
+<rect x="20" y="67" width="520.00" height="16" rx="4" fill="#355C80"/>
 <text x="20" y="119" font-size="15" fill="#172B42">Base effort</text>
-<text x="540" y="119" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">211h</text>
+<text x="540" y="119" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">280h</text>
 <rect x="20" y="129" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="129" width="415.61" height="16" rx="4" fill="#355C80"/>
-<text x="20" y="181" font-size="15" fill="#172B42">Effort with contingency</text>
-<text x="540" y="181" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">253.2h</text>
+<rect x="20" y="129" width="364.00" height="16" rx="4" fill="#355C80"/>
+<text x="20" y="181" font-size="15" fill="#172B42">Effort including contingency</text>
+<text x="540" y="181" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">336h</text>
 <rect x="20" y="191" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="191" width="498.73" height="16" rx="4" fill="#40846D"/>
-<text x="20" y="243" font-size="15" fill="#172B42">Potential capacity deficit</text>
-<text x="540" y="243" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">13.2h</text>
-<rect x="20" y="253" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="253" width="26.00" height="16" rx="4" fill="#64748B"/>
+<rect x="20" y="191" width="436.80" height="16" rx="4" fill="#355C80"/>
 </svg>

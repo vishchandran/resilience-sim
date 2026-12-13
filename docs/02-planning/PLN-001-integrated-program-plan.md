@@ -1,7 +1,7 @@
 # Enterprise Resilience Simulation Program
 ## PLN-001 — Integrated Program Plan
 
-**Version:** 0.1 · **Date:** 2026-12-13 · **Status:** Planning definition approved; baseline pending
+**Version:** 0.2 · **Date:** 2026-12-13 · **Status:** Rebaseline approved; G2 validation pending
 
 ### 1. Executive program overview
 
@@ -9,14 +9,14 @@ Demonstrate proactive detection, safe recovery and measurable business continuit
 
 | Delivery scope | Planning target |
 |---|---:|
-| Workstreams / increments / deliverables | 11 / 6 / 109 |
-| Delivery lifecycle after G2* | 8 weeks |
+| Workstreams / increments / deliverables | 11 / 6 / 109 original; revised inventory pending |
+| Delivery lifecycle after G2* | 10 weeks |
 | Mandatory Warranty | 14 calendar days |
-| Base effort / contingency | 220h / 44h |
+| Base effort / contingency | 280h / 56h |
 
 * G2 — Planning Baseline Review.
 
-Scope includes customer banking, GMT* and Wire payments, observability, recovery orchestration, independent recovery assurance, Command Centre and eight resilience scenarios. Simulation execution capabilities are removed before Warranty. Physical disaster recovery and real payment network integration are outside scope.
+Scope includes customer banking, GMT* and Wire payments, observability, recovery orchestration, independent recovery assurance, Command Centre and 19 resilience scenarios (8 operational, 11 cybersecurity), with 57 formal executions. Simulation execution capabilities are removed before Warranty. Physical disaster recovery and real payment network integration are outside scope.
 
 * GMT — Global Money Transfer.
 
@@ -29,9 +29,9 @@ Scope includes customer banking, GMT* and Wire payments, observability, recovery
 | Payment continuity | 99.95% availability for GMT and Wire |
 | Proactive detection | Critical detectable failures visible within 6 seconds |
 | Financial integrity | Zero lost acknowledged financial records, duplicate postings or unexplained discrepancies |
-| Recovery assurance | All 8 scenarios meet applicable recovery and integrity criteria |
+| Recovery assurance | All 19 scenarios meet applicable recovery and integrity criteria |
 | Delivery assurance | 100% mandatory requirements traced to tests and evidence |
-| Annual gross financial benefit | $133,500 hypothetical |
+| Annual gross financial benefit | $163,500 hypothetical |
 
 ### 2. Delivery organization and accountability
 
@@ -65,18 +65,18 @@ Milestones M1–M6* correspond to increment acceptance. Independent activities m
 | M2 | Integrated banking journeys, durable payment processing and reconciliation |
 | M3 | Correlated telemetry, alerting and independent business visibility |
 | M4 | Safe recovery, failover and independent recovery assurance |
-| M5 | Eight scenarios validated; integrated quality, security and operational acceptance |
+| M5 | All 19 scenarios validated; integrated quality, security and operational acceptance |
 | M6 | Production validation, simulation removal, 14-day Warranty and accepted handover |
 
-Contract-first design, reviewed interfaces and schemas, incremental integration and independent testing protect downstream delivery. Detailed activity dependencies and acceptance conditions reside in the governance registers.
+Cybersecurity extends existing workstreams and services; no new workstream or permanent microservice is planned. Independent security clearance and continuous assurance remain mandatory. Contract-first design, reviewed interfaces and schemas, incremental integration and independent testing protect downstream delivery. Detailed activity dependencies and acceptance conditions reside in the governance registers.
 
 ### 4. Schedule and resource plan
 
-Baseline calendar: 40h/week, Monday–Friday, eight hours/day. Weekend recovery capacity may increase this to 56h/week; it is not baseline capacity. Total modeled effort is 264h including 20% contingency against 320h gross eight-week capacity.
+Baseline calendar: 40h/week, Monday–Friday, eight hours/day. Weekend recovery capacity may increase this to 56h/week; it is not baseline capacity. Total modeled effort is 336h (280h base plus 56h contingency) against 400h gross ten-week capacity. Eight weeks precede the mandatory two-week Warranty.
 
 ![Capacity constraint](assets/program-plan/capacity.svg)
 
-The potential 13.2h pre-Warranty deficit assumes full contingency consumption. Two additional eight-hour weekend days could cover it, subject to dependency and resource validation. Warranty cannot be compressed to recover schedule. Human effort, unattended processing and elapsed duration are tracked separately. The detailed schedule will use activity-level dependencies, resource leveling, calculated critical path and float. Dates remain uncommitted; calibrate estimates during Increment 1.
+The pre-Warranty capacity is 320h; at least 16h of the total planned effort must fall within Warranty to fit without weekend work. Actual phase allocation and resource leveling remain pending. Warranty cannot be compressed. Track human effort, unattended processing and elapsed duration separately; calibrate estimates during Increment 1.
 
 ### 5. Financial plan and business case
 
@@ -88,24 +88,25 @@ The potential 13.2h pre-Warranty deficit assumes full contingency consumption. T
 
 Year 0 represents the project investment; Years 1–5 represent full operating years after Warranty. Payback assumes uniform net benefit accrual.
 
-| Funding responsibility | Provisional cost |
+| Financial measure | Approved planning estimate |
 |---|---:|
-| Business project funding through Warranty | $240,024.60 |
-| Technology recurring support after Warranty | $39,750/year |
-| Business recurring support after Warranty | $9,000/year |
-| Five-year total cost of ownership | $483,774.60 |
-| Five-year net financial return | $183,725.40 |
-| Five-year ROI* / payback | 76.54% / 2.83 years |
+| Business project funding through Warranty | $280,000 |
+| Combined Technology and Business recurring support | $55,000/year |
+| Annual gross benefit | $163,500 |
+| Annual net benefit | $108,500 |
+| Five-year total cost of ownership | $555,000 |
+| Five-year net financial return | $262,500 |
+| Five-year ROI* / payback | 93.75% / 2.58 years |
 
 * ROI — Return on Investment: (five years of net operating benefit minus initial investment) divided by initial investment.
 
-Project estimate includes $182,020.50 labor, $18,000 infrastructure and $40,004.10 contingency. Enterprise projections use 1,876.5 conventional effort hours, an assumed 80:20 employee/contractor effort split, and five full undiscounted operating years after Warranty. Local simulation effort is separate. All amounts are hypothetical; funding allocation does not determine accounting classification. Final team allocation, infrastructure, licensing and pre-handover cost coverage require reconciliation before G2.
+All amounts are hypothetical. The incremental $30,000 annual cybersecurity benefit requires non-overlapping loss-category validation in INI-002. The $280,000 L2 estimate includes contingency; team effort, labor and infrastructure breakdown, and recurring Technology/Business funding split remain subject to G2 reconciliation. Local simulation effort is separate from enterprise costing. The historical L0 estimate is not a like-for-like comparison after scope expansion.
 
 ### 6. Program risk and governance
 
 ![Risk profile](assets/program-plan/risk-profile.svg)
 
-Planning inventory: 24 risks, 14 assumptions (one confirmed), one issue and 14 candidate key dependencies. Target residual ratings are not demonstrated outcomes. Priority exposures include infrastructure capacity, unknown external payment outcomes and single-resource dependency; database recovery time also remains High at target residual.
+Historical pre-cybersecurity planning inventory: 24 risks, 14 assumptions (one confirmed), one issue and 14 candidate key dependencies. Target residual ratings are not demonstrated outcomes. Priority exposures include infrastructure capacity, unknown external payment outcomes and single-resource dependency; database recovery time also remains High at target residual.
 
 Risk scores use probability × impact on a five-point scale: Low 1–4, Medium 5–9, High 10–16, Critical 17–25. Critical exposures escalate immediately; High risks are reviewed twice weekly; High issues daily; integrated governance weekly. Mandatory integrity, security and acceptance conditions cannot be waived through risk acceptance.
 
@@ -113,8 +114,8 @@ The Program Owner approves material scope, schedule and cost changes. The live [
 
 ### 7. Baseline conditions and approval
 
-Planning definition approved. Execution is not authorized. Before G2, complete the integrated test strategy, activity-level work breakdown, resource-leveled schedule, financial reconciliation, published governance registers, individual requirement-to-test traceability and consolidated architecture review. Resolve the governance exception and obtain explicit Program Owner authorization.
+Rebaseline approved on December 13, 2026. Overall program RAG remains Green. Execution is not authorized. Before G2, complete the integrated test strategy, activity-level work breakdown, resource-leveled schedule, financial reconciliation, published governance registers, individual requirement-to-test traceability and alignment with the approved architecture and revised scenario coverage. Resolve the governance exception and obtain explicit Program Owner authorization.
 
-Acceptance requires all eight resilience scenarios, mandatory requirement coverage, independent technical and business recovery evidence, financial integrity, security clearance and operational readiness at the applicable gates. Production validation and simulation removal precede the mandatory Warranty period; closure requires accepted stability and operational handover.
+Acceptance requires all 19 resilience scenarios, mandatory requirement coverage, independent technical, business, financial and security recovery evidence, financial integrity, security clearance and operational readiness at the applicable gates. Production validation and simulation removal precede the mandatory Warranty period; closure requires accepted stability and operational handover.
 
-**Approval:** Planning definition approved by Program Owner; integrated baseline and G2 authorization pending.
+**Approval:** Revised planning estimates approved by Program Owner on December 13, 2026; detailed baseline validation and G2 authorization pending.

@@ -1,29 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 467" role="img" aria-label="Delivery increments — base effort">
-<rect width="560" height="467" rx="12" fill="#F5F8FC"/>
-<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Delivery increments — base effort</text>
-<text x="20" y="57" font-size="15" fill="#172B42">I1* Engineering foundation</text>
-<text x="540" y="57" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">12h</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 189" role="img" aria-label="Delivery windows after G2">
+<rect width="560" height="189" rx="12" fill="#F5F8FC"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Delivery windows after G2</text>
+<text x="20" y="57" font-size="15" fill="#172B42">Pre-Warranty delivery</text>
+<text x="540" y="57" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">8 weeks</text>
 <rect x="20" y="67" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="67" width="113.45" height="16" rx="4" fill="#355C80"/>
-<text x="20" y="119" font-size="15" fill="#172B42">I2* Banking and payments</text>
-<text x="540" y="119" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">55h</text>
+<rect x="20" y="67" width="416.00" height="16" rx="4" fill="#355C80"/>
+<text x="20" y="119" font-size="15" fill="#172B42">Mandatory Warranty</text>
+<text x="540" y="119" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">2 weeks</text>
 <rect x="20" y="129" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="129" width="520.00" height="16" rx="4" fill="#355C80"/>
-<text x="20" y="181" font-size="15" fill="#172B42">I3* Observability and visibility</text>
-<text x="540" y="181" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">35h</text>
-<rect x="20" y="191" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="191" width="330.91" height="16" rx="4" fill="#355C80"/>
-<text x="20" y="243" font-size="15" fill="#172B42">I4* Resilience and recovery</text>
-<text x="540" y="243" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">45h</text>
-<rect x="20" y="253" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="253" width="425.45" height="16" rx="4" fill="#355C80"/>
-<text x="20" y="305" font-size="15" fill="#172B42">I5* Simulation and testing</text>
-<text x="540" y="305" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">45h</text>
-<rect x="20" y="315" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="315" width="425.45" height="16" rx="4" fill="#355C80"/>
-<text x="20" y="367" font-size="15" fill="#172B42">I6* Production lifecycle and Warranty</text>
-<text x="540" y="367" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">28h</text>
-<rect x="20" y="377" width="520" height="16" rx="4" fill="#DCE5EF"/>
-<rect x="20" y="377" width="264.73" height="16" rx="4" fill="#40846D"/>
-<text x="20" y="452" font-size="12" fill="#172B42">* I1–I6: Delivery increments.</text>
+<rect x="20" y="129" width="104.00" height="16" rx="4" fill="#355C80"/>
 </svg>
