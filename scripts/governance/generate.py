@@ -598,3 +598,80 @@ print(f"GENERATED: {dashboard.name}")
 print("\nPASS: Governance Command Centre generated")
 print(f"SVG assets: {len(list(ASSETS.glob('*.svg')))}")
 print(f"Source records: {sum(map(len, data.values()))}")
+
+# GOV001 LIVE EXTENSION
+
+extra = ["daily-tasks","daily-capacity","financial-baseline","cost-tracker","contingency","planned-checks","machine-workload"]
+for n in extra: data[n]=load(n)
+base_cost=sum(float(r["amount"]) for r in data["financial-baseline"] if r["id"] in ("FIN-1","FIN-2","FIN-3"))
+reserve=46600
+spent=sum(float(r["modeled_base_cost"]) for r in data["cost-tracker"])
+drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
+assert 0<=drawn<=reserve
+hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
+remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
+md2=["", "## 7. Live delivery and modeled cost", "", f"Planned effort: {hours:g}h; remaining: {remaining:g}h. No effort contingency. Dates provisional until G2.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
+for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
+md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
+with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
+points=[(0,base_cost)]; running=base_cost
+for d in sorted({r["date"] for r in data["cost-tracker"]}):
+ running-=sum(float(r["modeled_base_cost"]) for r in data["cost-tracker"] if r["date"]==d);points.append((len(points),running))
+scale=max(base_cost,1);lo=min(0,running);span=scale-lo
+xy=[(65+460*i/max(1,len(points)-1),55+120*(scale-v)/span) for i,v in points]
+el=[text(20,25,"Modeled base budget remaining (CAD)",16),text(65,45,f"${base_cost:,.0f}",13),text(65,205,"Baseline",12),text(525,205,"Latest",12,anchor="end"),text(20,235,f"Reserve retained: ${reserve-drawn:,.0f}",14)]
+el.append('<polyline points="'+' '.join(f'{x},{y}' for x,y in xy)+'" fill="none" stroke="#4278AD" stroke-width="3"/>')
+for x,y in xy:el.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#4278AD"/>')
+el.append(text(525,185,f"Remaining ${running:,.0f}",13,anchor="end"))
+save_svg("cost-burndown.svg",560,255,el,"Modeled cost burndown")
+
+# DETAILED SCHEDULE VIEW
+activities=[r for r in data['wbs'] if r.get('activity_type')!='Summary']
+with dashboard.open('a',encoding='utf8') as f:
+ f.write('\n## Integrated lifecycle schedule\n\n[Detailed WBS with predecessors, successors and float](registers/wbs.csv). Dependencies CSV is a derived validator input, not a separately maintained plan.\n\n')
+ f.write(table(['Milestone / gate','Baseline','Forecast','Status'],[(r['activity'],r['baseline_end'],r['forecast_end'],r['status']) for r in activities if r.get('activity_type') in ('Gate','Milestone')]))
+ f.write('\n\nResource-constrained float is not established; technical-only float requires resequencing to use. Warranty includes a minimum 14 calendar days.\n\n')
+ f.write(table(['Critical activity','Forecast finish','Technical float (h)'],[(r['activity'],r['forecast_end'],r['technical_float_hours']) for r in activities if r['critical_path']=='Yes' and r['status']!='Complete'][:12]))
+ f.write('\n\n![Integrated schedule](assets/integrated-schedule.svg)\n')
+import datetime as _dt
+packages=[r for r in data['wbs'] if r.get('activity_type')=='Summary']
+origin=min(_dt.date.fromisoformat(r['baseline_start']) for r in packages)
+span=max(1,max((_dt.date.fromisoformat(r['baseline_end'])-origin).days+1 for r in packages))
+el=[text(12,24,'Integrated schedule — candidate',16)]
+for i,r in enumerate(packages):
+ y=48+i*32; a=(_dt.date.fromisoformat(r['baseline_start'])-origin).days; b=(_dt.date.fromisoformat(r['baseline_end'])-origin).days+1
+ el.append(text(12,y,r['id']+' '+r['activity'][:38],11));el.append(f'<rect x="{12+530*a/span:.2f}" y="{y+5}" width="{max(2,530*(b-a)/span):.2f}" height="8" fill="#315f9b"/>')
+save_svg('integrated-schedule.svg',560,60+32*len(packages),el,'Integrated schedule')
+
+# FOCUSED DELIVERY V1
+from datetime import timedelta
+asof=date.fromisoformat(program['reporting_date'])
+byid={r['id']:r for r in data['wbs']}
+active=[r for r in data['wbs'] if r.get('activity_type')=='Activity' and r['status']!='Complete']
+cols=['ID','Activity','Forecast finish','Remaining h','Status']
+def rows(items):return [(r['id'],r['activity'],r['forecast_end'],r['remaining_hours'],r['status']) for r in items]
+nextdays=[];d=asof
+while len(nextdays)<5:
+ d+=timedelta(days=1)
+ if d.weekday()<5:nextdays.append(str(d))
+with dashboard.open('a',encoding='utf8') as f:
+ f.write('\n## Daily delivery — reporting date '+str(asof)+'\n\n')
+ for label,items in [('Today', [r for r in active if r['forecast_start']<=str(asof)<=r['forecast_end']]),('Next five working days',[r for r in active if any(r['forecast_start']<=d<=r['forecast_end'] for d in nextdays)]),('Blocked or overdue',[r for r in active if r['status']=='Blocked' or r['forecast_end']<str(asof)]),('Completed this week',[r for r in data['wbs'] if r['actual_end'] and str(asof-timedelta(days=asof.weekday()))<=r['actual_end']<=str(asof)])]:
+  f.write('\n### '+label+'\n\n'+(table(cols,rows(items)) if items else 'None recorded.')+'\n')
+ f.write('\n### Workstream effort progress\n\n'+table(['Workstream','Planned h','Remaining h'],[(ws,sum(float(r['baseline_hours'] or 0) for r in data['wbs'] if r['workstream']==ws),sum(float(r['remaining_hours'] or 0) for r in data['wbs'] if r['workstream']==ws)) for ws in sorted({r['workstream'] for r in data['wbs'] if r['workstream']})])+'\n')
+ f.write('\n### Technical sequencing sensitivity (not resource float)\n\n'+table(['ID','Activity','Technical float h'],[(r['id'],r['activity'],r['technical_float_hours']) for r in active if r['technical_float_hours'] and float(r['technical_float_hours'])<=8][:15])+'\n')
+ f.write('\nWarranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.\n')
+# Time-phase existing budget proportionally to planned human effort; not a new estimate.
+alloc=defaultdict(float)
+for r in data['daily-capacity']:
+ if r['kind']=='Human':alloc[r['date']]+=float(r['hours'])
+all_days=sorted(set(alloc)|{r['date'] for r in data['cost-tracker']}); total=sum(alloc.values()); origin=date.fromisoformat(all_days[0])-timedelta(days=1); span=max(1,(date.fromisoformat(all_days[-1])-origin).days)
+planned=base_cost; actual=base_cost; pp=[(55,50)]; ap=[(55,50)]; low=min(0,base_cost-spent); scale=max(1,base_cost-low)
+for d in all_days:
+ planned-=base_cost*alloc[d]/total;actual-=sum(float(r['modeled_base_cost']) for r in data['cost-tracker'] if r['date']==d); x=55+480*(date.fromisoformat(d)-origin).days/span;pp.append((x,50+140*(base_cost-planned)/scale))
+ if d<=str(asof):ap.append((x,50+140*(base_cost-actual)/scale))
+el=[text(15,23,'Base budget remaining — CAD',16),text(55,43,f'${base_cost:,.0f}',12),text(55,210,str(origin),11),text(535,210,all_days[-1],11,anchor='end'),text(15,235,'Blue: planned allocation · Green: modeled consumption',12),text(15,255,f'Reserve retained: ${reserve-drawn:,.0f}',12)]
+for pts,color in [(pp,'#315f9b'),(ap,'#15803d')]:
+ el.append('<polyline points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'" fill="none" stroke="'+color+'" stroke-width="2"/>')
+save_svg('cost-burndown.svg',560,270,el,'Planned versus modeled base budget remaining')
+with dashboard.open('a',encoding='utf8') as f:f.write('\nCost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. No actual cost is inferred from effort.\n')

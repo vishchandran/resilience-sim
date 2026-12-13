@@ -1,7 +1,7 @@
 # Enterprise Resilience Simulation Program
 ## PLN-001 — Integrated Program Plan
 
-**Version:** 0.2 · **Date:** 2026-12-13 · **Status:** Rebaseline approved; G2 validation pending
+**Version:** 0.3 · **Date:** 2026-12-13 · **Status:** Detailed candidate; G2 validation pending
 
 ### 1. Executive program overview
 
@@ -9,10 +9,10 @@ Demonstrate proactive detection, safe recovery and measurable business continuit
 
 | Delivery scope | Planning target |
 |---|---:|
-| Workstreams / increments / deliverables | 11 / 6 / 109 original; revised inventory pending |
-| Delivery lifecycle after G2* | 10 weeks |
+| Workstreams / increments / deliverables | 11 / 6 / 161 detailed activities |
+| Candidate delivery dates after G2* | 2026-12-21 to 2027-04-13 |
 | Mandatory Warranty | 14 calendar days |
-| Base effort / contingency | 280h / 56h |
+| Base effort / contingency | 581h / 0h |
 
 * G2 — Planning Baseline Review.
 
@@ -53,7 +53,7 @@ Solution Architecture governs design and integration; Business Analysis validate
 
 ### 3. Integrated delivery roadmap
 
-![Delivery roadmap](assets/program-plan/roadmap.svg)
+[Integrated lifecycle schedule](../00-program-governance/assets/integrated-schedule.svg)
 
 Milestones M1–M6* correspond to increment acceptance. Independent activities may overlap; mandatory handoffs and milestone acceptance remain ordered. G1* is closed; G2 authorizes Execution; G3 authorizes Pre-Production; G4 authorizes Production; G5 authorizes Warranty; G6 closes the program after operational handover.
 
@@ -72,11 +72,7 @@ Cybersecurity extends existing workstreams and services; no new workstream or pe
 
 ### 4. Schedule and resource plan
 
-Baseline calendar: 40h/week, Monday–Friday, eight hours/day. Weekend recovery capacity may increase this to 56h/week; it is not baseline capacity. Total modeled effort is 336h (280h base plus 56h contingency) against 400h gross ten-week capacity. Eight weeks precede the mandatory two-week Warranty.
-
-![Capacity constraint](assets/program-plan/capacity.svg)
-
-The pre-Warranty capacity is 320h; at least 16h of the total planned effort must fall within Warranty to fit without weekend work. Actual phase allocation and resource leveling remain pending. Warranty cannot be compressed. Track human effort, unattended processing and elapsed duration separately; calibrate estimates during Increment 1.
+Baseline calendar: 40h/week, Monday–Friday, eight hours/day. Candidate human effort: 581h, no effort contingency. Warranty includes one hour of monitoring on each of 14 calendar days (including weekends); final acceptance follows the observation window. Dates are provisional. Technical float is not usable resource-constrained slack. Human effort, machine workload and elapsed duration remain separate. [Detailed WBS](../00-program-governance/registers/wbs.csv).
 
 ### 5. Financial plan and business case
 

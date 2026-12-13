@@ -1,7 +1,7 @@
 id,description,source,owner,approval_date,validity,status,resolution
 EXC-001,Governance register deferred until Planning,PLN-005,Program Owner,2026-12-08,Before G2,Open,
 EXC-002,Standalone periodic status reporting waived,PLN-005,Program Owner,2026-12-10,Program closure,Active,
-EXC-003,Actual financial variance reporting waived,PLN-005,Program Owner,2026-12-10,Program closure,Active,
+EXC-003,Actual financial variance reporting waived,PLN-005,Program Owner,2026-12-10,Program closure,Active,Actual expenditure reporting remains waived; modeled cost burndown and approved reserve draws tracked.
 EXC-004,Formal steering committee meetings waived,PLN-005,Program Owner,2026-12-10,Program closure,Active,
 EXC-005,Standalone stakeholder communication plan waived,PLN-005,Program Owner,2026-12-10,Program closure,Active,
 EXC-006,Multi-level approval hierarchy simplified,PLN-005,Program Owner,2026-12-10,Program closure,Active,

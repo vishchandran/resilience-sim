@@ -1,6 +1,6 @@
 id,description,impact_if_invalid,validation_method,owner,due_date,status,resolution
-ASM-001,20 hours per week available for delivery,Schedule and capacity constraints,PLN-001 capacity planning,Program Owner,,Open,
-ASM-002,Eight-week program lifecycle remains achievable,Schedule rebaseline may be required,Bottom-up WBS estimation,Program Owner,,Open,
+ASM-001,40 hours per week baseline capacity,Schedule and capacity constraints,PLN-001 capacity planning,Program Owner,,Open,Supersedes 20h estimate; PLN-001 v0.2
+ASM-002,Indicative schedule through 2027-04-13; minimum fourteen-day Warranty,Schedule rebaseline may be required,Bottom-up WBS estimation,Program Owner,,Open,Detailed candidate; no effort contingency
 ASM-003,Local Docker resources can support the architecture,Resource optimization or design revision,Incremental benchmarking,Program Owner,,Open,
 ASM-004,Selected technology stack requires no additional licensing expenditure,Additional investment or component substitution,License verification,Program Owner,,Open,
 ASM-005,Synthetic payment dependencies represent required failure scenarios,Reduced scenario validity,Integrated test design,Program Owner,,Open,

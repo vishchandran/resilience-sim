@@ -1,0 +1,4 @@
+activity,workload,minutes,basis
+WBS-031,Performance suite,205,"PLN-004 workload durations; excludes setup, analysis and retests"
+WBS-029,24 operational executions,,Duration to be estimated
+WBS-030,33 cyber executions,,Duration to be estimated
