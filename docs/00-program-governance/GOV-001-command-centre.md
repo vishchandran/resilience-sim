@@ -173,9 +173,7 @@ Trace mappings are planned candidates, not validated evidence. Cost entries are 
 
 Resource-constrained float is not established; technical-only float requires resequencing to use. Warranty includes a minimum 14 calendar days.
 
-| Critical activity | Forecast finish | Technical float (h) |
-| --- | --- | --- |
-
+Critical path and resource-constrained float: pending validation.
 ![Integrated schedule](assets/integrated-schedule.svg)
 
 ## Daily delivery — reporting date 2026-12-13
@@ -238,3 +236,7 @@ None recorded.
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
 Cost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. No actual cost is inferred from effort.
+
+[Work package Gantt chart](assets/work-package-schedule.svg) · [Detailed activity schedule](registers/wbs.csv)
+
+Criticality and usable resource float remain pending validation; no inferred critical path is shown.

@@ -633,15 +633,7 @@ with dashboard.open('a',encoding='utf8') as f:
  f.write('\n\nResource-constrained float is not established; technical-only float requires resequencing to use. Warranty includes a minimum 14 calendar days.\n\n')
  f.write(table(['Critical activity','Forecast finish','Technical float (h)'],[(r['activity'],r['forecast_end'],r['technical_float_hours']) for r in activities if r['critical_path']=='Yes' and r['status']!='Complete'][:12]))
  f.write('\n\n![Integrated schedule](assets/integrated-schedule.svg)\n')
-import datetime as _dt
-packages=[r for r in data['wbs'] if r.get('activity_type')=='Summary']
-origin=min(_dt.date.fromisoformat(r['baseline_start']) for r in packages)
-span=max(1,max((_dt.date.fromisoformat(r['baseline_end'])-origin).days+1 for r in packages))
-el=[text(12,24,'Integrated schedule — candidate',16)]
-for i,r in enumerate(packages):
- y=48+i*32; a=(_dt.date.fromisoformat(r['baseline_start'])-origin).days; b=(_dt.date.fromisoformat(r['baseline_end'])-origin).days+1
- el.append(text(12,y,r['id']+' '+r['activity'][:38],11));el.append(f'<rect x="{12+530*a/span:.2f}" y="{y+5}" width="{max(2,530*(b-a)/span):.2f}" height="8" fill="#315f9b"/>')
-save_svg('integrated-schedule.svg',560,60+32*len(packages),el,'Integrated schedule')
+
 
 # FOCUSED DELIVERY V1
 from datetime import timedelta
@@ -675,3 +667,67 @@ for pts,color in [(pp,'#315f9b'),(ap,'#15803d')]:
  el.append('<polyline points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'" fill="none" stroke="'+color+'" stroke-width="2"/>')
 save_svg('cost-burndown.svg',560,270,el,'Planned versus modeled base budget remaining')
 with dashboard.open('a',encoding='utf8') as f:f.write('\nCost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. No actual cost is inferred from effort.\n')
+
+
+# RESPONSIVE SCHEDULE VIEWS
+from datetime import date as _date, timedelta as _delta
+from html import escape as _esc
+import textwrap as _tw
+_w=data['wbs']
+def _day(r,k): return _date.fromisoformat(r[k])
+_start=min(_day(r,'baseline_start') for r in _w if r.get('baseline_start'))
+_end=max(_day(r,k) for r in _w for k in ('baseline_end','forecast_end') if r.get(k))
+_span=(_end-_start).days+1
+_phases=['Initiation','Planning','Execution','Pre-Production','Production','Warranty']
+def _chart(name,title,rows):
+    W=1200; L=650; R=1175; top=100
+    def x(d): return L+8+(d-_start).days/_span*(R-L-16)
+    def txt(a,b,s,size=14,weight='normal'):
+        return f'<text x="{a}" y="{b}" font-size="{size}" font-weight="{weight}" fill="#18354c">{_esc(str(s))}</text>'
+    wrapped=[_tw.wrap((r['id']+'  '+r['activity']).strip(),43,break_long_words=True) for r in rows]
+    heights=[max(38,18*len(lines)+14) for lines in wrapped]; H=top+sum(heights)+20
+    e=[txt(18,30,title,23,'bold'),txt(18,53,'Slate: baseline | Blue: forecast | Diamond: milestone or gate | Green: complete',14)]
+    for a,s in [(18,'Activity'),(405,'Start'),(525,'Finish')]: e.append(txt(a,82,s,14,'bold'))
+    y=top
+    for i,(r,lines,rh) in enumerate(zip(rows,wrapped,heights)):
+        e.append(f'<rect x="12" y="{y}" width="1176" height="{rh}" fill="{"#edf2f7" if i%2==0 else "#ffffff"}"/>')
+        y+=rh
+    m=_start.replace(day=1)
+    while m<=_end:
+        a=x(max(m,_start)); e.append(f'<line x1="{a}" y1="90" x2="{a}" y2="{H-20}" stroke="#cbd5e1"/>'); e.append(txt(a+2,82,m.strftime('%b %y'),12)); m=(m.replace(day=28)+_delta(days=4)).replace(day=1)
+    for a in (395,515,640): e.append(f'<line x1="{a}" y1="65" x2="{a}" y2="{H-20}" stroke="#cbd5e1"/>')
+    y=top
+    for r,lines,rh in zip(rows,wrapped,heights):
+        event=r.get('activity_type') in ('Gate','Milestone'); yy=y+rh/2
+        for j,line in enumerate(lines): e.append(txt(18,y+19+j*18,line,14,'bold' if event else 'normal'))
+        a=_day(r,'forecast_start'); b=_day(r,'forecast_end'); ba=_day(r,'baseline_start'); bb=_day(r,'baseline_end')
+        e.append(txt(405,yy+5,'—' if event else a.strftime('%d %b %y'),13)); e.append(txt(525,yy+5,b.strftime('%d %b %y'),13))
+        c='#15803d' if r['status']=='Complete' else '#315f9b'
+        if event:
+            xx=x(b); e.append(f'<path d="M{xx} {yy-6} l6 6 -6 6 -6 -6 Z" fill="{c}"/>'); e.append(f'<circle cx="{x(bb)}" cy="{yy+10}" r="2" fill="#64748b"/>')
+        else:
+            e.append(f'<line x1="{x(ba)}" y1="{yy+9}" x2="{x(bb+_delta(days=1))}" y2="{yy+9}" stroke="#64748b" stroke-width="3"/>')
+            e.append(f'<rect x="{x(a)}" y="{yy-7}" width="{max(2,x(b+_delta(days=1))-x(a))}" height="12" rx="2" fill="{c}"/>')
+        y+=rh
+    save_svg(name,W,H,e,title)
+
+_exec=[]
+for ph in _phases:
+    rr=[r for r in _w if r['phase']==ph and r.get('forecast_start')]
+    if not rr: continue
+    _exec.append(dict(id='',activity=ph,activity_type='Summary',status='Planned',**{k:(min if k.endswith('start') else max)(r[k] for r in rr if r.get(k)) for k in ('baseline_start','baseline_end','forecast_start','forecast_end')}))
+    if ph=='Planning':
+        g1=next((r for r in _w if r['id']=='LIFE-G1'),None)
+        if g1:
+            for k in ('baseline_start','forecast_start'): _exec[-1][k]=g1[k.replace('start','end')]
+    _exec.extend(r for r in rr if r.get('activity_type') in ('Gate','Milestone'))
+_chart('integrated-schedule.svg','Lifecycle schedule — candidate',_exec)
+_chart('work-package-schedule.svg','Work package schedule — candidate',[r for r in _w if r.get('activity_type')=='Summary'])
+with dashboard.open('a',encoding='utf8') as f:
+    f.write('\n[Work package Gantt chart](assets/work-package-schedule.svg) · [Detailed activity schedule](registers/wbs.csv)\n\nCriticality and usable resource float remain pending validation; no inferred critical path is shown.\n')
+
+# Suppress empty critical activity table in generated dashboard.
+import re as _schedule_re
+_text=dashboard.read_text(encoding='utf8')
+_text=_schedule_re.sub(r'(?m)^\|\s*Critical activity\s*\|[^\n]*\n\|[ :|\-]+\|\s*\n(?=\s*(?:\n|!|#|$))','Critical path and resource-constrained float: pending validation.\n',_text)
+dashboard.write_text(_text,encoding='utf8')
