@@ -3,11 +3,11 @@
 | Document control | Value |
 |---|---|
 | Program | Enterprise Resilience Simulation Program |
-| Phase / step | 02 — Planning / Step 1 — Baseline & Requirements |
-| Version | 1.2 |
+| Phase | 02 — Planning |
+| Version | 1.3 |
 | Date | 2026-12-13 |
 | Owner / approver | Program Owner |
-| Status | Cybersecurity requirements approved; consolidated artifact pending review; engineering validation pending |
+| Status | Approved by Program Owner on 2026-12-13; engineering validation and G2 traceability pending |
 | Authorization boundary | Requirements publication only; Execution requires separate G2 authorization |
 | Source | [02 — Planning](https://chatgpt.com/c/6b184b7d-0618-83ea-ae95-5d4deb7fddbf), complete 50-turn accessible history |
 | Upstream baseline | [INI-001](../01-initiation/INI-001-program-charter.md) and [INI-002](../01-initiation/INI-002-opportunity-feasibility-assessment.md) |
@@ -421,10 +421,11 @@ For every scenario record business objective, baseline, injection, detection, re
 | CYB-08 | Unauthorized privileged recovery: deny and audit. |
 | CYB-09 | Security monitoring disruption: unknown posture and restrict unsafe recovery. |
 | CYB-10 | Destructive data incident: contain, preserve evidence and validate integrity. |
+| CYB-11 | CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption. |
 
 ![Integrated validation scope. Conceptual, not runtime evidence.](assets/cyber-validation.svg)
 
-Three valid formal executions per cyber scenario; 30 additional executions, 54 combined minimum, excluding dry runs, invalid runs, retests and specialist assessments.
+Three valid formal executions per cyber scenario; 33 additional executions, 57 combined minimum (19 scenarios: 8 operational and 11 cyber), excluding dry runs, invalid runs, retests and specialist assessments.
 
 ## 7. Non-functional requirements
 
@@ -842,6 +843,14 @@ Telemetry failure must not interrupt otherwise eligible payment processing. Cont
 | SSC-12 | Reassess deployed software against newly disclosed vulnerabilities. |
 | SSC-13 | Detect unauthorized production configuration changes. |
 | SSC-14 | Support controlled restoration to verified trusted releases. |
+| SSC-15 | Use short-lived, scoped CI/CD credentials. |
+| SSC-16 | Separate build, publish, release and deployment authorities. |
+| SSC-17 | Protect production deployment environments. |
+| SSC-18 | Prevent untrusted workflows from accessing privileged credentials. |
+| SSC-19 | Restrict CI runner network access; validate feasibility and document any unresolved limitations before G2. |
+| SSC-20 | Independently verify release eligibility outside unrestricted build authority. |
+| SSC-21 | Support independently authorized emergency deployment suspension. |
+| SSC-22 | Capture durable mandatory audit evidence for CI/CD identity and deployment activities. |
 
 ![Secure software supply chain. Conceptual, not runtime evidence.](assets/cyber-supply.svg)
 
@@ -891,14 +900,14 @@ Acceptance principles:
 - Other exceptions require explicit Program Owner approval, residual-risk documentation and mitigation.
 - Monthly/annual availability cannot be conclusively demonstrated within the eight-week lifecycle; validate measurement, budget calculations and observed test/operational periods.
 
-PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/schema recovery; and permanent capability validation after testing runtime removal. Verify removed testing controls cannot be invoked. All eight scenarios remain mandatory. Financial integrity and mandatory security take precedence over recovery speed; record and investigate breaches.
+PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/schema recovery; and permanent capability validation after testing runtime removal. Verify removed testing controls cannot be invoked. All eight operational scenarios remain mandatory; cybersecurity scenarios are additional. Financial integrity and mandatory security take precedence over recovery speed; record and investigate breaches.
 
 ### Cybersecurity acceptance extensions
 
 | ID | Mandatory requirement |
 |---|---|
 | CYAC-01 | 100% mandatory cybersecurity requirements validated. |
-| CYAC-02 | All 10 adversarial scenarios pass. |
+| CYAC-02 | All 11 adversarial scenarios pass. |
 | CYAC-03 | Zero unauthorized access across tested boundaries. |
 | CYAC-04 | Zero unauthorized financial postings. |
 | CYAC-05 | Zero unauthorized privileged operations. |
@@ -912,6 +921,8 @@ PA-001 acceptance extensions: demonstrate atomic posting and reservation consump
 | CYAC-13 | Zero unresolved critical security vulnerabilities at production authorization. |
 | CYAC-14 | Independent Information Security clearance mandatory. |
 | CYAC-15 | Continuous cybersecurity assurance handover complete. |
+| CYAC-16 | Zero unauthorized deployments in tested scenarios. |
+| CYAC-17 | Independent verification of CI/CD containment and recovery before authorized resumption. |
 
 G2: baseline scope/design/effort/test coverage and risks. G3: mandatory scenarios and independent evidence. G4: trusted release and Security clearance. G5: production controls and removal of temporary privileges. G6: continuous assurance handover. Mandatory failures cannot be waived.
 
@@ -1023,3 +1034,4 @@ Cyber amendment: eight new conceptual SVGs require desktop/mobile visual inspect
 | 1.0 | 2026-12-09 | Consolidated approved Step 1 baseline, preserved IDs/revised targets, separated open decisions, reconciled initiation sources and added responsive SVG visuals under publication authorization |
 | 1.1 | 2026-12-10 | PA-001: approved financial posting, lifecycle, recovery, durability, Warranty, security, acceptance, traceability and business context amendments; engineering evidence pending |
 | 1.2 | 2026-12-13 | Approved cybersecurity requirements and consolidation approach; artifact review and cross-baseline reconciliation pending |
+| 1.3 | 2026-12-13 | Program Owner approved CYB-11, SSC-15–22, CYAC-02 update and CYAC-16–17; 19 scenarios and 57 formal executions. Individual traceability, delivery rebaseline and engineering validation pending; desktop/mobile visual review deferred. |
