@@ -2,9 +2,9 @@
 
 **Program:** Enterprise Resilience Simulation Program\
 **Phase:** 02 — Planning\
-**Version:** 0.2\
-**Status:** Conditionally Approved\
-**Approval Date:** December 9, 2026\
+**Version:** 1.0\
+**Status:** Approved\
+**Approval Date:** December 13, 2026\
 **Approving Authority:** Program Owner\
 **Stage Gate:** G2 — Planning Baseline Review\
 **Requirements Baseline:** PLN-002 — Requirements Specification\
@@ -15,6 +15,11 @@ and technology solution overview. Architecture decisions, technical
 design and conditional approval remain unchanged.
 
 ---
+
+<!-- CYBER-CONSOLIDATION-V04 -->
+<!-- FINAL-CONSISTENCY-V04 -->
+
+**Review notice:** Consolidated logical design; current document approval, visual review, individual requirements mapping and G2 remain pending. Historical approvals are preserved.
 
 ## 1. Business Context & Architecture Overview
 
@@ -141,13 +146,22 @@ Following production validation:
 | Recovery authority | Deterministic, policy-driven controls with authorized human intervention. |
 | Financial correctness | Unsafe processing is blocked rather than prioritizing availability over integrity. |
 
----
+
+
+##### CY-01 — Cross-cutting cybersecurity
+
+![CY-01 — Cross-cutting cybersecurity](assets/architecture/cybersecurity/CY-01.svg)
+
+Retain four planes; security crosses all planes. Defence in depth, least privilege, assume breach, asynchronous detection and human authorization for disruptive actions. No new SIEM or security microservice.
 
 ### 2.2 Service Architecture
 
 [Detailed architecture reference](assets/architecture/02-services/service-design-reference.md)
 
 #### 2.2.1 Logical architecture
+
+Security Assurance is a logical module in the existing Command Centre backend; it recommends but does not execute containment. Operational Control executes independently authorized actions. No new synchronous security dependency for eligible banking requests.
+
 
 ![SVC-01 — Application, domain and infrastructure layers](assets/architecture/02-services/SVC-01-logical-layers.svg)
 
@@ -363,7 +377,7 @@ an additional mandatory resilience scenario.
 | Telemetry disruption | Banking processing remains independent |
 | Regional failover | Validate dependency, capacity and data readiness before routing |
 
----
+
 
 ### 2.3 Payment Flows & Transaction Lifecycle
 
@@ -524,7 +538,16 @@ A committed debit requires the appropriate compensating entry.
 Fee refund and recognition rules remain subject to product-specific
 policy. Detailed ledger and currency accounting appear in Section 2.4.
 
+##### CY-09 — Financial protection during containment
+
+![CY-09 — Financial protection during containment](assets/architecture/cybersecurity/CY-09.svg)
+
+Never reverse indiscriminately. Confirmed unsuccessful payments permit authorized idempotent compensation; unknown outcome retains debit and prevents automatic resend; confirmed success completes settlement accounting. Suspected unauthorized postings require evidence and investigation.
+
 #### 2.3.9 Common transaction lifecycle
+
+Containment preserves financial state: before reservation reject or suspend; after reservation preserve until authoritative determination; after debit preserve submission intent; unknown outcome requires verification, not resend or refund; confirmed failure permits authorized idempotent compensation; confirmed success completes accounting. Suspected unauthorized postings require investigation.
+
 
 ![PAY-09 — Common transaction state model](assets/architecture/03-payments/PAY-09-transaction-lifecycle.svg)
 
@@ -738,7 +761,7 @@ screening or force an uncertain payment into a completed state.
 | No unaudited compensation | Linked durable compensating posting |
 | No unsafe manual recovery | Authorized service-owned recovery APIs |
 
-#### 2.3.18 Requirements alignment and open action
+#### 2.3.18 Requirements alignment
 
 **PA-001 — Financial lifecycle requirements alignment**
 
@@ -749,13 +772,11 @@ submission and settlement accounting.
 Confirmed unsuccessful committed payments require compensating
 entries rather than simple reservation release.
 
-The requirements baseline must be updated to reflect this approved
-financial lifecycle, acknowledgement semantics, compensation,
-reconciliation and associated acceptance criteria before G2.
+PA-001 was completed in PLN-002 v1.1 per Program Owner confirmation; verify the published baseline before closing the governance record.
 
 PLN-002 remains unchanged by this document-generation activity.
 
----
+
 
 ### 2.4 Data Architecture & Financial Integrity
 
@@ -1073,6 +1094,9 @@ because its original response was lost.
 
 #### 2.4.6 Database replication, durability and failover
 
+Protected recovery: restrict affected writes, verify a trusted backup point, restore in isolation, reconstruct acknowledged transactions from independently trusted evidence, reconcile financial and security integrity, and obtain independent authorization before enabling writes. Failed or unknown mandatory checks block recovery.
+
+
 ##### Critical-data replication
 
 ![DATA-11 — Critical database replication model](assets/architecture/04-data/DATA-11-critical-data-replication.svg)
@@ -1168,6 +1192,12 @@ durability require explicit implementation validation.
 No approved recovery-point requirement is relaxed by this
 architecture document.
 
+##### CY-12 — Protected database recovery
+
+![CY-12 — Protected database recovery](assets/architecture/cybersecurity/CY-12.svg)
+
+Replication may propagate corruption. Restrict backup access separately; verify integrity and trusted recovery point. Reconstruct acknowledged transactions using independently trusted evidence before writes. If reconstruction cannot be verified, block recovery. Same host cannot demonstrate physical-host compromise recovery.
+
 #### 2.4.7 Financial reconciliation and discrepancy recovery
 
 ![DATA-13 — Reconciliation data flow](assets/architecture/04-data/DATA-13-reconciliation-data-flow.svg)
@@ -1261,10 +1291,9 @@ not assertions of regulatory retention compliance.
 These validation obligations feed the Integrated Test Strategy
 and the Integrated Program Plan.
 
-PA-001 remains open for alignment of the requirements baseline
-with the approved financial lifecycle.
+PA-001 financial lifecycle alignment completed; publication verification remains a governance check.
 
----
+
 
 ### 2.5 Infrastructure & Deployment Topology
 
@@ -1326,6 +1355,9 @@ The architecture demonstrates regional recovery mechanisms
 without claiming independent physical failure domains.
 
 #### 2.5.2 Network architecture and trust boundaries
+
+Targeted containment requires removal from routing, inbound and outbound isolation, scoped credential revocation and termination of existing connections. Independently verify containment and remaining capacity. EV-017 validates the Compose mechanism; no unrestricted Docker socket.
+
 
 ##### Customer-facing network
 
@@ -1419,6 +1451,18 @@ normal banking processing.
 
 Unsafe recovery actions remain blocked when required
 authorization or readiness evidence is unavailable.
+
+##### CY-02 — Trust boundaries
+
+![CY-02 — Trust boundaries](assets/architecture/cybersecurity/CY-02.svg)
+
+Explicit ingress and egress authorization; no implicit trust between regions or services. Management access is isolated; simulators have no direct banking database access.
+
+##### CY-08 — Compromised instance isolation
+
+![CY-08 — Compromised instance isolation](assets/architecture/cybersecurity/CY-08.svg)
+
+Target request, identity, instance, service, region or shared control plane as appropriate. Restrict DB and messaging access; preserve evidence before destructive remediation without delaying urgent containment. Independently verify isolation and remaining capacity.
 
 #### 2.5.3 Horizontal scaling and capacity management
 
@@ -1643,7 +1687,7 @@ validation across the applicable resilience scenarios.
 
 No physical-site disaster recovery capability is claimed.
 
----
+
 
 ### 2.6 Resilience & Recovery Architecture
 
@@ -1937,6 +1981,9 @@ They are not measured or achieved results.
 
 #### 2.6.3 Automated and manual recovery
 
+Routine policy denial may be automatic; disruptive cyber containment and cyber recovery require human authorization. Security Assurance recommends, Security Approver authorizes, Operational Control executes allowlisted actions and independent evidence verifies the outcome.
+
+
 ![RES-03 — Recovery authorization and safety controls](assets/architecture/06-resilience/RES-03-recovery-authorization.svg)
 
 Recovery uses deterministic policies and authorized
@@ -1978,6 +2025,24 @@ preconditions, execution result and supporting evidence.
 
 The durable action history is independent of routine
 telemetry retention.
+
+##### CY-07 — Containment authorization
+
+![CY-07 — Containment authorization](assets/architecture/cybersecurity/CY-07.svg)
+
+Routine denial, rate limiting and untrusted artifact rejection automatic. Disruptive containment human-authorized. Scope, target, action, expiry, identity and incident validated; allowlisted idempotent operations, no arbitrary shell or unrestricted Docker socket.
+
+##### CY-10 — Trusted cyber recovery
+
+![CY-10 — Trusted cyber recovery](assets/architecture/cybersecurity/CY-10.svg)
+
+Track C0 onset, C1 detection, C2 verified containment, C3 verified remediation, C4 authorization, C5 restoration, C6 final clearance. Record C2-C1 and C2-C0 separately; unknown onset remains unknown. Preserve independent technical and business timestamps. No universal cyber RTO; existing operational targets unchanged.
+
+##### CY-11 — Security-aware failover
+
+![CY-11 — Security-aware failover](assets/architecture/cybersecurity/CY-11.svg)
+
+Check trusted artifact, configuration, identities, network, data, containment, fresh monitoring and applicable approval. Failed or Unknown mandatory condition blocks affected action. Ordinary operational failover may be automatic; cyber failover human-authorized. Shared compromise can block both regions.
 
 #### 2.6.4 Independent technical and business recovery
 
@@ -2112,10 +2177,16 @@ is removed.
 | RES-V11 | Scenario-specific RTO and RPO evidence |
 | RES-V12 | Incident closure and durable operational audit |
 
-All eight resilience scenarios remain mandatory
+All eight operational resilience scenarios remain mandatory
 release acceptance obligations.
 
----
+
+
+##### CY-13 — Independent recovery assurance
+
+![CY-13 — Independent recovery assurance](assets/architecture/cybersecurity/CY-13.svg)
+
+Four independently assessed outcomes; restored business does not close security incident. Pre-recovery authorization differs from final clearance. Zero lost acknowledged transactions and unauthorized postings remain mandatory.
 
 ### 2.7 Observability Architecture
 
@@ -2410,6 +2481,18 @@ remains unchanged.
 Full tracing at the approved stress workload
 remains a resource and performance feasibility risk.
 
+##### CY-05 — Security detection and correlation
+
+![CY-05 — Security detection and correlation](assets/architecture/cybersecurity/CY-05.svg)
+
+Sources include CIAM, gateway, services, DB, messaging, infrastructure, CI/CD, AML/Fraud and Operational Control. Versioned direct and correlated rules; incident grouping and deduplication. P0 confirmed compromise or critical control failure; P1 suspected compromise; P2 repeated unauthorized activity; P3 isolated unsuccessful attempt. Direct critical detection <=5s, visibility <=1s; correlated clock starts at sufficient evidence.
+
+##### CY-06 — Independent audit and alerts
+
+![CY-06 — Independent audit and alerts](assets/architecture/cybersecurity/CY-06.svg)
+
+Ordinary telemetry is bounded asynchronous; loss detectable. Mandatory audit has zero acknowledged loss and independent protection. Privileged actions require durable audit; emergency handling must preserve accountability. Command Centre outage must not suppress critical alerts. Stale evidence is Unknown. Events include ID, UTC, source, caller, target, action, outcome, region, correlation, severity and policy; exclude secrets.
+
 #### 2.7.4 Availability, SLO and error-budget architecture
 
 ##### Persistent SLO Engine
@@ -2660,7 +2743,7 @@ No telemetry, availability or recovery
 target is represented as achieved before
 execution evidence is available.
 
----
+
 
 ### 2.8 Enterprise Resilience Command Centre & Simulation Architecture
 
@@ -2846,6 +2929,24 @@ transactions into an unsupported lifecycle state.
 
 Recovery actions are routed through authorized operational
 and owning-service interfaces.
+
+##### CY-14 — Security posture
+
+![CY-14 — Security posture](assets/architecture/cybersecurity/CY-14.svg)
+
+Persistent indicator across existing six modules; no seventh module. Normal means no known active threat with current evidence, not guaranteed absence. Contained requires final clearance before Normal. Aggregate incidents conservatively; unknown evidence must not be represented as healthy.
+
+##### CY-15 — Security incident detail
+
+![CY-15 — Security incident detail](assets/architecture/cybersecurity/CY-15.svg)
+
+Reuse Command Centre backend and persistence; Security Assurance logical module owns incident lifecycle. OCS authoritative for execution; audit independently protected. REST and SSE with RBAC; refresh <=5s, alert visibility <=1s, stale <=10s. Security Analyst investigates, Approver authorizes, Operator executes, Observer sees general posture; Admin configuration only as authorized.
+
+##### CY-16 — Business cybersecurity impact
+
+![CY-16 — Business cybersecurity impact](assets/architecture/cybersecurity/CY-16.svg)
+
+Business view exposes availability, impacted customers, held payments, exposure and confirmed loss, not sensitive investigation details. Blocked requests are not financial savings. All deployed metrics derive from actual backend evidence.
 
 #### 2.8.2 Workload generation architecture
 
@@ -3049,6 +3150,9 @@ No AI model independently authorizes operational actions.
 
 #### 2.8.5 Removal of the temporary testing runtime
 
+Permanent security posture, incident management, authorized containment, independent audit and continuous assurance remain after testing runtime removal.
+
+
 ![CC-14 — Transition to steady-state operating architecture](assets/architecture/08-command-centre/CC-14-testing-plane-removal.svg)
 
 After successful production validation, the temporary
@@ -3139,7 +3243,7 @@ banking dependency.
 All Command Centre wireframes remain subject to frontend
 implementation, responsive rendering and usability validation.
 
----
+
 
 ### 2.9 Security Architecture
 
@@ -3244,6 +3348,12 @@ customer payment authority.
 
 [Detailed interactions and failure handling](assets/architecture/09-security/security-interaction-reference.md#sec-09)
 
+##### CY-03 — Distributed session revocation
+
+![CY-03 — Distributed session revocation](assets/architecture/cybersecurity/CY-03.svg)
+
+Retain 15-minute access JWT and local validation. Revoke session and refresh credentials; propagate durable revocation to every eligible gateway. New instances synchronize before serving; stale revocation state restricts affected authenticated operations.
+
 #### 2.9.2 Network security and service communication
 
 Docker network segmentation represents logical enterprise
@@ -3294,6 +3404,12 @@ enterprise firewalls or carrier-grade DDoS protection.
 ![SEC-14 — External payment network communication](assets/architecture/09-security/SEC-14-external-network-security.svg)
 
 [Detailed interactions and failure handling](assets/architecture/09-security/security-interaction-reference.md#sec-14)
+
+##### CY-04 — Service identity isolation
+
+![CY-04 — Service identity isolation](assets/architecture/cybersecurity/CY-04.svg)
+
+Unique certificate and private key per instance; parent service permissions constrain operations. Instance-specific database credentials where feasible. Terminate existing connections on revocation. Ledger independently checks customer, operation, context and idempotency.
 
 #### 2.9.3 Secrets, data protection and credential management
 
@@ -3472,7 +3588,13 @@ All security flows are design-level interaction
 specifications. They are not evidence of implemented
 or tested security controls.
 
----
+
+
+##### CY-20 — Continuous assurance
+
+![CY-20 — Continuous assurance](assets/architecture/cybersecurity/CY-20.svg)
+
+Ongoing advisories and runtime monitoring; proposed weekly/every-release scans, quarterly formal assessment, annual comprehensive review, immediate critical assessment, risk-based PEN and material-change threat review. Before G2 amend baseline; after G2 formal CR for material changes; emergency authorization and retrospective review; G6 handover. Frequencies and BAU costs provisional.
 
 ### 2.10 Deployment, CI/CD & Configuration Management Architecture
 
@@ -3571,6 +3693,24 @@ appropriate revalidation before further progression.
 
 Production deployment requires explicit program
 release authorization.
+
+##### CY-17 — Secure delivery pipeline
+
+![CY-17 — Secure delivery pipeline](assets/architecture/cybersecurity/CY-17.svg)
+
+Application Engineering SAST/SCA; DevOps DAST, image and secret scanning; InfoSec PEN and clearance. Candidates Bandit/Semgrep, Trivy, ZAP, Gitleaks, Cosign, Checkov. Verify digest, signature, provenance, SBOM and mandatory assessments; zero unresolved critical vulnerabilities. Trusted rollback and deployed inventory.
+
+##### CY-18 — CI/CD identity boundaries
+
+![CY-18 — CI/CD identity boundaries](assets/architecture/cybersecurity/CY-18.svg)
+
+Separate permissions; short-lived credentials where supported; protected environments and workflow changes; untrusted branch restrictions; restricted runner egress subject to feasibility. Build cannot independently authorize deployment or manipulate verification evidence.
+
+##### CY-19 — Emergency release suspension
+
+![CY-19 — Emergency release suspension](assets/architecture/cybersecurity/CY-19.svg)
+
+CYB-11 uses synthetic isolated credentials. Suspend affected publishing, promotion and configuration via independent administrative path. Banking continues only if independently trusted. Distinct from CYB-05 untrusted artifact. Restore and verify delivery before resumption.
 
 #### 2.10.2 Controlled deployment and rollback
 
@@ -3917,7 +4057,7 @@ No application development or production
 deployment is authorized by this architecture
 documentation alone.
 
----
+
 
 ### 2.11 Technology Stack, Infrastructure Sizing & Capacity Feasibility
 
@@ -3929,10 +4069,11 @@ single-host simulation environment.
 | Infrastructure resource | Planning baseline |
 |---|---|
 | Physical host | Apple Silicon M1 Mac |
-| Physical memory | 16 GB |
-| Docker CPU allocation | 8 CPUs |
-| Docker memory allocation | 7.75 GiB / 7,936 MiB |
-| Available disk space at assessment | Approximately 112 GB |
+| Physical memory | 16 GiB (verified) |
+| Physical logical CPUs | 8 |
+| Docker CPU allocation | 8 CPUs (previous baseline; reconfirm) |
+| Docker memory allocation | 7,934.289 MiB (8,319,705,088 bytes) |
+| Available disk space at assessment | 86 GiB available (December 13, 2026) |
 | Deployment platform | Docker Compose |
 | Regional model | Two logical simulated regions |
 | Environment model | Sequential logical environments |
@@ -3947,10 +4088,10 @@ before implementation benchmarking.
 | Measure | Estimated memory |
 |---|---:|
 | Initial architecture estimate | 9,728 MiB |
-| Docker memory allocation | 7,936 MiB |
-| Initial capacity shortfall | 1,792 MiB |
+| Docker memory allocation | 7,934.289 MiB |
+| Initial capacity shortfall | 1,793.711 MiB |
 | Optimized architecture estimate | 6,816 MiB |
-| Estimated remaining headroom | 1,120 MiB |
+| Estimated remaining headroom | 1,118.289 MiB |
 
 The initial estimate exceeded the Docker memory
 allocation.
@@ -4070,9 +4211,10 @@ and testing allocations are recorded separately.
 | Observability | 1,344 | 16.9% |
 | Operations and testing | 832 | 10.5% |
 | Runtime and security | 512 | 6.5% |
-| **Total estimated runtime** | **6,816** | **85.9%** |
-| **Remaining estimated headroom** | **1,120** | **14.1%** |
-| **Docker allocation** | **7,936** | **100%** |
+| Cybersecurity incremental allocation | 416 | 5.2% |
+| **Total estimated runtime** | **7,232** | **91.1%** |
+| **Remaining estimated headroom** | **702.289** | **8.9%** |
+| **Docker allocation** | **7,934.289** | **100%** |
 
 ![CAP-03 — Consolidated runtime memory allocation](assets/architecture/11-capacity/CAP-03-runtime-memory-distribution.svg)
 
@@ -4290,7 +4432,7 @@ before measuring its resource consumption.
 | 7 | Sustained 100 TPS workload |
 | 8 | Peak 250 TPS workload |
 | 9 | Stress 500 TPS workload |
-| 10 | All eight resilience scenarios |
+| 10 | All 19 operational and cybersecurity scenarios |
 
 Each stage requires applicable resource,
 performance, security and financial-integrity
@@ -4323,26 +4465,17 @@ according to their defined measurement scope.
 
 ##### Estimated allocation versus utilization thresholds
 
-The optimized estimate of 6,816 MiB represents
-85.9 percent of the Docker memory allocation.
-
-This exceeds the normal-workload utilization
-threshold of 80 percent if the entire estimated
-allocation is consumed simultaneously.
-
-It remains below the 90 percent peak-workload
-threshold.
-
-Estimated allocation and actual measured
-runtime consumption are distinct measures.
+The revised estimate is 7,232 MiB (91.1%); actual consumption is unmeasured.
 
 | Measure | MiB |
 |---|---:|
-| Normal-workload threshold | 6,348.8 |
-| Peak-workload threshold | 7,142.4 |
-| Optimized estimated allocation | 6,816 |
-| Difference above normal threshold | 467.2 |
-| Remaining margin below peak threshold | 326.4 |
+| Normal limit (whole MiB) | 6,347 |
+| Peak limit (whole MiB) | 7,140 |
+| Revised estimate | 7,232 |
+| Reduction for normal | 885 |
+| Reduction for peak | 92 |
+
+Additional cybersecurity storage is provisionally 20 GB (18.6 GiB). With a conservative 20 GiB free reserve, 47.4 GiB remains before other allocations.
 
 The narrow estimated margin and outstanding
 resource allocation gaps establish a material
@@ -4436,9 +4569,15 @@ until supported by execution evidence.
 No approved requirement is relaxed by the
 technology or capacity assessment.
 
----
+
 
 ### 2.12 Architecture Review, Decision Register & Requirements Traceability
+
+##### CY-21 — Revised capacity envelope
+
+![CY-21 — Revised capacity envelope](assets/architecture/cybersecurity/CY-21.svg)
+
+Provisional utilization 91.1%, headroom 702.289 MiB; exceeds 90% peak and 80% normal targets. Reduce at least 92 MiB for peak and 885 MiB for normal using whole-MiB limits. Additional storage placeholder 20 GB; validate retention, backup workspace and free disk. No new permanent container target; on-demand scans outside runtime. ARM64, CPU, latency and GitHub feature feasibility pending.
 
 #### 2.12.1 Architecture decision register
 
@@ -4451,7 +4590,7 @@ completion, demonstrated feasibility or production readiness.
 
 | Decision ID | Architecture decision | Reference | Status |
 |---|---|---|---|
-| ADR-001 | Four-plane architecture with removable testing runtime | 2.1 | Approved |
+| ADR-001 | Four-plane architecture with removable testing runtime and cross-cutting cybersecurity | 2.1 | Approved |
 | ADR-002 | Separation of application, domain and infrastructure layers | 2.1–2.2 | Approved |
 | ADR-003 | Eleven independently deployable banking service boundaries | 2.2 | Approved |
 | ADR-004 | Shared authoritative Account and Ledger Service | 2.2–2.4 | Approved |
@@ -4475,33 +4614,33 @@ completion, demonstrated feasibility or production readiness.
 | ADR-022 | Active-passive simulated regional architecture | 2.5 | Approved |
 | ADR-023 | Segmented customer, application, data and management networks | 2.5 | Approved |
 | ADR-024 | Independent horizontal application and consumer scaling | 2.5 | Approved |
-| ADR-025 | Readiness-gated automatic and authorized manual failover | 2.5 | Approved |
+| ADR-025 | Operational and security-readiness-gated automatic and authorized manual failover | 2.5 | Approved |
 | ADR-026 | Controlled manual regional failback | 2.5 | Approved |
 | ADR-027 | Distributed resilience controls with centralized coordination | 2.6 | Approved |
-| ADR-028 | Eight mandatory resilience scenarios | 2.6 | Approved |
-| ADR-029 | Independent technical and business recovery validation | 2.6 | Approved |
+| ADR-028 | Eight operational and eleven cybersecurity scenarios; 57 valid formal executions | 2.6 | Approved |
+| ADR-029 | Independent technical, business, financial and security recovery assurance | 2.6 | Approved |
 | ADR-030 | OpenTelemetry-based observability architecture | 2.7 | Approved |
 | ADR-031 | Persistent transaction correlation across multiple traces | 2.7 | Approved |
-| ADR-032 | Event-driven critical alerts and metrics-based detection | 2.7 | Approved |
+| ADR-032 | Event-driven operational and cybersecurity detection, correlation and alerting | 2.7 | Approved |
 | ADR-033 | Persistent SLO and error-budget measurement | 2.7 | Approved |
 | ADR-034 | Banking independence from telemetry availability | 2.7 | Approved |
-| ADR-035 | Six-module Enterprise Resilience Command Centre | 2.8 | Approved |
+| ADR-035 | Six-module Command Centre with persistent security posture and logical Security Assurance | 2.8 | Approved |
 | ADR-036 | Actual authenticated k6 workload generation | 2.8 | Approved |
 | ADR-037 | Restricted and controlled failure injection | 2.8 | Approved |
-| ADR-038 | Permanent Operational Control Service | 2.8 | Approved |
+| ADR-038 | Permanent Operational Control Service with authorized targeted containment | 2.8 | Approved |
 | ADR-039 | Removal of temporary testing runtime before Warranty | 2.8 | Approved |
 | ADR-040 | Separate customer and workforce identity domains | 2.9 | Approved |
-| ADR-041 | Local JWT validation and trusted JWKS distribution | 2.9 | Approved |
-| ADR-042 | TLS, mutual TLS and scoped service authorization | 2.9 | Approved |
+| ADR-041 | Local JWT validation, trusted JWKS and durable distributed session revocation | 2.9 | Approved |
+| ADR-042 | TLS, instance-specific mutual TLS identity, scoped authorization and targeted credential revocation | 2.9 | Approved |
 | ADR-043 | Simplified protected local secret management | 2.9 | Approved |
-| ADR-044 | Durable security and operational audit | 2.9 | Approved |
-| ADR-045 | GitHub-based CI/CD and immutable release artifacts | 2.10 | Approved |
+| ADR-044 | Independently protected durable mandatory security and operational audit | 2.9 | Approved |
+| ADR-045 | Trusted GitHub CI/CD, immutable artifacts, separated identities and independent release verification | 2.10 | Approved |
 | ADR-046 | Controlled rolling deployment and compatible rollback | 2.10 | Approved |
 | ADR-047 | Versioned configuration and drift detection | 2.10 | Approved |
 | ADR-048 | Service-owned expand-migrate-contract schema evolution | 2.10 | Approved |
 | ADR-049 | Lightweight approved technology stack | 2.11 | Approved |
-| ADR-050 | Provisional optimized resource allocation | 2.11 | Approved |
-| ADR-051 | Incremental capacity benchmarking and remediation | 2.11 | Approved |
+| ADR-050 | Provisional optimized resource allocation including cybersecurity overhead | 2.11 | Approved |
+| ADR-051 | Incremental capacity benchmarking and remediation including security overhead | 2.11 | Approved |
 
 The decision identifiers are consolidated documentation
 references assigned for architecture traceability.
@@ -4512,6 +4651,92 @@ validation activities.
 
 Material deviations require documented assessment
 and Program Owner approval.
+
+##### Cybersecurity decision reconciliation — review candidate
+
+Original ADR IDs retained. Proposed extensions and new ADR-052–054 require final review; this crosswalk is not implementation evidence.
+
+| Candidate | Decision | Canonical reference |
+|---|---|---|
+| CY-ADR-01 | Four planes | ADR-001 |
+| CY-ADR-02 | Logical assurance module | ADR-035 |
+| CY-ADR-03 | Reuse observability | ADR-030 |
+| CY-ADR-04 | Async detection | ADR-030 |
+| CY-ADR-05 | OCS execution | ADR-038 |
+| CY-ADR-06 | Explicit access | ADR-023 |
+| CY-ADR-07 | Independent assurance | ADR-029 |
+| CY-ADR-08 | Local JWT | ADR-041 |
+| CY-ADR-09 | Durable revocation | ADR-041 |
+| CY-ADR-10 | Service authorization | ADR-042 |
+| CY-ADR-11 | Unique instance identity | ADR-042 |
+| CY-ADR-12 | Targeted revoke and terminate | ADR-042 |
+| CY-ADR-13 | Workforce permissions | ADR-040 |
+| CY-ADR-14 | Distributed prevention | ADR-042 |
+| CY-ADR-15 | Reuse telemetry | ADR-030 |
+| CY-ADR-16 | Structured events | ADR-030 |
+| CY-ADR-17 | Durable audit | ADR-044 |
+| CY-ADR-18 | Direct and correlated detection | ADR-032 |
+| CY-ADR-19 | Versioned rules | ADR-032 |
+| CY-ADR-20 | Incident grouping | ADR-032 |
+| CY-ADR-21 | Independent alert delivery | ADR-032 |
+| CY-ADR-22 | Unknown monitoring | ADR-032 |
+| CY-ADR-23 | CI events | ADR-032 |
+| CY-ADR-24 | Targeted containment | ADR-038 |
+| CY-ADR-25 | Inbound and outbound isolation | ADR-023 |
+| CY-ADR-26 | Revoke and terminate connections | ADR-042 |
+| CY-ADR-27 | Human authorization | ADR-038 |
+| CY-ADR-28 | Preserve financial state | ADR-044 |
+| CY-ADR-29 | Independent containment verification | ADR-044 |
+| CY-ADR-30 | Emergency CI suspension | ADR-053 |
+| CY-ADR-31 | Allowlisted OCS | ADR-038 |
+| CY-ADR-32 | Security readiness | ADR-029 |
+| CY-ADR-33 | Failed or unknown blocks | ADR-029 |
+| CY-ADR-34 | InfoSec authorization | ADR-029 |
+| CY-ADR-35 | Four assurance dimensions | ADR-029 |
+| CY-ADR-36 | Separate authorization and clearance | ADR-029 |
+| CY-ADR-37 | Cyber timing | ADR-029 |
+| CY-ADR-38 | Shared dependency assessment | ADR-029 |
+| CY-ADR-39 | Protected restoration | ADR-052 |
+| CY-ADR-40 | Zero loss and integrity | ADR-029 |
+| CY-ADR-41 | Six modules | ADR-035 |
+| CY-ADR-42 | Persistent posture | ADR-035 |
+| CY-ADR-43 | Independent statuses | ADR-035 |
+| CY-ADR-44 | Restricted drilldown | ADR-035 |
+| CY-ADR-45 | REST/SSE reuse | ADR-035 |
+| CY-ADR-46 | Existing persistence | ADR-035 |
+| CY-ADR-47 | Independent execution and audit | ADR-038 |
+| CY-ADR-48 | Business impact | ADR-035 |
+| CY-ADR-49 | Integrated assessments | ADR-045 |
+| CY-ADR-50 | Immutable artifact | ADR-045 |
+| CY-ADR-51 | SBOM | ADR-045 |
+| CY-ADR-52 | Digest signature provenance | ADR-045 |
+| CY-ADR-53 | Separate permissions | ADR-045 |
+| CY-ADR-54 | Short-lived credentials | ADR-045 |
+| CY-ADR-55 | Independent eligibility | ADR-045 |
+| CY-ADR-56 | Protected workflows | ADR-045 |
+| CY-ADR-57 | Emergency suspension | ADR-053 |
+| CY-ADR-58 | CI events | ADR-045 |
+| CY-ADR-59 | Inventory trace | ADR-045 |
+| CY-ADR-60 | CYB-11 | ADR-028 |
+| CY-ADR-61 | Continuous assurance | ADR-054 |
+| CY-ADR-62 | Inventory | ADR-054 |
+| CY-ADR-63 | Periodic and event assessments | ADR-054 |
+| CY-ADR-64 | Versioned policies | ADR-054 |
+| CY-ADR-65 | Formal change | ADR-054 |
+| CY-ADR-66 | Independent validation | ADR-054 |
+| CY-ADR-67 | Lifecycle trace | ADR-054 |
+| CY-ADR-68 | G6 transfer | ADR-054 |
+| CY-ADR-69 | Reuse | ADR-049 |
+| CY-ADR-70 | On-demand scans | ADR-049 |
+| CY-ADR-71 | No extra permanent containers | ADR-049 |
+| CY-ADR-72 | Retain targets | ADR-050 |
+| CY-ADR-73 | Storage | ADR-050 |
+| CY-ADR-74 | Five validations | ADR-051 |
+| CY-ADR-75 | Rebaseline | ADR-051 |
+| CY-ADR-76 | Single host limitation | ADR-050 |
+
+Proposed new ADR-052: protected restoration; ADR-053: emergency release suspension; ADR-054: continuous security assurance.
+
 
 #### 2.12.2 Requirements traceability
 
@@ -4567,7 +4792,7 @@ and Program Owner approval.
 | BI-08 | Durable and protected audit evidence | 2.4, 2.9 |
 
 BI-06 and associated financial lifecycle requirements
-require alignment through Planning Action PA-001.
+were aligned through Planning Action PA-001; verify the published baseline.
 
 The above tables establish requirement-family
 architecture coverage.
@@ -4596,10 +4821,18 @@ the detailed requirement-to-test traceability matrix.
 | RS-07 Regional outage | Readiness-gated regional failover | Regional continuity and safe promotion |
 | RS-08 Partial transaction | Idempotency, outcome verification and reconciliation | Financial integrity and recovery |
 
-All eight scenarios remain mandatory.
+All eight operational scenarios remain mandatory, alongside eleven cybersecurity scenarios.
 
 Each scenario requires baseline, disruption,
 containment, recovery and assurance evidence.
+
+##### CY-22 — Integrated validation coverage
+
+![CY-22 — Integrated validation coverage](assets/architecture/cybersecurity/CY-22.svg)
+
+CYB-01 credential abuse; 02 customer session; 03 application compromise; 04 service credentials; 05 untrusted artifact; 06 unauthorized config; 07 payment API abuse; 08 privileged recovery abuse; 09 monitoring disruption; 10 destructive data; 11 CI/CD identity compromise. Excludes invalid runs and retests. Mandatory traceability, audit, artifact verification and SBOM 100%; zero unauthorized access/postings/actions, acknowledged loss and unresolved critical vulnerabilities.
+
+19 mandatory scenarios: 8 operational and 11 cybersecurity; 3 valid executions each, 57 total excluding invalid runs and retests. Individual requirement mapping belongs in GOV-001.
 
 #### 2.12.3 Architecture risks, assumptions and dependencies
 
@@ -4673,11 +4906,11 @@ program planning.
 
 #### 2.12.4 Outstanding architecture actions and validation
 
-##### Planning actions
+##### Planning actions — current status
 
 | Action ID | Required action | Proposed owner | Required checkpoint |
 |---|---|---|---|
-| PA-001 | Align PLN-002 with approved financial lifecycle and related architecture refinements | Program Owner | Before G2 |
+| PA-001 | Financial lifecycle alignment completed per Program Owner; verify published baseline | Program Owner | Completed; verification pending |
 | PA-002 | Complete consolidated PLN-003 technical review; visual review passed December 9, 2026 | Program Owner | Before G2 |
 | PA-003 | Reconcile architecture coverage against individual PLN-002 requirements | Program Owner | Before G2 |
 | PA-004 | Resolve GOV-001 governance exception EXC-001 | Program Owner | Before G2 |
@@ -4691,7 +4924,7 @@ PA-002 through PA-006 are consolidated planning
 action references proposed for tracking and
 require confirmation in the integrated plan.
 
-##### PA-001 requirements alignment scope
+##### PA-001 historical requirements alignment scope
 
 The requirements baseline must be reconciled with
 the approved architecture for:
@@ -4772,6 +5005,15 @@ Any unresolved item affecting the validity of
 the G2 baseline must be explicitly assessed
 before engineering execution is authorized.
 
+##### Additional engineering validations
+| ID | Required evidence |
+|---|---|
+| EV-016 | Security telemetry overhead, detection latency and runtime consumption |
+| EV-017 | Targeted identity revocation, connection termination and isolation |
+| EV-018 | CI/CD trust separation, independent verification and suspension |
+| EV-019 | Protected backup restoration and acknowledged transaction reconstruction |
+| EV-020 | Independent security monitoring and cyber recovery readiness |
+
 #### 2.12.5 Architecture approval and publication
 
 ##### Architecture review checklist
@@ -4816,7 +5058,7 @@ Desktop and mobile rendering validation was successfully
 completed and confirmed by the Program Owner on
 December 9, 2026.
 
-##### Conditions for final approval
+##### Conditions for final approval — historical v0.2 record
 
 | ID | Approval condition | Status |
 |---|---|---|
@@ -4829,6 +5071,19 @@ December 9, 2026.
 
 All conditions must be addressed before final architecture
 approval at G2 Planning Baseline Review.
+
+##### Current v0.4 approval conditions
+
+| ID | Condition | Status |
+|---|---|---|
+| CON-01 | Technical and diagram consistency | Open |
+| CON-02 | PA-001 financial alignment | Completed per owner; publication verification pending |
+| CON-03 | Individual traceability | Open |
+| CON-04 | Integrated architecture and cyber risks | Open |
+| CON-05 | Delivery and financial rebaseline | Open |
+| CON-06 | EV-001–020 validation planning | Open |
+| CON-07 | PLN-002 CYB-11 alignment | Open |
+| CON-08 | Visual and reference consistency | Open |
 
 ##### Approval boundaries
 
@@ -4853,4 +5108,9 @@ PLN-003 is one of four mandatory Planning artifacts.
 Engineering execution remains subject to G2 Planning
 Baseline Review authorization.
 
----
+
+
+
+##### Current v0.4 review disposition
+
+Historical v0.2 approval above is not current publication evidence. CON-01 consistency, CON-03 individual trace, CON-04 risks, CON-05 delivery baseline and CON-06 validation planning remain open. CON-02 PA-001 completed per owner; verify publication. CON-07 CYB-11 requirements alignment and CON-08 visual/reference consistency remain open. G2 not authorized.

@@ -93,6 +93,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 
 ### SEC-04 — Session logout and revocation
 
+**Current cybersecurity extension:** CIAM revokes session and refresh credentials; durable revocation reaches every eligible gateway. New gateways synchronize before serving; stale state restricts affected authenticated operations. See CY-03.
+
 ![SEC-04 — Session logout and revocation](SEC-04-logout.svg)
 
 1. **Browser → CIAM:** The browser submits the authenticated logout request to CIAM.
@@ -108,6 +110,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 ## SEC-05
 
 ### SEC-05 — Banking access-token validation
+
+**Current cybersecurity extension:** Local JWT/JWKS validation also checks current local revocation state. See CY-03.
 
 ![SEC-05 — Banking access-token validation](SEC-05-jwt-validation.svg)
 
@@ -163,6 +167,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 
 ### SEC-08 — Privileged operational authorization
 
+**Current cybersecurity extension:** Disruptive containment requires scoped, expiring authorization; OCS independently validates and executes allowlisted actions. See CY-07.
+
 ![SEC-08 — Privileged operational authorization](SEC-08-workforce-rbac.svg)
 
 1. **Workforce UI → Command Centre API:** The workforce user submits an action with authenticated identity, target and justification.
@@ -215,6 +221,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 ## SEC-11
 
 ### SEC-11 — Internal mutual TLS
+
+**Current cybersecurity extension:** Unique certificate and private key per instance; service authorization remains independent of mTLS. See CY-04.
 
 ![SEC-11 — Internal mutual TLS](SEC-11-internal-mtls.svg)
 
@@ -338,6 +346,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 
 ### SEC-18 — Protected backup and restore
 
+**Current cybersecurity extension:** Restore a verified trusted recovery point in isolation; reconstruct acknowledged transactions and reconcile before writes. Block if verification fails. See CY-12.
+
 ![SEC-18 — Protected backup and restore](SEC-18-encrypted-backup.svg)
 
 1. **Authorized Administrator → Backup Process:** The administrator initiates a scoped backup using the approved procedure.
@@ -356,6 +366,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 
 ### SEC-19 — Controlled service credential rotation
 
+**Current cybersecurity extension:** Targeted revocation includes termination of existing affected connections and independent verification. See CY-08.
+
 ![SEC-19 — Controlled service credential rotation](SEC-19-credential-rotation.svg)
 
 1. **Administrator → Credential Authority:** The administrator creates a replacement credential with the minimum required permissions.
@@ -373,6 +385,8 @@ This reference is governed by PLN-003 and does not constitute an independent arc
 ## SEC-20
 
 ### SEC-20 — Security event detection
+
+**Current cybersecurity extension:** Direct and correlated security detection, independent critical alerts and Unknown stale evidence. See CY-05 and CY-06.
 
 ![SEC-20 — Security event detection](SEC-20-security-event-detection.svg)
 
