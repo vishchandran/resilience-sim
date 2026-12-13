@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" role="img" aria-label="Five-year cumulative net financial benefit">
+<rect width="560" height="310" rx="12" fill="#F5F8FC"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Cumulative net financial benefit</text>
+<line x1="280" y1="48" x2="280" y2="270" stroke="#64748B"/>
+<text x="20" y="69" font-size="14" fill="#172B42">Year 0</text>
+<rect x="140.79" y="55" width="139.21" height="18" rx="3" fill="#64748B"/>
+<text x="540" y="69" text-anchor="end" font-size="14" fill="#172B42">−$240,025</text>
+<text x="20" y="105" font-size="14" fill="#172B42">Year 1</text>
+<rect x="189.94" y="91" width="90.06" height="18" rx="3" fill="#64748B"/>
+<text x="540" y="105" text-anchor="end" font-size="14" fill="#172B42">−$155,275</text>
+<text x="20" y="141" font-size="14" fill="#172B42">Year 2</text>
+<rect x="239.10" y="127" width="40.90" height="18" rx="3" fill="#64748B"/>
+<text x="540" y="141" text-anchor="end" font-size="14" fill="#172B42">−$70,525</text>
+<text x="20" y="177" font-size="14" fill="#172B42">Year 3</text>
+<rect x="280.00" y="163" width="8.25" height="18" rx="3" fill="#40846D"/>
+<text x="540" y="177" text-anchor="end" font-size="14" fill="#172B42">+$14,225</text>
+<text x="20" y="213" font-size="14" fill="#172B42">Year 4</text>
+<rect x="280.00" y="199" width="57.41" height="18" rx="3" fill="#40846D"/>
+<text x="540" y="213" text-anchor="end" font-size="14" fill="#172B42">+$98,975</text>
+<text x="20" y="249" font-size="14" fill="#172B42">Year 5</text>
+<rect x="280.00" y="235" width="106.56" height="18" rx="3" fill="#40846D"/>
+<text x="540" y="249" text-anchor="end" font-size="14" fill="#172B42">+$183,725</text>
+<text x="20" y="295" font-size="14" fill="#172B42">Payback: 2.83 years after Warranty</text>
+</svg>

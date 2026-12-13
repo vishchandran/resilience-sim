@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 219" role="img" aria-label="Hypothetical project investment">
+<rect width="560" height="219" rx="12" fill="#F5F8FC"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Hypothetical project investment</text>
+<text x="20" y="57" font-size="15" fill="#172B42">L0* estimate</text>
+<text x="540" y="57" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">$410,000</text>
+<rect x="20" y="67" width="520" height="16" rx="4" fill="#DCE5EF"/>
+<rect x="20" y="67" width="520.00" height="16" rx="4" fill="#64748B"/>
+<text x="20" y="119" font-size="15" fill="#172B42">L2* estimate</text>
+<text x="540" y="119" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">$240,025</text>
+<rect x="20" y="129" width="520" height="16" rx="4" fill="#DCE5EF"/>
+<rect x="20" y="129" width="304.42" height="16" rx="4" fill="#355C80"/>
+<text x="20" y="204" font-size="12" fill="#172B42">* L0: Preliminary estimate; L2: Detailed planning estimate.</text>
+</svg>

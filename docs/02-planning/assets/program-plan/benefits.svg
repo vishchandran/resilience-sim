@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 251" role="img" aria-label="Annual financial model">
+<rect width="560" height="251" rx="12" fill="#F5F8FC"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#172B42">Annual financial model</text>
+<text x="20" y="57" font-size="15" fill="#172B42">Gross benefit</text>
+<text x="540" y="57" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">$133,500</text>
+<rect x="20" y="67" width="520" height="16" rx="4" fill="#DCE5EF"/>
+<rect x="20" y="67" width="520.00" height="16" rx="4" fill="#355C80"/>
+<text x="20" y="119" font-size="15" fill="#172B42">Recurring cost</text>
+<text x="540" y="119" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">$48,750</text>
+<rect x="20" y="129" width="520" height="16" rx="4" fill="#DCE5EF"/>
+<rect x="20" y="129" width="189.89" height="16" rx="4" fill="#64748B"/>
+<text x="20" y="181" font-size="15" fill="#172B42">Net operating benefit</text>
+<text x="540" y="181" text-anchor="end" font-size="15" font-weight="bold" fill="#172B42">$84,750</text>
+<rect x="20" y="191" width="520" height="16" rx="4" fill="#DCE5EF"/>
+<rect x="20" y="191" width="330.11" height="16" rx="4" fill="#40846D"/>
+</svg>
