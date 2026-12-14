@@ -1,354 +1,354 @@
-test_id,requirement_id,wbs_id,expected,status,evidence_ref
-PLAN-FR-C01,FR-C01,WBS-003.01,Customer login and logout,Not Run,
-PLAN-FR-C02,FR-C02,WBS-007.01,View accounts and balances,Not Run,
-PLAN-FR-C03,FR-C03,WBS-010.01,Initiate Global Money Transfer,Not Run,
-PLAN-FR-C04,FR-C04,WBS-011.01,Initiate International Wire Payment,Not Run,
-PLAN-FR-C05,FR-C05,WBS-010.01,Payment validation and confirmation,Not Run,
-PLAN-FR-C06,FR-C06,WBS-012.03,View transaction status,Not Run,
-PLAN-FR-C07,FR-C07,WBS-012.03,View transaction history,Not Run,
-PLAN-FR-C08,FR-C08,WBS-010.04,"Customer-visible failure, degradation and recovery",Not Run,
-PLAN-BI-01,BI-01,WBS-009.04,A payment must not cause an unintended duplicate debit.,Not Run,
-PLAN-BI-02,BI-02,WBS-006.01,Available balance must not become negative.,Not Run,
-PLAN-BI-03,BI-03,WBS-008.01,No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity.,Not Run,
-PLAN-BI-04,BI-04,WBS-011.04,A payment must not be marked completed before confirmed external success and internal settlement accounting.,Not Run,
-PLAN-BI-05,BI-05,WBS-012.04,"An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation.",Not Run,
-PLAN-BI-06,BI-06,WBS-010.02,"Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation.",Not Run,
-PLAN-BI-07,BI-07,WBS-013.01,"Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes.",Not Run,
-PLAN-BI-08,BI-08,WBS-015.02,Every financial state change must be auditable.,Not Run,
-PLAN-FR-R01,FR-R01,WBS-008.04,GMT and Wire shall maintain independent screening thresholds and risk assessment rules.,Not Run,
-PLAN-FR-R02,FR-R02,WBS-008.01,"Low-value payments may qualify for simplified screening, subject to mandatory controls.",Not Run,
-PLAN-FR-R03,FR-R03,WBS-008.04,Each product shall independently monitor transaction velocity and cumulative payment values.,Not Run,
-PLAN-FR-R04,FR-R04,WBS-008.01,Repeated low-value payments shall trigger enhanced screening when configured thresholds are breached.,Not Run,
-PLAN-FR-R05,FR-R05,WBS-008.01,"A consolidated customer risk profile shall maintain transaction, screening and flagging history across both products.",Not Run,
-PLAN-FR-R06,FR-R06,WBS-008.01,An elevated customer risk status originating from either product shall trigger enhanced screening across both products.,Not Run,
-PLAN-FR-R07,FR-R07,WBS-008.01,All screening decisions and risk status changes shall be auditable.,Not Run,
-PLAN-FR-CC01,FR-CC01,WBS-016.01,Display a dynamic severity indicator on each functional tile.,Not Run,
-PLAN-FR-CC02,FR-CC02,WBS-016.01,Display the reason why a functional domain requires attention.,Not Run,
-PLAN-FR-CC03,FR-CC03,WBS-016.01,Display a consolidated count of domains by severity.,Not Run,
-PLAN-FR-CC04,FR-CC04,WBS-016.01,Allow users to filter domains requiring attention.,Not Run,
-PLAN-FR-CC05,FR-CC05,WBS-016.03,Enable direct navigation from an alert to the relevant operational workspace.,Not Run,
-PLAN-FR-CC06,FR-CC06,WBS-016.01,Automatically reassess severity as system conditions change.,Not Run,
-PLAN-FR-CC07,FR-CC07,WBS-016.01,Distinguish unavailable telemetry from healthy system behavior.,Not Run,
-PLAN-FR-CC08,FR-CC08,WBS-016.01,Retain outstanding business recovery alerts after technical recovery.,Not Run,
-PLAN-FR-CC09,FR-CC09,WBS-016.01,Correlate related alerts to the originating incident or experiment.,Not Run,
-PLAN-FR-E01,FR-E01,WBS-016.01,Display independent GMT and Wire business service health.,Not Run,
-PLAN-FR-E02,FR-E02,WBS-016.01,Display business service availability against agreed targets.,Not Run,
-PLAN-FR-E03,FR-E03,WBS-016.01,Display transaction volumes and outcome distribution.,Not Run,
-PLAN-FR-E04,FR-E04,WBS-016.01,Distinguish business rejections from technical failures.,Not Run,
-PLAN-FR-E05,FR-E05,WBS-016.01,Display the number and monetary value of impacted payments.,Not Run,
-PLAN-FR-E06,FR-E06,WBS-016.01,Display active disruptions and affected business services.,Not Run,
-PLAN-FR-E07,FR-E07,WBS-016.01,Display availability and transaction outcome trends.,Not Run,
-PLAN-FR-E08,FR-E08,WBS-016.01,Display recovery status against agreed recovery objectives.,Not Run,
-PLAN-FR-E09,FR-E09,WBS-016.01,"Support filtering by payment product, time range and experiment.",Not Run,
-PLAN-FR-E10,FR-E10,WBS-016.01,Display technical and business recovery status independently.,Not Run,
-PLAN-FR-E11,FR-E11,WBS-016.01,Display automated recovery progress and outstanding impacted transactions.,Not Run,
-PLAN-FR-E12,FR-E12,WBS-016.01,Display transactions requiring manual operational review.,Not Run,
-PLAN-FR-E13,FR-E13,WBS-016.01,Display reconciliation backlog and unresolved transaction outcomes.,Not Run,
-PLAN-FR-E14,FR-E14,WBS-016.01,Display outstanding operational actions and their ageing.,Not Run,
-PLAN-FR-E15,FR-E15,WBS-016.01,Display recovery completion against agreed technical and business recovery objectives.,Not Run,
-PLAN-FR-E16,FR-E16,WBS-016.01,Display post-recovery transaction and financial integrity validation status.,Not Run,
-PLAN-FR-T01,FR-T01,WBS-016.01,"Visualize application, domain and infrastructure layers.",Not Run,
-PLAN-FR-T02,FR-T02,WBS-016.01,Display component-level health indicators.,Not Run,
-PLAN-FR-T03,FR-T03,WBS-016.02,Visualize service dependencies and communication paths.,Not Run,
-PLAN-FR-T04,FR-T04,WBS-016.01,Highlight the originating failure component where identifiable.,Not Run,
-PLAN-FR-T05,FR-T05,WBS-016.01,Highlight observed failure propagation across dependencies.,Not Run,
-PLAN-FR-T06,FR-T06,WBS-016.01,Identify impacted and unaffected business services.,Not Run,
-PLAN-FR-T07,FR-T07,WBS-016.01,Allow users to select individual components for detailed investigation.,Not Run,
-PLAN-FR-T08,FR-T08,WBS-016.01,Display component recovery status.,Not Run,
-PLAN-FR-T09,FR-T09,WBS-016.02,Correlate topology changes with active resilience experiments.,Not Run,
-PLAN-FR-T10,FR-T10,WBS-016.01,Distinguish logical components from physical runtime instances.,Not Run,
-PLAN-FR-O01,FR-O01,WBS-014.01,"Display request throughput, latency (P50/P95/P99) and technical error rates.",Not Run,
-PLAN-FR-O02,FR-O02,WBS-014.02,"Display CPU, memory, connection pool and infrastructure saturation metrics.",Not Run,
-PLAN-FR-O03,FR-O03,WBS-014.01,"Display database health, replication lag and connection utilization.",Not Run,
-PLAN-FR-O04,FR-O04,WBS-014.01,"Display messaging queue depth, consumer lag and processing rates.",Not Run,
-PLAN-FR-O05,FR-O05,WBS-014.01,"Display retry, timeout, circuit breaker and rate-limiting activity.",Not Run,
-PLAN-FR-O06,FR-O06,WBS-014.03,Capture and display structured application and infrastructure logs.,Not Run,
-PLAN-FR-O07,FR-O07,WBS-014.01,Capture end-to-end distributed transaction traces.,Not Run,
-PLAN-FR-O08,FR-O08,WBS-014.03,"Correlate metrics, logs and traces using transaction, trace and experiment identifiers where applicable.",Not Run,
-PLAN-FR-O09,FR-O09,WBS-014.01,"Display threshold breaches, alert severity and affected components.",Not Run,
-PLAN-FR-O10,FR-O10,WBS-014.02,"Support filtering by service, transaction, time range and experiment.",Not Run,
-PLAN-FR-O11,FR-O11,WBS-014.05,"Display historical telemetry before, during and after failure injection.",Not Run,
-PLAN-FR-O12,FR-O12,WBS-014.05,Detect missing or stale telemetry.,Not Run,
-PLAN-FR-O13,FR-O13,WBS-014.05,Prevent sensitive customer information from appearing in telemetry.,Not Run,
-PLAN-FR-O14,FR-O14,WBS-014.01,Provide navigation to detailed Grafana dashboards.,Not Run,
-PLAN-FR-TM01,FR-TM01,WBS-022.01,Generate synthetic payment requests against actual application APIs.,Not Run,
-PLAN-FR-TM02,FR-TM02,WBS-022.01,Start and stop workload generation from the Command Centre.,Not Run,
-PLAN-FR-TM03,FR-TM03,WBS-022.01,Configure target transaction throughput.,Not Run,
-PLAN-FR-TM04,FR-TM04,WBS-022.01,Configure independent GMT and Wire traffic distribution.,Not Run,
-PLAN-FR-TM05,FR-TM05,WBS-022.01,"Support steady, ramp-up, surge and intermittent burst traffic patterns.",Not Run,
-PLAN-FR-TM06,FR-TM06,WBS-022.01,Configure workload duration.,Not Run,
-PLAN-FR-TM07,FR-TM07,WBS-022.01,Generate transactions using synthetic customer and account data.,Not Run,
-PLAN-FR-TM08,FR-TM08,WBS-022.01,"Display target, attempted, admitted and completed transaction throughput independently.",Not Run,
-PLAN-FR-TM09,FR-TM09,WBS-022.01,"Display rate limiting, throttling, load shedding and backpressure activity.",Not Run,
-PLAN-FR-TM10,FR-TM10,WBS-022.03,Allow workload generation to continue during failure injection and recovery.,Not Run,
-PLAN-FR-TM11,FR-TM11,WBS-022.02,Enforce configurable workload safety limits and emergency termination.,Not Run,
-PLAN-FR-TM12,FR-TM12,WBS-022.01,Retain workload configuration and execution history for repeatable experiments.,Not Run,
-PLAN-FR-TM13,FR-TM13,WBS-022.03,Correlate workload execution with resilience experiments and recovery evidence.,Not Run,
-PLAN-FR-TM14,FR-TM14,WBS-022.01,Highlight capacity breaches and conditions requiring urgent attention.,Not Run,
-PLAN-FR-RE01,FR-RE01,WBS-027.01,Provide a catalog of supported resilience experiments.,Not Run,
-PLAN-FR-RE02,FR-RE02,WBS-027.01,"Configure target component, failure type, intensity and duration.",Not Run,
-PLAN-FR-RE03,FR-RE03,WBS-027.04,Perform pre-experiment health and safety checks.,Not Run,
-PLAN-FR-RE04,FR-RE04,WBS-027.01,Require explicit operator authorization before failure injection.,Not Run,
-PLAN-FR-RE05,FR-RE05,WBS-027.01,Inject actual controlled runtime failures.,Not Run,
-PLAN-FR-RE06,FR-RE06,WBS-027.01,Display active experiment status and elapsed duration.,Not Run,
-PLAN-FR-RE07,FR-RE07,WBS-027.01,Support immediate manual termination of failure injection.,Not Run,
-PLAN-FR-RE08,FR-RE08,WBS-027.01,Automatically terminate injection at its configured time limit.,Not Run,
-PLAN-FR-RE09,FR-RE09,WBS-027.03,"Capture baseline, disruption and recovery telemetry.",Not Run,
-PLAN-FR-RE10,FR-RE10,WBS-027.01,Correlate experiments with impacted business services and transactions.,Not Run,
-PLAN-FR-RE11,FR-RE11,WBS-027.01,"Record experiment configuration, operator actions and outcomes.",Not Run,
-PLAN-FR-RE12,FR-RE12,WBS-027.01,Support repeatable execution of previously configured experiments.,Not Run,
-PLAN-FR-RE13,FR-RE13,WBS-027.01,Compare expected resilience behavior against observed behavior.,Not Run,
-PLAN-FR-RE14,FR-RE14,WBS-027.04,Highlight uncontrolled failures and safety threshold breaches as urgent.,Not Run,
-PLAN-FR-RE15,FR-RE15,WBS-027.01,Restrict failure injection to explicitly authorized simulation components.,Not Run,
-PLAN-FR-RE16,FR-RE16,WBS-027.01,Initiate recovery validation following failure termination.,Not Run,
-PLAN-FR-RA01,FR-RA01,WBS-020.01,Measure technical and business recovery independently.,Not Run,
-PLAN-FR-RA02,FR-RA02,WBS-020.01,Measure actual recovery times against agreed recovery objectives.,Not Run,
-PLAN-FR-RA03,FR-RA03,WBS-020.01,Validate recovery point objectives where applicable.,Not Run,
-PLAN-FR-RA04,FR-RA04,WBS-020.01,Track automatically recovered and outstanding impacted transactions.,Not Run,
-PLAN-FR-RA05,FR-RA05,WBS-020.04,Support controlled automated retries and recovery processing.,Not Run,
-PLAN-FR-RA06,FR-RA06,WBS-020.01,Reconcile internal transaction records with downstream payment outcomes.,Not Run,
-PLAN-FR-RA07,FR-RA07,WBS-020.01,"Validate funds reservations, debits, clearing, settlement accounting, compensation and account balances.",Not Run,
-PLAN-FR-RA08,FR-RA08,WBS-020.01,"Detect duplicate debits, lost transactions and unexplained financial discrepancies.",Not Run,
-PLAN-FR-RA09,FR-RA09,WBS-020.03,Provide a manual Ops review queue with exception reasons and ageing.,Not Run,
-PLAN-FR-RA10,FR-RA10,WBS-020.01,Provide transaction-level investigation and correlated telemetry.,Not Run,
-PLAN-FR-RA11,FR-RA11,WBS-020.03,Support controlled manual retries and reconciliation.,Not Run,
-PLAN-FR-RA12,FR-RA12,WBS-020.01,Record operator investigation notes and resolution evidence.,Not Run,
-PLAN-FR-RA13,FR-RA13,WBS-020.03,Maintain an audit trail of automated and manual recovery actions.,Not Run,
-PLAN-FR-RA14,FR-RA14,WBS-020.01,Prevent unauthorized financial adjustments and screening bypass.,Not Run,
-PLAN-FR-RA15,FR-RA15,WBS-020.01,Validate experiment-specific recovery acceptance criteria.,Not Run,
-PLAN-FR-RA16,FR-RA16,WBS-020.01,Prevent incident closure until mandatory recovery checks are satisfied.,Not Run,
-PLAN-FR-RA17,FR-RA17,WBS-020.01,Retain recovery evidence and experiment results.,Not Run,
-PLAN-FR-RA18,FR-RA18,WBS-020.01,Highlight unresolved recovery exceptions requiring urgent attention.,Not Run,
-PLAN-RS01,RS01,WBS-019.01,Downstream unavailability,Not Run,
-PLAN-RS02,RS02,WBS-019.01,Downstream latency,Not Run,
-PLAN-RS03,RS03,WBS-019.01,Traffic surge,Not Run,
-PLAN-RS04,RS04,WBS-019.01,Application instance failure,Not Run,
-PLAN-RS05,RS05,WBS-013.01,Database failure and failover,Not Run,
-PLAN-RS06,RS06,WBS-009.01,Messaging backlog,Not Run,
-PLAN-RS07,RS07,WBS-020.01,Simulated regional outage,Not Run,
-PLAN-RS08,RS08,WBS-012.04,Partial transaction failure,Not Run,
-PLAN-CYB-01,CYB-01,WBS-021.01,Credential abuse: detect and throttle.,Not Run,
-PLAN-CYB-02,CYB-02,WBS-017.02,Compromised customer session: restrict and revoke.,Not Run,
-PLAN-CYB-03,CYB-03,WBS-021.01,Compromised application service: prevent lateral movement and isolate.,Not Run,
-PLAN-CYB-04,CYB-04,WBS-017.01,Compromised service credentials: revoke and restore trust.,Not Run,
-PLAN-CYB-05,CYB-05,WBS-025.02,Untrusted dependency or artifact: block deployment.,Not Run,
-PLAN-CYB-06,CYB-06,WBS-025.01,Unauthorized configuration: reject or detect and remediate drift.,Not Run,
-PLAN-CYB-07,CYB-07,WBS-008.01,Payment API abuse: prevent unauthorized financial transactions.,Not Run,
-PLAN-CYB-08,CYB-08,WBS-024.03,Unauthorized privileged recovery: deny and audit.,Not Run,
-PLAN-CYB-09,CYB-09,WBS-023.01,Security monitoring disruption: unknown posture and restrict unsafe recovery.,Not Run,
-PLAN-CYB-10,CYB-10,WBS-024.02,"Destructive data incident: contain, preserve evidence and validate integrity.",Not Run,
-PLAN-CYB-11,CYB-11,WBS-025.02,"CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption.",Not Run,
-PLAN-NFR-AV01,NFR-AV01,WBS-015.01,Measure business and technical availability independently.,Not Run,
-PLAN-NFR-AV02,NFR-AV02,WBS-015.01,Measure GMT and Wire availability independently.,Not Run,
-PLAN-NFR-AV03,NFR-AV03,WBS-015.01,Prevent a product-specific failure from unnecessarily disrupting other business services.,Not Run,
-PLAN-NFR-AV04,NFR-AV04,WBS-015.03,Eliminate single points of failure within the mandatory resilience scenario boundaries.,Not Run,
-PLAN-NFR-AV05,NFR-AV05,WBS-015.01,Ensure observability or Command Centre failures do not interrupt banking services.,Not Run,
-PLAN-NFR-AV06,NFR-AV06,WBS-015.01,"Distinguish available, degraded, unavailable and unknown service states.",Not Run,
-PLAN-NFR-AV07,NFR-AV07,WBS-015.01,"Record availability breaches, disruption duration and business impact.",Not Run,
-PLAN-NFR-AV08,NFR-AV08,WBS-015.01,Maintain separate availability measurements for normal operations and controlled resilience experiments.,Not Run,
-PLAN-NFR-AV09,NFR-AV09,WBS-015.01,Maintain independent error budgets for each business service.,Not Run,
-PLAN-NFR-AV10,NFR-AV10,WBS-015.01,Support monthly and annual error budget views.,Not Run,
-PLAN-NFR-AV11,NFR-AV11,WBS-015.01,"Display allocated, consumed and remaining error budgets.",Not Run,
-PLAN-NFR-AV12,NFR-AV12,WBS-015.01,Track error budget burn rate and projected exhaustion.,Not Run,
-PLAN-NFR-AV13,NFR-AV13,WBS-014.04,Generate proactive alerts for excessive consumption and burn rates.,Not Run,
-PLAN-NFR-AV14,NFR-AV14,WBS-015.01,Correlate budget consumption with originating incidents and failures.,Not Run,
-PLAN-NFR-AV15,NFR-AV15,WBS-015.01,Maintain historical availability and error budget consumption records.,Not Run,
-PLAN-NFR-AV16,NFR-AV16,WBS-015.02,Distinguish operational downtime from controlled experiment downtime.,Not Run,
-PLAN-NFR-AV17,NFR-AV17,WBS-015.01,Support both time-based and request-based availability measurements.,Not Run,
-PLAN-NFR-AV18,NFR-AV18,WBS-015.01,Classify downtime by originating cause.,Not Run,
-PLAN-NFR-AV19,NFR-AV19,WBS-015.02,Maintain separate planned and unplanned downtime records.,Not Run,
-PLAN-NFR-AV20,NFR-AV20,WBS-015.02,Correlate change-induced disruptions with production change records.,Not Run,
-PLAN-NFR-AV21,NFR-AV21,WBS-015.01,Track approved maintenance windows and downtime overruns.,Not Run,
-PLAN-NFR-AV22,NFR-AV22,WBS-015.01,Support configurable error budget inclusion and exclusion policies.,Not Run,
-PLAN-NFR-AV23,NFR-AV23,WBS-015.01,Report gross customer-facing availability and policy-adjusted SLO availability independently.,Not Run,
-PLAN-NFR-AV24,NFR-AV24,WBS-015.02,Track change failure rate and change-induced business impact.,Not Run,
-PLAN-NFR-AV25,NFR-AV25,WBS-015.01,Prevent unauthorized or unaudited downtime reclassification.,Not Run,
-PLAN-NFR-RC01,NFR-RC01,WBS-020.01,Measure time to detect and contain failures.,Not Run,
-PLAN-NFR-RC02,NFR-RC02,WBS-020.01,Measure technical and business recovery independently.,Not Run,
-PLAN-NFR-RC03,NFR-RC03,WBS-020.01,Track recovery objective breaches by scenario.,Not Run,
-PLAN-NFR-RC04,NFR-RC04,WBS-013.04,Prevent loss of acknowledged financial transactions.,Not Run,
-PLAN-NFR-RC05,NFR-RC05,WBS-009.04,Prevent duplicate financial processing during recovery.,Not Run,
-PLAN-NFR-RC06,NFR-RC06,WBS-020.01,Support automated recovery wherever safe and feasible.,Not Run,
-PLAN-NFR-RC07,NFR-RC07,WBS-019.01,Escalate unresolved recovery exceptions to manual Ops review.,Not Run,
-PLAN-NFR-RC08,NFR-RC08,WBS-020.01,Validate transaction and financial integrity after recovery.,Not Run,
-PLAN-NFR-RC09,NFR-RC09,WBS-020.01,Retain measurable recovery evidence for every experiment.,Not Run,
-PLAN-NFR-RC10,NFR-RC10,WBS-031.01,Track historical recovery performance and trends.,Not Run,
-PLAN-NFR-DI01,NFR-DI01,WBS-009.04,Prevent duplicate financial debits,Not Run,
-PLAN-NFR-DI02,NFR-DI02,WBS-013.04,Prevent loss of acknowledged payment transactions,Not Run,
-PLAN-NFR-DI03,NFR-DI03,WBS-013.01,Prevent unauthorized negative available balances,Not Run,
-PLAN-NFR-DI04,NFR-DI04,WBS-013.04,Prevent unexplained financial discrepancies,Not Run,
-PLAN-NFR-DI05,NFR-DI05,WBS-009.01,Ensure idempotent payment processing and retries,Not Run,
-PLAN-NFR-DI06,NFR-DI06,WBS-013.01,"Maintain consistency between ledger, clearing, settlement, balance and funds reservations",Not Run,
-PLAN-NFR-DI07,NFR-DI07,WBS-013.01,Reconcile internal and downstream payment outcomes,Not Run,
-PLAN-NFR-DI08,NFR-DI08,WBS-013.01,Prevent invalid transaction state transitions,Not Run,
-PLAN-NFR-DI09,NFR-DI09,WBS-013.01,Prevent mandatory fraud and compliance screening bypass,Not Run,
-PLAN-NFR-DI10,NFR-DI10,WBS-015.01,Maintain an auditable history of financial state changes,Not Run,
-PLAN-NFR-DI11,NFR-DI11,WBS-020.03,Preserve committed financial records during failover,Not Run,
-PLAN-NFR-DI12,NFR-DI12,WBS-013.01,Prevent stale balance information from authorizing payments against unavailable funds,Not Run,
-PLAN-NFR-SC01,NFR-SC01,WBS-019.03,Support horizontal scaling of stateless application services.,Not Run,
-PLAN-NFR-SC02,NFR-SC02,WBS-019.01,Distribute incoming traffic across healthy application instances.,Not Run,
-PLAN-NFR-SC03,NFR-SC03,WBS-019.01,Support adding and removing application instances without interrupting normal operations.,Not Run,
-PLAN-NFR-SC04,NFR-SC04,WBS-019.04,Detect resource saturation and emerging capacity bottlenecks.,Not Run,
-PLAN-NFR-SC05,NFR-SC05,WBS-019.02,"Support rate limiting, load shedding and backpressure when capacity is exhausted.",Not Run,
-PLAN-NFR-SC06,NFR-SC06,WBS-019.03,Support independent scaling of asynchronous message consumers.,Not Run,
-PLAN-NFR-SC07,NFR-SC07,WBS-019.03,Maintain financial integrity during scaling operations.,Not Run,
-PLAN-NFR-SC08,NFR-SC08,WBS-019.03,Measure throughput and latency before and after scaling.,Not Run,
-PLAN-NFR-SC09,NFR-SC09,WBS-019.01,Support configurable resource and concurrency limits.,Not Run,
-PLAN-NFR-SC10,NFR-SC10,WBS-031.01,Identify maximum sustainable throughput through performance testing.,Not Run,
-PLAN-NFR-SE01,NFR-SE01,WBS-017.01,Authenticate all customer and Command Centre users.,Not Run,
-PLAN-NFR-SE02,NFR-SE02,WBS-017.04,Enforce role-based access control.,Not Run,
-PLAN-NFR-SE03,NFR-SE03,WBS-017.01,Prevent customers from accessing other customers' accounts and transactions.,Not Run,
-PLAN-NFR-SE04,NFR-SE04,WBS-017.01,"Enforce authorization at the backend, not just the UI.",Not Run,
-PLAN-NFR-SE05,NFR-SE05,WBS-017.01,Encrypt sensitive communications in transit.,Not Run,
-PLAN-NFR-SE06,NFR-SE06,WBS-017.01,Protect stored credentials and sensitive configuration.,Not Run,
-PLAN-NFR-SE07,NFR-SE07,WBS-017.01,Prevent secrets from being committed to GitHub.,Not Run,
-PLAN-NFR-SE08,NFR-SE08,WBS-017.01,Use synthetic customer and financial data exclusively.,Not Run,
-PLAN-NFR-SE09,NFR-SE09,WBS-017.01,Validate API inputs and protect against common application vulnerabilities.,Not Run,
-PLAN-NFR-SE10,NFR-SE10,WBS-019.03,"Protect privileged experiment, scaling and recovery endpoints.",Not Run,
-PLAN-NFR-SE11,NFR-SE11,WBS-015.03,Maintain an audit trail of privileged operational actions.,Not Run,
-PLAN-NFR-SE12,NFR-SE12,WBS-014.02,"Prevent sensitive information from appearing in logs, metrics and traces.",Not Run,
-PLAN-NFR-SE13,NFR-SE13,WBS-017.02,Enforce session expiry and secure logout.,Not Run,
-PLAN-NFR-SE14,NFR-SE14,WBS-017.04,Restrict infrastructure and container management access.,Not Run,
-PLAN-NFR-SE15,NFR-SE15,WBS-017.01,Perform dependency and vulnerability scanning.,Not Run,
-PLAN-NFR-SE16,NFR-SE16,WBS-015.01,"Prevent unauthorized modification of SLOs, error budgets and historical incident records.",Not Run,
-PLAN-NFR-SE17,NFR-SE17,WBS-017.04,Restrict network access to internal services and databases.,Not Run,
-PLAN-NFR-SE18,NFR-SE18,WBS-017.01,Enforce authentication and authorization during degraded operations and failover.,Not Run,
-PLAN-NFR-OB01,NFR-OB01,WBS-014.02,"Collect real runtime metrics, logs and distributed traces.",Not Run,
-PLAN-NFR-OB02,NFR-OB02,WBS-014.01,Instrument all critical payment processing components.,Not Run,
-PLAN-NFR-OB03,NFR-OB03,WBS-014.01,Maintain end-to-end transaction trace correlation across synchronous and asynchronous processing.,Not Run,
-PLAN-NFR-OB04,NFR-OB04,WBS-014.05,Meet agreed telemetry freshness targets.,Not Run,
-PLAN-NFR-OB05,NFR-OB05,WBS-014.05,"Detect missing, delayed or stale telemetry.",Not Run,
-PLAN-NFR-OB06,NFR-OB06,WBS-014.01,Prevent telemetry collection failures from interrupting payment processing.,Not Run,
-PLAN-NFR-OB07,NFR-OB07,WBS-014.05,Maintain bounded telemetry resource consumption.,Not Run,
-PLAN-NFR-OB08,NFR-OB08,WBS-014.01,Enforce configurable retention and storage limits.,Not Run,
-PLAN-NFR-OB09,NFR-OB09,WBS-014.05,Preserve historical incident and recovery evidence independently of raw telemetry retention.,Not Run,
-PLAN-NFR-OB10,NFR-OB10,WBS-014.01,Support configurable alert thresholds and severity classifications.,Not Run,
-PLAN-NFR-OB11,NFR-OB11,WBS-014.01,Synchronize component timestamps for reliable event correlation.,Not Run,
-PLAN-NFR-OB12,NFR-OB12,WBS-014.01,Monitor the health of the observability platform itself.,Not Run,
-PLAN-NFR-OB13,NFR-OB13,WBS-014.05,Prevent excessive metric cardinality and uncontrolled telemetry growth.,Not Run,
-PLAN-NFR-OB14,NFR-OB14,WBS-014.05,Detect and report telemetry loss or incomplete transaction traces.,Not Run,
-PLAN-NFR-OB15,NFR-OB15,WBS-014.05,Prioritize critical alert processing over routine telemetry processing.,Not Run,
-PLAN-NFR-OB16,NFR-OB16,WBS-014.01,Support event-driven alerting for directly detectable critical failures.,Not Run,
-PLAN-NFR-OB17,NFR-OB17,WBS-014.04,Push critical alerts to the Command Centre without waiting for periodic dashboard refresh.,Not Run,
-PLAN-NFR-OB18,NFR-OB18,WBS-014.01,"Support alert deduplication, correlation and suppression to prevent alert storms.",Not Run,
-PLAN-NFR-OB19,NFR-OB19,WBS-025.04,Monitor alert delivery latency and alerting pipeline health.,Not Run,
-PLAN-NFR-OB20,NFR-OB20,WBS-014.05,Protect critical alert processing during high-volume telemetry ingestion.,Not Run,
-PLAN-NFR-OB21,NFR-OB21,WBS-014.01,"Support alert acknowledgement, escalation and resolution tracking.",Not Run,
-PLAN-NFR-MA01,NFR-MA01,WBS-025.01,"Maintain clear separation between application, domain and infrastructure layers.",Not Run,
-PLAN-NFR-MA02,NFR-MA02,WBS-025.02,Support independent deployment of components where appropriate.,Not Run,
-PLAN-NFR-MA03,NFR-MA03,WBS-019.01,"Externalize configurable thresholds, timeouts, retry policies and resource limits.",Not Run,
-PLAN-NFR-MA04,NFR-MA04,WBS-025.01,"Maintain version-controlled application code, infrastructure configuration and dashboards in GitHub.",Not Run,
-PLAN-NFR-MA05,NFR-MA05,WBS-025.01,Support reproducible environment setup through Docker Compose.,Not Run,
-PLAN-NFR-MA06,NFR-MA06,WBS-025.02,"Automate build, test and validation through CI/CD pipelines.",Not Run,
-PLAN-NFR-MA07,NFR-MA07,WBS-025.02,Support controlled deployment and rollback.,Not Run,
-PLAN-NFR-MA08,NFR-MA08,WBS-025.01,Maintain backward compatibility during incremental deployments where required.,Not Run,
-PLAN-NFR-MA09,NFR-MA09,WBS-025.01,Maintain operational runbooks and troubleshooting guides.,Not Run,
-PLAN-NFR-MA10,NFR-MA10,WBS-025.01,Support database schema migration and safe recovery from unsuccessful migrations.,Not Run,
-PLAN-NFR-MA11,NFR-MA11,WBS-025.01,Maintain automated regression tests for critical business journeys.,Not Run,
-PLAN-NFR-MA12,NFR-MA12,WBS-025.01,Support dependency upgrades without unnecessary changes to business logic.,Not Run,
-PLAN-NFR-MA13,NFR-MA13,WBS-014.01,"Maintain traceability between requirements, architecture, implementation and test evidence.",Not Run,
-PLAN-NFR-MA14,NFR-MA14,WBS-025.05,"Support configuration validation, versioning and rollback.",Not Run,
-PLAN-NFR-MA15,NFR-MA15,WBS-025.01,Detect unauthorized configuration changes and configuration drift.,Not Run,
-PLAN-SD-01,SD-01,WBS-021.01,Detect repeated authentication failures using configured thresholds.,Not Run,
-PLAN-SD-02,SD-02,WBS-021.01,Correlate suspicious session and identity events.,Not Run,
-PLAN-SD-03,SD-03,WBS-021.01,Detect automated API abuse using request frequency and access patterns.,Not Run,
-PLAN-SD-04,SD-04,WBS-021.01,Detect unauthorized service access.,Not Run,
-PLAN-SD-05,SD-05,WBS-021.01,Detect unauthorized database access.,Not Run,
-PLAN-SD-06,SD-06,WBS-021.01,Detect unauthorized messaging access.,Not Run,
-PLAN-SD-07,SD-07,WBS-021.01,Detect unauthorized privileged operations.,Not Run,
-PLAN-SD-08,SD-08,WBS-021.01,Detect unauthorized configuration changes.,Not Run,
-PLAN-SD-09,SD-09,WBS-021.01,Detect vulnerable or untrusted release artifacts.,Not Run,
-PLAN-SD-10,SD-10,WBS-021.01,Detect security monitoring disruption.,Not Run,
-PLAN-SD-11,SD-11,WBS-021.01,Correlate suspicious payment activity using AML and Fraud signals.,Not Run,
-PLAN-CT-01,CT-01,WBS-017.01,Revoke compromised customer sessions and associated tokens.,Not Run,
-PLAN-CT-02,CT-02,WBS-017.01,Temporarily restrict compromised customer identities.,Not Run,
-PLAN-CT-03,CT-03,WBS-019.01,Apply targeted API rate limiting or blocking.,Not Run,
-PLAN-CT-04,CT-04,WBS-017.01,Revoke compromised service credentials and restrict access.,Not Run,
-PLAN-CT-05,CT-05,WBS-021.02,Remove compromised instances from routing and isolate inbound and outbound access.,Not Run,
-PLAN-CT-06,CT-06,WBS-021.01,Revoke compromised database credentials and terminate affected connections.,Not Run,
-PLAN-CT-07,CT-07,WBS-021.01,Restrict compromised messaging identities.,Not Run,
-PLAN-CT-08,CT-08,WBS-025.04,Reject unauthorized configuration or restore verified trusted configuration.,Not Run,
-PLAN-CT-09,CT-09,WBS-025.01,Block untrusted artifacts and isolate affected instances.,Not Run,
-PLAN-CT-10,CT-10,WBS-020.01,Restrict affected regional traffic and recovery eligibility.,Not Run,
-PLAN-CCA-01,CCA-01,WBS-037.01,Periodically reassess evolving threats after production.,Not Run,
-PLAN-CCA-02,CCA-02,WBS-037.01,"Assess emerging threats, vulnerabilities and industry incidents for applicability.",Not Run,
-PLAN-CCA-03,CCA-03,WBS-037.01,"Evaluate preventive, detective, containment and recovery control effectiveness.",Not Run,
-PLAN-CCA-04,CCA-04,WBS-037.01,Strengthen controls where gaps are identified.,Not Run,
-PLAN-CCA-05,CCA-05,WBS-037.01,Manage new threats requiring baseline changes through formal change requests.,Not Run,
-PLAN-CCA-06,CCA-06,WBS-037.01,"Update requirements, architecture, scope, testing and operational procedures.",Not Run,
-PLAN-CCA-07,CCA-07,WBS-037.01,Independently validate changes and obtain applicable Information Security clearance.,Not Run,
-PLAN-CRR-01,CRR-01,WBS-024.01,Distinguish operational failures from suspected or confirmed security incidents.,Not Run,
-PLAN-CRR-02,CRR-02,WBS-024.03,Assess security readiness of recovery destinations.,Not Run,
-PLAN-CRR-03,CRR-03,WBS-024.03,Prevent recovery into compromised or unverified affected environments.,Not Run,
-PLAN-CRR-04,CRR-04,WBS-024.03,Verify artifact and configuration integrity before recovery.,Not Run,
-PLAN-CRR-05,CRR-05,WBS-024.01,Verify compromised credentials are revoked or replaced.,Not Run,
-PLAN-CRR-06,CRR-06,WBS-024.02,Preserve forensic and incident evidence before destructive remediation where feasible.,Not Run,
-PLAN-CRR-07,CRR-07,WBS-024.04,Require authorized human approval for cyber recovery.,Not Run,
-PLAN-CRR-08,CRR-08,WBS-024.05,"Independently validate technical, business, financial and security outcomes.",Not Run,
-PLAN-CRR-09,CRR-09,WBS-024.01,Prevent premature security incident closure.,Not Run,
-PLAN-CRR-10,CRR-10,WBS-024.03,"Durably audit recovery decisions, approvals and actions.",Not Run,
-PLAN-CSP-01,CSP-01,WBS-026.01,Display persistent posture across all six modules.,Not Run,
-PLAN-CSP-02,CSP-02,WBS-026.04,"Display independent technical, business and security status.",Not Run,
-PLAN-CSP-03,CSP-03,WBS-026.01,Display active incidents by severity and component.,Not Run,
-PLAN-CSP-04,CSP-04,WBS-026.02,"Display detection, containment and recovery metrics.",Not Run,
-PLAN-CSP-05,CSP-05,WBS-026.01,Display security trends and control effectiveness.,Not Run,
-PLAN-CSP-06,CSP-06,WBS-026.02,Display recovery readiness and failed mandatory conditions.,Not Run,
-PLAN-CSP-07,CSP-07,WBS-026.01,Identify stale or unavailable security telemetry.,Not Run,
-PLAN-CSP-08,CSP-08,WBS-026.01,Restrict sensitive incident details by role.,Not Run,
-PLAN-CSP-09,CSP-09,WBS-026.01,Derive posture from actual backend events and verified controls.,Not Run,
-PLAN-CSP-10,CSP-10,WBS-026.01,Retain historical incident and recovery evidence.,Not Run,
-PLAN-CSP-11,CSP-11,WBS-026.02,Expose authorized containment and recovery workflows.,Not Run,
-PLAN-CSP-12,CSP-12,WBS-026.01,Support new threat categories through approved changes.,Not Run,
-PLAN-SSC-01,SSC-01,WBS-002.01,Maintain dependency and container inventory.,Not Run,
-PLAN-SSC-02,SSC-02,WBS-002.02,"Pin approved dependencies, images and workflows using immutable references where supported.",Not Run,
-PLAN-SSC-03,SSC-03,WBS-002.01,Scan source code for vulnerabilities.,Not Run,
-PLAN-SSC-04,SSC-04,WBS-002.02,Scan dependencies and images for known vulnerabilities.,Not Run,
-PLAN-SSC-05,SSC-05,WBS-002.01,Detect exposed secrets.,Not Run,
-PLAN-SSC-06,SSC-06,WBS-002.01,Restrict unauthorized source and pipeline changes.,Not Run,
-PLAN-SSC-07,SSC-07,WBS-025.02,Enforce least privilege for build and deployment identities.,Not Run,
-PLAN-SSC-08,SSC-08,WBS-025.01,Generate a Software Bill of Materials (SBOM) for each approved release.,Not Run,
-PLAN-SSC-09,SSC-09,WBS-025.02,Sign artifacts and verify authenticity and integrity before deployment.,Not Run,
-PLAN-SSC-10,SSC-10,WBS-025.01,Block untrusted or unauthorized artifacts.,Not Run,
-PLAN-SSC-11,SSC-11,WBS-025.02,"Trace source, build, security assessment and deployed release.",Not Run,
-PLAN-SSC-12,SSC-12,WBS-037.01,Reassess deployed software against newly disclosed vulnerabilities.,Not Run,
-PLAN-SSC-13,SSC-13,WBS-025.01,Detect unauthorized production configuration changes.,Not Run,
-PLAN-SSC-14,SSC-14,WBS-025.04,Support controlled restoration to verified trusted releases.,Not Run,
-PLAN-SSC-15,SSC-15,WBS-025.01,"Use short-lived, scoped CI/CD credentials.",Not Run,
-PLAN-SSC-16,SSC-16,WBS-025.02,"Separate build, publish, release and deployment authorities.",Not Run,
-PLAN-SSC-17,SSC-17,WBS-025.02,Protect production deployment environments.,Not Run,
-PLAN-SSC-18,SSC-18,WBS-025.01,Prevent untrusted workflows from accessing privileged credentials.,Not Run,
-PLAN-SSC-19,SSC-19,WBS-025.05,Restrict CI runner network access; validate feasibility and document any unresolved limitations before G2.,Not Run,
-PLAN-SSC-20,SSC-20,WBS-025.02,Independently verify release eligibility outside unrestricted build authority.,Not Run,
-PLAN-SSC-21,SSC-21,WBS-025.04,Support independently authorized emergency deployment suspension.,Not Run,
-PLAN-SSC-22,SSC-22,WBS-015.03,Capture durable mandatory audit evidence for CI/CD identity and deployment activities.,Not Run,
-PLAN-AC01,AC01,WBS-012.01,Both GMT and International Wire journeys are fully functional end to end.,Not Run,
-PLAN-AC02,AC02,WBS-022.01,All six Command Centre modules are operational.,Not Run,
-PLAN-AC03,AC03,WBS-029.01,All eight resilience scenarios are successfully executed and validated.,Not Run,
-PLAN-AC04,AC04,WBS-031.01,Approved performance targets are demonstrated under defined workloads.,Not Run,
-PLAN-AC05,AC05,WBS-024.03,Technical and business recovery objectives are independently achieved.,Not Run,
-PLAN-AC06,AC06,WBS-013.04,"Zero duplicate debits, lost acknowledged transactions or unexplained financial discrepancies.",Not Run,
-PLAN-AC07,AC07,WBS-020.03,Automated recovery and manual operational intervention are demonstrated.,Not Run,
-PLAN-AC08,AC08,WBS-014.02,"Real metrics, logs, traces and prioritized alerts are available.",Not Run,
-PLAN-AC09,AC09,WBS-015.01,"Availability, error budgets and production change impacts are measurable.",Not Run,
-PLAN-AC10,AC10,WBS-030.01,Approved security controls are implemented and validated.,Not Run,
-PLAN-AC11,AC11,WBS-019.03,"Automatic scaling, manual override and controlled deployment are demonstrated.",Not Run,
-PLAN-AC12,AC12,WBS-032.03,All mandatory requirements have corresponding test evidence.,Not Run,
-PLAN-AC13,AC13,WBS-037.03,"Operational runbooks, recovery procedures and support documentation are complete.",Not Run,
-PLAN-AC14,AC14,WBS-033.01,No unresolved critical defects or financial integrity violations at production authorization.,Not Run,
-PLAN-CYAC-01,CYAC-01,WBS-030.01,100% mandatory cybersecurity requirements validated.,Not Run,
-PLAN-CYAC-02,CYAC-02,WBS-030.01,All 11 adversarial scenarios pass.,Not Run,
-PLAN-CYAC-03,CYAC-03,WBS-030.01,Zero unauthorized access across tested boundaries.,Not Run,
-PLAN-CYAC-04,CYAC-04,WBS-030.01,Zero unauthorized financial postings.,Not Run,
-PLAN-CYAC-05,CYAC-05,WBS-030.01,Zero unauthorized privileged operations.,Not Run,
-PLAN-CYAC-06,CYAC-06,WBS-014.05,Directly detectable critical security event detection ≤5 seconds.,Not Run,
-PLAN-CYAC-07,CYAC-07,WBS-014.05,Critical alert visibility ≤1 second after detection.,Not Run,
-PLAN-CYAC-08,CYAC-08,WBS-015.03,100% mandatory security audit coverage.,Not Run,
-PLAN-CYAC-09,CYAC-09,WBS-015.03,Zero acknowledged mandatory security audit loss.,Not Run,
-PLAN-CYAC-10,CYAC-10,WBS-024.03,Zero unauthorized recovery into compromised environments.,Not Run,
-PLAN-CYAC-11,CYAC-11,WBS-025.03,100% approved artifact signature and digest verification.,Not Run,
-PLAN-CYAC-12,CYAC-12,WBS-025.01,100% approved releases with SBOM.,Not Run,
-PLAN-CYAC-13,CYAC-13,WBS-031.04,Zero unresolved critical security vulnerabilities at production authorization.,Not Run,
-PLAN-CYAC-14,CYAC-14,WBS-033.04,Independent Information Security clearance mandatory.,Not Run,
-PLAN-CYAC-15,CYAC-15,WBS-037.02,Continuous cybersecurity assurance handover complete.,Not Run,
-PLAN-CYAC-16,CYAC-16,WBS-025.01,Zero unauthorized deployments in tested scenarios.,Not Run,
-PLAN-CYAC-17,CYAC-17,WBS-030.01,Independent verification of CI/CD containment and recovery before authorized resumption.,Not Run,
+test_id,requirement_id,wbs_id,expected,status,evidence_ref,test_strategy_ref
+PLAN-FR-C01,FR-C01,WBS-007.05,Customer login and logout,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C02,FR-C02,WBS-007.05,View accounts and balances,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C03,FR-C03,WBS-007.05,Initiate Global Money Transfer,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C04,FR-C04,WBS-007.05,Initiate International Wire Payment,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C05,FR-C05,WBS-007.05,Payment validation and confirmation,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C06,FR-C06,WBS-007.05,View transaction status,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C07,FR-C07,WBS-007.05,View transaction history,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-C08,FR-C08,WBS-007.05,"Customer-visible failure, degradation and recovery",Not Run,,"PLN-004 §2, 7"
+PLAN-BI-01,BI-01,WBS-009.04,A payment must not cause an unintended duplicate debit.,Not Run,,"PLN-004 §2, 7"
+PLAN-BI-02,BI-02,WBS-006.05,Available balance must not become negative.,Not Run,,"PLN-004 §2, 7"
+PLAN-BI-03,BI-03,WBS-008.04,No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity.,Not Run,,"PLN-004 §2, 7"
+PLAN-BI-04,BI-04,WBS-012.04,A payment must not be marked completed before confirmed external success and internal settlement accounting.,Not Run,,"PLN-004 §2, 7"
+PLAN-BI-05,BI-05,WBS-010.05;WBS-011.05,"An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation.",Not Run,,"PLN-004 §2, 7"
+PLAN-BI-06,BI-06,WBS-010.05;WBS-011.05,"Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation.",Not Run,,"PLN-004 §2, 7"
+PLAN-BI-07,BI-07,WBS-028.02,"Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes.",Not Run,,"PLN-004 §2, 7"
+PLAN-BI-08,BI-08,WBS-028.02,Every financial state change must be auditable.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R01,FR-R01,WBS-008.04,GMT and Wire shall maintain independent screening thresholds and risk assessment rules.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R02,FR-R02,WBS-008.04,"Low-value payments may qualify for simplified screening, subject to mandatory controls.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R03,FR-R03,WBS-008.04,Each product shall independently monitor transaction velocity and cumulative payment values.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R04,FR-R04,WBS-008.04,Repeated low-value payments shall trigger enhanced screening when configured thresholds are breached.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R05,FR-R05,WBS-008.04,"A consolidated customer risk profile shall maintain transaction, screening and flagging history across both products.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R06,FR-R06,WBS-008.04,An elevated customer risk status originating from either product shall trigger enhanced screening across both products.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-R07,FR-R07,WBS-008.04,All screening decisions and risk status changes shall be auditable.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC01,FR-CC01,WBS-016.05,Display a dynamic severity indicator on each functional tile.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC02,FR-CC02,WBS-016.05,Display the reason why a functional domain requires attention.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC03,FR-CC03,WBS-016.05,Display a consolidated count of domains by severity.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC04,FR-CC04,WBS-016.05,Allow users to filter domains requiring attention.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC05,FR-CC05,WBS-016.05,Enable direct navigation from an alert to the relevant operational workspace.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC06,FR-CC06,WBS-016.05,Automatically reassess severity as system conditions change.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC07,FR-CC07,WBS-016.05,Distinguish unavailable telemetry from healthy system behavior.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC08,FR-CC08,WBS-016.05,Retain outstanding business recovery alerts after technical recovery.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-CC09,FR-CC09,WBS-016.05,Correlate related alerts to the originating incident or experiment.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E01,FR-E01,WBS-032.01,Display independent GMT and Wire business service health.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E02,FR-E02,WBS-032.01,Display business service availability against agreed targets.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E03,FR-E03,WBS-032.01,Display transaction volumes and outcome distribution.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E04,FR-E04,WBS-032.01,Distinguish business rejections from technical failures.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E05,FR-E05,WBS-032.01,Display the number and monetary value of impacted payments.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E06,FR-E06,WBS-032.01,Display active disruptions and affected business services.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E07,FR-E07,WBS-032.01,Display availability and transaction outcome trends.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E08,FR-E08,WBS-032.01,Display recovery status against agreed recovery objectives.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E09,FR-E09,WBS-032.01,"Support filtering by payment product, time range and experiment.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E10,FR-E10,WBS-032.01,Display technical and business recovery status independently.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E11,FR-E11,WBS-032.01,Display automated recovery progress and outstanding impacted transactions.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E12,FR-E12,WBS-032.01,Display transactions requiring manual operational review.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E13,FR-E13,WBS-032.01,Display reconciliation backlog and unresolved transaction outcomes.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E14,FR-E14,WBS-032.01,Display outstanding operational actions and their ageing.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E15,FR-E15,WBS-032.01,Display recovery completion against agreed technical and business recovery objectives.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-E16,FR-E16,WBS-032.01,Display post-recovery transaction and financial integrity validation status.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T01,FR-T01,WBS-016.05,"Visualize application, domain and infrastructure layers.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T02,FR-T02,WBS-016.05,Display component-level health indicators.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T03,FR-T03,WBS-016.05,Visualize service dependencies and communication paths.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T04,FR-T04,WBS-016.05,Highlight the originating failure component where identifiable.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T05,FR-T05,WBS-016.05,Highlight observed failure propagation across dependencies.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T06,FR-T06,WBS-016.05,Identify impacted and unaffected business services.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T07,FR-T07,WBS-016.05,Allow users to select individual components for detailed investigation.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T08,FR-T08,WBS-016.05,Display component recovery status.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T09,FR-T09,WBS-016.05,Correlate topology changes with active resilience experiments.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-T10,FR-T10,WBS-016.05,Distinguish logical components from physical runtime instances.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O01,FR-O01,WBS-014.05,"Display request throughput, latency (P50/P95/P99) and technical error rates.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O02,FR-O02,WBS-014.05,"Display CPU, memory, connection pool and infrastructure saturation metrics.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O03,FR-O03,WBS-014.05,"Display database health, replication lag and connection utilization.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O04,FR-O04,WBS-014.05,"Display messaging queue depth, consumer lag and processing rates.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O05,FR-O05,WBS-014.05,"Display retry, timeout, circuit breaker and rate-limiting activity.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O06,FR-O06,WBS-014.05,Capture and display structured application and infrastructure logs.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O07,FR-O07,WBS-014.05,Capture end-to-end distributed transaction traces.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O08,FR-O08,WBS-014.05,"Correlate metrics, logs and traces using transaction, trace and experiment identifiers where applicable.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O09,FR-O09,WBS-014.05,"Display threshold breaches, alert severity and affected components.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O10,FR-O10,WBS-014.05,"Support filtering by service, transaction, time range and experiment.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O11,FR-O11,WBS-014.05,"Display historical telemetry before, during and after failure injection.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O12,FR-O12,WBS-014.05,Detect missing or stale telemetry.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O13,FR-O13,WBS-031.03,Prevent sensitive customer information from appearing in telemetry.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-O14,FR-O14,WBS-014.05,Provide navigation to detailed Grafana dashboards.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM01,FR-TM01,WBS-027.04,Generate synthetic payment requests against actual application APIs.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM02,FR-TM02,WBS-027.04,Start and stop workload generation from the Command Centre.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM03,FR-TM03,WBS-027.04,Configure target transaction throughput.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM04,FR-TM04,WBS-027.04,Configure independent GMT and Wire traffic distribution.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM05,FR-TM05,WBS-027.04,"Support steady, ramp-up, surge and intermittent burst traffic patterns.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM06,FR-TM06,WBS-027.04,Configure workload duration.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM07,FR-TM07,WBS-027.04,Generate transactions using synthetic customer and account data.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM08,FR-TM08,WBS-027.04,"Display target, attempted, admitted and completed transaction throughput independently.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM09,FR-TM09,WBS-027.04,"Display rate limiting, throttling, load shedding and backpressure activity.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM10,FR-TM10,WBS-027.04,Allow workload generation to continue during failure injection and recovery.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM11,FR-TM11,WBS-027.04,Enforce configurable workload safety limits and emergency termination.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM12,FR-TM12,WBS-027.04,Retain workload configuration and execution history for repeatable experiments.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM13,FR-TM13,WBS-027.04,Correlate workload execution with resilience experiments and recovery evidence.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-TM14,FR-TM14,WBS-027.04,Highlight capacity breaches and conditions requiring urgent attention.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE01,FR-RE01,WBS-027.04,Provide a catalog of supported resilience experiments.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE02,FR-RE02,WBS-027.04,"Configure target component, failure type, intensity and duration.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE03,FR-RE03,WBS-027.04,Perform pre-experiment health and safety checks.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE04,FR-RE04,WBS-027.04,Require explicit operator authorization before failure injection.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE05,FR-RE05,WBS-027.04,Inject actual controlled runtime failures.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE06,FR-RE06,WBS-027.04,Display active experiment status and elapsed duration.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE07,FR-RE07,WBS-027.04,Support immediate manual termination of failure injection.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE08,FR-RE08,WBS-027.04,Automatically terminate injection at its configured time limit.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE09,FR-RE09,WBS-027.04,"Capture baseline, disruption and recovery telemetry.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE10,FR-RE10,WBS-027.04,Correlate experiments with impacted business services and transactions.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE11,FR-RE11,WBS-027.04,"Record experiment configuration, operator actions and outcomes.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE12,FR-RE12,WBS-027.04,Support repeatable execution of previously configured experiments.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE13,FR-RE13,WBS-027.04,Compare expected resilience behavior against observed behavior.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE14,FR-RE14,WBS-027.04,Highlight uncontrolled failures and safety threshold breaches as urgent.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE15,FR-RE15,WBS-027.04,Restrict failure injection to explicitly authorized simulation components.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RE16,FR-RE16,WBS-027.04,Initiate recovery validation following failure termination.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA01,FR-RA01,WBS-032.02,Measure technical and business recovery independently.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA02,FR-RA02,WBS-032.02,Measure actual recovery times against agreed recovery objectives.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA03,FR-RA03,WBS-032.02,Validate recovery point objectives where applicable.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA04,FR-RA04,WBS-032.02,Track automatically recovered and outstanding impacted transactions.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA05,FR-RA05,WBS-032.02,Support controlled automated retries and recovery processing.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA06,FR-RA06,WBS-032.02,Reconcile internal transaction records with downstream payment outcomes.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA07,FR-RA07,WBS-032.02,"Validate funds reservations, debits, clearing, settlement accounting, compensation and account balances.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA08,FR-RA08,WBS-032.02,"Detect duplicate debits, lost transactions and unexplained financial discrepancies.",Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA09,FR-RA09,WBS-032.02,Provide a manual Ops review queue with exception reasons and ageing.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA10,FR-RA10,WBS-032.02,Provide transaction-level investigation and correlated telemetry.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA11,FR-RA11,WBS-032.02,Support controlled manual retries and reconciliation.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA12,FR-RA12,WBS-032.02,Record operator investigation notes and resolution evidence.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA13,FR-RA13,WBS-032.02,Maintain an audit trail of automated and manual recovery actions.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA14,FR-RA14,WBS-032.02,Prevent unauthorized financial adjustments and screening bypass.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA15,FR-RA15,WBS-032.02,Validate experiment-specific recovery acceptance criteria.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA16,FR-RA16,WBS-032.02,Prevent incident closure until mandatory recovery checks are satisfied.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA17,FR-RA17,WBS-032.02,Retain recovery evidence and experiment results.,Not Run,,"PLN-004 §2, 7"
+PLAN-FR-RA18,FR-RA18,WBS-032.02,Highlight unresolved recovery exceptions requiring urgent attention.,Not Run,,"PLN-004 §2, 7"
+PLAN-RS01,RS01,WBS-029.01,30 sec*,Not Run,,PLN-004 §4
+PLAN-RS02,RS02,WBS-029.02,30 sec*,Not Run,,PLN-004 §4
+PLAN-RS03,RS03,WBS-029.03,15 sec,Not Run,,PLN-004 §4
+PLAN-RS04,RS04,WBS-029.04,10 sec,Not Run,,PLN-004 §4
+PLAN-RS05,RS05,WBS-029.05,30 sec,Not Run,,PLN-004 §4
+PLAN-RS06,RS06,WBS-029.06,30 sec,Not Run,,PLN-004 §4
+PLAN-RS07,RS07,WBS-029.07,60 sec,Not Run,,PLN-004 §4
+PLAN-RS08,RS08,WBS-029.08,30 sec*,Not Run,,PLN-004 §4
+PLAN-CYB-01,CYB-01,WBS-030.01,Credential abuse: detect and throttle.,Not Run,,PLN-004 §8
+PLAN-CYB-02,CYB-02,WBS-030.02,Compromised customer session: restrict and revoke.,Not Run,,PLN-004 §8
+PLAN-CYB-03,CYB-03,WBS-030.03,Compromised application service: prevent lateral movement and isolate.,Not Run,,PLN-004 §8
+PLAN-CYB-04,CYB-04,WBS-030.04,Compromised service credentials: revoke and restore trust.,Not Run,,PLN-004 §8
+PLAN-CYB-05,CYB-05,WBS-030.05,Untrusted dependency or artifact: block deployment.,Not Run,,PLN-004 §8
+PLAN-CYB-06,CYB-06,WBS-030.06,Unauthorized configuration: reject or detect and remediate drift.,Not Run,,PLN-004 §8
+PLAN-CYB-07,CYB-07,WBS-030.07,Payment API abuse: prevent unauthorized financial transactions.,Not Run,,PLN-004 §8
+PLAN-CYB-08,CYB-08,WBS-030.08,Unauthorized privileged recovery: deny and audit.,Not Run,,PLN-004 §8
+PLAN-CYB-09,CYB-09,WBS-030.09,Security monitoring disruption: unknown posture and restrict unsafe recovery.,Not Run,,PLN-004 §8
+PLAN-CYB-10,CYB-10,WBS-030.10,"Destructive data incident: contain, preserve evidence and validate integrity.",Not Run,,PLN-004 §8
+PLAN-CYB-11,CYB-11,WBS-030.11,"CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption.",Not Run,,PLN-004 §8
+PLAN-NFR-AV01,NFR-AV01,WBS-015.04,Measure business and technical availability independently.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV02,NFR-AV02,WBS-015.04,Measure GMT and Wire availability independently.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV03,NFR-AV03,WBS-015.04,Prevent a product-specific failure from unnecessarily disrupting other business services.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV04,NFR-AV04,WBS-015.04,Eliminate single points of failure within the mandatory resilience scenario boundaries.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV05,NFR-AV05,WBS-015.04,Ensure observability or Command Centre failures do not interrupt banking services.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV06,NFR-AV06,WBS-015.04,"Distinguish available, degraded, unavailable and unknown service states.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV07,NFR-AV07,WBS-015.04,"Record availability breaches, disruption duration and business impact.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV08,NFR-AV08,WBS-015.04,Maintain separate availability measurements for normal operations and controlled resilience experiments.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV09,NFR-AV09,WBS-015.04,Maintain independent error budgets for each business service.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV10,NFR-AV10,WBS-015.04,Support monthly and annual error budget views.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV11,NFR-AV11,WBS-015.04,"Display allocated, consumed and remaining error budgets.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV12,NFR-AV12,WBS-015.04,Track error budget burn rate and projected exhaustion.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV13,NFR-AV13,WBS-015.04,Generate proactive alerts for excessive consumption and burn rates.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV14,NFR-AV14,WBS-015.04,Correlate budget consumption with originating incidents and failures.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV15,NFR-AV15,WBS-015.04,Maintain historical availability and error budget consumption records.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV16,NFR-AV16,WBS-015.04,Distinguish operational downtime from controlled experiment downtime.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV17,NFR-AV17,WBS-015.04,Support both time-based and request-based availability measurements.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV18,NFR-AV18,WBS-015.04,Classify downtime by originating cause.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV19,NFR-AV19,WBS-015.04,Maintain separate planned and unplanned downtime records.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV20,NFR-AV20,WBS-015.04,Correlate change-induced disruptions with production change records.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV21,NFR-AV21,WBS-015.04,Track approved maintenance windows and downtime overruns.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV22,NFR-AV22,WBS-015.04,Support configurable error budget inclusion and exclusion policies.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV23,NFR-AV23,WBS-015.04,Report gross customer-facing availability and policy-adjusted SLO availability independently.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV24,NFR-AV24,WBS-015.04,Track change failure rate and change-induced business impact.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-AV25,NFR-AV25,WBS-015.04,Prevent unauthorized or unaudited downtime reclassification.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC01,NFR-RC01,WBS-032.02,Measure time to detect and contain failures.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC02,NFR-RC02,WBS-032.02,Measure technical and business recovery independently.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC03,NFR-RC03,WBS-032.02,Track recovery objective breaches by scenario.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC04,NFR-RC04,WBS-032.02,Prevent loss of acknowledged financial transactions.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC05,NFR-RC05,WBS-032.02,Prevent duplicate financial processing during recovery.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC06,NFR-RC06,WBS-032.02,Support automated recovery wherever safe and feasible.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC07,NFR-RC07,WBS-032.02,Escalate unresolved recovery exceptions to manual Ops review.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC08,NFR-RC08,WBS-032.02,Validate transaction and financial integrity after recovery.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC09,NFR-RC09,WBS-032.02,Retain measurable recovery evidence for every experiment.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-RC10,NFR-RC10,WBS-032.02,Track historical recovery performance and trends.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI01,NFR-DI01,WBS-013.04,Prevent duplicate financial debits,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI02,NFR-DI02,WBS-013.04,Prevent loss of acknowledged payment transactions,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI03,NFR-DI03,WBS-013.04,Prevent unauthorized negative available balances,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI04,NFR-DI04,WBS-013.04,Prevent unexplained financial discrepancies,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI05,NFR-DI05,WBS-013.04,Ensure idempotent payment processing and retries,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI06,NFR-DI06,WBS-013.04,"Maintain consistency between ledger, clearing, settlement, balance and funds reservations",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI07,NFR-DI07,WBS-013.04,Reconcile internal and downstream payment outcomes,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI08,NFR-DI08,WBS-013.04,Prevent invalid transaction state transitions,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI09,NFR-DI09,WBS-013.04,Prevent mandatory fraud and compliance screening bypass,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI10,NFR-DI10,WBS-013.04,Maintain an auditable history of financial state changes,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI11,NFR-DI11,WBS-013.04,Preserve committed financial records during failover,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-DI12,NFR-DI12,WBS-013.04,Prevent stale balance information from authorizing payments against unavailable funds,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-SC01,NFR-SC01,WBS-031.01,Support horizontal scaling of stateless application services.,Not Run,,PLN-004 §5
+PLAN-NFR-SC02,NFR-SC02,WBS-031.01,Distribute incoming traffic across healthy application instances.,Not Run,,PLN-004 §5
+PLAN-NFR-SC03,NFR-SC03,WBS-031.01,Support adding and removing application instances without interrupting normal operations.,Not Run,,PLN-004 §5
+PLAN-NFR-SC04,NFR-SC04,WBS-031.01,Detect resource saturation and emerging capacity bottlenecks.,Not Run,,PLN-004 §5
+PLAN-NFR-SC05,NFR-SC05,WBS-031.01,"Support rate limiting, load shedding and backpressure when capacity is exhausted.",Not Run,,PLN-004 §5
+PLAN-NFR-SC06,NFR-SC06,WBS-031.01,Support independent scaling of asynchronous message consumers.,Not Run,,PLN-004 §5
+PLAN-NFR-SC07,NFR-SC07,WBS-031.01,Maintain financial integrity during scaling operations.,Not Run,,PLN-004 §5
+PLAN-NFR-SC08,NFR-SC08,WBS-031.01,Measure throughput and latency before and after scaling.,Not Run,,PLN-004 §5
+PLAN-NFR-SC09,NFR-SC09,WBS-031.01,Support configurable resource and concurrency limits.,Not Run,,PLN-004 §5
+PLAN-NFR-SC10,NFR-SC10,WBS-031.01,Identify maximum sustainable throughput through performance testing.,Not Run,,PLN-004 §5
+PLAN-NFR-SE01,NFR-SE01,WBS-031.03,Authenticate all customer and Command Centre users.,Not Run,,PLN-004 §8
+PLAN-NFR-SE02,NFR-SE02,WBS-031.03,Enforce role-based access control.,Not Run,,PLN-004 §8
+PLAN-NFR-SE03,NFR-SE03,WBS-031.03,Prevent customers from accessing other customers' accounts and transactions.,Not Run,,PLN-004 §8
+PLAN-NFR-SE04,NFR-SE04,WBS-031.03,"Enforce authorization at the backend, not just the UI.",Not Run,,PLN-004 §8
+PLAN-NFR-SE05,NFR-SE05,WBS-031.03,Encrypt sensitive communications in transit.,Not Run,,PLN-004 §8
+PLAN-NFR-SE06,NFR-SE06,WBS-031.03,Protect stored credentials and sensitive configuration.,Not Run,,PLN-004 §8
+PLAN-NFR-SE07,NFR-SE07,WBS-031.03,Prevent secrets from being committed to GitHub.,Not Run,,PLN-004 §8
+PLAN-NFR-SE08,NFR-SE08,WBS-031.03,Use synthetic customer and financial data exclusively.,Not Run,,PLN-004 §8
+PLAN-NFR-SE09,NFR-SE09,WBS-031.03,Validate API inputs and protect against common application vulnerabilities.,Not Run,,PLN-004 §8
+PLAN-NFR-SE10,NFR-SE10,WBS-031.03,"Protect privileged experiment, scaling and recovery endpoints.",Not Run,,PLN-004 §8
+PLAN-NFR-SE11,NFR-SE11,WBS-031.03,Maintain an audit trail of privileged operational actions.,Not Run,,PLN-004 §8
+PLAN-NFR-SE12,NFR-SE12,WBS-031.03,"Prevent sensitive information from appearing in logs, metrics and traces.",Not Run,,PLN-004 §8
+PLAN-NFR-SE13,NFR-SE13,WBS-031.03,Enforce session expiry and secure logout.,Not Run,,PLN-004 §8
+PLAN-NFR-SE14,NFR-SE14,WBS-031.03,Restrict infrastructure and container management access.,Not Run,,PLN-004 §8
+PLAN-NFR-SE15,NFR-SE15,WBS-031.02,Perform dependency and vulnerability scanning.,Not Run,,PLN-004 §8
+PLAN-NFR-SE16,NFR-SE16,WBS-031.03,"Prevent unauthorized modification of SLOs, error budgets and historical incident records.",Not Run,,PLN-004 §8
+PLAN-NFR-SE17,NFR-SE17,WBS-031.03,Restrict network access to internal services and databases.,Not Run,,PLN-004 §8
+PLAN-NFR-SE18,NFR-SE18,WBS-031.03,Enforce authentication and authorization during degraded operations and failover.,Not Run,,PLN-004 §8
+PLAN-NFR-OB01,NFR-OB01,WBS-014.05,"Collect real runtime metrics, logs and distributed traces.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB02,NFR-OB02,WBS-014.05,Instrument all critical payment processing components.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB03,NFR-OB03,WBS-014.05,Maintain end-to-end transaction trace correlation across synchronous and asynchronous processing.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB04,NFR-OB04,WBS-014.05,Meet agreed telemetry freshness targets.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB05,NFR-OB05,WBS-014.05,"Detect missing, delayed or stale telemetry.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB06,NFR-OB06,WBS-014.05,Prevent telemetry collection failures from interrupting payment processing.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB07,NFR-OB07,WBS-014.05,Maintain bounded telemetry resource consumption.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB08,NFR-OB08,WBS-014.05,Enforce configurable retention and storage limits.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB09,NFR-OB09,WBS-014.05,Preserve historical incident and recovery evidence independently of raw telemetry retention.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB10,NFR-OB10,WBS-014.05,Support configurable alert thresholds and severity classifications.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB11,NFR-OB11,WBS-014.05,Synchronize component timestamps for reliable event correlation.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB12,NFR-OB12,WBS-014.05,Monitor the health of the observability platform itself.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB13,NFR-OB13,WBS-014.05,Prevent excessive metric cardinality and uncontrolled telemetry growth.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB14,NFR-OB14,WBS-014.05,Detect and report telemetry loss or incomplete transaction traces.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB15,NFR-OB15,WBS-014.05,Prioritize critical alert processing over routine telemetry processing.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB16,NFR-OB16,WBS-014.05,Support event-driven alerting for directly detectable critical failures.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB17,NFR-OB17,WBS-014.05,Push critical alerts to the Command Centre without waiting for periodic dashboard refresh.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB18,NFR-OB18,WBS-014.05,"Support alert deduplication, correlation and suppression to prevent alert storms.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB19,NFR-OB19,WBS-014.05,Monitor alert delivery latency and alerting pipeline health.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB20,NFR-OB20,WBS-014.05,Protect critical alert processing during high-volume telemetry ingestion.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-OB21,NFR-OB21,WBS-014.05,"Support alert acknowledgement, escalation and resolution tracking.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA01,NFR-MA01,WBS-033.02,"Maintain clear separation between application, domain and infrastructure layers.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA02,NFR-MA02,WBS-033.02,Support independent deployment of components where appropriate.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA03,NFR-MA03,WBS-033.02,"Externalize configurable thresholds, timeouts, retry policies and resource limits.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA04,NFR-MA04,WBS-033.02,"Maintain version-controlled application code, infrastructure configuration and dashboards in GitHub.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA05,NFR-MA05,WBS-033.02,Support reproducible environment setup through Docker Compose.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA06,NFR-MA06,WBS-033.02,"Automate build, test and validation through CI/CD pipelines.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA07,NFR-MA07,WBS-033.02,Support controlled deployment and rollback.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA08,NFR-MA08,WBS-033.02,Maintain backward compatibility during incremental deployments where required.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA09,NFR-MA09,WBS-033.05,Maintain operational runbooks and troubleshooting guides.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA10,NFR-MA10,WBS-033.02,Support database schema migration and safe recovery from unsuccessful migrations.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA11,NFR-MA11,WBS-031.04,Maintain automated regression tests for critical business journeys.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA12,NFR-MA12,WBS-033.02,Support dependency upgrades without unnecessary changes to business logic.,Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA13,NFR-MA13,PLAN-2,"Maintain traceability between requirements, architecture, implementation and test evidence.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA14,NFR-MA14,WBS-033.02,"Support configuration validation, versioning and rollback.",Not Run,,"PLN-004 §2, 7"
+PLAN-NFR-MA15,NFR-MA15,WBS-033.02,Detect unauthorized configuration changes and configuration drift.,Not Run,,"PLN-004 §2, 7"
+PLAN-SD-01,SD-01,WBS-021.04,Detect repeated authentication failures using configured thresholds.,Not Run,,PLN-004 §8
+PLAN-SD-02,SD-02,WBS-021.04,Correlate suspicious session and identity events.,Not Run,,PLN-004 §8
+PLAN-SD-03,SD-03,WBS-021.04,Detect automated API abuse using request frequency and access patterns.,Not Run,,PLN-004 §8
+PLAN-SD-04,SD-04,WBS-021.04,Detect unauthorized service access.,Not Run,,PLN-004 §8
+PLAN-SD-05,SD-05,WBS-021.04,Detect unauthorized database access.,Not Run,,PLN-004 §8
+PLAN-SD-06,SD-06,WBS-021.04,Detect unauthorized messaging access.,Not Run,,PLN-004 §8
+PLAN-SD-07,SD-07,WBS-021.04,Detect unauthorized privileged operations.,Not Run,,PLN-004 §8
+PLAN-SD-08,SD-08,WBS-021.04,Detect unauthorized configuration changes.,Not Run,,PLN-004 §8
+PLAN-SD-09,SD-09,WBS-021.04,Detect vulnerable or untrusted release artifacts.,Not Run,,PLN-004 §8
+PLAN-SD-10,SD-10,WBS-021.04,Detect security monitoring disruption.,Not Run,,PLN-004 §8
+PLAN-SD-11,SD-11,WBS-021.04,Correlate suspicious payment activity using AML and Fraud signals.,Not Run,,PLN-004 §8
+PLAN-CT-01,CT-01,WBS-021.04,Revoke compromised customer sessions and associated tokens.,Not Run,,PLN-004 §8
+PLAN-CT-02,CT-02,WBS-021.04,Temporarily restrict compromised customer identities.,Not Run,,PLN-004 §8
+PLAN-CT-03,CT-03,WBS-021.04,Apply targeted API rate limiting or blocking.,Not Run,,PLN-004 §8
+PLAN-CT-04,CT-04,WBS-021.04,Revoke compromised service credentials and restrict access.,Not Run,,PLN-004 §8
+PLAN-CT-05,CT-05,WBS-021.04,Remove compromised instances from routing and isolate inbound and outbound access.,Not Run,,PLN-004 §8
+PLAN-CT-06,CT-06,WBS-021.04,Revoke compromised database credentials and terminate affected connections.,Not Run,,PLN-004 §8
+PLAN-CT-07,CT-07,WBS-021.04,Restrict compromised messaging identities.,Not Run,,PLN-004 §8
+PLAN-CT-08,CT-08,WBS-021.04,Reject unauthorized configuration or restore verified trusted configuration.,Not Run,,PLN-004 §8
+PLAN-CT-09,CT-09,WBS-021.04,Block untrusted artifacts and isolate affected instances.,Not Run,,PLN-004 §8
+PLAN-CT-10,CT-10,WBS-021.04,Restrict affected regional traffic and recovery eligibility.,Not Run,,PLN-004 §8
+PLAN-CCA-01,CCA-01,WBS-037.03,Periodically reassess evolving threats after production.,Not Run,,PLN-004 §8
+PLAN-CCA-02,CCA-02,WBS-037.03,"Assess emerging threats, vulnerabilities and industry incidents for applicability.",Not Run,,PLN-004 §8
+PLAN-CCA-03,CCA-03,WBS-037.03,"Evaluate preventive, detective, containment and recovery control effectiveness.",Not Run,,PLN-004 §8
+PLAN-CCA-04,CCA-04,WBS-037.03,Strengthen controls where gaps are identified.,Not Run,,PLN-004 §8
+PLAN-CCA-05,CCA-05,WBS-037.03,Manage new threats requiring baseline changes through formal change requests.,Not Run,,PLN-004 §8
+PLAN-CCA-06,CCA-06,WBS-037.03,"Update requirements, architecture, scope, testing and operational procedures.",Not Run,,PLN-004 §8
+PLAN-CCA-07,CCA-07,WBS-037.03,Independently validate changes and obtain applicable Information Security clearance.,Not Run,,PLN-004 §8
+PLAN-CRR-01,CRR-01,WBS-024.05,Distinguish operational failures from suspected or confirmed security incidents.,Not Run,,PLN-004 §8
+PLAN-CRR-02,CRR-02,WBS-024.05,Assess security readiness of recovery destinations.,Not Run,,PLN-004 §8
+PLAN-CRR-03,CRR-03,WBS-024.05,Prevent recovery into compromised or unverified affected environments.,Not Run,,PLN-004 §8
+PLAN-CRR-04,CRR-04,WBS-024.05,Verify artifact and configuration integrity before recovery.,Not Run,,PLN-004 §8
+PLAN-CRR-05,CRR-05,WBS-024.05,Verify compromised credentials are revoked or replaced.,Not Run,,PLN-004 §8
+PLAN-CRR-06,CRR-06,WBS-024.05,Preserve forensic and incident evidence before destructive remediation where feasible.,Not Run,,PLN-004 §8
+PLAN-CRR-07,CRR-07,WBS-024.05,Require authorized human approval for cyber recovery.,Not Run,,PLN-004 §8
+PLAN-CRR-08,CRR-08,WBS-024.05,"Independently validate technical, business, financial and security outcomes.",Not Run,,PLN-004 §8
+PLAN-CRR-09,CRR-09,WBS-024.05,Prevent premature security incident closure.,Not Run,,PLN-004 §8
+PLAN-CRR-10,CRR-10,WBS-024.05,"Durably audit recovery decisions, approvals and actions.",Not Run,,PLN-004 §8
+PLAN-CSP-01,CSP-01,WBS-026.04,Display persistent posture across all six modules.,Not Run,,PLN-004 §8
+PLAN-CSP-02,CSP-02,WBS-026.04,"Display independent technical, business and security status.",Not Run,,PLN-004 §8
+PLAN-CSP-03,CSP-03,WBS-026.04,Display active incidents by severity and component.,Not Run,,PLN-004 §8
+PLAN-CSP-04,CSP-04,WBS-026.04,"Display detection, containment and recovery metrics.",Not Run,,PLN-004 §8
+PLAN-CSP-05,CSP-05,WBS-026.04,Display security trends and control effectiveness.,Not Run,,PLN-004 §8
+PLAN-CSP-06,CSP-06,WBS-026.04,Display recovery readiness and failed mandatory conditions.,Not Run,,PLN-004 §8
+PLAN-CSP-07,CSP-07,WBS-026.04,Identify stale or unavailable security telemetry.,Not Run,,PLN-004 §8
+PLAN-CSP-08,CSP-08,WBS-026.04,Restrict sensitive incident details by role.,Not Run,,PLN-004 §8
+PLAN-CSP-09,CSP-09,WBS-026.04,Derive posture from actual backend events and verified controls.,Not Run,,PLN-004 §8
+PLAN-CSP-10,CSP-10,WBS-026.04,Retain historical incident and recovery evidence.,Not Run,,PLN-004 §8
+PLAN-CSP-11,CSP-11,WBS-026.04,Expose authorized containment and recovery workflows.,Not Run,,PLN-004 §8
+PLAN-CSP-12,CSP-12,WBS-026.04,Support new threat categories through approved changes.,Not Run,,PLN-004 §8
+PLAN-SSC-01,SSC-01,WBS-025.05,Maintain dependency and container inventory.,Not Run,,PLN-004 §8
+PLAN-SSC-02,SSC-02,WBS-025.05,"Pin approved dependencies, images and workflows using immutable references where supported.",Not Run,,PLN-004 §8
+PLAN-SSC-03,SSC-03,WBS-025.05,Scan source code for vulnerabilities.,Not Run,,PLN-004 §8
+PLAN-SSC-04,SSC-04,WBS-025.05,Scan dependencies and images for known vulnerabilities.,Not Run,,PLN-004 §8
+PLAN-SSC-05,SSC-05,WBS-025.05,Detect exposed secrets.,Not Run,,PLN-004 §8
+PLAN-SSC-06,SSC-06,WBS-025.05,Restrict unauthorized source and pipeline changes.,Not Run,,PLN-004 §8
+PLAN-SSC-07,SSC-07,WBS-025.05,Enforce least privilege for build and deployment identities.,Not Run,,PLN-004 §8
+PLAN-SSC-08,SSC-08,WBS-025.05,Generate a Software Bill of Materials (SBOM) for each approved release.,Not Run,,PLN-004 §8
+PLAN-SSC-09,SSC-09,WBS-025.05,Sign artifacts and verify authenticity and integrity before deployment.,Not Run,,PLN-004 §8
+PLAN-SSC-10,SSC-10,WBS-025.05,Block untrusted or unauthorized artifacts.,Not Run,,PLN-004 §8
+PLAN-SSC-11,SSC-11,WBS-025.05,"Trace source, build, security assessment and deployed release.",Not Run,,PLN-004 §8
+PLAN-SSC-12,SSC-12,WBS-025.05,Reassess deployed software against newly disclosed vulnerabilities.,Not Run,,PLN-004 §8
+PLAN-SSC-13,SSC-13,WBS-025.05,Detect unauthorized production configuration changes.,Not Run,,PLN-004 §8
+PLAN-SSC-14,SSC-14,WBS-025.05,Support controlled restoration to verified trusted releases.,Not Run,,PLN-004 §8
+PLAN-SSC-15,SSC-15,WBS-025.05,"Use short-lived, scoped CI/CD credentials.",Not Run,,PLN-004 §8
+PLAN-SSC-16,SSC-16,WBS-025.05,"Separate build, publish, release and deployment authorities.",Not Run,,PLN-004 §8
+PLAN-SSC-17,SSC-17,WBS-025.05,Protect production deployment environments.,Not Run,,PLN-004 §8
+PLAN-SSC-18,SSC-18,WBS-025.05,Prevent untrusted workflows from accessing privileged credentials.,Not Run,,PLN-004 §8
+PLAN-SSC-19,SSC-19,PLAN-2;WBS-025.05,Restrict CI runner network access; validate feasibility and document any unresolved limitations before G2.,Not Run,,PLN-004 §8
+PLAN-SSC-20,SSC-20,WBS-025.05,Independently verify release eligibility outside unrestricted build authority.,Not Run,,PLN-004 §8
+PLAN-SSC-21,SSC-21,WBS-025.05,Support independently authorized emergency deployment suspension.,Not Run,,PLN-004 §8
+PLAN-SSC-22,SSC-22,WBS-025.05,Capture durable mandatory audit evidence for CI/CD identity and deployment activities.,Not Run,,PLN-004 §8
+PLAN-AC01,AC01,WBS-032.01,Both GMT and International Wire journeys are fully functional end to end.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC02,AC02,WBS-032.02,All six Command Centre modules are operational.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC03,AC03,WBS-029.01;WBS-029.02;WBS-029.03;WBS-029.04;WBS-029.05;WBS-029.06;WBS-029.07;WBS-029.08,All eight resilience scenarios are successfully executed and validated.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC04,AC04,WBS-031.01,Approved performance targets are demonstrated under defined workloads.,Not Run,,PLN-004 §5
+PLAN-AC05,AC05,WBS-032.04,Technical and business recovery objectives are independently achieved.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC06,AC06,WBS-013.04;WBS-032.01,"Zero duplicate debits, lost acknowledged transactions or unexplained financial discrepancies.",Not Run,,"PLN-004 §2, 7"
+PLAN-AC07,AC07,WBS-032.04,Automated recovery and manual operational intervention are demonstrated.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC08,AC08,WBS-014.05,"Real metrics, logs, traces and prioritized alerts are available.",Not Run,,"PLN-004 §2, 7"
+PLAN-AC09,AC09,WBS-032.04,"Availability, error budgets and production change impacts are measurable.",Not Run,,"PLN-004 §2, 7"
+PLAN-AC10,AC10,WBS-032.04,Approved security controls are implemented and validated.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC11,AC11,WBS-032.04,"Automatic scaling, manual override and controlled deployment are demonstrated.",Not Run,,"PLN-004 §2, 7"
+PLAN-AC12,AC12,WBS-032.04,All mandatory requirements have corresponding test evidence.,Not Run,,"PLN-004 §2, 7"
+PLAN-AC13,AC13,WBS-032.04,"Operational runbooks, recovery procedures and support documentation are complete.",Not Run,,"PLN-004 §2, 7"
+PLAN-AC14,AC14,WBS-032.04,No unresolved critical defects or financial integrity violations at production authorization.,Not Run,,"PLN-004 §2, 7"
+PLAN-CYAC-01,CYAC-01,WBS-033.04,100% mandatory cybersecurity requirements validated.,Not Run,,PLN-004 §8
+PLAN-CYAC-02,CYAC-02,WBS-030.01;WBS-030.02;WBS-030.03;WBS-030.04;WBS-030.05;WBS-030.06;WBS-030.07;WBS-030.08;WBS-030.09;WBS-030.10;WBS-030.11,All 11 adversarial scenarios pass.,Not Run,,PLN-004 §8
+PLAN-CYAC-03,CYAC-03,WBS-033.04,Zero unauthorized access across tested boundaries.,Not Run,,PLN-004 §8
+PLAN-CYAC-04,CYAC-04,WBS-033.04,Zero unauthorized financial postings.,Not Run,,PLN-004 §8
+PLAN-CYAC-05,CYAC-05,WBS-033.04,Zero unauthorized privileged operations.,Not Run,,PLN-004 §8
+PLAN-CYAC-06,CYAC-06,WBS-027.03;WBS-030.01,Directly detectable critical security event detection ≤5 seconds.,Not Run,,PLN-004 §8
+PLAN-CYAC-07,CYAC-07,WBS-014.05;WBS-027.03,Critical alert visibility ≤1 second after detection.,Not Run,,PLN-004 §8
+PLAN-CYAC-08,CYAC-08,WBS-033.04,100% mandatory security audit coverage.,Not Run,,PLN-004 §8
+PLAN-CYAC-09,CYAC-09,WBS-033.04,Zero acknowledged mandatory security audit loss.,Not Run,,PLN-004 §8
+PLAN-CYAC-10,CYAC-10,WBS-033.04,Zero unauthorized recovery into compromised environments.,Not Run,,PLN-004 §8
+PLAN-CYAC-11,CYAC-11,WBS-033.04,100% approved artifact signature and digest verification.,Not Run,,PLN-004 §8
+PLAN-CYAC-12,CYAC-12,WBS-033.04,100% approved releases with SBOM.,Not Run,,PLN-004 §8
+PLAN-CYAC-13,CYAC-13,WBS-033.04,Zero unresolved critical security vulnerabilities at production authorization.,Not Run,,PLN-004 §8
+PLAN-CYAC-14,CYAC-14,WBS-033.04,Independent Information Security clearance mandatory.,Not Run,,PLN-004 §8
+PLAN-CYAC-15,CYAC-15,WBS-037.02,Continuous cybersecurity assurance handover complete.,Not Run,,PLN-004 §8
+PLAN-CYAC-16,CYAC-16,WBS-033.04,Zero unauthorized deployments in tested scenarios.,Not Run,,PLN-004 §8
+PLAN-CYAC-17,CYAC-17,WBS-030.11;WBS-025.05,Independent verification of CI/CD containment and recovery before authorized resumption.,Not Run,,PLN-004 §8

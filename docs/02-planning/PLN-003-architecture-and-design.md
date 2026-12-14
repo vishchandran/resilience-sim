@@ -881,6 +881,8 @@ independent customer balance authorities.
 
 ![DATA-05 — Financial commitment and settlement accounting](assets/architecture/04-data/DATA-05-financial-posting-lifecycle.svg)
 
+The accounting view abstracts atomic reservation consumption and durable submission intent; both are mandatory before external submission as specified in the payment flows.
+
 | Event | Debit | Credit |
 |---|---|---|
 | Funds reservation | No journal posting | No journal posting |
@@ -3602,6 +3604,8 @@ Ongoing advisories and runtime monitoring; proposed weekly/every-release scans, 
 
 ![DEP-01 — End-to-end CI/CD pipeline](assets/architecture/10-deployment/DEP-01-cicd-pipeline.svg)
 
+Read with CY-17 for signing and independent release verification.
+
 The delivery architecture supports controlled,
 repeatable and independently versioned deployment
 of banking and supporting components.
@@ -4085,6 +4089,8 @@ before implementation benchmarking.
 
 ![CAP-02 — Initial and optimized memory feasibility](assets/architecture/11-capacity/CAP-02-memory-feasibility.svg)
 
+Historical pre-cybersecurity estimate; current combined envelope is CY-21 (7,232 MiB).
+
 | Measure | Estimated memory |
 |---|---:|
 | Initial architecture estimate | 9,728 MiB |
@@ -4217,6 +4223,8 @@ and testing allocations are recorded separately.
 | **Docker allocation** | **7,934.289** | **100%** |
 
 ![CAP-03 — Consolidated runtime memory allocation](assets/architecture/11-capacity/CAP-03-runtime-memory-distribution.svg)
+
+Historical pre-cybersecurity allocation; CY-21 supersedes this figure.
 
 The additional 512 MiB allocation represents
 provisional runtime and security overhead.
@@ -5032,10 +5040,10 @@ before engineering execution is authorized.
 | Diagram-to-text consistency | Pending |
 | Architecture risk consolidation | Documented |
 | Outstanding action confirmation | Tracked |
-| Program Owner document approval | Conditional Approval |
+| Program Owner document approval | Approved v1.0, December 13, 2026 |
 | GitHub publication | Complete |
 
-##### Conditional approval record
+##### Historical v0.2 conditional approval record
 
 | Approval field | Record |
 |---|---|
@@ -5069,10 +5077,9 @@ December 9, 2026.
 | CON-05 | Establish and assess the integrated delivery, resource, schedule and financial baseline. | Open |
 | CON-06 | Incorporate outstanding engineering validation activities into PLN-001 and PLN-004 with measurable acceptance criteria. | Open |
 
-All conditions must be addressed before final architecture
-approval at G2 Planning Baseline Review.
+Historical conditions are tracked through the current GOV-001 G2 acceptance conditions.
 
-##### Current v0.4 approval conditions
+##### Historical v0.4 approval conditions
 
 | ID | Condition | Status |
 |---|---|---|
@@ -5114,3 +5121,8 @@ Baseline Review authorization.
 ##### Current v0.4 review disposition
 
 Historical v0.2 approval above is not current publication evidence. CON-01 consistency, CON-03 individual trace, CON-04 risks, CON-05 delivery baseline and CON-06 validation planning remain open. CON-02 PA-001 completed per owner; verify publication. CON-07 CYB-11 requirements alignment and CON-08 visual/reference consistency remain open. G2 not authorized.
+
+
+##### SSC-19 feasibility disposition — December 13, 2026
+
+Program Owner accepted standard GitHub-hosted runners for the simulation. Runner-wide egress enforcement is not established. Use pinned dependencies/actions, network-disabled build/test steps where feasible, separate publishing permissions, independent artifact verification and no production credentials in build jobs. No self-hosted runner or additional cloud infrastructure. Validate isolation and release controls in WBS-025.05 and EV-018; AR-017 remains at current score 20 until evidence supports reassessment.

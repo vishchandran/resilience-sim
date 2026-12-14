@@ -1,354 +1,354 @@
 id,business_objective,requirement_id,architecture_ref,wbs_id,test_id,evidence_ref,validation_status,requirement_text,review_status
-TR-0001,BO01,FR-C01,PLN-003 §2.2,WBS-003.01,PLAN-FR-C01,,Not Run,Customer login and logout,Candidate — semantic review required
-TR-0002,BO01,FR-C02,PLN-003 §2.2,WBS-007.01,PLAN-FR-C02,,Not Run,View accounts and balances,Candidate — semantic review required
-TR-0003,BO01,FR-C03,PLN-003 §2.2,WBS-010.01,PLAN-FR-C03,,Not Run,Initiate Global Money Transfer,Candidate — semantic review required
-TR-0004,BO01,FR-C04,PLN-003 §2.2,WBS-011.01,PLAN-FR-C04,,Not Run,Initiate International Wire Payment,Candidate — semantic review required
-TR-0005,BO01,FR-C05,PLN-003 §2.2,WBS-010.01,PLAN-FR-C05,,Not Run,Payment validation and confirmation,Candidate — semantic review required
-TR-0006,BO01,FR-C06,PLN-003 §2.2,WBS-012.03,PLAN-FR-C06,,Not Run,View transaction status,Candidate — semantic review required
-TR-0007,BO01,FR-C07,PLN-003 §2.2,WBS-012.03,PLAN-FR-C07,,Not Run,View transaction history,Candidate — semantic review required
-TR-0008,BO01,FR-C08,PLN-003 §2.2,WBS-010.04,PLAN-FR-C08,,Not Run,"Customer-visible failure, degradation and recovery",Candidate — semantic review required
-TR-0009,BO03,BI-01,PLN-003 §2.4,WBS-009.04,PLAN-BI-01,,Not Run,A payment must not cause an unintended duplicate debit.,Candidate — semantic review required
-TR-0010,BO03,BI-02,PLN-003 §2.4,WBS-006.01,PLAN-BI-02,,Not Run,Available balance must not become negative.,Candidate — semantic review required
-TR-0011,BO03,BI-03,PLN-003 §2.4,WBS-008.01,PLAN-BI-03,,Not Run,No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity.,Candidate — semantic review required
-TR-0012,BO03,BI-04,PLN-003 §2.4,WBS-011.04,PLAN-BI-04,,Not Run,A payment must not be marked completed before confirmed external success and internal settlement accounting.,Candidate — semantic review required
-TR-0013,BO03,BI-05,PLN-003 §2.4,WBS-012.04,PLAN-BI-05,,Not Run,"An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation.",Candidate — semantic review required
-TR-0014,BO03,BI-06,PLN-003 §2.4,WBS-010.02,PLAN-BI-06,,Not Run,"Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation.",Candidate — semantic review required
-TR-0015,BO03,BI-07,PLN-003 §2.4,WBS-013.01,PLAN-BI-07,,Not Run,"Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes.",Candidate — semantic review required
-TR-0016,BO03,BI-08,PLN-003 §2.4,WBS-015.02,PLAN-BI-08,,Not Run,Every financial state change must be auditable.,Candidate — semantic review required
-TR-0017,BO03,FR-R01,PLN-003 §2.3,WBS-008.04,PLAN-FR-R01,,Not Run,GMT and Wire shall maintain independent screening thresholds and risk assessment rules.,Candidate — semantic review required
-TR-0018,BO03,FR-R02,PLN-003 §2.3,WBS-008.01,PLAN-FR-R02,,Not Run,"Low-value payments may qualify for simplified screening, subject to mandatory controls.",Candidate — semantic review required
-TR-0019,BO03,FR-R03,PLN-003 §2.3,WBS-008.04,PLAN-FR-R03,,Not Run,Each product shall independently monitor transaction velocity and cumulative payment values.,Candidate — semantic review required
-TR-0020,BO03,FR-R04,PLN-003 §2.3,WBS-008.01,PLAN-FR-R04,,Not Run,Repeated low-value payments shall trigger enhanced screening when configured thresholds are breached.,Candidate — semantic review required
-TR-0021,BO03,FR-R05,PLN-003 §2.3,WBS-008.01,PLAN-FR-R05,,Not Run,"A consolidated customer risk profile shall maintain transaction, screening and flagging history across both products.",Candidate — semantic review required
-TR-0022,BO03,FR-R06,PLN-003 §2.3,WBS-008.01,PLAN-FR-R06,,Not Run,An elevated customer risk status originating from either product shall trigger enhanced screening across both products.,Candidate — semantic review required
-TR-0023,BO03,FR-R07,PLN-003 §2.3,WBS-008.01,PLAN-FR-R07,,Not Run,All screening decisions and risk status changes shall be auditable.,Candidate — semantic review required
-TR-0024,BO02,FR-CC01,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC01,,Not Run,Display a dynamic severity indicator on each functional tile.,Candidate — semantic review required
-TR-0025,BO02,FR-CC02,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC02,,Not Run,Display the reason why a functional domain requires attention.,Candidate — semantic review required
-TR-0026,BO02,FR-CC03,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC03,,Not Run,Display a consolidated count of domains by severity.,Candidate — semantic review required
-TR-0027,BO02,FR-CC04,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC04,,Not Run,Allow users to filter domains requiring attention.,Candidate — semantic review required
-TR-0028,BO02,FR-CC05,PLN-003 §2.8,WBS-016.03,PLAN-FR-CC05,,Not Run,Enable direct navigation from an alert to the relevant operational workspace.,Candidate — semantic review required
-TR-0029,BO02,FR-CC06,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC06,,Not Run,Automatically reassess severity as system conditions change.,Candidate — semantic review required
-TR-0030,BO02,FR-CC07,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC07,,Not Run,Distinguish unavailable telemetry from healthy system behavior.,Candidate — semantic review required
-TR-0031,BO02,FR-CC08,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC08,,Not Run,Retain outstanding business recovery alerts after technical recovery.,Candidate — semantic review required
-TR-0032,BO02,FR-CC09,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC09,,Not Run,Correlate related alerts to the originating incident or experiment.,Candidate — semantic review required
-TR-0033,BO04,FR-E01,PLN-003 §2.8,WBS-016.01,PLAN-FR-E01,,Not Run,Display independent GMT and Wire business service health.,Candidate — semantic review required
-TR-0034,BO04,FR-E02,PLN-003 §2.8,WBS-016.01,PLAN-FR-E02,,Not Run,Display business service availability against agreed targets.,Candidate — semantic review required
-TR-0035,BO04,FR-E03,PLN-003 §2.8,WBS-016.01,PLAN-FR-E03,,Not Run,Display transaction volumes and outcome distribution.,Candidate — semantic review required
-TR-0036,BO04,FR-E04,PLN-003 §2.8,WBS-016.01,PLAN-FR-E04,,Not Run,Distinguish business rejections from technical failures.,Candidate — semantic review required
-TR-0037,BO04,FR-E05,PLN-003 §2.8,WBS-016.01,PLAN-FR-E05,,Not Run,Display the number and monetary value of impacted payments.,Candidate — semantic review required
-TR-0038,BO04,FR-E06,PLN-003 §2.8,WBS-016.01,PLAN-FR-E06,,Not Run,Display active disruptions and affected business services.,Candidate — semantic review required
-TR-0039,BO04,FR-E07,PLN-003 §2.8,WBS-016.01,PLAN-FR-E07,,Not Run,Display availability and transaction outcome trends.,Candidate — semantic review required
-TR-0040,BO04,FR-E08,PLN-003 §2.8,WBS-016.01,PLAN-FR-E08,,Not Run,Display recovery status against agreed recovery objectives.,Candidate — semantic review required
-TR-0041,BO04,FR-E09,PLN-003 §2.8,WBS-016.01,PLAN-FR-E09,,Not Run,"Support filtering by payment product, time range and experiment.",Candidate — semantic review required
-TR-0042,BO04,FR-E10,PLN-003 §2.8,WBS-016.01,PLAN-FR-E10,,Not Run,Display technical and business recovery status independently.,Candidate — semantic review required
-TR-0043,BO04,FR-E11,PLN-003 §2.8,WBS-016.01,PLAN-FR-E11,,Not Run,Display automated recovery progress and outstanding impacted transactions.,Candidate — semantic review required
-TR-0044,BO04,FR-E12,PLN-003 §2.8,WBS-016.01,PLAN-FR-E12,,Not Run,Display transactions requiring manual operational review.,Candidate — semantic review required
-TR-0045,BO04,FR-E13,PLN-003 §2.8,WBS-016.01,PLAN-FR-E13,,Not Run,Display reconciliation backlog and unresolved transaction outcomes.,Candidate — semantic review required
-TR-0046,BO04,FR-E14,PLN-003 §2.8,WBS-016.01,PLAN-FR-E14,,Not Run,Display outstanding operational actions and their ageing.,Candidate — semantic review required
-TR-0047,BO04,FR-E15,PLN-003 §2.8,WBS-016.01,PLAN-FR-E15,,Not Run,Display recovery completion against agreed technical and business recovery objectives.,Candidate — semantic review required
-TR-0048,BO04,FR-E16,PLN-003 §2.8,WBS-016.01,PLAN-FR-E16,,Not Run,Display post-recovery transaction and financial integrity validation status.,Candidate — semantic review required
-TR-0049,BO04,FR-T01,PLN-003 §2.8,WBS-016.01,PLAN-FR-T01,,Not Run,"Visualize application, domain and infrastructure layers.",Candidate — semantic review required
-TR-0050,BO04,FR-T02,PLN-003 §2.8,WBS-016.01,PLAN-FR-T02,,Not Run,Display component-level health indicators.,Candidate — semantic review required
-TR-0051,BO04,FR-T03,PLN-003 §2.8,WBS-016.02,PLAN-FR-T03,,Not Run,Visualize service dependencies and communication paths.,Candidate — semantic review required
-TR-0052,BO04,FR-T04,PLN-003 §2.8,WBS-016.01,PLAN-FR-T04,,Not Run,Highlight the originating failure component where identifiable.,Candidate — semantic review required
-TR-0053,BO04,FR-T05,PLN-003 §2.8,WBS-016.01,PLAN-FR-T05,,Not Run,Highlight observed failure propagation across dependencies.,Candidate — semantic review required
-TR-0054,BO04,FR-T06,PLN-003 §2.8,WBS-016.01,PLAN-FR-T06,,Not Run,Identify impacted and unaffected business services.,Candidate — semantic review required
-TR-0055,BO04,FR-T07,PLN-003 §2.8,WBS-016.01,PLAN-FR-T07,,Not Run,Allow users to select individual components for detailed investigation.,Candidate — semantic review required
-TR-0056,BO04,FR-T08,PLN-003 §2.8,WBS-016.01,PLAN-FR-T08,,Not Run,Display component recovery status.,Candidate — semantic review required
-TR-0057,BO04,FR-T09,PLN-003 §2.8,WBS-016.02,PLAN-FR-T09,,Not Run,Correlate topology changes with active resilience experiments.,Candidate — semantic review required
-TR-0058,BO04,FR-T10,PLN-003 §2.8,WBS-016.01,PLAN-FR-T10,,Not Run,Distinguish logical components from physical runtime instances.,Candidate — semantic review required
-TR-0059,BO04,FR-O01,PLN-003 §2.7,WBS-014.01,PLAN-FR-O01,,Not Run,"Display request throughput, latency (P50/P95/P99) and technical error rates.",Candidate — semantic review required
-TR-0060,BO04,FR-O02,PLN-003 §2.7,WBS-014.02,PLAN-FR-O02,,Not Run,"Display CPU, memory, connection pool and infrastructure saturation metrics.",Candidate — semantic review required
-TR-0061,BO04,FR-O03,PLN-003 §2.7,WBS-014.01,PLAN-FR-O03,,Not Run,"Display database health, replication lag and connection utilization.",Candidate — semantic review required
-TR-0062,BO04,FR-O04,PLN-003 §2.7,WBS-014.01,PLAN-FR-O04,,Not Run,"Display messaging queue depth, consumer lag and processing rates.",Candidate — semantic review required
-TR-0063,BO04,FR-O05,PLN-003 §2.7,WBS-014.01,PLAN-FR-O05,,Not Run,"Display retry, timeout, circuit breaker and rate-limiting activity.",Candidate — semantic review required
-TR-0064,BO04,FR-O06,PLN-003 §2.7,WBS-014.03,PLAN-FR-O06,,Not Run,Capture and display structured application and infrastructure logs.,Candidate — semantic review required
-TR-0065,BO04,FR-O07,PLN-003 §2.7,WBS-014.01,PLAN-FR-O07,,Not Run,Capture end-to-end distributed transaction traces.,Candidate — semantic review required
-TR-0066,BO04,FR-O08,PLN-003 §2.7,WBS-014.03,PLAN-FR-O08,,Not Run,"Correlate metrics, logs and traces using transaction, trace and experiment identifiers where applicable.",Candidate — semantic review required
-TR-0067,BO04,FR-O09,PLN-003 §2.7,WBS-014.01,PLAN-FR-O09,,Not Run,"Display threshold breaches, alert severity and affected components.",Candidate — semantic review required
-TR-0068,BO04,FR-O10,PLN-003 §2.7,WBS-014.02,PLAN-FR-O10,,Not Run,"Support filtering by service, transaction, time range and experiment.",Candidate — semantic review required
-TR-0069,BO04,FR-O11,PLN-003 §2.7,WBS-014.05,PLAN-FR-O11,,Not Run,"Display historical telemetry before, during and after failure injection.",Candidate — semantic review required
-TR-0070,BO04,FR-O12,PLN-003 §2.7,WBS-014.05,PLAN-FR-O12,,Not Run,Detect missing or stale telemetry.,Candidate — semantic review required
-TR-0071,BO04,FR-O13,PLN-003 §2.7,WBS-014.05,PLAN-FR-O13,,Not Run,Prevent sensitive customer information from appearing in telemetry.,Candidate — semantic review required
-TR-0072,BO04,FR-O14,PLN-003 §2.7,WBS-014.01,PLAN-FR-O14,,Not Run,Provide navigation to detailed Grafana dashboards.,Candidate — semantic review required
-TR-0073,BO06,FR-TM01,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM01,,Not Run,Generate synthetic payment requests against actual application APIs.,Candidate — semantic review required
-TR-0074,BO06,FR-TM02,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM02,,Not Run,Start and stop workload generation from the Command Centre.,Candidate — semantic review required
-TR-0075,BO06,FR-TM03,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM03,,Not Run,Configure target transaction throughput.,Candidate — semantic review required
-TR-0076,BO06,FR-TM04,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM04,,Not Run,Configure independent GMT and Wire traffic distribution.,Candidate — semantic review required
-TR-0077,BO06,FR-TM05,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM05,,Not Run,"Support steady, ramp-up, surge and intermittent burst traffic patterns.",Candidate — semantic review required
-TR-0078,BO06,FR-TM06,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM06,,Not Run,Configure workload duration.,Candidate — semantic review required
-TR-0079,BO06,FR-TM07,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM07,,Not Run,Generate transactions using synthetic customer and account data.,Candidate — semantic review required
-TR-0080,BO06,FR-TM08,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM08,,Not Run,"Display target, attempted, admitted and completed transaction throughput independently.",Candidate — semantic review required
-TR-0081,BO06,FR-TM09,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM09,,Not Run,"Display rate limiting, throttling, load shedding and backpressure activity.",Candidate — semantic review required
-TR-0082,BO06,FR-TM10,PLN-003 §2.8,WBS-022.03,PLAN-FR-TM10,,Not Run,Allow workload generation to continue during failure injection and recovery.,Candidate — semantic review required
-TR-0083,BO06,FR-TM11,PLN-003 §2.8,WBS-022.02,PLAN-FR-TM11,,Not Run,Enforce configurable workload safety limits and emergency termination.,Candidate — semantic review required
-TR-0084,BO06,FR-TM12,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM12,,Not Run,Retain workload configuration and execution history for repeatable experiments.,Candidate — semantic review required
-TR-0085,BO06,FR-TM13,PLN-003 §2.8,WBS-022.03,PLAN-FR-TM13,,Not Run,Correlate workload execution with resilience experiments and recovery evidence.,Candidate — semantic review required
-TR-0086,BO06,FR-TM14,PLN-003 §2.8,WBS-022.01,PLAN-FR-TM14,,Not Run,Highlight capacity breaches and conditions requiring urgent attention.,Candidate — semantic review required
-TR-0087,BO06,FR-RE01,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE01,,Not Run,Provide a catalog of supported resilience experiments.,Candidate — semantic review required
-TR-0088,BO06,FR-RE02,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE02,,Not Run,"Configure target component, failure type, intensity and duration.",Candidate — semantic review required
-TR-0089,BO06,FR-RE03,PLN-003 §2.8,WBS-027.04,PLAN-FR-RE03,,Not Run,Perform pre-experiment health and safety checks.,Candidate — semantic review required
-TR-0090,BO06,FR-RE04,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE04,,Not Run,Require explicit operator authorization before failure injection.,Candidate — semantic review required
-TR-0091,BO06,FR-RE05,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE05,,Not Run,Inject actual controlled runtime failures.,Candidate — semantic review required
-TR-0092,BO06,FR-RE06,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE06,,Not Run,Display active experiment status and elapsed duration.,Candidate — semantic review required
-TR-0093,BO06,FR-RE07,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE07,,Not Run,Support immediate manual termination of failure injection.,Candidate — semantic review required
-TR-0094,BO06,FR-RE08,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE08,,Not Run,Automatically terminate injection at its configured time limit.,Candidate — semantic review required
-TR-0095,BO06,FR-RE09,PLN-003 §2.8,WBS-027.03,PLAN-FR-RE09,,Not Run,"Capture baseline, disruption and recovery telemetry.",Candidate — semantic review required
-TR-0096,BO06,FR-RE10,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE10,,Not Run,Correlate experiments with impacted business services and transactions.,Candidate — semantic review required
-TR-0097,BO06,FR-RE11,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE11,,Not Run,"Record experiment configuration, operator actions and outcomes.",Candidate — semantic review required
-TR-0098,BO06,FR-RE12,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE12,,Not Run,Support repeatable execution of previously configured experiments.,Candidate — semantic review required
-TR-0099,BO06,FR-RE13,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE13,,Not Run,Compare expected resilience behavior against observed behavior.,Candidate — semantic review required
-TR-0100,BO06,FR-RE14,PLN-003 §2.8,WBS-027.04,PLAN-FR-RE14,,Not Run,Highlight uncontrolled failures and safety threshold breaches as urgent.,Candidate — semantic review required
-TR-0101,BO06,FR-RE15,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE15,,Not Run,Restrict failure injection to explicitly authorized simulation components.,Candidate — semantic review required
-TR-0102,BO06,FR-RE16,PLN-003 §2.8,WBS-027.01,PLAN-FR-RE16,,Not Run,Initiate recovery validation following failure termination.,Candidate — semantic review required
-TR-0103,BO05,FR-RA01,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA01,,Not Run,Measure technical and business recovery independently.,Candidate — semantic review required
-TR-0104,BO05,FR-RA02,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA02,,Not Run,Measure actual recovery times against agreed recovery objectives.,Candidate — semantic review required
-TR-0105,BO05,FR-RA03,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA03,,Not Run,Validate recovery point objectives where applicable.,Candidate — semantic review required
-TR-0106,BO05,FR-RA04,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA04,,Not Run,Track automatically recovered and outstanding impacted transactions.,Candidate — semantic review required
-TR-0107,BO05,FR-RA05,PLN-003 §2.6,WBS-020.04,PLAN-FR-RA05,,Not Run,Support controlled automated retries and recovery processing.,Candidate — semantic review required
-TR-0108,BO05,FR-RA06,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA06,,Not Run,Reconcile internal transaction records with downstream payment outcomes.,Candidate — semantic review required
-TR-0109,BO05,FR-RA07,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA07,,Not Run,"Validate funds reservations, debits, clearing, settlement accounting, compensation and account balances.",Candidate — semantic review required
-TR-0110,BO05,FR-RA08,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA08,,Not Run,"Detect duplicate debits, lost transactions and unexplained financial discrepancies.",Candidate — semantic review required
-TR-0111,BO05,FR-RA09,PLN-003 §2.6,WBS-020.03,PLAN-FR-RA09,,Not Run,Provide a manual Ops review queue with exception reasons and ageing.,Candidate — semantic review required
-TR-0112,BO05,FR-RA10,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA10,,Not Run,Provide transaction-level investigation and correlated telemetry.,Candidate — semantic review required
-TR-0113,BO05,FR-RA11,PLN-003 §2.6,WBS-020.03,PLAN-FR-RA11,,Not Run,Support controlled manual retries and reconciliation.,Candidate — semantic review required
-TR-0114,BO05,FR-RA12,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA12,,Not Run,Record operator investigation notes and resolution evidence.,Candidate — semantic review required
-TR-0115,BO05,FR-RA13,PLN-003 §2.6,WBS-020.03,PLAN-FR-RA13,,Not Run,Maintain an audit trail of automated and manual recovery actions.,Candidate — semantic review required
-TR-0116,BO05,FR-RA14,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA14,,Not Run,Prevent unauthorized financial adjustments and screening bypass.,Candidate — semantic review required
-TR-0117,BO05,FR-RA15,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA15,,Not Run,Validate experiment-specific recovery acceptance criteria.,Candidate — semantic review required
-TR-0118,BO05,FR-RA16,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA16,,Not Run,Prevent incident closure until mandatory recovery checks are satisfied.,Candidate — semantic review required
-TR-0119,BO05,FR-RA17,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA17,,Not Run,Retain recovery evidence and experiment results.,Candidate — semantic review required
-TR-0120,BO05,FR-RA18,PLN-003 §2.6,WBS-020.01,PLAN-FR-RA18,,Not Run,Highlight unresolved recovery exceptions requiring urgent attention.,Candidate — semantic review required
-TR-0121,BO06,RS01,PLN-003 §2.6,WBS-019.01,PLAN-RS01,,Not Run,Downstream unavailability,Candidate — semantic review required
-TR-0122,BO06,RS02,PLN-003 §2.6,WBS-019.01,PLAN-RS02,,Not Run,Downstream latency,Candidate — semantic review required
-TR-0123,BO06,RS03,PLN-003 §2.6,WBS-019.01,PLAN-RS03,,Not Run,Traffic surge,Candidate — semantic review required
-TR-0124,BO06,RS04,PLN-003 §2.6,WBS-019.01,PLAN-RS04,,Not Run,Application instance failure,Candidate — semantic review required
-TR-0125,BO06,RS05,PLN-003 §2.6,WBS-013.01,PLAN-RS05,,Not Run,Database failure and failover,Candidate — semantic review required
-TR-0126,BO06,RS06,PLN-003 §2.6,WBS-009.01,PLAN-RS06,,Not Run,Messaging backlog,Candidate — semantic review required
-TR-0127,BO06,RS07,PLN-003 §2.6,WBS-020.01,PLAN-RS07,,Not Run,Simulated regional outage,Candidate — semantic review required
-TR-0128,BO06,RS08,PLN-003 §2.6,WBS-012.04,PLAN-RS08,,Not Run,Partial transaction failure,Candidate — semantic review required
-TR-0129,BO06,CYB-01,PLN-003 §2.9,WBS-021.01,PLAN-CYB-01,,Not Run,Credential abuse: detect and throttle.,Candidate — semantic review required
-TR-0130,BO06,CYB-02,PLN-003 §2.9,WBS-017.02,PLAN-CYB-02,,Not Run,Compromised customer session: restrict and revoke.,Candidate — semantic review required
-TR-0131,BO06,CYB-03,PLN-003 §2.9,WBS-021.01,PLAN-CYB-03,,Not Run,Compromised application service: prevent lateral movement and isolate.,Candidate — semantic review required
-TR-0132,BO06,CYB-04,PLN-003 §2.9,WBS-017.01,PLAN-CYB-04,,Not Run,Compromised service credentials: revoke and restore trust.,Candidate — semantic review required
-TR-0133,BO06,CYB-05,PLN-003 §2.9,WBS-025.02,PLAN-CYB-05,,Not Run,Untrusted dependency or artifact: block deployment.,Candidate — semantic review required
-TR-0134,BO06,CYB-06,PLN-003 §2.9,WBS-025.01,PLAN-CYB-06,,Not Run,Unauthorized configuration: reject or detect and remediate drift.,Candidate — semantic review required
-TR-0135,BO06,CYB-07,PLN-003 §2.9,WBS-008.01,PLAN-CYB-07,,Not Run,Payment API abuse: prevent unauthorized financial transactions.,Candidate — semantic review required
-TR-0136,BO06,CYB-08,PLN-003 §2.9,WBS-024.03,PLAN-CYB-08,,Not Run,Unauthorized privileged recovery: deny and audit.,Candidate — semantic review required
-TR-0137,BO06,CYB-09,PLN-003 §2.9,WBS-023.01,PLAN-CYB-09,,Not Run,Security monitoring disruption: unknown posture and restrict unsafe recovery.,Candidate — semantic review required
-TR-0138,BO06,CYB-10,PLN-003 §2.9,WBS-024.02,PLAN-CYB-10,,Not Run,"Destructive data incident: contain, preserve evidence and validate integrity.",Candidate — semantic review required
-TR-0139,BO06,CYB-11,PLN-003 §2.9,WBS-025.02,PLAN-CYB-11,,Not Run,"CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption.",Candidate — semantic review required
-TR-0140,BO01,NFR-AV01,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV01,,Not Run,Measure business and technical availability independently.,Candidate — semantic review required
-TR-0141,BO01,NFR-AV02,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV02,,Not Run,Measure GMT and Wire availability independently.,Candidate — semantic review required
-TR-0142,BO01,NFR-AV03,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV03,,Not Run,Prevent a product-specific failure from unnecessarily disrupting other business services.,Candidate — semantic review required
-TR-0143,BO01,NFR-AV04,PLN-003 §2.7,WBS-015.03,PLAN-NFR-AV04,,Not Run,Eliminate single points of failure within the mandatory resilience scenario boundaries.,Candidate — semantic review required
-TR-0144,BO01,NFR-AV05,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV05,,Not Run,Ensure observability or Command Centre failures do not interrupt banking services.,Candidate — semantic review required
-TR-0145,BO01,NFR-AV06,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV06,,Not Run,"Distinguish available, degraded, unavailable and unknown service states.",Candidate — semantic review required
-TR-0146,BO01,NFR-AV07,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV07,,Not Run,"Record availability breaches, disruption duration and business impact.",Candidate — semantic review required
-TR-0147,BO01,NFR-AV08,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV08,,Not Run,Maintain separate availability measurements for normal operations and controlled resilience experiments.,Candidate — semantic review required
-TR-0148,BO01,NFR-AV09,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV09,,Not Run,Maintain independent error budgets for each business service.,Candidate — semantic review required
-TR-0149,BO01,NFR-AV10,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV10,,Not Run,Support monthly and annual error budget views.,Candidate — semantic review required
-TR-0150,BO01,NFR-AV11,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV11,,Not Run,"Display allocated, consumed and remaining error budgets.",Candidate — semantic review required
-TR-0151,BO01,NFR-AV12,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV12,,Not Run,Track error budget burn rate and projected exhaustion.,Candidate — semantic review required
-TR-0152,BO01,NFR-AV13,PLN-003 §2.7,WBS-014.04,PLAN-NFR-AV13,,Not Run,Generate proactive alerts for excessive consumption and burn rates.,Candidate — semantic review required
-TR-0153,BO01,NFR-AV14,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV14,,Not Run,Correlate budget consumption with originating incidents and failures.,Candidate — semantic review required
-TR-0154,BO01,NFR-AV15,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV15,,Not Run,Maintain historical availability and error budget consumption records.,Candidate — semantic review required
-TR-0155,BO01,NFR-AV16,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV16,,Not Run,Distinguish operational downtime from controlled experiment downtime.,Candidate — semantic review required
-TR-0156,BO01,NFR-AV17,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV17,,Not Run,Support both time-based and request-based availability measurements.,Candidate — semantic review required
-TR-0157,BO01,NFR-AV18,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV18,,Not Run,Classify downtime by originating cause.,Candidate — semantic review required
-TR-0158,BO01,NFR-AV19,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV19,,Not Run,Maintain separate planned and unplanned downtime records.,Candidate — semantic review required
-TR-0159,BO01,NFR-AV20,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV20,,Not Run,Correlate change-induced disruptions with production change records.,Candidate — semantic review required
-TR-0160,BO01,NFR-AV21,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV21,,Not Run,Track approved maintenance windows and downtime overruns.,Candidate — semantic review required
-TR-0161,BO01,NFR-AV22,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV22,,Not Run,Support configurable error budget inclusion and exclusion policies.,Candidate — semantic review required
-TR-0162,BO01,NFR-AV23,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV23,,Not Run,Report gross customer-facing availability and policy-adjusted SLO availability independently.,Candidate — semantic review required
-TR-0163,BO01,NFR-AV24,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV24,,Not Run,Track change failure rate and change-induced business impact.,Candidate — semantic review required
-TR-0164,BO01,NFR-AV25,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV25,,Not Run,Prevent unauthorized or unaudited downtime reclassification.,Candidate — semantic review required
-TR-0165,BO05,NFR-RC01,PLN-003 §2.6,WBS-020.01,PLAN-NFR-RC01,,Not Run,Measure time to detect and contain failures.,Candidate — semantic review required
-TR-0166,BO05,NFR-RC02,PLN-003 §2.6,WBS-020.01,PLAN-NFR-RC02,,Not Run,Measure technical and business recovery independently.,Candidate — semantic review required
-TR-0167,BO05,NFR-RC03,PLN-003 §2.6,WBS-020.01,PLAN-NFR-RC03,,Not Run,Track recovery objective breaches by scenario.,Candidate — semantic review required
-TR-0168,BO05,NFR-RC04,PLN-003 §2.6,WBS-013.04,PLAN-NFR-RC04,,Not Run,Prevent loss of acknowledged financial transactions.,Candidate — semantic review required
-TR-0169,BO05,NFR-RC05,PLN-003 §2.6,WBS-009.04,PLAN-NFR-RC05,,Not Run,Prevent duplicate financial processing during recovery.,Candidate — semantic review required
-TR-0170,BO05,NFR-RC06,PLN-003 §2.6,WBS-020.01,PLAN-NFR-RC06,,Not Run,Support automated recovery wherever safe and feasible.,Candidate — semantic review required
-TR-0171,BO05,NFR-RC07,PLN-003 §2.6,WBS-019.01,PLAN-NFR-RC07,,Not Run,Escalate unresolved recovery exceptions to manual Ops review.,Candidate — semantic review required
-TR-0172,BO05,NFR-RC08,PLN-003 §2.6,WBS-020.01,PLAN-NFR-RC08,,Not Run,Validate transaction and financial integrity after recovery.,Candidate — semantic review required
-TR-0173,BO05,NFR-RC09,PLN-003 §2.6,WBS-020.01,PLAN-NFR-RC09,,Not Run,Retain measurable recovery evidence for every experiment.,Candidate — semantic review required
-TR-0174,BO05,NFR-RC10,PLN-003 §2.6,WBS-031.01,PLAN-NFR-RC10,,Not Run,Track historical recovery performance and trends.,Candidate — semantic review required
-TR-0175,BO03,NFR-DI01,PLN-003 §2.4,WBS-009.04,PLAN-NFR-DI01,,Not Run,Prevent duplicate financial debits,Candidate — semantic review required
-TR-0176,BO03,NFR-DI02,PLN-003 §2.4,WBS-013.04,PLAN-NFR-DI02,,Not Run,Prevent loss of acknowledged payment transactions,Candidate — semantic review required
-TR-0177,BO03,NFR-DI03,PLN-003 §2.4,WBS-013.01,PLAN-NFR-DI03,,Not Run,Prevent unauthorized negative available balances,Candidate — semantic review required
-TR-0178,BO03,NFR-DI04,PLN-003 §2.4,WBS-013.04,PLAN-NFR-DI04,,Not Run,Prevent unexplained financial discrepancies,Candidate — semantic review required
-TR-0179,BO03,NFR-DI05,PLN-003 §2.4,WBS-009.01,PLAN-NFR-DI05,,Not Run,Ensure idempotent payment processing and retries,Candidate — semantic review required
-TR-0180,BO03,NFR-DI06,PLN-003 §2.4,WBS-013.01,PLAN-NFR-DI06,,Not Run,"Maintain consistency between ledger, clearing, settlement, balance and funds reservations",Candidate — semantic review required
-TR-0181,BO03,NFR-DI07,PLN-003 §2.4,WBS-013.01,PLAN-NFR-DI07,,Not Run,Reconcile internal and downstream payment outcomes,Candidate — semantic review required
-TR-0182,BO03,NFR-DI08,PLN-003 §2.4,WBS-013.01,PLAN-NFR-DI08,,Not Run,Prevent invalid transaction state transitions,Candidate — semantic review required
-TR-0183,BO03,NFR-DI09,PLN-003 §2.4,WBS-013.01,PLAN-NFR-DI09,,Not Run,Prevent mandatory fraud and compliance screening bypass,Candidate — semantic review required
-TR-0184,BO03,NFR-DI10,PLN-003 §2.4,WBS-015.01,PLAN-NFR-DI10,,Not Run,Maintain an auditable history of financial state changes,Candidate — semantic review required
-TR-0185,BO03,NFR-DI11,PLN-003 §2.4,WBS-020.03,PLAN-NFR-DI11,,Not Run,Preserve committed financial records during failover,Candidate — semantic review required
-TR-0186,BO03,NFR-DI12,PLN-003 §2.4,WBS-013.01,PLAN-NFR-DI12,,Not Run,Prevent stale balance information from authorizing payments against unavailable funds,Candidate — semantic review required
-TR-0187,BO01,NFR-SC01,PLN-003 §2.5,WBS-019.03,PLAN-NFR-SC01,,Not Run,Support horizontal scaling of stateless application services.,Candidate — semantic review required
-TR-0188,BO01,NFR-SC02,PLN-003 §2.5,WBS-019.01,PLAN-NFR-SC02,,Not Run,Distribute incoming traffic across healthy application instances.,Candidate — semantic review required
-TR-0189,BO01,NFR-SC03,PLN-003 §2.5,WBS-019.01,PLAN-NFR-SC03,,Not Run,Support adding and removing application instances without interrupting normal operations.,Candidate — semantic review required
-TR-0190,BO01,NFR-SC04,PLN-003 §2.5,WBS-019.04,PLAN-NFR-SC04,,Not Run,Detect resource saturation and emerging capacity bottlenecks.,Candidate — semantic review required
-TR-0191,BO01,NFR-SC05,PLN-003 §2.5,WBS-019.02,PLAN-NFR-SC05,,Not Run,"Support rate limiting, load shedding and backpressure when capacity is exhausted.",Candidate — semantic review required
-TR-0192,BO01,NFR-SC06,PLN-003 §2.5,WBS-019.03,PLAN-NFR-SC06,,Not Run,Support independent scaling of asynchronous message consumers.,Candidate — semantic review required
-TR-0193,BO01,NFR-SC07,PLN-003 §2.5,WBS-019.03,PLAN-NFR-SC07,,Not Run,Maintain financial integrity during scaling operations.,Candidate — semantic review required
-TR-0194,BO01,NFR-SC08,PLN-003 §2.5,WBS-019.03,PLAN-NFR-SC08,,Not Run,Measure throughput and latency before and after scaling.,Candidate — semantic review required
-TR-0195,BO01,NFR-SC09,PLN-003 §2.5,WBS-019.01,PLAN-NFR-SC09,,Not Run,Support configurable resource and concurrency limits.,Candidate — semantic review required
-TR-0196,BO01,NFR-SC10,PLN-003 §2.5,WBS-031.01,PLAN-NFR-SC10,,Not Run,Identify maximum sustainable throughput through performance testing.,Candidate — semantic review required
-TR-0197,BO01,NFR-SE01,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE01,,Not Run,Authenticate all customer and Command Centre users.,Candidate — semantic review required
-TR-0198,BO01,NFR-SE02,PLN-003 §2.9,WBS-017.04,PLAN-NFR-SE02,,Not Run,Enforce role-based access control.,Candidate — semantic review required
-TR-0199,BO01,NFR-SE03,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE03,,Not Run,Prevent customers from accessing other customers' accounts and transactions.,Candidate — semantic review required
-TR-0200,BO01,NFR-SE04,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE04,,Not Run,"Enforce authorization at the backend, not just the UI.",Candidate — semantic review required
-TR-0201,BO01,NFR-SE05,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE05,,Not Run,Encrypt sensitive communications in transit.,Candidate — semantic review required
-TR-0202,BO01,NFR-SE06,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE06,,Not Run,Protect stored credentials and sensitive configuration.,Candidate — semantic review required
-TR-0203,BO01,NFR-SE07,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE07,,Not Run,Prevent secrets from being committed to GitHub.,Candidate — semantic review required
-TR-0204,BO01,NFR-SE08,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE08,,Not Run,Use synthetic customer and financial data exclusively.,Candidate — semantic review required
-TR-0205,BO01,NFR-SE09,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE09,,Not Run,Validate API inputs and protect against common application vulnerabilities.,Candidate — semantic review required
-TR-0206,BO01,NFR-SE10,PLN-003 §2.9,WBS-019.03,PLAN-NFR-SE10,,Not Run,"Protect privileged experiment, scaling and recovery endpoints.",Candidate — semantic review required
-TR-0207,BO01,NFR-SE11,PLN-003 §2.9,WBS-015.03,PLAN-NFR-SE11,,Not Run,Maintain an audit trail of privileged operational actions.,Candidate — semantic review required
-TR-0208,BO01,NFR-SE12,PLN-003 §2.9,WBS-014.02,PLAN-NFR-SE12,,Not Run,"Prevent sensitive information from appearing in logs, metrics and traces.",Candidate — semantic review required
-TR-0209,BO01,NFR-SE13,PLN-003 §2.9,WBS-017.02,PLAN-NFR-SE13,,Not Run,Enforce session expiry and secure logout.,Candidate — semantic review required
-TR-0210,BO01,NFR-SE14,PLN-003 §2.9,WBS-017.04,PLAN-NFR-SE14,,Not Run,Restrict infrastructure and container management access.,Candidate — semantic review required
-TR-0211,BO01,NFR-SE15,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE15,,Not Run,Perform dependency and vulnerability scanning.,Candidate — semantic review required
-TR-0212,BO01,NFR-SE16,PLN-003 §2.9,WBS-015.01,PLAN-NFR-SE16,,Not Run,"Prevent unauthorized modification of SLOs, error budgets and historical incident records.",Candidate — semantic review required
-TR-0213,BO01,NFR-SE17,PLN-003 §2.9,WBS-017.04,PLAN-NFR-SE17,,Not Run,Restrict network access to internal services and databases.,Candidate — semantic review required
-TR-0214,BO01,NFR-SE18,PLN-003 §2.9,WBS-017.01,PLAN-NFR-SE18,,Not Run,Enforce authentication and authorization during degraded operations and failover.,Candidate — semantic review required
-TR-0215,BO04,NFR-OB01,PLN-003 §2.7,WBS-014.02,PLAN-NFR-OB01,,Not Run,"Collect real runtime metrics, logs and distributed traces.",Candidate — semantic review required
-TR-0216,BO04,NFR-OB02,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB02,,Not Run,Instrument all critical payment processing components.,Candidate — semantic review required
-TR-0217,BO04,NFR-OB03,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB03,,Not Run,Maintain end-to-end transaction trace correlation across synchronous and asynchronous processing.,Candidate — semantic review required
-TR-0218,BO04,NFR-OB04,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB04,,Not Run,Meet agreed telemetry freshness targets.,Candidate — semantic review required
-TR-0219,BO04,NFR-OB05,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB05,,Not Run,"Detect missing, delayed or stale telemetry.",Candidate — semantic review required
-TR-0220,BO04,NFR-OB06,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB06,,Not Run,Prevent telemetry collection failures from interrupting payment processing.,Candidate — semantic review required
-TR-0221,BO04,NFR-OB07,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB07,,Not Run,Maintain bounded telemetry resource consumption.,Candidate — semantic review required
-TR-0222,BO04,NFR-OB08,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB08,,Not Run,Enforce configurable retention and storage limits.,Candidate — semantic review required
-TR-0223,BO04,NFR-OB09,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB09,,Not Run,Preserve historical incident and recovery evidence independently of raw telemetry retention.,Candidate — semantic review required
-TR-0224,BO04,NFR-OB10,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB10,,Not Run,Support configurable alert thresholds and severity classifications.,Candidate — semantic review required
-TR-0225,BO04,NFR-OB11,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB11,,Not Run,Synchronize component timestamps for reliable event correlation.,Candidate — semantic review required
-TR-0226,BO04,NFR-OB12,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB12,,Not Run,Monitor the health of the observability platform itself.,Candidate — semantic review required
-TR-0227,BO04,NFR-OB13,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB13,,Not Run,Prevent excessive metric cardinality and uncontrolled telemetry growth.,Candidate — semantic review required
-TR-0228,BO04,NFR-OB14,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB14,,Not Run,Detect and report telemetry loss or incomplete transaction traces.,Candidate — semantic review required
-TR-0229,BO04,NFR-OB15,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB15,,Not Run,Prioritize critical alert processing over routine telemetry processing.,Candidate — semantic review required
-TR-0230,BO04,NFR-OB16,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB16,,Not Run,Support event-driven alerting for directly detectable critical failures.,Candidate — semantic review required
-TR-0231,BO04,NFR-OB17,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB17,,Not Run,Push critical alerts to the Command Centre without waiting for periodic dashboard refresh.,Candidate — semantic review required
-TR-0232,BO04,NFR-OB18,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB18,,Not Run,"Support alert deduplication, correlation and suppression to prevent alert storms.",Candidate — semantic review required
-TR-0233,BO04,NFR-OB19,PLN-003 §2.7,WBS-025.04,PLAN-NFR-OB19,,Not Run,Monitor alert delivery latency and alerting pipeline health.,Candidate — semantic review required
-TR-0234,BO04,NFR-OB20,PLN-003 §2.7,WBS-014.05,PLAN-NFR-OB20,,Not Run,Protect critical alert processing during high-volume telemetry ingestion.,Candidate — semantic review required
-TR-0235,BO04,NFR-OB21,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB21,,Not Run,"Support alert acknowledgement, escalation and resolution tracking.",Candidate — semantic review required
-TR-0236,BO01,NFR-MA01,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA01,,Not Run,"Maintain clear separation between application, domain and infrastructure layers.",Candidate — semantic review required
-TR-0237,BO01,NFR-MA02,PLN-003 §2.10,WBS-025.02,PLAN-NFR-MA02,,Not Run,Support independent deployment of components where appropriate.,Candidate — semantic review required
-TR-0238,BO01,NFR-MA03,PLN-003 §2.10,WBS-019.01,PLAN-NFR-MA03,,Not Run,"Externalize configurable thresholds, timeouts, retry policies and resource limits.",Candidate — semantic review required
-TR-0239,BO01,NFR-MA04,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA04,,Not Run,"Maintain version-controlled application code, infrastructure configuration and dashboards in GitHub.",Candidate — semantic review required
-TR-0240,BO01,NFR-MA05,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA05,,Not Run,Support reproducible environment setup through Docker Compose.,Candidate — semantic review required
-TR-0241,BO01,NFR-MA06,PLN-003 §2.10,WBS-025.02,PLAN-NFR-MA06,,Not Run,"Automate build, test and validation through CI/CD pipelines.",Candidate — semantic review required
-TR-0242,BO01,NFR-MA07,PLN-003 §2.10,WBS-025.02,PLAN-NFR-MA07,,Not Run,Support controlled deployment and rollback.,Candidate — semantic review required
-TR-0243,BO01,NFR-MA08,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA08,,Not Run,Maintain backward compatibility during incremental deployments where required.,Candidate — semantic review required
-TR-0244,BO01,NFR-MA09,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA09,,Not Run,Maintain operational runbooks and troubleshooting guides.,Candidate — semantic review required
-TR-0245,BO01,NFR-MA10,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA10,,Not Run,Support database schema migration and safe recovery from unsuccessful migrations.,Candidate — semantic review required
-TR-0246,BO01,NFR-MA11,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA11,,Not Run,Maintain automated regression tests for critical business journeys.,Candidate — semantic review required
-TR-0247,BO01,NFR-MA12,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA12,,Not Run,Support dependency upgrades without unnecessary changes to business logic.,Candidate — semantic review required
-TR-0248,BO01,NFR-MA13,PLN-003 §2.10,WBS-014.01,PLAN-NFR-MA13,,Not Run,"Maintain traceability between requirements, architecture, implementation and test evidence.",Candidate — semantic review required
-TR-0249,BO01,NFR-MA14,PLN-003 §2.10,WBS-025.05,PLAN-NFR-MA14,,Not Run,"Support configuration validation, versioning and rollback.",Candidate — semantic review required
-TR-0250,BO01,NFR-MA15,PLN-003 §2.10,WBS-025.01,PLAN-NFR-MA15,,Not Run,Detect unauthorized configuration changes and configuration drift.,Candidate — semantic review required
-TR-0251,BO02,SD-01,PLN-003 §2.9,WBS-021.01,PLAN-SD-01,,Not Run,Detect repeated authentication failures using configured thresholds.,Candidate — semantic review required
-TR-0252,BO02,SD-02,PLN-003 §2.9,WBS-021.01,PLAN-SD-02,,Not Run,Correlate suspicious session and identity events.,Candidate — semantic review required
-TR-0253,BO02,SD-03,PLN-003 §2.9,WBS-021.01,PLAN-SD-03,,Not Run,Detect automated API abuse using request frequency and access patterns.,Candidate — semantic review required
-TR-0254,BO02,SD-04,PLN-003 §2.9,WBS-021.01,PLAN-SD-04,,Not Run,Detect unauthorized service access.,Candidate — semantic review required
-TR-0255,BO02,SD-05,PLN-003 §2.9,WBS-021.01,PLAN-SD-05,,Not Run,Detect unauthorized database access.,Candidate — semantic review required
-TR-0256,BO02,SD-06,PLN-003 §2.9,WBS-021.01,PLAN-SD-06,,Not Run,Detect unauthorized messaging access.,Candidate — semantic review required
-TR-0257,BO02,SD-07,PLN-003 §2.9,WBS-021.01,PLAN-SD-07,,Not Run,Detect unauthorized privileged operations.,Candidate — semantic review required
-TR-0258,BO02,SD-08,PLN-003 §2.9,WBS-021.01,PLAN-SD-08,,Not Run,Detect unauthorized configuration changes.,Candidate — semantic review required
-TR-0259,BO02,SD-09,PLN-003 §2.9,WBS-021.01,PLAN-SD-09,,Not Run,Detect vulnerable or untrusted release artifacts.,Candidate — semantic review required
-TR-0260,BO02,SD-10,PLN-003 §2.9,WBS-021.01,PLAN-SD-10,,Not Run,Detect security monitoring disruption.,Candidate — semantic review required
-TR-0261,BO02,SD-11,PLN-003 §2.9,WBS-021.01,PLAN-SD-11,,Not Run,Correlate suspicious payment activity using AML and Fraud signals.,Candidate — semantic review required
-TR-0262,BO05,CT-01,PLN-003 §2.9,WBS-017.01,PLAN-CT-01,,Not Run,Revoke compromised customer sessions and associated tokens.,Candidate — semantic review required
-TR-0263,BO05,CT-02,PLN-003 §2.9,WBS-017.01,PLAN-CT-02,,Not Run,Temporarily restrict compromised customer identities.,Candidate — semantic review required
-TR-0264,BO05,CT-03,PLN-003 §2.9,WBS-019.01,PLAN-CT-03,,Not Run,Apply targeted API rate limiting or blocking.,Candidate — semantic review required
-TR-0265,BO05,CT-04,PLN-003 §2.9,WBS-017.01,PLAN-CT-04,,Not Run,Revoke compromised service credentials and restrict access.,Candidate — semantic review required
-TR-0266,BO05,CT-05,PLN-003 §2.9,WBS-021.02,PLAN-CT-05,,Not Run,Remove compromised instances from routing and isolate inbound and outbound access.,Candidate — semantic review required
-TR-0267,BO05,CT-06,PLN-003 §2.9,WBS-021.01,PLAN-CT-06,,Not Run,Revoke compromised database credentials and terminate affected connections.,Candidate — semantic review required
-TR-0268,BO05,CT-07,PLN-003 §2.9,WBS-021.01,PLAN-CT-07,,Not Run,Restrict compromised messaging identities.,Candidate — semantic review required
-TR-0269,BO05,CT-08,PLN-003 §2.9,WBS-025.04,PLAN-CT-08,,Not Run,Reject unauthorized configuration or restore verified trusted configuration.,Candidate — semantic review required
-TR-0270,BO05,CT-09,PLN-003 §2.9,WBS-025.01,PLAN-CT-09,,Not Run,Block untrusted artifacts and isolate affected instances.,Candidate — semantic review required
-TR-0271,BO05,CT-10,PLN-003 §2.9,WBS-020.01,PLAN-CT-10,,Not Run,Restrict affected regional traffic and recovery eligibility.,Candidate — semantic review required
-TR-0272,BO05,CCA-01,PLN-003 §2.12,WBS-037.01,PLAN-CCA-01,,Not Run,Periodically reassess evolving threats after production.,Candidate — semantic review required
-TR-0273,BO05,CCA-02,PLN-003 §2.12,WBS-037.01,PLAN-CCA-02,,Not Run,"Assess emerging threats, vulnerabilities and industry incidents for applicability.",Candidate — semantic review required
-TR-0274,BO05,CCA-03,PLN-003 §2.12,WBS-037.01,PLAN-CCA-03,,Not Run,"Evaluate preventive, detective, containment and recovery control effectiveness.",Candidate — semantic review required
-TR-0275,BO05,CCA-04,PLN-003 §2.12,WBS-037.01,PLAN-CCA-04,,Not Run,Strengthen controls where gaps are identified.,Candidate — semantic review required
-TR-0276,BO05,CCA-05,PLN-003 §2.12,WBS-037.01,PLAN-CCA-05,,Not Run,Manage new threats requiring baseline changes through formal change requests.,Candidate — semantic review required
-TR-0277,BO05,CCA-06,PLN-003 §2.12,WBS-037.01,PLAN-CCA-06,,Not Run,"Update requirements, architecture, scope, testing and operational procedures.",Candidate — semantic review required
-TR-0278,BO05,CCA-07,PLN-003 §2.12,WBS-037.01,PLAN-CCA-07,,Not Run,Independently validate changes and obtain applicable Information Security clearance.,Candidate — semantic review required
-TR-0279,BO05,CRR-01,PLN-003 §2.6,WBS-024.01,PLAN-CRR-01,,Not Run,Distinguish operational failures from suspected or confirmed security incidents.,Candidate — semantic review required
-TR-0280,BO05,CRR-02,PLN-003 §2.6,WBS-024.03,PLAN-CRR-02,,Not Run,Assess security readiness of recovery destinations.,Candidate — semantic review required
-TR-0281,BO05,CRR-03,PLN-003 §2.6,WBS-024.03,PLAN-CRR-03,,Not Run,Prevent recovery into compromised or unverified affected environments.,Candidate — semantic review required
-TR-0282,BO05,CRR-04,PLN-003 §2.6,WBS-024.03,PLAN-CRR-04,,Not Run,Verify artifact and configuration integrity before recovery.,Candidate — semantic review required
-TR-0283,BO05,CRR-05,PLN-003 §2.6,WBS-024.01,PLAN-CRR-05,,Not Run,Verify compromised credentials are revoked or replaced.,Candidate — semantic review required
-TR-0284,BO05,CRR-06,PLN-003 §2.6,WBS-024.02,PLAN-CRR-06,,Not Run,Preserve forensic and incident evidence before destructive remediation where feasible.,Candidate — semantic review required
-TR-0285,BO05,CRR-07,PLN-003 §2.6,WBS-024.04,PLAN-CRR-07,,Not Run,Require authorized human approval for cyber recovery.,Candidate — semantic review required
-TR-0286,BO05,CRR-08,PLN-003 §2.6,WBS-024.05,PLAN-CRR-08,,Not Run,"Independently validate technical, business, financial and security outcomes.",Candidate — semantic review required
-TR-0287,BO05,CRR-09,PLN-003 §2.6,WBS-024.01,PLAN-CRR-09,,Not Run,Prevent premature security incident closure.,Candidate — semantic review required
-TR-0288,BO05,CRR-10,PLN-003 §2.6,WBS-024.03,PLAN-CRR-10,,Not Run,"Durably audit recovery decisions, approvals and actions.",Candidate — semantic review required
-TR-0289,BO04,CSP-01,PLN-003 §2.8,WBS-026.01,PLAN-CSP-01,,Not Run,Display persistent posture across all six modules.,Candidate — semantic review required
-TR-0290,BO04,CSP-02,PLN-003 §2.8,WBS-026.04,PLAN-CSP-02,,Not Run,"Display independent technical, business and security status.",Candidate — semantic review required
-TR-0291,BO04,CSP-03,PLN-003 §2.8,WBS-026.01,PLAN-CSP-03,,Not Run,Display active incidents by severity and component.,Candidate — semantic review required
-TR-0292,BO04,CSP-04,PLN-003 §2.8,WBS-026.02,PLAN-CSP-04,,Not Run,"Display detection, containment and recovery metrics.",Candidate — semantic review required
-TR-0293,BO04,CSP-05,PLN-003 §2.8,WBS-026.01,PLAN-CSP-05,,Not Run,Display security trends and control effectiveness.,Candidate — semantic review required
-TR-0294,BO04,CSP-06,PLN-003 §2.8,WBS-026.02,PLAN-CSP-06,,Not Run,Display recovery readiness and failed mandatory conditions.,Candidate — semantic review required
-TR-0295,BO04,CSP-07,PLN-003 §2.8,WBS-026.01,PLAN-CSP-07,,Not Run,Identify stale or unavailable security telemetry.,Candidate — semantic review required
-TR-0296,BO04,CSP-08,PLN-003 §2.8,WBS-026.01,PLAN-CSP-08,,Not Run,Restrict sensitive incident details by role.,Candidate — semantic review required
-TR-0297,BO04,CSP-09,PLN-003 §2.8,WBS-026.01,PLAN-CSP-09,,Not Run,Derive posture from actual backend events and verified controls.,Candidate — semantic review required
-TR-0298,BO04,CSP-10,PLN-003 §2.8,WBS-026.01,PLAN-CSP-10,,Not Run,Retain historical incident and recovery evidence.,Candidate — semantic review required
-TR-0299,BO04,CSP-11,PLN-003 §2.8,WBS-026.02,PLAN-CSP-11,,Not Run,Expose authorized containment and recovery workflows.,Candidate — semantic review required
-TR-0300,BO04,CSP-12,PLN-003 §2.8,WBS-026.01,PLAN-CSP-12,,Not Run,Support new threat categories through approved changes.,Candidate — semantic review required
-TR-0301,BO05,SSC-01,PLN-003 §2.10,WBS-002.01,PLAN-SSC-01,,Not Run,Maintain dependency and container inventory.,Candidate — semantic review required
-TR-0302,BO05,SSC-02,PLN-003 §2.10,WBS-002.02,PLAN-SSC-02,,Not Run,"Pin approved dependencies, images and workflows using immutable references where supported.",Candidate — semantic review required
-TR-0303,BO05,SSC-03,PLN-003 §2.10,WBS-002.01,PLAN-SSC-03,,Not Run,Scan source code for vulnerabilities.,Candidate — semantic review required
-TR-0304,BO05,SSC-04,PLN-003 §2.10,WBS-002.02,PLAN-SSC-04,,Not Run,Scan dependencies and images for known vulnerabilities.,Candidate — semantic review required
-TR-0305,BO05,SSC-05,PLN-003 §2.10,WBS-002.01,PLAN-SSC-05,,Not Run,Detect exposed secrets.,Candidate — semantic review required
-TR-0306,BO05,SSC-06,PLN-003 §2.10,WBS-002.01,PLAN-SSC-06,,Not Run,Restrict unauthorized source and pipeline changes.,Candidate — semantic review required
-TR-0307,BO05,SSC-07,PLN-003 §2.10,WBS-025.02,PLAN-SSC-07,,Not Run,Enforce least privilege for build and deployment identities.,Candidate — semantic review required
-TR-0308,BO05,SSC-08,PLN-003 §2.10,WBS-025.01,PLAN-SSC-08,,Not Run,Generate a Software Bill of Materials (SBOM) for each approved release.,Candidate — semantic review required
-TR-0309,BO05,SSC-09,PLN-003 §2.10,WBS-025.02,PLAN-SSC-09,,Not Run,Sign artifacts and verify authenticity and integrity before deployment.,Candidate — semantic review required
-TR-0310,BO05,SSC-10,PLN-003 §2.10,WBS-025.01,PLAN-SSC-10,,Not Run,Block untrusted or unauthorized artifacts.,Candidate — semantic review required
-TR-0311,BO05,SSC-11,PLN-003 §2.10,WBS-025.02,PLAN-SSC-11,,Not Run,"Trace source, build, security assessment and deployed release.",Candidate — semantic review required
-TR-0312,BO05,SSC-12,PLN-003 §2.10,WBS-037.01,PLAN-SSC-12,,Not Run,Reassess deployed software against newly disclosed vulnerabilities.,Candidate — semantic review required
-TR-0313,BO05,SSC-13,PLN-003 §2.10,WBS-025.01,PLAN-SSC-13,,Not Run,Detect unauthorized production configuration changes.,Candidate — semantic review required
-TR-0314,BO05,SSC-14,PLN-003 §2.10,WBS-025.04,PLAN-SSC-14,,Not Run,Support controlled restoration to verified trusted releases.,Candidate — semantic review required
-TR-0315,BO05,SSC-15,PLN-003 §2.10,WBS-025.01,PLAN-SSC-15,,Not Run,"Use short-lived, scoped CI/CD credentials.",Candidate — semantic review required
-TR-0316,BO05,SSC-16,PLN-003 §2.10,WBS-025.02,PLAN-SSC-16,,Not Run,"Separate build, publish, release and deployment authorities.",Candidate — semantic review required
-TR-0317,BO05,SSC-17,PLN-003 §2.10,WBS-025.02,PLAN-SSC-17,,Not Run,Protect production deployment environments.,Candidate — semantic review required
-TR-0318,BO05,SSC-18,PLN-003 §2.10,WBS-025.01,PLAN-SSC-18,,Not Run,Prevent untrusted workflows from accessing privileged credentials.,Candidate — semantic review required
-TR-0319,BO05,SSC-19,PLN-003 §2.10,WBS-025.05,PLAN-SSC-19,,Not Run,Restrict CI runner network access; validate feasibility and document any unresolved limitations before G2.,Candidate — semantic review required
-TR-0320,BO05,SSC-20,PLN-003 §2.10,WBS-025.02,PLAN-SSC-20,,Not Run,Independently verify release eligibility outside unrestricted build authority.,Candidate — semantic review required
-TR-0321,BO05,SSC-21,PLN-003 §2.10,WBS-025.04,PLAN-SSC-21,,Not Run,Support independently authorized emergency deployment suspension.,Candidate — semantic review required
-TR-0322,BO05,SSC-22,PLN-003 §2.10,WBS-015.03,PLAN-SSC-22,,Not Run,Capture durable mandatory audit evidence for CI/CD identity and deployment activities.,Candidate — semantic review required
-TR-0323,BO06,AC01,PLN-003 §2.12,WBS-012.01,PLAN-AC01,,Not Run,Both GMT and International Wire journeys are fully functional end to end.,Candidate — semantic review required
-TR-0324,BO06,AC02,PLN-003 §2.12,WBS-022.01,PLAN-AC02,,Not Run,All six Command Centre modules are operational.,Candidate — semantic review required
-TR-0325,BO06,AC03,PLN-003 §2.12,WBS-029.01,PLAN-AC03,,Not Run,All eight resilience scenarios are successfully executed and validated.,Candidate — semantic review required
-TR-0326,BO06,AC04,PLN-003 §2.12,WBS-031.01,PLAN-AC04,,Not Run,Approved performance targets are demonstrated under defined workloads.,Candidate — semantic review required
-TR-0327,BO06,AC05,PLN-003 §2.12,WBS-024.03,PLAN-AC05,,Not Run,Technical and business recovery objectives are independently achieved.,Candidate — semantic review required
-TR-0328,BO06,AC06,PLN-003 §2.12,WBS-013.04,PLAN-AC06,,Not Run,"Zero duplicate debits, lost acknowledged transactions or unexplained financial discrepancies.",Candidate — semantic review required
-TR-0329,BO06,AC07,PLN-003 §2.12,WBS-020.03,PLAN-AC07,,Not Run,Automated recovery and manual operational intervention are demonstrated.,Candidate — semantic review required
-TR-0330,BO06,AC08,PLN-003 §2.12,WBS-014.02,PLAN-AC08,,Not Run,"Real metrics, logs, traces and prioritized alerts are available.",Candidate — semantic review required
-TR-0331,BO06,AC09,PLN-003 §2.12,WBS-015.01,PLAN-AC09,,Not Run,"Availability, error budgets and production change impacts are measurable.",Candidate — semantic review required
-TR-0332,BO06,AC10,PLN-003 §2.12,WBS-030.01,PLAN-AC10,,Not Run,Approved security controls are implemented and validated.,Candidate — semantic review required
-TR-0333,BO06,AC11,PLN-003 §2.12,WBS-019.03,PLAN-AC11,,Not Run,"Automatic scaling, manual override and controlled deployment are demonstrated.",Candidate — semantic review required
-TR-0334,BO06,AC12,PLN-003 §2.12,WBS-032.03,PLAN-AC12,,Not Run,All mandatory requirements have corresponding test evidence.,Candidate — semantic review required
-TR-0335,BO06,AC13,PLN-003 §2.12,WBS-037.03,PLAN-AC13,,Not Run,"Operational runbooks, recovery procedures and support documentation are complete.",Candidate — semantic review required
-TR-0336,BO06,AC14,PLN-003 §2.12,WBS-033.01,PLAN-AC14,,Not Run,No unresolved critical defects or financial integrity violations at production authorization.,Candidate — semantic review required
-TR-0337,BO06,CYAC-01,PLN-003 §2.12,WBS-030.01,PLAN-CYAC-01,,Not Run,100% mandatory cybersecurity requirements validated.,Candidate — semantic review required
-TR-0338,BO06,CYAC-02,PLN-003 §2.12,WBS-030.01,PLAN-CYAC-02,,Not Run,All 11 adversarial scenarios pass.,Candidate — semantic review required
-TR-0339,BO06,CYAC-03,PLN-003 §2.12,WBS-030.01,PLAN-CYAC-03,,Not Run,Zero unauthorized access across tested boundaries.,Candidate — semantic review required
-TR-0340,BO06,CYAC-04,PLN-003 §2.12,WBS-030.01,PLAN-CYAC-04,,Not Run,Zero unauthorized financial postings.,Candidate — semantic review required
-TR-0341,BO06,CYAC-05,PLN-003 §2.12,WBS-030.01,PLAN-CYAC-05,,Not Run,Zero unauthorized privileged operations.,Candidate — semantic review required
-TR-0342,BO06,CYAC-06,PLN-003 §2.12,WBS-014.05,PLAN-CYAC-06,,Not Run,Directly detectable critical security event detection ≤5 seconds.,Candidate — semantic review required
-TR-0343,BO06,CYAC-07,PLN-003 §2.12,WBS-014.05,PLAN-CYAC-07,,Not Run,Critical alert visibility ≤1 second after detection.,Candidate — semantic review required
-TR-0344,BO06,CYAC-08,PLN-003 §2.12,WBS-015.03,PLAN-CYAC-08,,Not Run,100% mandatory security audit coverage.,Candidate — semantic review required
-TR-0345,BO06,CYAC-09,PLN-003 §2.12,WBS-015.03,PLAN-CYAC-09,,Not Run,Zero acknowledged mandatory security audit loss.,Candidate — semantic review required
-TR-0346,BO06,CYAC-10,PLN-003 §2.12,WBS-024.03,PLAN-CYAC-10,,Not Run,Zero unauthorized recovery into compromised environments.,Candidate — semantic review required
-TR-0347,BO06,CYAC-11,PLN-003 §2.12,WBS-025.03,PLAN-CYAC-11,,Not Run,100% approved artifact signature and digest verification.,Candidate — semantic review required
-TR-0348,BO06,CYAC-12,PLN-003 §2.12,WBS-025.01,PLAN-CYAC-12,,Not Run,100% approved releases with SBOM.,Candidate — semantic review required
-TR-0349,BO06,CYAC-13,PLN-003 §2.12,WBS-031.04,PLAN-CYAC-13,,Not Run,Zero unresolved critical security vulnerabilities at production authorization.,Candidate — semantic review required
-TR-0350,BO06,CYAC-14,PLN-003 §2.12,WBS-033.04,PLAN-CYAC-14,,Not Run,Independent Information Security clearance mandatory.,Candidate — semantic review required
-TR-0351,BO06,CYAC-15,PLN-003 §2.12,WBS-037.02,PLAN-CYAC-15,,Not Run,Continuous cybersecurity assurance handover complete.,Candidate — semantic review required
-TR-0352,BO06,CYAC-16,PLN-003 §2.12,WBS-025.01,PLAN-CYAC-16,,Not Run,Zero unauthorized deployments in tested scenarios.,Candidate — semantic review required
-TR-0353,BO06,CYAC-17,PLN-003 §2.12,WBS-030.01,PLAN-CYAC-17,,Not Run,Independent verification of CI/CD containment and recovery before authorized resumption.,Candidate — semantic review required
+TR-0001,BO01,FR-C01,PLN-003 §2.3,WBS-003.01;WBS-007.03,PLAN-FR-C01,,Not Run,Customer login and logout,Mapped — planned coverage; execution evidence pending
+TR-0002,BO01,FR-C02,PLN-003 §2.3,WBS-007.02;WBS-007.03,PLAN-FR-C02,,Not Run,View accounts and balances,Mapped — planned coverage; execution evidence pending
+TR-0003,BO01,FR-C03,PLN-003 §2.3,WBS-007.04;WBS-010.01;WBS-010.02,PLAN-FR-C03,,Not Run,Initiate Global Money Transfer,Mapped — planned coverage; execution evidence pending
+TR-0004,BO01,FR-C04,PLN-003 §2.3,WBS-007.04;WBS-011.01;WBS-011.02,PLAN-FR-C04,,Not Run,Initiate International Wire Payment,Mapped — planned coverage; execution evidence pending
+TR-0005,BO01,FR-C05,PLN-003 §2.3,WBS-007.04;WBS-010.01;WBS-011.01,PLAN-FR-C05,,Not Run,Payment validation and confirmation,Mapped — planned coverage; execution evidence pending
+TR-0006,BO01,FR-C06,PLN-003 §2.3,WBS-007.04;WBS-012.03,PLAN-FR-C06,,Not Run,View transaction status,Mapped — planned coverage; execution evidence pending
+TR-0007,BO01,FR-C07,PLN-003 §2.3,WBS-007.02;WBS-012.03,PLAN-FR-C07,,Not Run,View transaction history,Mapped — planned coverage; execution evidence pending
+TR-0008,BO01,FR-C08,PLN-003 §2.3,WBS-007.04;WBS-010.04;WBS-012.03,PLAN-FR-C08,,Not Run,"Customer-visible failure, degradation and recovery",Mapped — planned coverage; execution evidence pending
+TR-0009,BO03,BI-01,PLN-003 §2.4,WBS-009.01;WBS-006.04;WBS-009.03,PLAN-BI-01,,Not Run,A payment must not cause an unintended duplicate debit.,Mapped — planned coverage; execution evidence pending
+TR-0010,BO03,BI-02,PLN-003 §2.4,WBS-006.03;WBS-006.04,PLAN-BI-02,,Not Run,Available balance must not become negative.,Mapped — planned coverage; execution evidence pending
+TR-0011,BO03,BI-03,PLN-003 §2.4,WBS-008.01;WBS-008.02,PLAN-BI-03,,Not Run,No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity.,Mapped — planned coverage; execution evidence pending
+TR-0012,BO03,BI-04,PLN-003 §2.4,WBS-010.03;WBS-011.04;WBS-012.03,PLAN-BI-04,,Not Run,A payment must not be marked completed before confirmed external success and internal settlement accounting.,Mapped — planned coverage; execution evidence pending
+TR-0013,BO03,BI-05,PLN-003 §2.4,WBS-010.04;WBS-011.04;WBS-012.01,PLAN-BI-05,,Not Run,"An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation.",Mapped — planned coverage; execution evidence pending
+TR-0014,BO03,BI-06,PLN-003 §2.4,WBS-006.03;WBS-010.04;WBS-011.04,PLAN-BI-06,,Not Run,"Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation.",Mapped — planned coverage; execution evidence pending
+TR-0015,BO03,BI-07,PLN-003 §2.4,WBS-012.01;WBS-012.02;WBS-024.03,PLAN-BI-07,,Not Run,"Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes.",Mapped — planned coverage; execution evidence pending
+TR-0016,BO03,BI-08,PLN-003 §2.4,WBS-006.02;WBS-015.03,PLAN-BI-08,,Not Run,Every financial state change must be auditable.,Mapped — planned coverage; execution evidence pending
+TR-0017,BO03,FR-R01,PLN-003 §2.2,WBS-008.01,PLAN-FR-R01,,Not Run,GMT and Wire shall maintain independent screening thresholds and risk assessment rules.,Mapped — planned coverage; execution evidence pending
+TR-0018,BO03,FR-R02,PLN-003 §2.2,WBS-008.01,PLAN-FR-R02,,Not Run,"Low-value payments may qualify for simplified screening, subject to mandatory controls.",Mapped — planned coverage; execution evidence pending
+TR-0019,BO03,FR-R03,PLN-003 §2.2,WBS-008.02,PLAN-FR-R03,,Not Run,Each product shall independently monitor transaction velocity and cumulative payment values.,Mapped — planned coverage; execution evidence pending
+TR-0020,BO03,FR-R04,PLN-003 §2.2,WBS-008.02,PLAN-FR-R04,,Not Run,Repeated low-value payments shall trigger enhanced screening when configured thresholds are breached.,Mapped — planned coverage; execution evidence pending
+TR-0021,BO03,FR-R05,PLN-003 §2.2,WBS-008.02,PLAN-FR-R05,,Not Run,"A consolidated customer risk profile shall maintain transaction, screening and flagging history across both products.",Mapped — planned coverage; execution evidence pending
+TR-0022,BO03,FR-R06,PLN-003 §2.2,WBS-008.02,PLAN-FR-R06,,Not Run,An elevated customer risk status originating from either product shall trigger enhanced screening across both products.,Mapped — planned coverage; execution evidence pending
+TR-0023,BO03,FR-R07,PLN-003 §2.2,WBS-008.01;WBS-015.03,PLAN-FR-R07,,Not Run,All screening decisions and risk status changes shall be auditable.,Mapped — planned coverage; execution evidence pending
+TR-0024,BO02,FR-CC01,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC01,,Not Run,Display a dynamic severity indicator on each functional tile.,Mapped — planned coverage; execution evidence pending
+TR-0025,BO02,FR-CC02,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC02,,Not Run,Display the reason why a functional domain requires attention.,Mapped — planned coverage; execution evidence pending
+TR-0026,BO02,FR-CC03,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC03,,Not Run,Display a consolidated count of domains by severity.,Mapped — planned coverage; execution evidence pending
+TR-0027,BO02,FR-CC04,PLN-003 §2.8,WBS-016.01,PLAN-FR-CC04,,Not Run,Allow users to filter domains requiring attention.,Mapped — planned coverage; execution evidence pending
+TR-0028,BO02,FR-CC05,PLN-003 §2.8,WBS-016.01;WBS-016.03,PLAN-FR-CC05,,Not Run,Enable direct navigation from an alert to the relevant operational workspace.,Mapped — planned coverage; execution evidence pending
+TR-0029,BO02,FR-CC06,PLN-003 §2.8,WBS-016.04,PLAN-FR-CC06,,Not Run,Automatically reassess severity as system conditions change.,Mapped — planned coverage; execution evidence pending
+TR-0030,BO02,FR-CC07,PLN-003 §2.8,WBS-016.04,PLAN-FR-CC07,,Not Run,Distinguish unavailable telemetry from healthy system behavior.,Mapped — planned coverage; execution evidence pending
+TR-0031,BO02,FR-CC08,PLN-003 §2.8,WBS-026.02,PLAN-FR-CC08,,Not Run,Retain outstanding business recovery alerts after technical recovery.,Mapped — planned coverage; execution evidence pending
+TR-0032,BO02,FR-CC09,PLN-003 §2.8,WBS-014.04;WBS-016.04,PLAN-FR-CC09,,Not Run,Correlate related alerts to the originating incident or experiment.,Mapped — planned coverage; execution evidence pending
+TR-0033,BO04,FR-E01,PLN-003 §2.8,WBS-026.02,PLAN-FR-E01,,Not Run,Display independent GMT and Wire business service health.,Mapped — planned coverage; execution evidence pending
+TR-0034,BO04,FR-E02,PLN-003 §2.8,WBS-015.01;WBS-026.02,PLAN-FR-E02,,Not Run,Display business service availability against agreed targets.,Mapped — planned coverage; execution evidence pending
+TR-0035,BO04,FR-E03,PLN-003 §2.8,WBS-026.02,PLAN-FR-E03,,Not Run,Display transaction volumes and outcome distribution.,Mapped — planned coverage; execution evidence pending
+TR-0036,BO04,FR-E04,PLN-003 §2.8,WBS-026.02,PLAN-FR-E04,,Not Run,Distinguish business rejections from technical failures.,Mapped — planned coverage; execution evidence pending
+TR-0037,BO04,FR-E05,PLN-003 §2.8,WBS-026.02,PLAN-FR-E05,,Not Run,Display the number and monetary value of impacted payments.,Mapped — planned coverage; execution evidence pending
+TR-0038,BO04,FR-E06,PLN-003 §2.8,WBS-026.02,PLAN-FR-E06,,Not Run,Display active disruptions and affected business services.,Mapped — planned coverage; execution evidence pending
+TR-0039,BO04,FR-E07,PLN-003 §2.8,WBS-015.01;WBS-026.02,PLAN-FR-E07,,Not Run,Display availability and transaction outcome trends.,Mapped — planned coverage; execution evidence pending
+TR-0040,BO04,FR-E08,PLN-003 §2.8,WBS-024.03;WBS-026.02,PLAN-FR-E08,,Not Run,Display recovery status against agreed recovery objectives.,Mapped — planned coverage; execution evidence pending
+TR-0041,BO04,FR-E09,PLN-003 §2.8,WBS-026.02,PLAN-FR-E09,,Not Run,"Support filtering by payment product, time range and experiment.",Mapped — planned coverage; execution evidence pending
+TR-0042,BO04,FR-E10,PLN-003 §2.8,WBS-024.03;WBS-026.02,PLAN-FR-E10,,Not Run,Display technical and business recovery status independently.,Mapped — planned coverage; execution evidence pending
+TR-0043,BO04,FR-E11,PLN-003 §2.8,WBS-026.02;WBS-012.03,PLAN-FR-E11,,Not Run,Display automated recovery progress and outstanding impacted transactions.,Mapped — planned coverage; execution evidence pending
+TR-0044,BO04,FR-E12,PLN-003 §2.8,WBS-012.03;WBS-026.02,PLAN-FR-E12,,Not Run,Display transactions requiring manual operational review.,Mapped — planned coverage; execution evidence pending
+TR-0045,BO04,FR-E13,PLN-003 §2.8,WBS-012.02;WBS-026.02,PLAN-FR-E13,,Not Run,Display reconciliation backlog and unresolved transaction outcomes.,Mapped — planned coverage; execution evidence pending
+TR-0046,BO04,FR-E14,PLN-003 §2.8,WBS-012.03;WBS-026.02,PLAN-FR-E14,,Not Run,Display outstanding operational actions and their ageing.,Mapped — planned coverage; execution evidence pending
+TR-0047,BO04,FR-E15,PLN-003 §2.8,WBS-024.03;WBS-026.02,PLAN-FR-E15,,Not Run,Display recovery completion against agreed technical and business recovery objectives.,Mapped — planned coverage; execution evidence pending
+TR-0048,BO04,FR-E16,PLN-003 §2.8,WBS-024.03;WBS-026.02,PLAN-FR-E16,,Not Run,Display post-recovery transaction and financial integrity validation status.,Mapped — planned coverage; execution evidence pending
+TR-0049,BO04,FR-T01,PLN-003 §2.8,WBS-016.02,PLAN-FR-T01,,Not Run,"Visualize application, domain and infrastructure layers.",Mapped — planned coverage; execution evidence pending
+TR-0050,BO04,FR-T02,PLN-003 §2.8,WBS-016.02,PLAN-FR-T02,,Not Run,Display component-level health indicators.,Mapped — planned coverage; execution evidence pending
+TR-0051,BO04,FR-T03,PLN-003 §2.8,WBS-016.02,PLAN-FR-T03,,Not Run,Visualize service dependencies and communication paths.,Mapped — planned coverage; execution evidence pending
+TR-0052,BO04,FR-T04,PLN-003 §2.8,WBS-016.02,PLAN-FR-T04,,Not Run,Highlight the originating failure component where identifiable.,Mapped — planned coverage; execution evidence pending
+TR-0053,BO04,FR-T05,PLN-003 §2.8,WBS-016.02,PLAN-FR-T05,,Not Run,Highlight observed failure propagation across dependencies.,Mapped — planned coverage; execution evidence pending
+TR-0054,BO04,FR-T06,PLN-003 §2.8,WBS-016.02,PLAN-FR-T06,,Not Run,Identify impacted and unaffected business services.,Mapped — planned coverage; execution evidence pending
+TR-0055,BO04,FR-T07,PLN-003 §2.8,WBS-016.02,PLAN-FR-T07,,Not Run,Allow users to select individual components for detailed investigation.,Mapped — planned coverage; execution evidence pending
+TR-0056,BO04,FR-T08,PLN-003 §2.8,WBS-016.02,PLAN-FR-T08,,Not Run,Display component recovery status.,Mapped — planned coverage; execution evidence pending
+TR-0057,BO04,FR-T09,PLN-003 §2.8,WBS-016.02,PLAN-FR-T09,,Not Run,Correlate topology changes with active resilience experiments.,Mapped — planned coverage; execution evidence pending
+TR-0058,BO04,FR-T10,PLN-003 §2.8,WBS-016.02,PLAN-FR-T10,,Not Run,Distinguish logical components from physical runtime instances.,Mapped — planned coverage; execution evidence pending
+TR-0059,BO04,FR-O01,PLN-003 §2.7,WBS-014.02;WBS-016.03,PLAN-FR-O01,,Not Run,"Display request throughput, latency (P50/P95/P99) and technical error rates.",Mapped — planned coverage; execution evidence pending
+TR-0060,BO04,FR-O02,PLN-003 §2.7,WBS-014.02;WBS-016.03,PLAN-FR-O02,,Not Run,"Display CPU, memory, connection pool and infrastructure saturation metrics.",Mapped — planned coverage; execution evidence pending
+TR-0061,BO04,FR-O03,PLN-003 §2.7,WBS-014.02;WBS-016.03,PLAN-FR-O03,,Not Run,"Display database health, replication lag and connection utilization.",Mapped — planned coverage; execution evidence pending
+TR-0062,BO04,FR-O04,PLN-003 §2.7,WBS-014.02;WBS-016.03,PLAN-FR-O04,,Not Run,"Display messaging queue depth, consumer lag and processing rates.",Mapped — planned coverage; execution evidence pending
+TR-0063,BO04,FR-O05,PLN-003 §2.7,WBS-014.02;WBS-019.01;WBS-016.03,PLAN-FR-O05,,Not Run,"Display retry, timeout, circuit breaker and rate-limiting activity.",Mapped — planned coverage; execution evidence pending
+TR-0064,BO04,FR-O06,PLN-003 §2.7,WBS-014.03;WBS-016.03,PLAN-FR-O06,,Not Run,Capture and display structured application and infrastructure logs.,Mapped — planned coverage; execution evidence pending
+TR-0065,BO04,FR-O07,PLN-003 §2.7,WBS-014.01;WBS-016.03,PLAN-FR-O07,,Not Run,Capture end-to-end distributed transaction traces.,Mapped — planned coverage; execution evidence pending
+TR-0066,BO04,FR-O08,PLN-003 §2.7,WBS-014.01;WBS-014.03;WBS-016.03,PLAN-FR-O08,,Not Run,"Correlate metrics, logs and traces using transaction, trace and experiment identifiers where applicable.",Mapped — planned coverage; execution evidence pending
+TR-0067,BO04,FR-O09,PLN-003 §2.7,WBS-014.04;WBS-016.03,PLAN-FR-O09,,Not Run,"Display threshold breaches, alert severity and affected components.",Mapped — planned coverage; execution evidence pending
+TR-0068,BO04,FR-O10,PLN-003 §2.7,WBS-016.03,PLAN-FR-O10,,Not Run,"Support filtering by service, transaction, time range and experiment.",Mapped — planned coverage; execution evidence pending
+TR-0069,BO04,FR-O11,PLN-003 §2.7,WBS-016.03,PLAN-FR-O11,,Not Run,"Display historical telemetry before, during and after failure injection.",Mapped — planned coverage; execution evidence pending
+TR-0070,BO04,FR-O12,PLN-003 §2.7,WBS-016.04;WBS-014.04,PLAN-FR-O12,,Not Run,Detect missing or stale telemetry.,Mapped — planned coverage; execution evidence pending
+TR-0071,BO04,FR-O13,PLN-003 §2.7,WBS-014.03,PLAN-FR-O13,,Not Run,Prevent sensitive customer information from appearing in telemetry.,Mapped — planned coverage; execution evidence pending
+TR-0072,BO04,FR-O14,PLN-003 §2.7,WBS-016.03,PLAN-FR-O14,,Not Run,Provide navigation to detailed Grafana dashboards.,Mapped — planned coverage; execution evidence pending
+TR-0073,BO06,FR-TM01,PLN-003 §2.8,WBS-023.01,PLAN-FR-TM01,,Not Run,Generate synthetic payment requests against actual application APIs.,Mapped — planned coverage; execution evidence pending
+TR-0074,BO06,FR-TM02,PLN-003 §2.8,WBS-022.01;WBS-023.01,PLAN-FR-TM02,,Not Run,Start and stop workload generation from the Command Centre.,Mapped — planned coverage; execution evidence pending
+TR-0075,BO06,FR-TM03,PLN-003 §2.8,WBS-022.01;WBS-023.01,PLAN-FR-TM03,,Not Run,Configure target transaction throughput.,Mapped — planned coverage; execution evidence pending
+TR-0076,BO06,FR-TM04,PLN-003 §2.8,WBS-023.01,PLAN-FR-TM04,,Not Run,Configure independent GMT and Wire traffic distribution.,Mapped — planned coverage; execution evidence pending
+TR-0077,BO06,FR-TM05,PLN-003 §2.8,WBS-023.01,PLAN-FR-TM05,,Not Run,"Support steady, ramp-up, surge and intermittent burst traffic patterns.",Mapped — planned coverage; execution evidence pending
+TR-0078,BO06,FR-TM06,PLN-003 §2.8,WBS-023.01,PLAN-FR-TM06,,Not Run,Configure workload duration.,Mapped — planned coverage; execution evidence pending
+TR-0079,BO06,FR-TM07,PLN-003 §2.8,WBS-018.02;WBS-023.01,PLAN-FR-TM07,,Not Run,Generate transactions using synthetic customer and account data.,Mapped — planned coverage; execution evidence pending
+TR-0080,BO06,FR-TM08,PLN-003 §2.8,WBS-014.02;WBS-022.01,PLAN-FR-TM08,,Not Run,"Display target, attempted, admitted and completed transaction throughput independently.",Mapped — planned coverage; execution evidence pending
+TR-0081,BO06,FR-TM09,PLN-003 §2.8,WBS-019.02;WBS-022.01,PLAN-FR-TM09,,Not Run,"Display rate limiting, throttling, load shedding and backpressure activity.",Mapped — planned coverage; execution evidence pending
+TR-0082,BO06,FR-TM10,PLN-003 §2.8,WBS-023.01,PLAN-FR-TM10,,Not Run,Allow workload generation to continue during failure injection and recovery.,Mapped — planned coverage; execution evidence pending
+TR-0083,BO06,FR-TM11,PLN-003 §2.8,WBS-023.03;WBS-022.01,PLAN-FR-TM11,,Not Run,Enforce configurable workload safety limits and emergency termination.,Mapped — planned coverage; execution evidence pending
+TR-0084,BO06,FR-TM12,PLN-003 §2.8,WBS-023.01;WBS-015.03,PLAN-FR-TM12,,Not Run,Retain workload configuration and execution history for repeatable experiments.,Mapped — planned coverage; execution evidence pending
+TR-0085,BO06,FR-TM13,PLN-003 §2.8,WBS-027.03;WBS-023.01,PLAN-FR-TM13,,Not Run,Correlate workload execution with resilience experiments and recovery evidence.,Mapped — planned coverage; execution evidence pending
+TR-0086,BO06,FR-TM14,PLN-003 §2.8,WBS-014.04;WBS-022.01,PLAN-FR-TM14,,Not Run,Highlight capacity breaches and conditions requiring urgent attention.,Mapped — planned coverage; execution evidence pending
+TR-0087,BO06,FR-RE01,PLN-003 §2.8,WBS-022.02;WBS-027.01,PLAN-FR-RE01,,Not Run,Provide a catalog of supported resilience experiments.,Mapped — planned coverage; execution evidence pending
+TR-0088,BO06,FR-RE02,PLN-003 §2.8,WBS-022.02;WBS-023.02,PLAN-FR-RE02,,Not Run,"Configure target component, failure type, intensity and duration.",Mapped — planned coverage; execution evidence pending
+TR-0089,BO06,FR-RE03,PLN-003 §2.8,WBS-023.03,PLAN-FR-RE03,,Not Run,Perform pre-experiment health and safety checks.,Mapped — planned coverage; execution evidence pending
+TR-0090,BO06,FR-RE04,PLN-003 §2.8,WBS-022.02;WBS-023.03,PLAN-FR-RE04,,Not Run,Require explicit operator authorization before failure injection.,Mapped — planned coverage; execution evidence pending
+TR-0091,BO06,FR-RE05,PLN-003 §2.8,WBS-023.02,PLAN-FR-RE05,,Not Run,Inject actual controlled runtime failures.,Mapped — planned coverage; execution evidence pending
+TR-0092,BO06,FR-RE06,PLN-003 §2.8,WBS-022.02,PLAN-FR-RE06,,Not Run,Display active experiment status and elapsed duration.,Mapped — planned coverage; execution evidence pending
+TR-0093,BO06,FR-RE07,PLN-003 §2.8,WBS-023.03,PLAN-FR-RE07,,Not Run,Support immediate manual termination of failure injection.,Mapped — planned coverage; execution evidence pending
+TR-0094,BO06,FR-RE08,PLN-003 §2.8,WBS-023.03,PLAN-FR-RE08,,Not Run,Automatically terminate injection at its configured time limit.,Mapped — planned coverage; execution evidence pending
+TR-0095,BO06,FR-RE09,PLN-003 §2.8,WBS-027.03,PLAN-FR-RE09,,Not Run,"Capture baseline, disruption and recovery telemetry.",Mapped — planned coverage; execution evidence pending
+TR-0096,BO06,FR-RE10,PLN-003 §2.8,WBS-027.03;WBS-026.02,PLAN-FR-RE10,,Not Run,Correlate experiments with impacted business services and transactions.,Mapped — planned coverage; execution evidence pending
+TR-0097,BO06,FR-RE11,PLN-003 §2.8,WBS-015.03;WBS-027.03,PLAN-FR-RE11,,Not Run,"Record experiment configuration, operator actions and outcomes.",Mapped — planned coverage; execution evidence pending
+TR-0098,BO06,FR-RE12,PLN-003 §2.8,WBS-022.02;WBS-027.01,PLAN-FR-RE12,,Not Run,Support repeatable execution of previously configured experiments.,Mapped — planned coverage; execution evidence pending
+TR-0099,BO06,FR-RE13,PLN-003 §2.8,WBS-027.03;WBS-024.03,PLAN-FR-RE13,,Not Run,Compare expected resilience behavior against observed behavior.,Mapped — planned coverage; execution evidence pending
+TR-0100,BO06,FR-RE14,PLN-003 §2.8,WBS-014.04;WBS-023.03,PLAN-FR-RE14,,Not Run,Highlight uncontrolled failures and safety threshold breaches as urgent.,Mapped — planned coverage; execution evidence pending
+TR-0101,BO06,FR-RE15,PLN-003 §2.8,WBS-023.03,PLAN-FR-RE15,,Not Run,Restrict failure injection to explicitly authorized simulation components.,Mapped — planned coverage; execution evidence pending
+TR-0102,BO06,FR-RE16,PLN-003 §2.8,WBS-024.03;WBS-027.03,PLAN-FR-RE16,,Not Run,Initiate recovery validation following failure termination.,Mapped — planned coverage; execution evidence pending
+TR-0103,BO05,FR-RA01,PLN-003 §2.6,WBS-024.03,PLAN-FR-RA01,,Not Run,Measure technical and business recovery independently.,Mapped — planned coverage; execution evidence pending
+TR-0104,BO05,FR-RA02,PLN-003 §2.6,WBS-024.03;WBS-027.03,PLAN-FR-RA02,,Not Run,Measure actual recovery times against agreed recovery objectives.,Mapped — planned coverage; execution evidence pending
+TR-0105,BO05,FR-RA03,PLN-003 §2.6,WBS-013.02;WBS-024.03,PLAN-FR-RA03,,Not Run,Validate recovery point objectives where applicable.,Mapped — planned coverage; execution evidence pending
+TR-0106,BO05,FR-RA04,PLN-003 §2.6,WBS-012.03;WBS-026.02,PLAN-FR-RA04,,Not Run,Track automatically recovered and outstanding impacted transactions.,Mapped — planned coverage; execution evidence pending
+TR-0107,BO05,FR-RA05,PLN-003 §2.6,WBS-019.01;WBS-009.03,PLAN-FR-RA05,,Not Run,Support controlled automated retries and recovery processing.,Mapped — planned coverage; execution evidence pending
+TR-0108,BO05,FR-RA06,PLN-003 §2.6,WBS-012.01;WBS-012.02,PLAN-FR-RA06,,Not Run,Reconcile internal transaction records with downstream payment outcomes.,Mapped — planned coverage; execution evidence pending
+TR-0109,BO05,FR-RA07,PLN-003 §2.6,WBS-012.01;WBS-024.03,PLAN-FR-RA07,,Not Run,"Validate funds reservations, debits, clearing, settlement accounting, compensation and account balances.",Mapped — planned coverage; execution evidence pending
+TR-0110,BO05,FR-RA08,PLN-003 §2.6,WBS-012.02;WBS-024.03,PLAN-FR-RA08,,Not Run,"Detect duplicate debits, lost transactions and unexplained financial discrepancies.",Mapped — planned coverage; execution evidence pending
+TR-0111,BO05,FR-RA09,PLN-003 §2.6,WBS-012.03;WBS-022.03,PLAN-FR-RA09,,Not Run,Provide a manual Ops review queue with exception reasons and ageing.,Mapped — planned coverage; execution evidence pending
+TR-0112,BO05,FR-RA10,PLN-003 §2.6,WBS-012.03;WBS-016.03,PLAN-FR-RA10,,Not Run,Provide transaction-level investigation and correlated telemetry.,Mapped — planned coverage; execution evidence pending
+TR-0113,BO05,FR-RA11,PLN-003 §2.6,WBS-012.02;WBS-022.03,PLAN-FR-RA11,,Not Run,Support controlled manual retries and reconciliation.,Mapped — planned coverage; execution evidence pending
+TR-0114,BO05,FR-RA12,PLN-003 §2.6,WBS-012.03;WBS-015.03,PLAN-FR-RA12,,Not Run,Record operator investigation notes and resolution evidence.,Mapped — planned coverage; execution evidence pending
+TR-0115,BO05,FR-RA13,PLN-003 §2.6,WBS-015.03;WBS-022.03,PLAN-FR-RA13,,Not Run,Maintain an audit trail of automated and manual recovery actions.,Mapped — planned coverage; execution evidence pending
+TR-0116,BO05,FR-RA14,PLN-003 §2.6,WBS-017.01;WBS-008.01;WBS-022.03,PLAN-FR-RA14,,Not Run,Prevent unauthorized financial adjustments and screening bypass.,Mapped — planned coverage; execution evidence pending
+TR-0117,BO05,FR-RA15,PLN-003 §2.6,WBS-024.03;WBS-027.03,PLAN-FR-RA15,,Not Run,Validate experiment-specific recovery acceptance criteria.,Mapped — planned coverage; execution evidence pending
+TR-0118,BO05,FR-RA16,PLN-003 §2.6,WBS-024.03;WBS-024.04,PLAN-FR-RA16,,Not Run,Prevent incident closure until mandatory recovery checks are satisfied.,Mapped — planned coverage; execution evidence pending
+TR-0119,BO05,FR-RA17,PLN-003 §2.6,WBS-027.03;WBS-015.03,PLAN-FR-RA17,,Not Run,Retain recovery evidence and experiment results.,Mapped — planned coverage; execution evidence pending
+TR-0120,BO05,FR-RA18,PLN-003 §2.6,WBS-026.02;WBS-014.04,PLAN-FR-RA18,,Not Run,Highlight unresolved recovery exceptions requiring urgent attention.,Mapped — planned coverage; execution evidence pending
+TR-0121,BO06,RS01,PLN-003 §2.6,WBS-019.02;WBS-027.01,PLAN-RS01,,Not Run,Downstream unavailability,Mapped — planned coverage; execution evidence pending
+TR-0122,BO06,RS02,PLN-003 §2.6,WBS-019.01;WBS-027.01,PLAN-RS02,,Not Run,Downstream latency,Mapped — planned coverage; execution evidence pending
+TR-0123,BO06,RS03,PLN-003 §2.6,WBS-019.02;WBS-019.03;WBS-027.01,PLAN-RS03,,Not Run,Traffic surge,Mapped — planned coverage; execution evidence pending
+TR-0124,BO06,RS04,PLN-003 §2.6,WBS-019.03;WBS-027.01,PLAN-RS04,,Not Run,Application instance failure,Mapped — planned coverage; execution evidence pending
+TR-0125,BO06,RS05,PLN-003 §2.6,WBS-013.03;WBS-020.02;WBS-027.01,PLAN-RS05,,Not Run,Database failure and failover,Mapped — planned coverage; execution evidence pending
+TR-0126,BO06,RS06,PLN-003 §2.6,WBS-009.03;WBS-019.02;WBS-027.01,PLAN-RS06,,Not Run,Messaging backlog,Mapped — planned coverage; execution evidence pending
+TR-0127,BO06,RS07,PLN-003 §2.6,WBS-020.01;WBS-020.02;WBS-027.01,PLAN-RS07,,Not Run,Simulated regional outage,Mapped — planned coverage; execution evidence pending
+TR-0128,BO06,RS08,PLN-003 §2.6,WBS-010.04;WBS-012.02;WBS-027.01,PLAN-RS08,,Not Run,Partial transaction failure,Mapped — planned coverage; execution evidence pending
+TR-0129,BO06,CYB-01,PLN-003 §2.9,WBS-021.01;WBS-021.02,PLAN-CYB-01,,Not Run,Credential abuse: detect and throttle.,Mapped — planned coverage; execution evidence pending
+TR-0130,BO06,CYB-02,PLN-003 §2.9,WBS-017.02;WBS-021.03,PLAN-CYB-02,,Not Run,Compromised customer session: restrict and revoke.,Mapped — planned coverage; execution evidence pending
+TR-0131,BO06,CYB-03,PLN-003 §2.9,WBS-017.01;WBS-021.02,PLAN-CYB-03,,Not Run,Compromised application service: prevent lateral movement and isolate.,Mapped — planned coverage; execution evidence pending
+TR-0132,BO06,CYB-04,PLN-003 §2.9,WBS-017.03;WBS-021.03,PLAN-CYB-04,,Not Run,Compromised service credentials: revoke and restore trust.,Mapped — planned coverage; execution evidence pending
+TR-0133,BO06,CYB-05,PLN-003 §2.9,WBS-025.01;WBS-025.03,PLAN-CYB-05,,Not Run,Untrusted dependency or artifact: block deployment.,Mapped — planned coverage; execution evidence pending
+TR-0134,BO06,CYB-06,PLN-003 §2.9,WBS-026.03;WBS-025.03,PLAN-CYB-06,,Not Run,Unauthorized configuration: reject or detect and remediate drift.,Mapped — planned coverage; execution evidence pending
+TR-0135,BO06,CYB-07,PLN-003 §2.9,WBS-017.01;WBS-021.02,PLAN-CYB-07,,Not Run,Payment API abuse: prevent unauthorized financial transactions.,Mapped — planned coverage; execution evidence pending
+TR-0136,BO06,CYB-08,PLN-003 §2.9,WBS-022.03;WBS-021.03,PLAN-CYB-08,,Not Run,Unauthorized privileged recovery: deny and audit.,Mapped — planned coverage; execution evidence pending
+TR-0137,BO06,CYB-09,PLN-003 §2.9,WBS-014.04;WBS-024.04,PLAN-CYB-09,,Not Run,Security monitoring disruption: unknown posture and restrict unsafe recovery.,Mapped — planned coverage; execution evidence pending
+TR-0138,BO06,CYB-10,PLN-003 §2.9,WBS-024.01;WBS-024.02,PLAN-CYB-10,,Not Run,"Destructive data incident: contain, preserve evidence and validate integrity.",Mapped — planned coverage; execution evidence pending
+TR-0139,BO06,CYB-11,PLN-003 §2.9,WBS-025.02;WBS-025.04,PLAN-CYB-11,,Not Run,"CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption.",Mapped — planned coverage; execution evidence pending
+TR-0140,BO01,NFR-AV01,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV01,,Not Run,Measure business and technical availability independently.,Mapped — planned coverage; execution evidence pending
+TR-0141,BO01,NFR-AV02,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV02,,Not Run,Measure GMT and Wire availability independently.,Mapped — planned coverage; execution evidence pending
+TR-0142,BO01,NFR-AV03,PLN-003 §2.7,WBS-019.02,PLAN-NFR-AV03,,Not Run,Prevent a product-specific failure from unnecessarily disrupting other business services.,Mapped — planned coverage; execution evidence pending
+TR-0143,BO01,NFR-AV04,PLN-003 §2.7,WBS-019.03;WBS-020.02,PLAN-NFR-AV04,,Not Run,Eliminate single points of failure within the mandatory resilience scenario boundaries.,Mapped — planned coverage; execution evidence pending
+TR-0144,BO01,NFR-AV05,PLN-003 §2.7,WBS-004.01;WBS-019.02,PLAN-NFR-AV05,,Not Run,Ensure observability or Command Centre failures do not interrupt banking services.,Mapped — planned coverage; execution evidence pending
+TR-0145,BO01,NFR-AV06,PLN-003 §2.7,WBS-016.04;WBS-015.01,PLAN-NFR-AV06,,Not Run,"Distinguish available, degraded, unavailable and unknown service states.",Mapped — planned coverage; execution evidence pending
+TR-0146,BO01,NFR-AV07,PLN-003 §2.7,WBS-015.01;WBS-026.02,PLAN-NFR-AV07,,Not Run,"Record availability breaches, disruption duration and business impact.",Mapped — planned coverage; execution evidence pending
+TR-0147,BO01,NFR-AV08,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV08,,Not Run,Maintain separate availability measurements for normal operations and controlled resilience experiments.,Mapped — planned coverage; execution evidence pending
+TR-0148,BO01,NFR-AV09,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV09,,Not Run,Maintain independent error budgets for each business service.,Mapped — planned coverage; execution evidence pending
+TR-0149,BO01,NFR-AV10,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV10,,Not Run,Support monthly and annual error budget views.,Mapped — planned coverage; execution evidence pending
+TR-0150,BO01,NFR-AV11,PLN-003 §2.7,WBS-015.01;WBS-026.02,PLAN-NFR-AV11,,Not Run,"Display allocated, consumed and remaining error budgets.",Mapped — planned coverage; execution evidence pending
+TR-0151,BO01,NFR-AV12,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV12,,Not Run,Track error budget burn rate and projected exhaustion.,Mapped — planned coverage; execution evidence pending
+TR-0152,BO01,NFR-AV13,PLN-003 §2.7,WBS-015.01;WBS-014.04,PLAN-NFR-AV13,,Not Run,Generate proactive alerts for excessive consumption and burn rates.,Mapped — planned coverage; execution evidence pending
+TR-0153,BO01,NFR-AV14,PLN-003 §2.7,WBS-015.01;WBS-015.02,PLAN-NFR-AV14,,Not Run,Correlate budget consumption with originating incidents and failures.,Mapped — planned coverage; execution evidence pending
+TR-0154,BO01,NFR-AV15,PLN-003 §2.7,WBS-015.01;WBS-015.03,PLAN-NFR-AV15,,Not Run,Maintain historical availability and error budget consumption records.,Mapped — planned coverage; execution evidence pending
+TR-0155,BO01,NFR-AV16,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV16,,Not Run,Distinguish operational downtime from controlled experiment downtime.,Mapped — planned coverage; execution evidence pending
+TR-0156,BO01,NFR-AV17,PLN-003 §2.7,WBS-015.01,PLAN-NFR-AV17,,Not Run,Support both time-based and request-based availability measurements.,Mapped — planned coverage; execution evidence pending
+TR-0157,BO01,NFR-AV18,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV18,,Not Run,Classify downtime by originating cause.,Mapped — planned coverage; execution evidence pending
+TR-0158,BO01,NFR-AV19,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV19,,Not Run,Maintain separate planned and unplanned downtime records.,Mapped — planned coverage; execution evidence pending
+TR-0159,BO01,NFR-AV20,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV20,,Not Run,Correlate change-induced disruptions with production change records.,Mapped — planned coverage; execution evidence pending
+TR-0160,BO01,NFR-AV21,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV21,,Not Run,Track approved maintenance windows and downtime overruns.,Mapped — planned coverage; execution evidence pending
+TR-0161,BO01,NFR-AV22,PLN-003 §2.7,WBS-015.01;WBS-015.02,PLAN-NFR-AV22,,Not Run,Support configurable error budget inclusion and exclusion policies.,Mapped — planned coverage; execution evidence pending
+TR-0162,BO01,NFR-AV23,PLN-003 §2.7,WBS-015.01;WBS-015.02,PLAN-NFR-AV23,,Not Run,Report gross customer-facing availability and policy-adjusted SLO availability independently.,Mapped — planned coverage; execution evidence pending
+TR-0163,BO01,NFR-AV24,PLN-003 §2.7,WBS-015.02,PLAN-NFR-AV24,,Not Run,Track change failure rate and change-induced business impact.,Mapped — planned coverage; execution evidence pending
+TR-0164,BO01,NFR-AV25,PLN-003 §2.7,WBS-015.02;WBS-015.03;WBS-016.04,PLAN-NFR-AV25,,Not Run,Prevent unauthorized or unaudited downtime reclassification.,Mapped — planned coverage; execution evidence pending
+TR-0165,BO05,NFR-RC01,PLN-003 §2.6,WBS-027.03,PLAN-NFR-RC01,,Not Run,Measure time to detect and contain failures.,Mapped — planned coverage; execution evidence pending
+TR-0166,BO05,NFR-RC02,PLN-003 §2.6,WBS-024.03,PLAN-NFR-RC02,,Not Run,Measure technical and business recovery independently.,Mapped — planned coverage; execution evidence pending
+TR-0167,BO05,NFR-RC03,PLN-003 §2.6,WBS-027.03,PLAN-NFR-RC03,,Not Run,Track recovery objective breaches by scenario.,Mapped — planned coverage; execution evidence pending
+TR-0168,BO05,NFR-RC04,PLN-003 §2.6,WBS-013.02,PLAN-NFR-RC04,,Not Run,Prevent loss of acknowledged financial transactions.,Mapped — planned coverage; execution evidence pending
+TR-0169,BO05,NFR-RC05,PLN-003 §2.6,WBS-009.01;WBS-009.03,PLAN-NFR-RC05,,Not Run,Prevent duplicate financial processing during recovery.,Mapped — planned coverage; execution evidence pending
+TR-0170,BO05,NFR-RC06,PLN-003 §2.6,WBS-019.01;WBS-020.03,PLAN-NFR-RC06,,Not Run,Support automated recovery wherever safe and feasible.,Mapped — planned coverage; execution evidence pending
+TR-0171,BO05,NFR-RC07,PLN-003 §2.6,WBS-012.03,PLAN-NFR-RC07,,Not Run,Escalate unresolved recovery exceptions to manual Ops review.,Mapped — planned coverage; execution evidence pending
+TR-0172,BO05,NFR-RC08,PLN-003 §2.6,WBS-012.02;WBS-024.03,PLAN-NFR-RC08,,Not Run,Validate transaction and financial integrity after recovery.,Mapped — planned coverage; execution evidence pending
+TR-0173,BO05,NFR-RC09,PLN-003 §2.6,WBS-027.03,PLAN-NFR-RC09,,Not Run,Retain measurable recovery evidence for every experiment.,Mapped — planned coverage; execution evidence pending
+TR-0174,BO05,NFR-RC10,PLN-003 §2.6,WBS-027.03;WBS-026.02,PLAN-NFR-RC10,,Not Run,Track historical recovery performance and trends.,Mapped — planned coverage; execution evidence pending
+TR-0175,BO03,NFR-DI01,PLN-003 §2.4,WBS-006.04;WBS-009.01,PLAN-NFR-DI01,,Not Run,Prevent duplicate financial debits,Mapped — planned coverage; execution evidence pending
+TR-0176,BO03,NFR-DI02,PLN-003 §2.4,WBS-013.02;WBS-009.02,PLAN-NFR-DI02,,Not Run,Prevent loss of acknowledged payment transactions,Mapped — planned coverage; execution evidence pending
+TR-0177,BO03,NFR-DI03,PLN-003 §2.4,WBS-006.03,PLAN-NFR-DI03,,Not Run,Prevent unauthorized negative available balances,Mapped — planned coverage; execution evidence pending
+TR-0178,BO03,NFR-DI04,PLN-003 §2.4,WBS-012.02,PLAN-NFR-DI04,,Not Run,Prevent unexplained financial discrepancies,Mapped — planned coverage; execution evidence pending
+TR-0179,BO03,NFR-DI05,PLN-003 §2.4,WBS-009.01;WBS-009.03,PLAN-NFR-DI05,,Not Run,Ensure idempotent payment processing and retries,Mapped — planned coverage; execution evidence pending
+TR-0180,BO03,NFR-DI06,PLN-003 §2.4,WBS-006.02;WBS-006.04;WBS-011.04,PLAN-NFR-DI06,,Not Run,"Maintain consistency between ledger, clearing, settlement, balance and funds reservations",Mapped — planned coverage; execution evidence pending
+TR-0181,BO03,NFR-DI07,PLN-003 §2.4,WBS-012.01;WBS-012.02,PLAN-NFR-DI07,,Not Run,Reconcile internal and downstream payment outcomes,Mapped — planned coverage; execution evidence pending
+TR-0182,BO03,NFR-DI08,PLN-003 §2.4,WBS-010.04;WBS-011.04,PLAN-NFR-DI08,,Not Run,Prevent invalid transaction state transitions,Mapped — planned coverage; execution evidence pending
+TR-0183,BO03,NFR-DI09,PLN-003 §2.4,WBS-008.01;WBS-008.02,PLAN-NFR-DI09,,Not Run,Prevent mandatory fraud and compliance screening bypass,Mapped — planned coverage; execution evidence pending
+TR-0184,BO03,NFR-DI10,PLN-003 §2.4,WBS-015.03;WBS-006.02,PLAN-NFR-DI10,,Not Run,Maintain an auditable history of financial state changes,Mapped — planned coverage; execution evidence pending
+TR-0185,BO03,NFR-DI11,PLN-003 §2.4,WBS-013.01;WBS-013.03,PLAN-NFR-DI11,,Not Run,Preserve committed financial records during failover,Mapped — planned coverage; execution evidence pending
+TR-0186,BO03,NFR-DI12,PLN-003 §2.4,WBS-006.03,PLAN-NFR-DI12,,Not Run,Prevent stale balance information from authorizing payments against unavailable funds,Mapped — planned coverage; execution evidence pending
+TR-0187,BO01,NFR-SC01,PLN-003 §2.5,WBS-019.03,PLAN-NFR-SC01,,Not Run,Support horizontal scaling of stateless application services.,Mapped — planned coverage; execution evidence pending
+TR-0188,BO01,NFR-SC02,PLN-003 §2.5,WBS-001.03;WBS-019.03,PLAN-NFR-SC02,,Not Run,Distribute incoming traffic across healthy application instances.,Mapped — planned coverage; execution evidence pending
+TR-0189,BO01,NFR-SC03,PLN-003 §2.5,WBS-019.03,PLAN-NFR-SC03,,Not Run,Support adding and removing application instances without interrupting normal operations.,Mapped — planned coverage; execution evidence pending
+TR-0190,BO01,NFR-SC04,PLN-003 §2.5,WBS-014.02,PLAN-NFR-SC04,,Not Run,Detect resource saturation and emerging capacity bottlenecks.,Mapped — planned coverage; execution evidence pending
+TR-0191,BO01,NFR-SC05,PLN-003 §2.5,WBS-019.02,PLAN-NFR-SC05,,Not Run,"Support rate limiting, load shedding and backpressure when capacity is exhausted.",Mapped — planned coverage; execution evidence pending
+TR-0192,BO01,NFR-SC06,PLN-003 §2.5,WBS-019.03;WBS-009.03,PLAN-NFR-SC06,,Not Run,Support independent scaling of asynchronous message consumers.,Mapped — planned coverage; execution evidence pending
+TR-0193,BO01,NFR-SC07,PLN-003 §2.5,WBS-006.04;WBS-009.03;WBS-019.03,PLAN-NFR-SC07,,Not Run,Maintain financial integrity during scaling operations.,Mapped — planned coverage; execution evidence pending
+TR-0194,BO01,NFR-SC08,PLN-003 §2.5,WBS-014.02;WBS-019.03,PLAN-NFR-SC08,,Not Run,Measure throughput and latency before and after scaling.,Mapped — planned coverage; execution evidence pending
+TR-0195,BO01,NFR-SC09,PLN-003 §2.5,WBS-019.02;WBS-019.03,PLAN-NFR-SC09,,Not Run,Support configurable resource and concurrency limits.,Mapped — planned coverage; execution evidence pending
+TR-0196,BO01,NFR-SC10,PLN-003 §2.5,WBS-023.01;WBS-019.04,PLAN-NFR-SC10,,Not Run,Identify maximum sustainable throughput through performance testing.,Mapped — planned coverage; execution evidence pending
+TR-0197,BO01,NFR-SE01,PLN-003 §2.9,WBS-003.01;WBS-003.03,PLAN-NFR-SE01,,Not Run,Authenticate all customer and Command Centre users.,Mapped — planned coverage; execution evidence pending
+TR-0198,BO01,NFR-SE02,PLN-003 §2.9,WBS-016.04;WBS-017.01,PLAN-NFR-SE02,,Not Run,Enforce role-based access control.,Mapped — planned coverage; execution evidence pending
+TR-0199,BO01,NFR-SE03,PLN-003 §2.9,WBS-007.02;WBS-017.01,PLAN-NFR-SE03,,Not Run,Prevent customers from accessing other customers' accounts and transactions.,Mapped — planned coverage; execution evidence pending
+TR-0200,BO01,NFR-SE04,PLN-003 §2.9,WBS-017.01;WBS-016.04,PLAN-NFR-SE04,,Not Run,"Enforce authorization at the backend, not just the UI.",Mapped — planned coverage; execution evidence pending
+TR-0201,BO01,NFR-SE05,PLN-003 §2.9,WBS-003.02;WBS-017.01,PLAN-NFR-SE05,,Not Run,Encrypt sensitive communications in transit.,Mapped — planned coverage; execution evidence pending
+TR-0202,BO01,NFR-SE06,PLN-003 §2.9,WBS-001.04,PLAN-NFR-SE06,,Not Run,Protect stored credentials and sensitive configuration.,Mapped — planned coverage; execution evidence pending
+TR-0203,BO01,NFR-SE07,PLN-003 §2.9,WBS-002.04;WBS-025.01,PLAN-NFR-SE07,,Not Run,Prevent secrets from being committed to GitHub.,Mapped — planned coverage; execution evidence pending
+TR-0204,BO01,NFR-SE08,PLN-003 §2.9,WBS-018.02,PLAN-NFR-SE08,,Not Run,Use synthetic customer and financial data exclusively.,Mapped — planned coverage; execution evidence pending
+TR-0205,BO01,NFR-SE09,PLN-003 §2.9,WBS-007.01;WBS-010.01;WBS-011.01,PLAN-NFR-SE09,,Not Run,Validate API inputs and protect against common application vulnerabilities.,Mapped — planned coverage; execution evidence pending
+TR-0206,BO01,NFR-SE10,PLN-003 §2.9,WBS-022.04;WBS-021.03,PLAN-NFR-SE10,,Not Run,"Protect privileged experiment, scaling and recovery endpoints.",Mapped — planned coverage; execution evidence pending
+TR-0207,BO01,NFR-SE11,PLN-003 §2.9,WBS-015.03,PLAN-NFR-SE11,,Not Run,Maintain an audit trail of privileged operational actions.,Mapped — planned coverage; execution evidence pending
+TR-0208,BO01,NFR-SE12,PLN-003 §2.9,WBS-014.03,PLAN-NFR-SE12,,Not Run,"Prevent sensitive information from appearing in logs, metrics and traces.",Mapped — planned coverage; execution evidence pending
+TR-0209,BO01,NFR-SE13,PLN-003 §2.9,WBS-003.01;WBS-017.02,PLAN-NFR-SE13,,Not Run,Enforce session expiry and secure logout.,Mapped — planned coverage; execution evidence pending
+TR-0210,BO01,NFR-SE14,PLN-003 §2.9,WBS-001.02;WBS-021.03,PLAN-NFR-SE14,,Not Run,Restrict infrastructure and container management access.,Mapped — planned coverage; execution evidence pending
+TR-0211,BO01,NFR-SE15,PLN-003 §2.9,WBS-025.01,PLAN-NFR-SE15,,Not Run,Perform dependency and vulnerability scanning.,Mapped — planned coverage; execution evidence pending
+TR-0212,BO01,NFR-SE16,PLN-003 §2.9,WBS-015.03;WBS-016.04,PLAN-NFR-SE16,,Not Run,"Prevent unauthorized modification of SLOs, error budgets and historical incident records.",Mapped — planned coverage; execution evidence pending
+TR-0213,BO01,NFR-SE17,PLN-003 §2.9,WBS-001.02;WBS-017.01,PLAN-NFR-SE17,,Not Run,Restrict network access to internal services and databases.,Mapped — planned coverage; execution evidence pending
+TR-0214,BO01,NFR-SE18,PLN-003 §2.9,WBS-017.01;WBS-020.03,PLAN-NFR-SE18,,Not Run,Enforce authentication and authorization during degraded operations and failover.,Mapped — planned coverage; execution evidence pending
+TR-0215,BO04,NFR-OB01,PLN-003 §2.7,WBS-004.01;WBS-004.02,PLAN-NFR-OB01,,Not Run,"Collect real runtime metrics, logs and distributed traces.",Mapped — planned coverage; execution evidence pending
+TR-0216,BO04,NFR-OB02,PLN-003 §2.7,WBS-014.01,PLAN-NFR-OB02,,Not Run,Instrument all critical payment processing components.,Mapped — planned coverage; execution evidence pending
+TR-0217,BO04,NFR-OB03,PLN-003 §2.7,WBS-014.01;WBS-014.03,PLAN-NFR-OB03,,Not Run,Maintain end-to-end transaction trace correlation across synchronous and asynchronous processing.,Mapped — planned coverage; execution evidence pending
+TR-0218,BO04,NFR-OB04,PLN-003 §2.7,WBS-016.04,PLAN-NFR-OB04,,Not Run,Meet agreed telemetry freshness targets.,Mapped — planned coverage; execution evidence pending
+TR-0219,BO04,NFR-OB05,PLN-003 §2.7,WBS-014.04;WBS-016.04,PLAN-NFR-OB05,,Not Run,"Detect missing, delayed or stale telemetry.",Mapped — planned coverage; execution evidence pending
+TR-0220,BO04,NFR-OB06,PLN-003 §2.7,WBS-004.01;WBS-019.02,PLAN-NFR-OB06,,Not Run,Prevent telemetry collection failures from interrupting payment processing.,Mapped — planned coverage; execution evidence pending
+TR-0221,BO04,NFR-OB07,PLN-003 §2.7,WBS-004.03;WBS-005.03,PLAN-NFR-OB07,,Not Run,Maintain bounded telemetry resource consumption.,Mapped — planned coverage; execution evidence pending
+TR-0222,BO04,NFR-OB08,PLN-003 §2.7,WBS-004.02;WBS-005.03,PLAN-NFR-OB08,,Not Run,Enforce configurable retention and storage limits.,Mapped — planned coverage; execution evidence pending
+TR-0223,BO04,NFR-OB09,PLN-003 §2.7,WBS-015.03,PLAN-NFR-OB09,,Not Run,Preserve historical incident and recovery evidence independently of raw telemetry retention.,Mapped — planned coverage; execution evidence pending
+TR-0224,BO04,NFR-OB10,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB10,,Not Run,Support configurable alert thresholds and severity classifications.,Mapped — planned coverage; execution evidence pending
+TR-0225,BO04,NFR-OB11,PLN-003 §2.7,WBS-014.03,PLAN-NFR-OB11,,Not Run,Synchronize component timestamps for reliable event correlation.,Mapped — planned coverage; execution evidence pending
+TR-0226,BO04,NFR-OB12,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB12,,Not Run,Monitor the health of the observability platform itself.,Mapped — planned coverage; execution evidence pending
+TR-0227,BO04,NFR-OB13,PLN-003 §2.7,WBS-004.03,PLAN-NFR-OB13,,Not Run,Prevent excessive metric cardinality and uncontrolled telemetry growth.,Mapped — planned coverage; execution evidence pending
+TR-0228,BO04,NFR-OB14,PLN-003 §2.7,WBS-014.04;WBS-014.01,PLAN-NFR-OB14,,Not Run,Detect and report telemetry loss or incomplete transaction traces.,Mapped — planned coverage; execution evidence pending
+TR-0229,BO04,NFR-OB15,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB15,,Not Run,Prioritize critical alert processing over routine telemetry processing.,Mapped — planned coverage; execution evidence pending
+TR-0230,BO04,NFR-OB16,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB16,,Not Run,Support event-driven alerting for directly detectable critical failures.,Mapped — planned coverage; execution evidence pending
+TR-0231,BO04,NFR-OB17,PLN-003 §2.7,WBS-014.04;WBS-016.04,PLAN-NFR-OB17,,Not Run,Push critical alerts to the Command Centre without waiting for periodic dashboard refresh.,Mapped — planned coverage; execution evidence pending
+TR-0232,BO04,NFR-OB18,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB18,,Not Run,"Support alert deduplication, correlation and suppression to prevent alert storms.",Mapped — planned coverage; execution evidence pending
+TR-0233,BO04,NFR-OB19,PLN-003 §2.7,WBS-014.04,PLAN-NFR-OB19,,Not Run,Monitor alert delivery latency and alerting pipeline health.,Mapped — planned coverage; execution evidence pending
+TR-0234,BO04,NFR-OB20,PLN-003 §2.7,WBS-014.04;WBS-004.03,PLAN-NFR-OB20,,Not Run,Protect critical alert processing during high-volume telemetry ingestion.,Mapped — planned coverage; execution evidence pending
+TR-0235,BO04,NFR-OB21,PLN-003 §2.7,WBS-014.04;WBS-016.04,PLAN-NFR-OB21,,Not Run,"Support alert acknowledgement, escalation and resolution tracking.",Mapped — planned coverage; execution evidence pending
+TR-0236,BO01,NFR-MA01,PLN-003 §2.10,WBS-001.01;WBS-007.01,PLAN-NFR-MA01,,Not Run,"Maintain clear separation between application, domain and infrastructure layers.",Mapped — planned coverage; execution evidence pending
+TR-0237,BO01,NFR-MA02,PLN-003 §2.10,WBS-001.01;WBS-002.03,PLAN-NFR-MA02,,Not Run,Support independent deployment of components where appropriate.,Mapped — planned coverage; execution evidence pending
+TR-0238,BO01,NFR-MA03,PLN-003 §2.10,WBS-019.01;WBS-019.02,PLAN-NFR-MA03,,Not Run,"Externalize configurable thresholds, timeouts, retry policies and resource limits.",Mapped — planned coverage; execution evidence pending
+TR-0239,BO01,NFR-MA04,PLN-003 §2.10,WBS-002.01,PLAN-NFR-MA04,,Not Run,"Maintain version-controlled application code, infrastructure configuration and dashboards in GitHub.",Mapped — planned coverage; execution evidence pending
+TR-0240,BO01,NFR-MA05,PLN-003 §2.10,WBS-001.01;WBS-001.04,PLAN-NFR-MA05,,Not Run,Support reproducible environment setup through Docker Compose.,Mapped — planned coverage; execution evidence pending
+TR-0241,BO01,NFR-MA06,PLN-003 §2.10,WBS-002.01;WBS-002.04,PLAN-NFR-MA06,,Not Run,"Automate build, test and validation through CI/CD pipelines.",Mapped — planned coverage; execution evidence pending
+TR-0242,BO01,NFR-MA07,PLN-003 §2.10,WBS-025.03;WBS-033.03,PLAN-NFR-MA07,,Not Run,Support controlled deployment and rollback.,Mapped — planned coverage; execution evidence pending
+TR-0243,BO01,NFR-MA08,PLN-003 §2.10,WBS-006.01;WBS-033.02,PLAN-NFR-MA08,,Not Run,Maintain backward compatibility during incremental deployments where required.,Mapped — planned coverage; execution evidence pending
+TR-0244,BO01,NFR-MA09,PLN-003 §2.10,WBS-032.04;WBS-033.05,PLAN-NFR-MA09,,Not Run,Maintain operational runbooks and troubleshooting guides.,Mapped — planned coverage; execution evidence pending
+TR-0245,BO01,NFR-MA10,PLN-003 §2.10,WBS-006.01;WBS-033.02,PLAN-NFR-MA10,,Not Run,Support database schema migration and safe recovery from unsuccessful migrations.,Mapped — planned coverage; execution evidence pending
+TR-0246,BO01,NFR-MA11,PLN-003 §2.10,WBS-018.03;WBS-031.04,PLAN-NFR-MA11,,Not Run,Maintain automated regression tests for critical business journeys.,Mapped — planned coverage; execution evidence pending
+TR-0247,BO01,NFR-MA12,PLN-003 §2.10,WBS-002.02;WBS-025.01,PLAN-NFR-MA12,,Not Run,Support dependency upgrades without unnecessary changes to business logic.,Mapped — planned coverage; execution evidence pending
+TR-0248,BO01,NFR-MA13,PLN-003 §2.10,PLAN-2;WBS-018.01,PLAN-NFR-MA13,,Not Run,"Maintain traceability between requirements, architecture, implementation and test evidence.",Mapped — planned coverage; execution evidence pending
+TR-0249,BO01,NFR-MA14,PLN-003 §2.10,WBS-025.03;WBS-026.03,PLAN-NFR-MA14,,Not Run,"Support configuration validation, versioning and rollback.",Mapped — planned coverage; execution evidence pending
+TR-0250,BO01,NFR-MA15,PLN-003 §2.10,WBS-026.03;WBS-021.01,PLAN-NFR-MA15,,Not Run,Detect unauthorized configuration changes and configuration drift.,Mapped — planned coverage; execution evidence pending
+TR-0251,BO02,SD-01,PLN-003 §2.9,WBS-021.01,PLAN-SD-01,,Not Run,Detect repeated authentication failures using configured thresholds.,Mapped — planned coverage; execution evidence pending
+TR-0252,BO02,SD-02,PLN-003 §2.9,WBS-021.01,PLAN-SD-02,,Not Run,Correlate suspicious session and identity events.,Mapped — planned coverage; execution evidence pending
+TR-0253,BO02,SD-03,PLN-003 §2.9,WBS-021.01,PLAN-SD-03,,Not Run,Detect automated API abuse using request frequency and access patterns.,Mapped — planned coverage; execution evidence pending
+TR-0254,BO02,SD-04,PLN-003 §2.9,WBS-021.01,PLAN-SD-04,,Not Run,Detect unauthorized service access.,Mapped — planned coverage; execution evidence pending
+TR-0255,BO02,SD-05,PLN-003 §2.9,WBS-021.01,PLAN-SD-05,,Not Run,Detect unauthorized database access.,Mapped — planned coverage; execution evidence pending
+TR-0256,BO02,SD-06,PLN-003 §2.9,WBS-021.01,PLAN-SD-06,,Not Run,Detect unauthorized messaging access.,Mapped — planned coverage; execution evidence pending
+TR-0257,BO02,SD-07,PLN-003 §2.9,WBS-021.01,PLAN-SD-07,,Not Run,Detect unauthorized privileged operations.,Mapped — planned coverage; execution evidence pending
+TR-0258,BO02,SD-08,PLN-003 §2.9,WBS-021.01,PLAN-SD-08,,Not Run,Detect unauthorized configuration changes.,Mapped — planned coverage; execution evidence pending
+TR-0259,BO02,SD-09,PLN-003 §2.9,WBS-025.01,PLAN-SD-09,,Not Run,Detect vulnerable or untrusted release artifacts.,Mapped — planned coverage; execution evidence pending
+TR-0260,BO02,SD-10,PLN-003 §2.9,WBS-014.04;WBS-021.01,PLAN-SD-10,,Not Run,Detect security monitoring disruption.,Mapped — planned coverage; execution evidence pending
+TR-0261,BO02,SD-11,PLN-003 §2.9,WBS-008.02;WBS-021.01,PLAN-SD-11,,Not Run,Correlate suspicious payment activity using AML and Fraud signals.,Mapped — planned coverage; execution evidence pending
+TR-0262,BO05,CT-01,PLN-003 §2.9,WBS-017.02,PLAN-CT-01,,Not Run,Revoke compromised customer sessions and associated tokens.,Mapped — planned coverage; execution evidence pending
+TR-0263,BO05,CT-02,PLN-003 §2.9,WBS-017.02;WBS-021.03,PLAN-CT-02,,Not Run,Temporarily restrict compromised customer identities.,Mapped — planned coverage; execution evidence pending
+TR-0264,BO05,CT-03,PLN-003 §2.9,WBS-021.02,PLAN-CT-03,,Not Run,Apply targeted API rate limiting or blocking.,Mapped — planned coverage; execution evidence pending
+TR-0265,BO05,CT-04,PLN-003 §2.9,WBS-017.03,PLAN-CT-04,,Not Run,Revoke compromised service credentials and restrict access.,Mapped — planned coverage; execution evidence pending
+TR-0266,BO05,CT-05,PLN-003 §2.9,WBS-021.02,PLAN-CT-05,,Not Run,Remove compromised instances from routing and isolate inbound and outbound access.,Mapped — planned coverage; execution evidence pending
+TR-0267,BO05,CT-06,PLN-003 §2.9,WBS-017.03;WBS-021.03,PLAN-CT-06,,Not Run,Revoke compromised database credentials and terminate affected connections.,Mapped — planned coverage; execution evidence pending
+TR-0268,BO05,CT-07,PLN-003 §2.9,WBS-017.03;WBS-021.03,PLAN-CT-07,,Not Run,Restrict compromised messaging identities.,Mapped — planned coverage; execution evidence pending
+TR-0269,BO05,CT-08,PLN-003 §2.9,WBS-025.03;WBS-026.03,PLAN-CT-08,,Not Run,Reject unauthorized configuration or restore verified trusted configuration.,Mapped — planned coverage; execution evidence pending
+TR-0270,BO05,CT-09,PLN-003 §2.9,WBS-025.03;WBS-021.02,PLAN-CT-09,,Not Run,Block untrusted artifacts and isolate affected instances.,Mapped — planned coverage; execution evidence pending
+TR-0271,BO05,CT-10,PLN-003 §2.9,WBS-020.03;WBS-021.02,PLAN-CT-10,,Not Run,Restrict affected regional traffic and recovery eligibility.,Mapped — planned coverage; execution evidence pending
+TR-0272,BO05,CCA-01,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-01,,Not Run,Periodically reassess evolving threats after production.,Mapped — planned coverage; execution evidence pending
+TR-0273,BO05,CCA-02,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-02,,Not Run,"Assess emerging threats, vulnerabilities and industry incidents for applicability.",Mapped — planned coverage; execution evidence pending
+TR-0274,BO05,CCA-03,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-03,,Not Run,"Evaluate preventive, detective, containment and recovery control effectiveness.",Mapped — planned coverage; execution evidence pending
+TR-0275,BO05,CCA-04,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-04,,Not Run,Strengthen controls where gaps are identified.,Mapped — planned coverage; execution evidence pending
+TR-0276,BO05,CCA-05,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-05,,Not Run,Manage new threats requiring baseline changes through formal change requests.,Mapped — planned coverage; execution evidence pending
+TR-0277,BO05,CCA-06,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-06,,Not Run,"Update requirements, architecture, scope, testing and operational procedures.",Mapped — planned coverage; execution evidence pending
+TR-0278,BO05,CCA-07,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CCA-07,,Not Run,Independently validate changes and obtain applicable Information Security clearance.,Mapped — planned coverage; execution evidence pending
+TR-0279,BO05,CRR-01,PLN-003 §2.9,WBS-021.01;WBS-024.03,PLAN-CRR-01,,Not Run,Distinguish operational failures from suspected or confirmed security incidents.,Mapped — planned coverage; execution evidence pending
+TR-0280,BO05,CRR-02,PLN-003 §2.9,WBS-024.04;WBS-020.01,PLAN-CRR-02,,Not Run,Assess security readiness of recovery destinations.,Mapped — planned coverage; execution evidence pending
+TR-0281,BO05,CRR-03,PLN-003 §2.9,WBS-024.04,PLAN-CRR-03,,Not Run,Prevent recovery into compromised or unverified affected environments.,Mapped — planned coverage; execution evidence pending
+TR-0282,BO05,CRR-04,PLN-003 §2.9,WBS-025.03;WBS-024.04,PLAN-CRR-04,,Not Run,Verify artifact and configuration integrity before recovery.,Mapped — planned coverage; execution evidence pending
+TR-0283,BO05,CRR-05,PLN-003 §2.9,WBS-017.03;WBS-024.04,PLAN-CRR-05,,Not Run,Verify compromised credentials are revoked or replaced.,Mapped — planned coverage; execution evidence pending
+TR-0284,BO05,CRR-06,PLN-003 §2.9,WBS-024.01;WBS-015.03,PLAN-CRR-06,,Not Run,Preserve forensic and incident evidence before destructive remediation where feasible.,Mapped — planned coverage; execution evidence pending
+TR-0285,BO05,CRR-07,PLN-003 §2.9,WBS-022.03;WBS-024.04,PLAN-CRR-07,,Not Run,Require authorized human approval for cyber recovery.,Mapped — planned coverage; execution evidence pending
+TR-0286,BO05,CRR-08,PLN-003 §2.9,WBS-024.03,PLAN-CRR-08,,Not Run,"Independently validate technical, business, financial and security outcomes.",Mapped — planned coverage; execution evidence pending
+TR-0287,BO05,CRR-09,PLN-003 §2.9,WBS-024.04,PLAN-CRR-09,,Not Run,Prevent premature security incident closure.,Mapped — planned coverage; execution evidence pending
+TR-0288,BO05,CRR-10,PLN-003 §2.9,WBS-015.03;WBS-024.04,PLAN-CRR-10,,Not Run,"Durably audit recovery decisions, approvals and actions.",Mapped — planned coverage; execution evidence pending
+TR-0289,BO04,CSP-01,PLN-003 §2.8,WBS-026.01,PLAN-CSP-01,,Not Run,Display persistent posture across all six modules.,Mapped — planned coverage; execution evidence pending
+TR-0290,BO04,CSP-02,PLN-003 §2.8,WBS-026.01;WBS-026.02,PLAN-CSP-02,,Not Run,"Display independent technical, business and security status.",Mapped — planned coverage; execution evidence pending
+TR-0291,BO04,CSP-03,PLN-003 §2.8,WBS-026.01,PLAN-CSP-03,,Not Run,Display active incidents by severity and component.,Mapped — planned coverage; execution evidence pending
+TR-0292,BO04,CSP-04,PLN-003 §2.8,WBS-026.01;WBS-027.03,PLAN-CSP-04,,Not Run,"Display detection, containment and recovery metrics.",Mapped — planned coverage; execution evidence pending
+TR-0293,BO04,CSP-05,PLN-003 §2.8,WBS-026.03,PLAN-CSP-05,,Not Run,Display security trends and control effectiveness.,Mapped — planned coverage; execution evidence pending
+TR-0294,BO04,CSP-06,PLN-003 §2.8,WBS-022.03;WBS-026.01,PLAN-CSP-06,,Not Run,Display recovery readiness and failed mandatory conditions.,Mapped — planned coverage; execution evidence pending
+TR-0295,BO04,CSP-07,PLN-003 §2.8,WBS-026.04,PLAN-CSP-07,,Not Run,Identify stale or unavailable security telemetry.,Mapped — planned coverage; execution evidence pending
+TR-0296,BO04,CSP-08,PLN-003 §2.8,WBS-016.04;WBS-026.01,PLAN-CSP-08,,Not Run,Restrict sensitive incident details by role.,Mapped — planned coverage; execution evidence pending
+TR-0297,BO04,CSP-09,PLN-003 §2.8,WBS-021.01;WBS-026.01,PLAN-CSP-09,,Not Run,Derive posture from actual backend events and verified controls.,Mapped — planned coverage; execution evidence pending
+TR-0298,BO04,CSP-10,PLN-003 §2.8,WBS-015.03;WBS-026.01,PLAN-CSP-10,,Not Run,Retain historical incident and recovery evidence.,Mapped — planned coverage; execution evidence pending
+TR-0299,BO04,CSP-11,PLN-003 §2.8,WBS-021.03;WBS-022.03,PLAN-CSP-11,,Not Run,Expose authorized containment and recovery workflows.,Mapped — planned coverage; execution evidence pending
+TR-0300,BO04,CSP-12,PLN-003 §2.8,WBS-026.03;WBS-037.02,PLAN-CSP-12,,Not Run,Support new threat categories through approved changes.,Mapped — planned coverage; execution evidence pending
+TR-0301,BO05,SSC-01,PLN-003 §2.10,WBS-025.01,PLAN-SSC-01,,Not Run,Maintain dependency and container inventory.,Mapped — planned coverage; execution evidence pending
+TR-0302,BO05,SSC-02,PLN-003 §2.10,WBS-002.02;WBS-025.01,PLAN-SSC-02,,Not Run,"Pin approved dependencies, images and workflows using immutable references where supported.",Mapped — planned coverage; execution evidence pending
+TR-0303,BO05,SSC-03,PLN-003 §2.10,WBS-002.04;WBS-025.01,PLAN-SSC-03,,Not Run,Scan source code for vulnerabilities.,Mapped — planned coverage; execution evidence pending
+TR-0304,BO05,SSC-04,PLN-003 §2.10,WBS-025.01,PLAN-SSC-04,,Not Run,Scan dependencies and images for known vulnerabilities.,Mapped — planned coverage; execution evidence pending
+TR-0305,BO05,SSC-05,PLN-003 §2.10,WBS-002.04;WBS-025.01,PLAN-SSC-05,,Not Run,Detect exposed secrets.,Mapped — planned coverage; execution evidence pending
+TR-0306,BO05,SSC-06,PLN-003 §2.10,WBS-002.01;WBS-025.02,PLAN-SSC-06,,Not Run,Restrict unauthorized source and pipeline changes.,Mapped — planned coverage; execution evidence pending
+TR-0307,BO05,SSC-07,PLN-003 §2.10,WBS-025.02,PLAN-SSC-07,,Not Run,Enforce least privilege for build and deployment identities.,Mapped — planned coverage; execution evidence pending
+TR-0308,BO05,SSC-08,PLN-003 §2.10,WBS-025.01,PLAN-SSC-08,,Not Run,Generate a Software Bill of Materials (SBOM) for each approved release.,Mapped — planned coverage; execution evidence pending
+TR-0309,BO05,SSC-09,PLN-003 §2.10,WBS-025.01;WBS-025.03,PLAN-SSC-09,,Not Run,Sign artifacts and verify authenticity and integrity before deployment.,Mapped — planned coverage; execution evidence pending
+TR-0310,BO05,SSC-10,PLN-003 §2.10,WBS-025.03,PLAN-SSC-10,,Not Run,Block untrusted or unauthorized artifacts.,Mapped — planned coverage; execution evidence pending
+TR-0311,BO05,SSC-11,PLN-003 §2.10,WBS-002.03;WBS-025.01;WBS-015.03,PLAN-SSC-11,,Not Run,"Trace source, build, security assessment and deployed release.",Mapped — planned coverage; execution evidence pending
+TR-0312,BO05,SSC-12,PLN-003 §2.10,WBS-026.03,PLAN-SSC-12,,Not Run,Reassess deployed software against newly disclosed vulnerabilities.,Mapped — planned coverage; execution evidence pending
+TR-0313,BO05,SSC-13,PLN-003 §2.10,WBS-026.03;WBS-021.01,PLAN-SSC-13,,Not Run,Detect unauthorized production configuration changes.,Mapped — planned coverage; execution evidence pending
+TR-0314,BO05,SSC-14,PLN-003 §2.10,WBS-025.04,PLAN-SSC-14,,Not Run,Support controlled restoration to verified trusted releases.,Mapped — planned coverage; execution evidence pending
+TR-0315,BO05,SSC-15,PLN-003 §2.10,WBS-025.02,PLAN-SSC-15,,Not Run,"Use short-lived, scoped CI/CD credentials.",Mapped — planned coverage; execution evidence pending
+TR-0316,BO05,SSC-16,PLN-003 §2.10,WBS-025.02,PLAN-SSC-16,,Not Run,"Separate build, publish, release and deployment authorities.",Mapped — planned coverage; execution evidence pending
+TR-0317,BO05,SSC-17,PLN-003 §2.10,WBS-025.03,PLAN-SSC-17,,Not Run,Protect production deployment environments.,Mapped — planned coverage; execution evidence pending
+TR-0318,BO05,SSC-18,PLN-003 §2.10,WBS-025.02,PLAN-SSC-18,,Not Run,Prevent untrusted workflows from accessing privileged credentials.,Mapped — planned coverage; execution evidence pending
+TR-0319,BO05,SSC-19,PLN-003 §2.10,PLAN-2;WBS-025.02,PLAN-SSC-19,,Not Run,Restrict CI runner network access; validate feasibility and document any unresolved limitations before G2.,Mapped — planned coverage; execution evidence pending
+TR-0320,BO05,SSC-20,PLN-003 §2.10,WBS-025.03,PLAN-SSC-20,,Not Run,Independently verify release eligibility outside unrestricted build authority.,Mapped — planned coverage; execution evidence pending
+TR-0321,BO05,SSC-21,PLN-003 §2.10,WBS-025.04,PLAN-SSC-21,,Not Run,Support independently authorized emergency deployment suspension.,Mapped — planned coverage; execution evidence pending
+TR-0322,BO05,SSC-22,PLN-003 §2.10,WBS-015.03;WBS-025.02,PLAN-SSC-22,,Not Run,Capture durable mandatory audit evidence for CI/CD identity and deployment activities.,Mapped — planned coverage; execution evidence pending
+TR-0323,BO06,AC01,PLN-003 §2.12,WBS-007.04;WBS-010.03;WBS-011.04,PLAN-AC01,,Not Run,Both GMT and International Wire journeys are fully functional end to end.,Mapped — planned coverage; execution evidence pending
+TR-0324,BO06,AC02,PLN-003 §2.12,WBS-016.01;WBS-016.02;WBS-016.03;WBS-022.01;WBS-022.02;WBS-022.03,PLAN-AC02,,Not Run,All six Command Centre modules are operational.,Mapped — planned coverage; execution evidence pending
+TR-0325,BO06,AC03,PLN-003 §2.12,WBS-027.01,PLAN-AC03,,Not Run,All eight resilience scenarios are successfully executed and validated.,Mapped — planned coverage; execution evidence pending
+TR-0326,BO06,AC04,PLN-003 §2.12,WBS-023.01;WBS-019.04,PLAN-AC04,,Not Run,Approved performance targets are demonstrated under defined workloads.,Mapped — planned coverage; execution evidence pending
+TR-0327,BO06,AC05,PLN-003 §2.12,WBS-024.03,PLAN-AC05,,Not Run,Technical and business recovery objectives are independently achieved.,Mapped — planned coverage; execution evidence pending
+TR-0328,BO06,AC06,PLN-003 §2.12,WBS-006.04;WBS-009.03;WBS-013.02;WBS-012.02,PLAN-AC06,,Not Run,"Zero duplicate debits, lost acknowledged transactions or unexplained financial discrepancies.",Mapped — planned coverage; execution evidence pending
+TR-0329,BO06,AC07,PLN-003 §2.12,WBS-019.01;WBS-022.03,PLAN-AC07,,Not Run,Automated recovery and manual operational intervention are demonstrated.,Mapped — planned coverage; execution evidence pending
+TR-0330,BO06,AC08,PLN-003 §2.12,WBS-014.01;WBS-014.02;WBS-014.03;WBS-014.04,PLAN-AC08,,Not Run,"Real metrics, logs, traces and prioritized alerts are available.",Mapped — planned coverage; execution evidence pending
+TR-0331,BO06,AC09,PLN-003 §2.12,WBS-015.01;WBS-015.02,PLAN-AC09,,Not Run,"Availability, error budgets and production change impacts are measurable.",Mapped — planned coverage; execution evidence pending
+TR-0332,BO06,AC10,PLN-003 §2.12,WBS-017.01;WBS-021.03;WBS-025.03,PLAN-AC10,,Not Run,Approved security controls are implemented and validated.,Mapped — planned coverage; execution evidence pending
+TR-0333,BO06,AC11,PLN-003 §2.12,WBS-019.03;WBS-022.01;WBS-025.03,PLAN-AC11,,Not Run,"Automatic scaling, manual override and controlled deployment are demonstrated.",Mapped — planned coverage; execution evidence pending
+TR-0334,BO06,AC12,PLN-003 §2.12,WBS-018.01;PLAN-2,PLAN-AC12,,Not Run,All mandatory requirements have corresponding test evidence.,Mapped — planned coverage; execution evidence pending
+TR-0335,BO06,AC13,PLN-003 §2.12,WBS-032.04;WBS-033.05,PLAN-AC13,,Not Run,"Operational runbooks, recovery procedures and support documentation are complete.",Mapped — planned coverage; execution evidence pending
+TR-0336,BO06,AC14,PLN-003 §2.12,WBS-032.03;WBS-033.04,PLAN-AC14,,Not Run,No unresolved critical defects or financial integrity violations at production authorization.,Mapped — planned coverage; execution evidence pending
+TR-0337,BO06,CYAC-01,PLN-003 §2.9,WBS-018.01;WBS-021.03;WBS-024.04;WBS-025.03,PLAN-CYAC-01,,Not Run,100% mandatory cybersecurity requirements validated.,Mapped — planned coverage; execution evidence pending
+TR-0338,BO06,CYAC-02,PLN-003 §2.9,WBS-027.02,PLAN-CYAC-02,,Not Run,All 11 adversarial scenarios pass.,Mapped — planned coverage; execution evidence pending
+TR-0339,BO06,CYAC-03,PLN-003 §2.9,WBS-017.01;WBS-001.02,PLAN-CYAC-03,,Not Run,Zero unauthorized access across tested boundaries.,Mapped — planned coverage; execution evidence pending
+TR-0340,BO06,CYAC-04,PLN-003 §2.9,WBS-006.04;WBS-017.01,PLAN-CYAC-04,,Not Run,Zero unauthorized financial postings.,Mapped — planned coverage; execution evidence pending
+TR-0341,BO06,CYAC-05,PLN-003 §2.9,WBS-021.03;WBS-022.04,PLAN-CYAC-05,,Not Run,Zero unauthorized privileged operations.,Mapped — planned coverage; execution evidence pending
+TR-0342,BO06,CYAC-06,PLN-003 §2.9,WBS-021.01;WBS-014.04,PLAN-CYAC-06,,Not Run,Directly detectable critical security event detection ≤5 seconds.,Mapped — planned coverage; execution evidence pending
+TR-0343,BO06,CYAC-07,PLN-003 §2.9,WBS-014.04;WBS-016.04,PLAN-CYAC-07,,Not Run,Critical alert visibility ≤1 second after detection.,Mapped — planned coverage; execution evidence pending
+TR-0344,BO06,CYAC-08,PLN-003 §2.9,WBS-015.03,PLAN-CYAC-08,,Not Run,100% mandatory security audit coverage.,Mapped — planned coverage; execution evidence pending
+TR-0345,BO06,CYAC-09,PLN-003 §2.9,WBS-015.03;WBS-013.02,PLAN-CYAC-09,,Not Run,Zero acknowledged mandatory security audit loss.,Mapped — planned coverage; execution evidence pending
+TR-0346,BO06,CYAC-10,PLN-003 §2.9,WBS-024.04,PLAN-CYAC-10,,Not Run,Zero unauthorized recovery into compromised environments.,Mapped — planned coverage; execution evidence pending
+TR-0347,BO06,CYAC-11,PLN-003 §2.9,WBS-025.01;WBS-025.03,PLAN-CYAC-11,,Not Run,100% approved artifact signature and digest verification.,Mapped — planned coverage; execution evidence pending
+TR-0348,BO06,CYAC-12,PLN-003 §2.9,WBS-025.01,PLAN-CYAC-12,,Not Run,100% approved releases with SBOM.,Mapped — planned coverage; execution evidence pending
+TR-0349,BO06,CYAC-13,PLN-003 §2.9,WBS-025.01;WBS-033.04,PLAN-CYAC-13,,Not Run,Zero unresolved critical security vulnerabilities at production authorization.,Mapped — planned coverage; execution evidence pending
+TR-0350,BO06,CYAC-14,PLN-003 §2.9,WBS-024.04;WBS-033.04,PLAN-CYAC-14,,Not Run,Independent Information Security clearance mandatory.,Mapped — planned coverage; execution evidence pending
+TR-0351,BO06,CYAC-15,PLN-003 §2.9,WBS-026.03;WBS-037.02,PLAN-CYAC-15,,Not Run,Continuous cybersecurity assurance handover complete.,Mapped — planned coverage; execution evidence pending
+TR-0352,BO06,CYAC-16,PLN-003 §2.9,WBS-025.02;WBS-025.03,PLAN-CYAC-16,,Not Run,Zero unauthorized deployments in tested scenarios.,Mapped — planned coverage; execution evidence pending
+TR-0353,BO06,CYAC-17,PLN-003 §2.9,WBS-025.04;WBS-024.04,PLAN-CYAC-17,,Not Run,Independent verification of CI/CD containment and recovery before authorized resumption.,Mapped — planned coverage; execution evidence pending

@@ -1,7 +1,7 @@
 # Enterprise Resilience Simulation Program
 ## PLN-001 — Integrated Program Plan
 
-**Version:** 0.3 · **Date:** 2026-12-13 · **Status:** Detailed candidate; G2 validation pending
+**Version:** 1.0 · **Date:** 2026-12-14 · **Status:** Approved
 
 ### 1. Executive program overview
 
@@ -10,7 +10,7 @@ Demonstrate proactive detection, safe recovery and measurable business continuit
 | Delivery scope | Planning target |
 |---|---:|
 | Workstreams / increments / deliverables | 11 / 6 / 161 detailed activities |
-| Candidate delivery dates after G2* | 2026-12-21 to 2027-04-13 |
+| Approved delivery dates after G2* | 2026-12-14 to 2027-04-06 |
 | Mandatory Warranty | 14 calendar days |
 | Base effort / contingency | 581h / 0h |
 
@@ -102,16 +102,16 @@ All amounts are hypothetical. The incremental $30,000 annual cybersecurity benef
 
 ![Risk profile](assets/program-plan/risk-profile.svg)
 
-Historical pre-cybersecurity planning inventory: 24 risks, 14 assumptions (one confirmed), one issue and 14 candidate key dependencies. Target residual ratings are not demonstrated outcomes. Priority exposures include infrastructure capacity, unknown external payment outcomes and single-resource dependency; database recovery time also remains High at target residual.
+Current GOV-001 inventory: 29 risks (19 architecture and 10 program); live registers are authoritative for assumptions, issues and dependencies. Target residual ratings are not demonstrated outcomes. Priority exposures include infrastructure capacity, unknown external payment outcomes and single-resource dependency; database recovery time also remains High at target residual.
 
-Risk scores use probability × impact on a five-point scale: Low 1–4, Medium 5–9, High 10–16, Critical 17–25. Critical exposures escalate immediately; High risks are reviewed twice weekly; High issues daily; integrated governance weekly. Mandatory integrity, security and acceptance conditions cannot be waived through risk acceptance.
+Risk scores use probability × impact on a five-point scale: Low 1–4, Medium 5–9, High 10–25. Scores 17–25 escalate immediately; High risks are reviewed twice weekly; High issues daily; integrated governance weekly. Mandatory integrity, security and acceptance conditions cannot be waived through risk acceptance.
 
-The Program Owner approves material scope, schedule and cost changes. The live [Governance Command Centre](../00-program-governance/GOV-001-command-centre.md) provides register-driven reporting; [approved exceptions](PLN-005-tpmo-exception-register.md) define simplified governance. The register inventory above is a planning snapshot pending publication.
+The Program Owner approves material scope, schedule and cost changes. The live [Governance Command Centre](../00-program-governance/GOV-001-command-centre.md) provides register-driven reporting; [approved exceptions](PLN-005-tpmo-exception-register.md) define simplified governance. Live registers are authoritative.
 
 ### 7. Baseline conditions and approval
 
-Rebaseline approved on December 13, 2026. Overall program RAG remains Green. Execution is not authorized. Before G2, complete the integrated test strategy, activity-level work breakdown, resource-leveled schedule, financial reconciliation, published governance registers, individual requirement-to-test traceability and alignment with the approved architecture and revised scenario coverage. Resolve the governance exception and obtain explicit Program Owner authorization.
+Delivery baseline approved December 14, 2026. G2 authorizes Execution. Dynamic scheduling is deferred; existing fixed sequence remains authoritative. Financial sensitivity excluding incremental cyber benefits: 3.56-year payback; target 2.58 years remains hypothetical.
 
 Acceptance requires all 19 resilience scenarios, mandatory requirement coverage, independent technical, business, financial and security recovery evidence, financial integrity, security clearance and operational readiness at the applicable gates. Production validation and simulation removal precede the mandatory Warranty period; closure requires accepted stability and operational handover.
 
-**Approval:** Revised planning estimates approved by Program Owner on December 13, 2026; detailed baseline validation and G2 authorization pending.
+**Approval:** Program Owner, December 14, 2026 — approved delivery and financial baseline.

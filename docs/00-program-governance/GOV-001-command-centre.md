@@ -1,11 +1,11 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Governance Command Centre
 
-**Version:** 0.9
+**Version:** 1.0
 
-**Reporting date:** 2026-12-13
+**Snapshot reporting date (not live):** 2026-12-14
 
-**Status:** Governance foundation
+**Status:** Approved governance framework
 
 > Generated from authoritative governance registers. Do not edit this dashboard manually.
 
@@ -29,11 +29,11 @@
 
 ### Top three risks requiring attention
 
-| ID | Risk | Existing rating | Mitigation |
+| ID | Risk | Current rating | Mitigation |
 | --- | --- | --- | --- |
 | AR-001 | Shared-host memory capacity may be insufficient | High | Incremental resource benchmarking and tuning |
 | AR-002 | Zero-RPO durability may not be achievable with provisional replication design | High | Validate persistence, acknowledgement and failover policies |
-| AR-017 | CI/CD identity compromise | Pending | Monitor available alerts; independently verify releases and emergency suspension |
+| AR-017 | CI/CD identity compromise | High | Monitor available alerts; independently verify releases and emergency suspension |
 
 Formal risk assessments recorded.
 
@@ -65,12 +65,12 @@ No upcoming items with assigned due dates.
 | --- | --- | --- |
 | [INI-001 — Program Charter](../../docs/01-initiation/INI-001-program-charter.md) | 1.0 | Approved |
 | [INI-002 — Opportunity & Feasibility Assessment](../../docs/01-initiation/INI-002-opportunity-feasibility-assessment.md) | 1.0 | Approved |
-| [PLN-001 — Integrated Program Plan](../../docs/02-planning/PLN-001-integrated-program-plan.md) | 0.3 | Review pending |
+| [PLN-001 — Integrated Program Plan](../../docs/02-planning/PLN-001-integrated-program-plan.md) | 1.0 | Approved |
 | [PLN-002 — Requirements Specification](../../docs/02-planning/PLN-002-requirements-specification.md) | 1.3 | Approved |
 | [PLN-003 — Architecture & Design](../../docs/02-planning/PLN-003-architecture-and-design.md) | 1.0 | Approved |
 | [PLN-004 — Integrated Test Strategy](../../docs/02-planning/PLN-004-integrated-test-strategy.md) | 1.2 | Approved |
 | [PLN-005 — TPMO Exception Register](../../docs/02-planning/PLN-005-tpmo-exception-register.md) | 1.0 | Approved |
-| [GOV-001 — Governance Command Centre](../../docs/00-program-governance/GOV-001-command-centre.md) | 0.9 | Review pending |
+| [GOV-001 — Governance Command Centre](../../docs/00-program-governance/GOV-001-command-centre.md) | 1.0 | Approved |
 
 ## 5. G2 readiness
 
@@ -79,27 +79,27 @@ No upcoming items with assigned due dates.
 | ID | Criterion | Status |
 | --- | --- | --- |
 | G2-C01 | Requirements baseline and PA-001 alignment | Complete |
-| G2-C02 | Consolidated architecture technical review | Pending |
-| G2-C03 | Individual requirements traceability | Pending |
-| G2-C04 | Resolve governance exception EXC-001 | Pending |
-| G2-C05 | Architecture risks and dependencies integrated | Pending |
-| G2-C06 | Architecture validation strategy integrated | Pending |
-| G2-C07 | Integrated delivery and L2 investment baseline | Pending |
+| G2-C02 | Consolidated architecture technical review | Complete |
+| G2-C03 | Individual requirements traceability | Complete |
+| G2-C04 | Resolve governance exception EXC-001 | Complete |
+| G2-C05 | Architecture risks and dependencies integrated | Complete |
+| G2-C06 | Architecture validation strategy integrated | Complete |
+| G2-C07 | Integrated delivery and L2 investment baseline | Complete |
 | G2-C08 | Integrated test strategy approval | Complete |
 
-**Formal G2 authorization:** Pending
+**Formal G2 authorization:** Approved
 
 Completion of acceptance conditions does not automatically authorize engineering execution.
 
 ### Requirements traceability
 
-Baseline pending — individual mapping and test coverage will be completed before G2.
+Baseline established; detailed coverage verification required.
 
 ### Governance exceptions
 
 | ID | Exception | Status |
 | --- | --- | --- |
-| EXC-001 | Governance register deferred until Planning | Open |
+| EXC-001 | Governance register deferred until Planning | Closed |
 | EXC-002 | Standalone periodic status reporting waived | Active |
 | EXC-003 | Actual financial variance reporting waived | Active |
 | EXC-004 | Formal steering committee meetings waived | Active |
@@ -156,46 +156,69 @@ Trace mappings are planned candidates, not validated evidence. Cost entries are 
 | Milestone / gate | Baseline | Forecast | Status |
 | --- | --- | --- | --- |
 | G1 — Initiation authorization | 2026-12-08 | 2026-12-08 | Complete |
-| Requirements and architecture approved | 2026-12-21 | 2026-12-21 | Planned |
-| Integrated plan and traceability review | 2026-12-21 | 2026-12-21 | Planned |
-| Governance exception closure and G2 readiness | 2026-12-21 | 2026-12-21 | Planned |
-| G2 — Planning baseline approval | 2026-12-21 | 2026-12-21 | Planned |
-| Foundation ready | 2026-12-29 | 2026-12-29 | Planned |
-| Banking platform ready | 2027-01-21 | 2027-01-21 | Planned |
-| Observability ready | 2027-02-03 | 2027-02-03 | Planned |
-| Resilience and cybersecurity ready | 2027-03-03 | 2027-03-03 | Planned |
-| Integrated acceptance | 2027-03-22 | 2027-03-22 | Planned |
-| G3 — Pre-Production authorization | 2027-03-22 | 2027-03-22 | Planned |
-| Production authorization | 2027-03-24 | 2027-03-24 | Planned |
-| Warranty authorization | 2027-03-26 | 2027-03-26 | Planned |
-| Production and Warranty complete | 2027-04-13 | 2027-04-13 | Planned |
-| G6 — Program closure approval | 2027-04-13 | 2027-04-13 | Planned |
+| Requirements and architecture approved | 2026-12-14 | 2026-12-14 | Complete |
+| Integrated plan and traceability review | 2026-12-14 | 2026-12-14 | Complete |
+| Governance exception closure and G2 readiness | 2026-12-14 | 2026-12-14 | Complete |
+| G2 — Planning baseline approval | 2026-12-14 | 2026-12-14 | Complete |
+| Foundation ready | 2026-12-22 | 2026-12-22 | Planned |
+| Banking platform ready | 2027-01-14 | 2027-01-14 | Planned |
+| Observability ready | 2027-01-27 | 2027-01-27 | Planned |
+| Resilience and cybersecurity ready | 2027-02-24 | 2027-02-24 | Planned |
+| Integrated acceptance | 2027-03-15 | 2027-03-15 | Planned |
+| G3 — Pre-Production authorization | 2027-03-15 | 2027-03-15 | Planned |
+| Production authorization | 2027-03-17 | 2027-03-17 | Planned |
+| Warranty authorization | 2027-03-19 | 2027-03-19 | Planned |
+| Production and Warranty complete | 2027-04-06 | 2027-04-06 | Planned |
+| G6 — Program closure approval | 2027-04-06 | 2027-04-06 | Planned |
 
 Resource-constrained float is not established; technical-only float requires resequencing to use. Warranty includes a minimum 14 calendar days.
 
 Critical path and resource-constrained float: pending validation.
 ![Integrated schedule](assets/integrated-schedule.svg)
 
-## Daily delivery — reporting date 2026-12-13
+## Delivery outlook — as of 2026-12-14
 
 
-### Today
-
-None recorded.
-
-### Next five working days
-
-None recorded.
-
-### Blocked or overdue
-
-None recorded.
-
-### Completed this week
+### Scheduled for 2026-12-14
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| LIFE-G1 | G1 — Initiation authorization | 2026-12-08 | 0 | Complete |
+| WBS-001.01 | Define Compose environment and service inventory | 2026-12-14 | 2 | Planned |
+| WBS-001.02 | Configure DMZ private and data networks | 2026-12-14 | 3 | Planned |
+| WBS-001.03 | Configure regional routing and health probes | 2026-12-14 | 3 | Planned |
+
+### Upcoming activities — 2026-12-15 to 2026-12-21
+
+| ID | Activity | Forecast finish | Remaining h | Status |
+| --- | --- | --- | --- | --- |
+| WBS-001.04 | Create isolated environment volumes and secrets | 2026-12-15 | 3 | Planned |
+| WBS-001.05 | Verify network boundaries and reproducible startup | 2026-12-15 | 2 | Planned |
+| WBS-002.01 | Configure repository checks and PR workflow | 2026-12-15 | 2 | Planned |
+| WBS-002.02 | Build ARM64 images and pin dependencies | 2026-12-16 | 3 | Planned |
+| WBS-002.03 | Publish immutable image manifests | 2026-12-16 | 2 | Planned |
+| WBS-002.04 | Configure unit and security CI checks | 2026-12-16 | 3 | Planned |
+| WBS-002.05 | Verify clean build and promotion | 2026-12-17 | 2 | Planned |
+| WBS-003.01 | Implement CIAM customer and workforce token flows | 2026-12-17 | 4 | Planned |
+| WBS-003.02 | Configure dev CA and instance certificate issuance | 2026-12-17 | 3 | Planned |
+| WBS-003.03 | Configure gateway JWT and JWKS validation | 2026-12-18 | 3 | Planned |
+| WBS-003.04 | Validate TLS and identity boundaries | 2026-12-18 | 2 | Planned |
+| WBS-004.01 | Configure OTel SDK and collector | 2026-12-18 | 3 | Planned |
+| WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2026-12-21 | 4 | Planned |
+| WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | 2 | Planned |
+| WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | 3 | Planned |
+
+### Blocked or overdue as of 2026-12-14
+
+No activities recorded for this reporting period.
+
+### Completed — 2026-12-14 to 2026-12-14
+
+| ID | Activity | Forecast finish | Remaining h | Status |
+| --- | --- | --- | --- | --- |
+| PLAN-1 | Requirements and architecture approved | 2026-12-14 | 0 | Complete |
+| PLAN-2 | Integrated plan and traceability review | 2026-12-14 | 0 | Complete |
+| PLAN-3 | Governance exception closure and G2 readiness | 2026-12-14 | 0 | Complete |
+| LIFE-G2 | G2 — Planning baseline approval | 2026-12-14 | 0 | Complete |
 
 ### Workstream effort progress
 
@@ -240,3 +263,7 @@ Cost curve uses proportional planned human effort allocation of the existing bas
 [Work package Gantt chart](assets/work-package-schedule.svg) · [Detailed activity schedule](registers/wbs.csv)
 
 Criticality and usable resource float remain pending validation; no inferred critical path is shown.
+
+## Simplified WBS
+
+[11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Dependencies include the existing resource sequence; buffer is blank until the rolling scheduler is validated.

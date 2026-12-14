@@ -1,23 +1,23 @@
 id,description,source,existing_rating,probability,impact,inherent_score,mitigation,contingency,residual_probability,residual_impact,residual_score,owner,due_date,status,resolution,wbs_ref,target_probability,target_impact,target_score
-AR-001,Shared-host memory capacity may be insufficient,PLN-003,High,4,5,20,Incremental resource benchmarking and tuning,,4,5,20,Program Owner,,Open,,,2,5,10
-AR-002,Zero-RPO durability may not be achievable with provisional replication design,PLN-003,High,4,5,20,"Validate persistence, acknowledgement and failover policies",,4,5,20,Program Owner,,Open,,,2,5,10
-AR-003,Architecture complexity may exceed available delivery effort,PLN-003,High,4,4,16,Dependency-driven delivery sequencing and early integration,,4,4,16,Program Owner,,Open,,,2,4,8
-AR-004,Full payment tracing may exceed stress-workload capacity,PLN-003,Medium-High,3,4,12,"Measure instrumentation, ingestion and storage overhead",,3,4,12,Program Owner,,Open,,,2,4,8
-AR-005,ARM64 compatibility may constrain selected images,PLN-003,Medium,3,3,9,Validate pinned images before integration,,3,3,9,Program Owner,,Open,,,2,3,6
-AR-006,Database failover may exceed approved recovery targets,PLN-003,TBD,4,4,16,"Validate fencing, promotion and readiness",,4,4,16,Program Owner,,Open,,,2,4,8
-AR-007,Durable messaging may lose acknowledged work during failure,PLN-003,TBD,3,5,15,Validate persistence and recovery guarantees,,3,5,15,Program Owner,,Open,,,2,5,10
-AR-008,Restricted fault injection may require additional runtime permissions,PLN-003,TBD,3,4,12,Implement allowlisted adapters and independent safety controls,,3,4,12,Program Owner,,Open,,,2,4,8
-AR-009,Telemetry failure may obscure recovery evidence,PLN-003,TBD,3,4,12,Independent watchdog and stale-state controls,,3,4,12,Program Owner,,Open,,,2,4,8
-AR-010,Rolling deployment may exceed available temporary capacity,PLN-003,TBD,3,3,9,Validate replacement and drain capacity,,3,3,9,Program Owner,,Open,,,2,3,6
-AR-011,Certificate and secret rotation may interrupt service connectivity,PLN-003,TBD,3,4,12,Controlled rotation and readiness validation,,3,4,12,Program Owner,,Open,,,2,4,8
-AR-012,Schema migration may compromise financial consistency,PLN-003,TBD,3,5,15,Compatible migrations and reconciliation,,3,5,15,Program Owner,,Open,,,2,5,10
-AR-013,Operational and audit persistence may exceed provisional resource allocation,PLN-003,TBD,3,4,12,"Establish storage ownership, durability and sizing",,3,4,12,Program Owner,,Open,,,2,4,8
-AR-014,External outcome uncertainty may prolong business recovery,PLN-003,TBD,4,4,16,"Outcome inquiry, reconciliation and controlled intervention",,4,4,16,Program Owner,,Open,,,2,4,8
-AR-015,Delayed identity revocation,PLN-003 cyber,,3,5,15,Distributed revocation and active connection termination,,3,5,15,Security & Identity,,Open,,,1,5,5
-AR-016,Incomplete containment,PLN-003 cyber,,3,5,15,Independent isolation verification,,3,5,15,Infrastructure,,Open,,,1,5,5
-AR-017,CI/CD identity compromise,PLN-003 cyber,,4,5,20,Monitor available alerts; independently verify releases and emergency suspension,,4,5,20,DevOps,,Open,,,1,5,5
-AR-018,Corrupted backups prevent trusted restoration,PLN-003 cyber,,3,5,15,Protected backup and isolated restoration,,3,5,15,Database Platform,,Open,,,1,5,5
-AR-019,Shared physical host compromise,PLN-003 cyber,,2,5,10,Explicit simulation boundary,,2,5,10,Solution Architecture,,Open,,,2,5,10
+AR-001,Shared-host memory capacity may be insufficient,PLN-003,High,4,5,20,Incremental resource benchmarking and tuning,,4,5,20,Platform,,Open,,WBS-005.01;WBS-005.03,2,5,10
+AR-002,Zero-RPO durability may not be achievable with provisional replication design,PLN-003,High,4,5,20,"Validate persistence, acknowledgement and failover policies",,4,5,20,Database,,Open,,WBS-013.02;WBS-013.04,2,5,10
+AR-003,Architecture complexity may exceed available delivery effort,PLN-003,High,4,4,16,Dependency-driven delivery sequencing and early integration,,4,4,16,Solution Architecture,,Open,,WBS-028.01;WBS-028.03,2,4,8
+AR-004,Full payment tracing may exceed stress-workload capacity,PLN-003,Medium-High,3,4,12,"Measure instrumentation, ingestion and storage overhead",,3,4,12,Observability,,Open,,WBS-014.05;WBS-031.01,2,4,8
+AR-005,ARM64 compatibility may constrain selected images,PLN-003,Medium,3,3,9,Validate pinned images before integration,,3,3,9,Platform,,Open,,WBS-002.02;WBS-005.02,2,3,6
+AR-006,Database failover may exceed approved recovery targets,PLN-003,TBD,4,4,16,"Validate fencing, promotion and readiness",,4,4,16,Database / Recovery,,Open,,WBS-020.05;WBS-029.05,2,4,8
+AR-007,Durable messaging may lose acknowledged work during failure,PLN-003,TBD,3,5,15,Validate persistence and recovery guarantees,,3,5,15,Messaging,,Open,,WBS-009.04;WBS-029.06,2,5,10
+AR-008,Restricted fault injection may require additional runtime permissions,PLN-003,TBD,3,4,12,Implement allowlisted adapters and independent safety controls,,3,4,12,Quality / Security,,Open,,WBS-023.03;WBS-027.04,2,4,8
+AR-009,Telemetry failure may obscure recovery evidence,PLN-003,TBD,3,4,12,Independent watchdog and stale-state controls,,3,4,12,Observability,,Open,,WBS-015.04;WBS-027.03,2,4,8
+AR-010,Rolling deployment may exceed available temporary capacity,PLN-003,TBD,3,3,9,Validate replacement and drain capacity,,3,3,9,DevOps / Platform,,Open,,WBS-005.03;WBS-033.02,2,3,6
+AR-011,Certificate and secret rotation may interrupt service connectivity,PLN-003,TBD,3,4,12,Controlled rotation and readiness validation,,3,4,12,Security / Platform,,Open,,WBS-003.04;WBS-017.03,2,4,8
+AR-012,Schema migration may compromise financial consistency,PLN-003,TBD,3,5,15,Compatible migrations and reconciliation,,3,5,15,Database,,Open,,WBS-006.01;WBS-033.02,2,5,10
+AR-013,Operational and audit persistence may exceed provisional resource allocation,PLN-003,TBD,3,4,12,"Establish storage ownership, durability and sizing",,3,4,12,Platform / Observability,,Open,,WBS-005.02;WBS-015.03,2,4,8
+AR-014,External outcome uncertainty may prolong business recovery,PLN-003,TBD,4,4,16,"Outcome inquiry, reconciliation and controlled intervention",,4,4,16,Banking / Reconciliation,,Open,,WBS-010.04;WBS-011.05;WBS-012.04;WBS-029.08,2,4,8
+AR-015,Delayed identity revocation,PLN-003 cyber,,3,5,15,Distributed revocation and active connection termination,,3,5,15,Security,,Open,,WBS-017.03;WBS-017.04,1,5,5
+AR-016,Incomplete containment,PLN-003 cyber,,3,5,15,Independent isolation verification,,3,5,15,Security / Platform,,Open,,WBS-021.02;WBS-021.04,1,5,5
+AR-017,CI/CD identity compromise,PLN-003 cyber,,4,5,20,Monitor available alerts; independently verify releases and emergency suspension,,4,5,20,DevOps / Security,,Open,,WBS-025.01;WBS-025.03;WBS-025.04;WBS-030.11,1,5,5
+AR-018,Corrupted backups prevent trusted restoration,PLN-003 cyber,,3,5,15,Protected backup and isolated restoration,,3,5,15,Database / Security,,Open,,WBS-024.01;WBS-024.05;WBS-030.10,1,5,5
+AR-019,Shared physical host compromise,PLN-003 cyber,,2,5,10,Explicit simulation boundary,,2,5,10,Platform / Security,,Open,,WBS-024.05;WBS-037.02,2,5,10
 PR-001,Single delivery resource,PLN-001 / planning review,,4,4,16,Review at delivery checkpoints; extend schedule or remediate without reducing quality,,4,4,16,Program Owner,,Open,,,2,4,8
 PR-002,AI estimation optimism,PLN-001 / planning review,,3,4,12,Review at delivery checkpoints; extend schedule or remediate without reducing quality,,3,4,12,Program Owner,,Open,,,2,4,8
 PR-003,Integration complexity,PLN-001 / planning review,,4,4,16,Review at delivery checkpoints; extend schedule or remediate without reducing quality,,4,4,16,Program Owner,,Open,,,2,4,8

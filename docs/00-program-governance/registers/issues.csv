@@ -1,2 +1,2 @@
 id,description,severity,impact,resolution,owner,due_date,status
-ISS-001,Governance baseline review and publication pending,Medium,G2,,Program Owner,,Open
+ISS-001,Governance baseline review and publication pending,Medium,G2,GOV-001 accepted 2026-12-14; dynamic scheduling deferred to Execution,Program Owner,,Closed

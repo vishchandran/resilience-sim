@@ -247,7 +247,7 @@ def validate(verbose=True):
         rid = row["id"]
         wbs_id = row.get("wbs_id", "")
 
-        if wbs_id and wbs_id not in wbs:
+        if wbs_id and any(ref.strip() not in wbs for ref in wbs_id.split(";")):
             errors.append(f"{rid}: Invalid WBS reference")
 
         if not all(row.get(field) for field in [

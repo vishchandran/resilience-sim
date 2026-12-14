@@ -12,3 +12,5 @@ DEC-010,Progress measurement,,Use effort-weighted delivery progress,,Program Own
 DEC-011,Automate Governance Command Centre publication,Manual local generation; GitHub Actions,Event-driven GitHub Actions publication,Reduce governance administration while retaining local ownership of authoritative source registers,Program Owner,,2026-12-11,Approved,GOV-001 v0.2 automation review
 DEC-012,Quality over schedule; lightweight governance,,274h planned effort; 400h indicative capacity; no effort contingency; extend timeline if needed,Simulation quality first,Program Owner,,2026-12-13,Approved,Planning review
 DEC-013,Financial estimate sufficient,,233000 base; 46600 centrally retained financial reserve; modeled cost tracking only,No further costing required,Program Owner,,2026-12-13,Approved,Planning review
+DEC-014,G1 Full GO,,EXC-001 closed; original Conditional GO retained,,Program Owner,,2026-12-14,Approved,GOV-001 / Program Owner approval
+DEC-015,G2 authorization,,Execution authorized; 581h and CAD 279600 baseline; dynamic scheduling deferred; cyber benefit hypothetical,,Program Owner,,2026-12-14,Approved,GOV-001 / Program Owner approval

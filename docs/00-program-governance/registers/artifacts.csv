@@ -1,9 +1,9 @@
 id,title,version,phase,owner,approval_date,status,path
 INI-001,Program Charter,1.0,01,Program Owner,2026-12-08,Approved,docs/01-initiation/INI-001-program-charter.md
 INI-002,Opportunity & Feasibility Assessment,1.0,01,Program Owner,2026-12-08,Approved,docs/01-initiation/INI-002-opportunity-feasibility-assessment.md
-PLN-001,Integrated Program Plan,0.3,02,Program Owner,,Review pending,docs/02-planning/PLN-001-integrated-program-plan.md
+PLN-001,Integrated Program Plan,1.0,02,Program Owner,2026-12-14,Approved,docs/02-planning/PLN-001-integrated-program-plan.md
 PLN-002,Requirements Specification,1.3,02,Program Owner,2026-12-13,Approved,docs/02-planning/PLN-002-requirements-specification.md
 PLN-003,Architecture & Design,1.0,02,Program Owner,2026-12-13,Approved,docs/02-planning/PLN-003-architecture-and-design.md
 PLN-004,Integrated Test Strategy,1.2,02,Program Owner,2026-12-13,Approved,docs/02-planning/PLN-004-integrated-test-strategy.md
 PLN-005,TPMO Exception Register,1.0,02,Program Owner,2026-12-10,Approved,docs/02-planning/PLN-005-tpmo-exception-register.md
-GOV-001,Governance Command Centre,0.9,00,Program Owner,2026-12-11,Review pending,docs/00-program-governance/GOV-001-command-centre.md
+GOV-001,Governance Command Centre,1.0,00,Program Owner,2026-12-14,Approved,docs/00-program-governance/GOV-001-command-centre.md

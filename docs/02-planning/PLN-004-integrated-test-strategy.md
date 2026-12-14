@@ -166,12 +166,39 @@ GO: mandatory conditions met. Conditional GO: mandatory conditions met with acce
 
 ## 10. Consolidation and approval
 
-Following document review, align PLN-002 requirements, PLN-003 architecture, PLN-001 WBS/effort/cost and GOV-001 change/risk/dependency/traceability before G2. Reassess Initiation business case if materially affected. Approved planning estimate: ten weeks from G2 including fourteen calendar days of Warranty; 336 hours including contingency. Detailed WBS scheduling and costing remain G2 obligations. EV-016–020 cover independent alert/audit, containment, trusted pipeline, protected restoration and monitoring/recovery assurance respectively. Logical team separation on a shared resource does not constitute independent professional certification. No engineering execution authorized by this document.
+Following document review, align PLN-002 requirements, PLN-003 architecture, PLN-001 WBS/effort/cost and GOV-001 change/risk/dependency/traceability before G2. Reassess Initiation business case if materially affected. PLN-001 is authoritative for delivery effort and schedule; Warranty remains at least fourteen calendar days. Detailed WBS scheduling and costing remain G2 obligations. EV-016–020 cover independent alert/audit, containment, trusted pipeline, protected restoration and monitoring/recovery assurance respectively. Logical team separation on a shared resource does not constitute independent professional certification. No engineering execution authorized by this document.
 
-**Approval:** Program Owner approved v1.1 on December 13, 2026. Individual requirements-to-test coverage mapping, ownership, planned execution windows and estimates remain G2 prerequisites. Detailed executable cases and engineering evidence are developed during Execution before the relevant tests and gates.
+**Approval:** Program Owner approved v1.2 on December 13, 2026. Individual requirements-to-test coverage mapping, ownership, planned execution windows and estimates remain G2 prerequisites. Detailed executable cases and engineering evidence are developed during Execution before the relevant tests and gates.
 
 | Version | Change |
 |---|---|
 | 1.0 | Original strategy approved |
 | 1.1 | Cybersecurity and program baseline alignment approved |
-| 1.2 | Presentation, acceptance checks and planning/execution boundary clarified; review pending |
+| 1.2 | Presentation, acceptance checks and planning/execution boundary clarified; approved |
+
+### Engineering validation coverage
+
+Planned checks only; no execution evidence claimed. WBS forecast windows define planned timing. Apply the approved PLN-004 thresholds and mandatory controls.
+
+| EV | Accountable function | Delivery / validation WBS | Acceptance |
+|---|---|---|---|
+| EV-001 | Platform | WBS-005.01;WBS-005.02;WBS-005.03 | Measured CPU, memory and storage within PLN-004 limits; ARM64 startup passes |
+| EV-002 | Database | WBS-013.02;WBS-013.03;WBS-013.04 | Zero acknowledged write loss; safe promotion |
+| EV-003 | Messaging | WBS-009.03;WBS-009.04 | Zero acknowledged message loss and duplicate effects |
+| EV-004 | Ledger / Quality | WBS-006.05;WBS-012.04;WBS-028.02 | Zero unexplained discrepancy, duplicate debit or unbalanced posting |
+| EV-005 | Quality / Platform | WBS-031.01 | PLN-004 workload and latency/resource thresholds met |
+| EV-006 | Recovery / Database | WBS-020.05;WBS-029.05;WBS-029.07 | Fencing and readiness verified; applicable RTO/RPO met |
+| EV-007 | Observability | WBS-014.05;WBS-015.04 | Detection, visibility, trace coverage and freshness meet PLN-004 |
+| EV-008 | Security | WBS-003.04;WBS-017.04;WBS-031.03 | Identity, authorization and encryption checks pass; no unauthorized access |
+| EV-009 | Recovery / Security | WBS-022.04;WBS-021.04 | Authorized, audited, idempotent actions; unauthorized actions blocked |
+| EV-010 | Quality / Recovery | WBS-027.04 | Allowlisted faults, emergency stop and verified reset |
+| EV-011 | DevOps | WBS-025.05;WBS-033.03 | Compatible rollback and verified immutable release |
+| EV-012 | DevOps / SRE | WBS-026.03;WBS-031.02;WBS-033.02 | Invalid configuration blocked; drift detected and controlled recovery verified |
+| EV-013 | Database | WBS-006.01;WBS-033.02 | Compatible migration and pre/post reconciliation without acknowledged loss |
+| EV-014 | SRE / Quality | WBS-034.04;WBS-035.01 | Temporary runtime removed; permanent controls and regression pass |
+| EV-015 | Recovery / Quality | WBS-027.03;WBS-032.02 | Independent technical/business timing and RPO evidence against PLN-004 |
+| EV-016 | Security / Observability | WBS-014.05;WBS-030.09 | Security detection and independent alert/audit meet approved timing and durability |
+| EV-017 | Security / Platform | WBS-017.03;WBS-021.04;WBS-030.03;WBS-030.04 | Targeted revocation, isolation and connection termination independently verified |
+| EV-018 | DevOps / Security | WBS-025.01;WBS-025.03;WBS-025.04;WBS-030.11 | Untrusted release blocked; independent verification and suspension demonstrated |
+| EV-019 | Database / Security | WBS-024.05;WBS-030.10 | Trusted restoration and acknowledged transaction reconstruction reconcile |
+| EV-020 | Security / Recovery | WBS-024.04;WBS-026.04;WBS-030.09 | Independent security monitoring and clearance; unknown readiness blocks recovery |

@@ -166,17 +166,16 @@ save_svg(
 )
 
 # 3. Governance overview
-risk_counts = Counter(
-    r["existing_rating"] for r in open_items("risks")
-)
-
-unrated = sum(
-    not r["inherent_score"] for r in open_items("risks")
-)
+def risk_band(score):
+    if not score: return 'Unassessed'
+    n=int(score)
+    return 'High' if n>=10 else 'Medium' if n>=5 else 'Low'
+risk_counts=Counter(risk_band(r['residual_score']) for r in open_items('risks'))
+unrated=risk_counts['Unassessed']
 
 tiles = [
     ("Risks", len(open_items("risks")),
-     f'{risk_counts["High"]} existing High ratings', AMBER),
+     f'{risk_counts["High"]} current High ratings', AMBER),
     ("Assumptions", len(open_items("assumptions")),
      "Validation outstanding", BLUE),
     ("Issues", len(open_items("issues")),
@@ -216,43 +215,16 @@ save_svg(
 )
 
 # 4. Risk distribution
-elements = [
-    text(24, 38, "Architecture risk profile", 23, NAVY, 700),
-    text(24, 66, "Existing architecture ratings", 15, GREY)
-]
-
-ratings = [
-    ("High", AMBER),
-    ("Medium-High", AMBER),
-    ("Medium", BLUE),
-    ("TBD", GREY)
-]
-
-maximum = max([risk_counts[r] for r, _ in ratings] + [1])
-
-for i, (rating, color) in enumerate(ratings):
-    y = 105 + i * 65
-    count = risk_counts[rating]
-    width = 270 * count / maximum
-
-    elements.extend([
-        text(24, y+17, rating, 16, SLATE, 600),
-        rect(180, y, 270, 24, "#E2E8F0",
-             "#E2E8F0", 5),
-        rect(180, y, width, 24, color, color, 5),
-        text(485, y+18, count, 19, NAVY, 700, "middle")
-    ])
-
-elements.append(
-    text(24, 390,
-         f"Formal probability/impact assessment pending: {unrated}",
-         14, GREY)
-)
-
-save_svg(
-    "risk-profile.svg", 560, 420,
-    elements, "Architecture risk profile"
-)
+el=[text(24,38,'Program risk profile',23,NAVY,700),text(24,66,'Current / target (not demonstrated)',15,GREY)]
+for j,(prefix,label) in enumerate([('AR-','Architecture'),('PR-','Program')]):
+    rs=[r for r in open_items('risks') if r['id'].startswith(prefix)]
+    el.append(text(24,100+j*170,label+' — '+str(len(rs)),17,NAVY,700))
+    for i,(band,color) in enumerate([('High','#b45353'),('Medium',BLUE),('Low',GREEN)]):
+        y=115+j*170+i*40
+        c=sum(risk_band(r['residual_score'])==band for r in rs); q=sum(risk_band(r.get('target_score'))==band for r in rs)
+        el.extend([text(24,y+15,band,14,SLATE),rect(150,y,250*c/max(1,len(rs)),10,color,color,2),rect(150,y+13,250*q/max(1,len(rs)),8,'#94a3b8','#94a3b8',2),text(430,y+15,f'{c} / {q}',15,NAVY)])
+el.append(text(24,425,f'Unassessed current risks: {unrated}',14,GREY))
+save_svg('risk-profile.svg',560,450,el,'Current and target risk profile')
 
 # 5. G2 readiness
 g2 = [
@@ -452,9 +424,9 @@ md = [
     "",
     f'**Version:** {program["governance_version"]}',
     "",
-    f'**Reporting date:** {program["reporting_date"]}',
+    f'**Snapshot reporting date (not live):** {program["reporting_date"]}',
     "",
-    "**Status:** Governance foundation",
+    "**Status:** Approved governance framework",
     "",
     "> Generated from authoritative governance registers. "
     "Do not edit this dashboard manually.",
@@ -481,9 +453,9 @@ md = [
     "### Top three risks requiring attention",
     "",
     table(
-        ["ID", "Risk", "Existing rating", "Mitigation"],
+        ["ID", "Risk", "Current rating", "Mitigation"],
         [(r["id"], r["description"],
-          r["existing_rating"], r["mitigation"])
+          risk_band(r["residual_score"]), r["mitigation"])
          for r in top_risks]
     ),
     "",
@@ -647,9 +619,9 @@ while len(nextdays)<5:
  d+=timedelta(days=1)
  if d.weekday()<5:nextdays.append(str(d))
 with dashboard.open('a',encoding='utf8') as f:
- f.write('\n## Daily delivery — reporting date '+str(asof)+'\n\n')
- for label,items in [('Today', [r for r in active if r['forecast_start']<=str(asof)<=r['forecast_end']]),('Next five working days',[r for r in active if any(r['forecast_start']<=d<=r['forecast_end'] for d in nextdays)]),('Blocked or overdue',[r for r in active if r['status']=='Blocked' or r['forecast_end']<str(asof)]),('Completed this week',[r for r in data['wbs'] if r['actual_end'] and str(asof-timedelta(days=asof.weekday()))<=r['actual_end']<=str(asof)])]:
-  f.write('\n### '+label+'\n\n'+(table(cols,rows(items)) if items else 'None recorded.')+'\n')
+ f.write('\n## Delivery outlook — as of '+str(asof)+'\n\n')
+ for label,items in [('Scheduled for '+str(asof), [r for r in active if r['forecast_start']<=str(asof)<=r['forecast_end']]),('Upcoming activities — '+nextdays[0]+' to '+nextdays[-1],[r for r in active if any(r['forecast_start']<=d<=r['forecast_end'] for d in nextdays)]),('Blocked or overdue as of '+str(asof),[r for r in active if r['status']=='Blocked' or r['forecast_end']<str(asof)]),('Completed — '+str(asof-timedelta(days=asof.weekday()))+' to '+str(asof),[r for r in data['wbs'] if r['actual_end'] and str(asof-timedelta(days=asof.weekday()))<=r['actual_end']<=str(asof)])]:
+  f.write('\n### '+label+'\n\n'+(table(cols,rows(items)) if items else 'No activities recorded for this reporting period.')+'\n')
  f.write('\n### Workstream effort progress\n\n'+table(['Workstream','Planned h','Remaining h'],[(ws,sum(float(r['baseline_hours'] or 0) for r in data['wbs'] if r['workstream']==ws),sum(float(r['remaining_hours'] or 0) for r in data['wbs'] if r['workstream']==ws)) for ws in sorted({r['workstream'] for r in data['wbs'] if r['workstream']})])+'\n')
  f.write('\n### Technical sequencing sensitivity (not resource float)\n\n'+table(['ID','Activity','Technical float h'],[(r['id'],r['activity'],r['technical_float_hours']) for r in active if r['technical_float_hours'] and float(r['technical_float_hours'])<=8][:15])+'\n')
  f.write('\nWarranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.\n')
@@ -731,3 +703,14 @@ import re as _schedule_re
 _text=dashboard.read_text(encoding='utf8')
 _text=_schedule_re.sub(r'(?m)^\|\s*Critical activity\s*\|[^\n]*\n\|[ :|\-]+\|\s*\n(?=\s*(?:\n|!|#|$))','Critical path and resource-constrained float: pending validation.\n',_text)
 dashboard.write_text(_text,encoding='utf8')
+
+# SIMPLIFIED WBS VIEW V1
+# Projection only: source records remain authoritative; buffer is not yet computed.
+fields=['id','activity','baseline_start','baseline_end','actual_start','actual_end','baseline_hours','actual_hours','buffer_hours','predecessors','status']
+with (GOV/'wbs-execution.csv').open('w',newline='',encoding='utf8') as f:
+    writer=csv.writer(f)
+    writer.writerow(['WBS ID','Activity','Planned Start','Planned End','Actual Start','Actual End','Planned Effort (h)','Actual Effort (h)','Available Buffer (h)','Depends On','Status'])
+    for r in data['wbs']:
+        writer.writerow([r.get(k,'') for k in fields])
+with dashboard.open('a',encoding='utf8') as f:
+    f.write('\n## Simplified WBS\n\n[11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Dependencies include the existing resource sequence; buffer is blank until the rolling scheduler is validated.\n')
