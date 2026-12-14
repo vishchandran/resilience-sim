@@ -1,0 +1,55 @@
+WBS-001.03 — Regional Routing and Health Probes
+Validation date: December 14, 2026
+
+IMPLEMENTATION
+- Global Traffic Router using HAProxy.
+- CA and US regional load balancers.
+- Two active CA gateway probes.
+- One passive US gateway probe.
+- Independent liveness and readiness endpoints.
+- Aggregate regional readiness endpoint.
+- Health-based gateway exclusion and reinstatement.
+- Standby routing disabled pending failover authorization.
+
+VALIDATION RESULTS
+- Normal traffic distribution: PASS
+- Partial regional degradation: PASS
+- Complete CA regional unavailability: PASS
+- US standby readiness during CA outage: PASS
+- Unauthorized standby routing prevention: PASS
+- Progressive regional recovery: PASS
+- Full regional restoration: PASS
+- Automated regression: 12/12 checks passed.
+- Customer test requests: 100.
+- Container resource limits: PASS
+- Test container and network cleanup: PASS
+
+RESOURCE OBSERVATION
+- Containers: 6
+- Configured memory limits: 288 MiB
+- Observed idle memory usage: 107.08 MiB
+- Aggregate observed CPU usage: 0.76%
+- Memory utilization: 37.18%
+
+IMPLEMENTATION REFINEMENT
+Regional readiness is evaluated using the aggregate
+availability of healthy gateways rather than forwarding
+regional health checks to individual gateway instances.
+
+SUPPORTING EVIDENCE
+- WBS-001.03-routing-results.txt
+- WBS-001.03-resource-results.txt
+- scripts/engineering/validate-routing.sh
+
+LIMITATIONS
+- Lightweight gateway probes, not production applications.
+- Readiness failure injection, not physical regional failure.
+- Fixed convergence waits, not measured recovery latency.
+- Idle resource observations, not capacity benchmarks.
+- Financial recovery and authorized regional failover
+  remain future implementation activities.
+
+VALIDATION STATUS
+Routing foundation validation: PASS
+Governance closure approved.
+Actual effort: 1.5 hours (approved estimate).

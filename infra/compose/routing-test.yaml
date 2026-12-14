@@ -1,0 +1,75 @@
+x-gateway: &gateway
+  image: python:3.12-alpine
+  platform: linux/arm64
+  command: ["python", "-u", "/app/server.py"]
+  volumes:
+    - ./infra/routing/health/server.py:/app/server.py:ro
+  mem_limit: 64m
+  cpus: 0.25
+  restart: "no"
+
+x-haproxy: &haproxy
+  image: haproxy:3.2-alpine
+  platform: linux/arm64
+  mem_limit: 32m
+  cpus: 0.25
+  restart: "no"
+
+services:
+
+  ca-gateway-1:
+    <<: *gateway
+    environment:
+      REGION: CA
+      INSTANCE: ca-gateway-1
+    networks:
+      - ca_private
+
+  ca-gateway-2:
+    <<: *gateway
+    environment:
+      REGION: CA
+      INSTANCE: ca-gateway-2
+    networks:
+      - ca_private
+
+  us-gateway-1:
+    <<: *gateway
+    environment:
+      REGION: US
+      INSTANCE: us-gateway-1
+    networks:
+      - us_private
+
+  ca-regional-lb:
+    <<: *haproxy
+    volumes:
+      - ./infra/routing/regional/ca-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      - customer_dmz
+      - ca_private
+    depends_on:
+      - ca-gateway-1
+      - ca-gateway-2
+
+  us-regional-lb:
+    <<: *haproxy
+    volumes:
+      - ./infra/routing/regional/us-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      - customer_dmz
+      - us_private
+    depends_on:
+      - us-gateway-1
+
+  global-router:
+    <<: *haproxy
+    volumes:
+      - ./infra/routing/global/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      - customer_dmz
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      - ca-regional-lb
+      - us-regional-lb

@@ -1,3 +1,4 @@
 id,wbs_id,date,task,planned_hours,actual_hours,remaining_hours,status,blocker,evidence_ref
 TASK-20261214-001,WBS-001.01,2026-12-14,Define Compose environment and service inventory,2,0.5,0,Complete,,docs/03-execution/evidence/WBS-001.01-validation.txt
 TASK-20261214-002,WBS-001.02,2026-12-14,Configure DMZ private and data networks,3,2.5,0,Complete,,docs/03-execution/evidence/WBS-001.02-validation.txt
+TASK-20261214-003,WBS-001.03,2026-12-14,Configure regional routing and health probes,3,1.5,0,Complete,,docs/03-execution/evidence/WBS-001.03-validation.txt

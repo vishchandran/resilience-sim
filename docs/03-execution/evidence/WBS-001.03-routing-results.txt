@@ -1,0 +1,27 @@
+ROUTING FOUNDATION REGRESSION
+Mon 14 Dec 2026 21:06:11 UTC
+
+SCENARIO 1: Normal operation
+PASS: ca regional readiness = 200
+PASS: us regional readiness = 200
+PASS: Traffic distribution GW1=10 GW2=10
+
+SCENARIO 2: Partial degradation
+PASS: ca regional readiness = 200
+PASS: Traffic distribution GW1=0 GW2=20
+
+SCENARIO 3: Complete CA outage
+PASS: ca regional readiness = 503
+PASS: us regional readiness = 200
+PASS: 20/20 requests rejected without standby failover
+
+SCENARIO 4: Progressive recovery
+PASS: ca regional readiness = 200
+PASS: Traffic distribution GW1=20 GW2=0
+
+SCENARIO 5: Full restoration
+PASS: ca regional readiness = 200
+PASS: Traffic distribution GW1=10 GW2=10
+
+Passed: 12 / 12
+RESULT: PASS

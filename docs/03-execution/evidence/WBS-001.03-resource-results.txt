@@ -1,0 +1,7 @@
+NAME                                       CPU %     MEM USAGE / LIMIT   MEM %
+resilience-routing-test-global-router-1    0.09%     21.68MiB / 32MiB    67.76%
+resilience-routing-test-ca-regional-lb-1   0.14%     20.63MiB / 32MiB    64.47%
+resilience-routing-test-us-regional-lb-1   0.00%     18.3MiB / 32MiB     57.20%
+resilience-routing-test-us-gateway-1-1     0.02%     15.25MiB / 64MiB    23.82%
+resilience-routing-test-ca-gateway-2-1     0.20%     15.13MiB / 64MiB    23.65%
+resilience-routing-test-ca-gateway-1-1     0.02%     16.24MiB / 64MiB    25.38%
