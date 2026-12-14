@@ -88,12 +88,94 @@ The program will evaluate resilience effectiveness through measurable business a
 
 ## Program Status
 
-Overall status: Green<br>
-Current phase: Planning (authorized at G1)<br>
-G1: Conditional GO approved 2026-12-08; Initiation closed; Planning authorized.
+**Overall program status:** Green
 
-Repository readiness: GitHub remote creation, initial artifact publication and local/remote synchronization completed. GOV-001 — Program Governance & Control Workbook is deferred under accepted EXC-001 and must be completed before G2.
+**Current phase:** 03 — Execution (Monitoring & Control)
 
-The platform will be delivered incrementally through a structured program lifecycle, from planning through engineering, resilience validation, production release and operational stabilization.
+| Lifecycle phase | Status |
+|---|---|
+| Program Control Centre | Ongoing |
+| Initiation | Closed |
+| Planning | Closed |
+| Execution | In progress |
+| Pre-Production | Not started |
+| Production | Not started |
+| Warranty | Not started |
 
-Supporting program and engineering documentation will be maintained in the `docs/` directory.
+G1 and G2 have been approved. Engineering execution is authorized.
+
+The next delivery milestone is M1 — Engineering Foundation.
+The next stage gate is G3 — Execution Closure.
+
+[View the Program Command Centre](docs/00-program-governance/GOV-001-command-centre.md)
+for current delivery progress, milestones, risks, effort,
+schedule and governance status.
+
+## Engineering Delivery
+
+The platform is being implemented incrementally,
+with each engineering activity linked to approved
+requirements, architecture, acceptance criteria and
+validation evidence.
+
+### Engineering progress
+
+The environment and infrastructure foundation has
+successfully completed technical acceptance.
+
+Delivered capabilities include:
+
+- ARM64-compatible container infrastructure.
+- Isolated DEV, SIT, PREPROD and PROD environments.
+- DMZ, private and service-specific data networks.
+- Regional traffic routing and health-based load balancing.
+- Controlled standby-region traffic eligibility.
+- Environment-specific secrets and persistent storage.
+- Reproducible infrastructure startup.
+- Adaptive infrastructure discovery and network policy validation.
+- Automated validation evidence and negative testing.
+
+The next engineering work package establishes reproducible
+builds, immutable artifacts and CI/CD foundations.
+
+These capabilities have been validated using foundation
+probes. Full banking application functionality, production
+capacity and end-to-end resilience remain subject to
+subsequent engineering delivery and validation.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Customer and operations interfaces | React, TypeScript |
+| Application services | Python, FastAPI |
+| Routing and load balancing | HAProxy |
+| Transactional storage | PostgreSQL |
+| Caching and messaging | Redis, Redis Streams |
+| Container infrastructure | Docker Compose |
+| Observability | OpenTelemetry, Prometheus, Loki, Tempo, Grafana |
+| Performance and resilience testing | k6, Toxiproxy |
+| Engineering automation | Node.js, Bash |
+| Governance automation | Python, GitHub Actions |
+| Source control and delivery | Git, GitHub |
+
+The technology stack represents the approved target
+architecture. Components are implemented and validated
+progressively throughout execution.
+
+## Program Documentation
+
+| Artifact | Description |
+|---|---|
+| [GOV-001 — Program Command Centre](docs/00-program-governance/GOV-001-command-centre.md) | Live program governance and delivery progress |
+| [INI-001 — Program Charter](docs/01-initiation/INI-001-program-charter.md) | Business objectives and program authorization |
+| [INI-002 — Opportunity and Feasibility](docs/01-initiation/INI-002-opportunity-feasibility-assessment.md) | Business case and feasibility |
+| [PLN-001 — Integrated Program Plan](docs/02-planning/PLN-001-integrated-program-plan.md) | Delivery roadmap and execution baseline |
+| [PLN-002 — Requirements Specification](docs/02-planning/PLN-002-requirements-specification.md) | Business and technical requirements |
+| [PLN-003 — Architecture and Design](docs/02-planning/PLN-003-architecture-and-design.md) | Enterprise architecture and engineering design |
+| [PLN-004 — Integrated Test Strategy](docs/02-planning/PLN-004-integrated-test-strategy.md) | Testing and recovery assurance |
+| [PLN-005 — TPMO Exception Register](docs/02-planning/PLN-005-tpmo-exception-register.md) | Governance exceptions |
+| [Engineering Evidence](docs/03-execution/evidence/) | Execution and technical validation results |
+
+All financial projections and business impact figures
+are hypothetical and intended for simulation purposes.
