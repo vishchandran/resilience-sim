@@ -1,0 +1,124 @@
+name: Engineering CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engineering-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-integrity:
+    name: Repository Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git diff --check "$BASE_SHA" HEAD
+          else
+            git diff-tree --check HEAD
+          fi
+
+      - name: Check prohibited tracked files
+        run: |
+          if git ls-files | grep -E '(^|/)secrets/|\.secret$|(^|/)\.DS_Store$'; then
+            echo "Prohibited tracked files detected."
+            exit 1
+          fi
+
+  script-validation:
+    name: Script Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Validate Bash scripts
+        run: |
+          set -e
+          while IFS= read -r -d '' file; do
+            bash -n "$file"
+          done < <(find scripts -type f -name '*.sh' -print0)
+
+      - name: Validate Node.js scripts
+        run: |
+          set -e
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find scripts -type f -name '*.mjs' -print0)
+
+      - name: Validate Python scripts
+        run: python -m compileall -q scripts infra
+
+  compose-validation:
+    name: Compose Configuration
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, sit, preprod, prod]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Validate Compose configuration
+        env:
+          TARGET_ENV: ${{ matrix.environment }}
+        run: |
+          set -e
+
+          docker compose \
+            --env-file "config/environments/${TARGET_ENV}.env" \
+            -f compose.yaml config --quiet
+
+          for override in \
+            network-test \
+            service-isolation-test \
+            routing-test \
+            storage-test
+          do
+            docker compose \
+              --env-file "config/environments/${TARGET_ENV}.env" \
+              -f compose.yaml \
+              -f "infra/compose/${override}.yaml" \
+              config --quiet
+          done
