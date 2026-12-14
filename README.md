@@ -90,7 +90,7 @@ The program will evaluate resilience effectiveness through measurable business a
 
 **Overall program status:** Green
 
-**Current phase:** 03 — Execution (Monitoring & Control)
+**Current phase:** 03 — Execution
 
 | Lifecycle phase | Status |
 |---|---|
