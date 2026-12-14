@@ -46,3 +46,7 @@ tmp/
 *_tmp.html
 /output/
 *.pyc
+
+# Protected local secret storage
+/secrets/
+*.secret

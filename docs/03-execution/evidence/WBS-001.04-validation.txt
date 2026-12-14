@@ -1,0 +1,90 @@
+WBS-001.04 — Environment Volumes and Secrets
+Validation timestamp: Mon 14 Dec 2026 21:36:07 UTC
+
+=== Host Architecture ===
+darwin / arm64
+
+=== Credential Validation ===
+PASS: DEV — format, permissions, uniqueness and Git exclusion
+PASS: SIT — format, permissions, uniqueness and Git exclusion
+PASS: PREPROD — format, permissions, uniqueness and Git exclusion
+PASS: PROD — format, permissions, uniqueness and Git exclusion
+RESULT: PASS — All four credentials validated
+
+=== Runtime Security and Storage Validation ===
+
+Environment: DEV
+PASS: Correct environment volume
+PASS: Original transaction data retained
+PASS: Secret mounted read-only
+PASS: Correct environment credential mounted
+PASS: Unauthorized container has no secret
+PASS: Unauthorized container has no transaction file
+
+Environment: SIT
+PASS: Correct environment volume
+PASS: Original transaction data retained
+PASS: Secret mounted read-only
+PASS: Correct environment credential mounted
+PASS: Unauthorized container has no secret
+PASS: Unauthorized container has no transaction file
+
+Environment: PREPROD
+PASS: Correct environment volume
+PASS: Original transaction data retained
+PASS: Secret mounted read-only
+PASS: Correct environment credential mounted
+PASS: Unauthorized container has no secret
+PASS: Unauthorized container has no transaction file
+
+Environment: PROD
+PASS: Correct environment volume
+PASS: Original transaction data retained
+PASS: Secret mounted read-only
+PASS: Correct environment credential mounted
+PASS: Unauthorized container has no secret
+PASS: Unauthorized container has no transaction file
+
+RESULT: PASS — 24/24 checks passed
+
+=== Persistent Volume Inventory ===
+DRIVER    VOLUME NAME
+local     resilience-sim-dev_foundation_data
+local     resilience-sim-preprod_foundation_data
+local     resilience-sim-prod_foundation_data
+local     resilience-sim-sit_foundation_data
+
+=== Runtime Resource Consumption ===
+NAME                                          CPU %     MEM USAGE / LIMIT
+resilience-sim-prod-authorized-probe-1        0.00%     1.824MiB / 16MiB
+resilience-sim-prod-unauthorized-probe-1      0.00%     1.555MiB / 16MiB
+resilience-sim-preprod-authorized-probe-1     0.00%     1.273MiB / 16MiB
+resilience-sim-preprod-unauthorized-probe-1   0.00%     1.594MiB / 16MiB
+resilience-sim-sit-unauthorized-probe-1       0.00%     1.117MiB / 16MiB
+resilience-sim-sit-authorized-probe-1         0.00%     1.488MiB / 16MiB
+resilience-sim-dev-authorized-probe-1         0.00%     1008KiB / 16MiB
+resilience-sim-dev-unauthorized-probe-1       0.00%     636KiB / 16MiB
+
+RESULT: PASS
+
+=== Governance Closure ===
+Actual execution date: 2026-12-14
+Baseline effort: 3.0 hours
+Approved actual effort: 1.5 hours
+Effort saved: 1.5 hours
+Rolling effort buffer: 5.0 hours
+Baseline schedule: Unchanged
+Technical acceptance: Passed
+Temporary test infrastructure: Removed
+Protected credentials: Retained and revalidated
+
+=== Engineering Convention ===
+Node.js and Bash are preferred for new host-side engineering
+automation to avoid Intel Python subprocess compatibility issues.
+Existing Python governance scripts remain unchanged.
+Containerized Python application architecture remains unchanged.
+
+=== Residual Validation Scope ===
+Database authentication, service-specific credentials,
+non-root application access, credential rotation and encryption
+at rest require subsequent implementation and validation.

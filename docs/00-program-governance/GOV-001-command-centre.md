@@ -127,7 +127,7 @@ All financial projections and business scenarios are hypothetical. Engineering e
 
 ## 7. Live delivery and modeled cost
 
-Planned effort: 581h; remaining: 573h. No effort contingency. Dates provisional until G2.
+Planned effort: 581h; remaining: 570h. No effort contingency. Dates provisional until G2.
 
 Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central reserve retained: $46,600.
 
@@ -140,6 +140,7 @@ Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central res
 | 2026-12-14 | Define Compose environment and service inventory | WBS-001.01 | Complete |
 | 2026-12-14 | Configure DMZ private and data networks | WBS-001.02 | Complete |
 | 2026-12-14 | Configure regional routing and health probes | WBS-001.03 | Complete |
+| 2026-12-14 | Create isolated environment volumes and secrets | WBS-001.04 | Complete |
 
 ### Additional registers
 
@@ -191,7 +192,6 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| WBS-001.04 | Create isolated environment volumes and secrets | 2026-12-15 | 3 | Planned |
 | WBS-001.05 | Verify network boundaries and reproducible startup | 2026-12-15 | 2 | Planned |
 | WBS-002.01 | Configure repository checks and PR workflow | 2026-12-15 | 2 | Planned |
 | WBS-002.02 | Build ARM64 images and pin dependencies | 2026-12-16 | 3 | Planned |
@@ -222,12 +222,13 @@ No activities recorded for this reporting period.
 | WBS-001.01 | Define Compose environment and service inventory | 2026-12-14 | 0 | Complete |
 | WBS-001.02 | Configure DMZ private and data networks | 2026-12-14 | 0 | Complete |
 | WBS-001.03 | Configure regional routing and health probes | 2026-12-14 | 0 | Complete |
+| WBS-001.04 | Create isolated environment volumes and secrets | 2026-12-15 | 0 | Complete |
 
 ### Workstream effort progress
 
 | Workstream | Planned h | Remaining h |
 | --- | --- | --- |
-| WS01 | 13.0 | 5.0 |
+| WS01 | 13.0 | 2.0 |
 | WS02 | 31.0 | 31.0 |
 | WS03 | 83.0 | 83.0 |
 | WS04 | 47.0 | 47.0 |
@@ -243,7 +244,6 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-001.04 | Create isolated environment volumes and secrets | 0.0 |
 | WBS-001.05 | Verify network boundaries and reproducible startup | 0.0 |
 | WBS-002.01 | Configure repository checks and PR workflow | 0.0 |
 | WBS-002.02 | Build ARM64 images and pin dependencies | 0.0 |
@@ -258,6 +258,7 @@ No activities recorded for this reporting period.
 | WBS-005.03 | Tune resource limits and document feasibility | 0.0 |
 | WBS-006.01 | Define service-owned schemas and migrations | 0.0 |
 | WBS-006.02 | Implement ledger accounts and balanced postings | 0.0 |
+| WBS-006.03 | Implement atomic reservation and release | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
@@ -271,6 +272,6 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 [11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
 
-**Available effort buffer:** 3.5 hours.
+**Available effort buffer:** 5 hours.
 
 **Unabsorbed effort overrun:** 0 hours.

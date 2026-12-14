@@ -1,0 +1,29 @@
+services:
+  authorized-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    network_mode: none
+    volumes:
+      - foundation_data:/data
+    secrets:
+      - db_password
+    mem_limit: 16m
+    cpus: 0.25
+    restart: "no"
+
+  unauthorized-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    network_mode: none
+    mem_limit: 16m
+    cpus: 0.25
+    restart: "no"
+
+volumes:
+  foundation_data:
+
+secrets:
+  db_password:
+    file: ./secrets/${APP_ENV:?APP_ENV required}/db-password.secret
