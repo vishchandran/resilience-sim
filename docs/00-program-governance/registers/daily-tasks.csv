@@ -3,3 +3,4 @@ TASK-20261214-001,WBS-001.01,2026-12-14,Define Compose environment and service i
 TASK-20261214-002,WBS-001.02,2026-12-14,Configure DMZ private and data networks,3,2.5,0,Complete,,docs/03-execution/evidence/WBS-001.02-validation.txt
 TASK-20261214-003,WBS-001.03,2026-12-14,Configure regional routing and health probes,3,1.5,0,Complete,,docs/03-execution/evidence/WBS-001.03-validation.txt
 TASK-20261214-004,WBS-001.04,2026-12-14,Create isolated environment volumes and secrets,3,1.5,0,Complete,,docs/03-execution/evidence/WBS-001.04-validation.txt
+TASK-20261214-005,WBS-001.05,2026-12-14,Verify network boundaries and reproducible startup,2,2.5,0,Complete,,docs/03-execution/evidence/WBS-001.05-validation.txt

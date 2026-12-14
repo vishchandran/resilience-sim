@@ -1,0 +1,49 @@
+=== WBS-001.05 RESOURCE VALIDATION ===
+Mon 14 Dec 2026 22:53:13 UTC
+
+=== DOCKER HOST CAPACITY ===
+Architecture=aarch64 CPUs=8 MemoryBytes=8319705088
+
+=== CONTAINER RESOURCE CONSUMPTION ===
+NAME                                       CPU %     MEM USAGE / LIMIT
+resilience-sim-prod-ca-gmt-app-1           0.00%     624KiB / 7.748GiB
+resilience-sim-prod-ca-gmt-db-1            0.00%     636KiB / 7.748GiB
+resilience-sim-preprod-ca-gmt-app-1        0.00%     620KiB / 7.748GiB
+resilience-sim-preprod-ca-gmt-db-1         0.00%     640KiB / 7.748GiB
+resilience-sim-sit-ca-gmt-app-1            0.00%     616KiB / 7.748GiB
+resilience-sim-sit-ca-gmt-db-1             0.00%     636KiB / 7.748GiB
+resilience-sim-dev-global-router-1         0.07%     17.59MiB / 32MiB
+resilience-sim-dev-us-regional-lb-1        0.06%     21.29MiB / 32MiB
+resilience-sim-dev-us-ledger-app-1         0.00%     620KiB / 7.748GiB
+resilience-sim-dev-us-gmt-app-1            0.00%     620KiB / 7.748GiB
+resilience-sim-dev-us-wire-app-1           0.00%     624KiB / 7.748GiB
+resilience-sim-dev-us-gateway-1-1          0.02%     15.22MiB / 64MiB
+resilience-sim-dev-us-authorized-probe-1   0.00%     616KiB / 7.748GiB
+resilience-sim-dev-us-app-probe-1          0.00%     616KiB / 7.748GiB
+resilience-sim-dev-integration-probe-1     0.00%     624KiB / 7.748GiB
+resilience-sim-dev-ca-data-probe-1         0.00%     632KiB / 7.748GiB
+resilience-sim-dev-ca-authorized-probe-1   0.00%     620KiB / 7.748GiB
+resilience-sim-dev-us-gmt-db-1             0.00%     644KiB / 7.748GiB
+resilience-sim-dev-us-data-probe-1         0.00%     636KiB / 7.748GiB
+resilience-sim-dev-us-wire-db-1            0.00%     644KiB / 7.748GiB
+resilience-sim-dev-ca-regional-lb-1        0.06%     15.99MiB / 32MiB
+resilience-sim-dev-ca-gmt-db-1             0.00%     636KiB / 7.748GiB
+resilience-sim-dev-ca-gmt-app-1            0.00%     624KiB / 7.748GiB
+resilience-sim-dev-dmz-probe-1             0.00%     620KiB / 7.748GiB
+resilience-sim-dev-us-ledger-db-1          0.00%     640KiB / 7.748GiB
+resilience-sim-dev-ca-ledger-app-1         0.00%     624KiB / 7.748GiB
+resilience-sim-dev-ca-wire-app-1           0.00%     616KiB / 7.748GiB
+resilience-sim-dev-ca-gateway-1-1          0.02%     14.97MiB / 64MiB
+resilience-sim-dev-ca-gateway-2-1          0.19%     14.6MiB / 64MiB
+resilience-sim-dev-ca-app-probe-1          0.00%     620KiB / 7.748GiB
+resilience-sim-dev-ca-wire-db-1            0.00%     636KiB / 7.748GiB
+resilience-sim-dev-ca-ledger-db-1          0.00%     632KiB / 7.748GiB
+resilience-sim-dev-unauthorized-probe-1    0.00%     612KiB / 16MiB
+resilience-sim-dev-authorized-probe-1      0.00%     636KiB / 16MiB
+
+=== DOCKER STORAGE ===
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          11        10        2.428GB   535.2MB (22%)
+Containers      41        34        9.953MB   2.933MB (29%)
+Local Volumes   14        6         242.1MB   193.1MB (79%)
+Build Cache     53        0         1.568GB   806MB

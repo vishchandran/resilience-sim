@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT="resilience-routing-test"
-URL="http://127.0.0.1:18080/whoami"
+PROJECT="${1:-resilience-routing-test}"
+URL="${2:-http://127.0.0.1:18080/whoami}"
 GW1="${PROJECT}-ca-gateway-1-1"
 GW2="${PROJECT}-ca-gateway-2-1"
 ROUTER="${PROJECT}-global-router-1"

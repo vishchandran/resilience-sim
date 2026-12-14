@@ -1,0 +1,82 @@
+WBS-001.05 — Verify network boundaries and reproducible startup
+
+Execution date: 2026-12-14
+Technical acceptance: PASS
+Program Owner approved actual effort: 2.5 hours
+
+ACCEPTANCE RESULTS
+
+FND-01 — Environment configuration
+PASS: 20/20 Compose configuration checks.
+
+FND-02 — Integrated runtime startup
+PASS: 28/28 DEV containers started.
+
+FND-03 — Network and service isolation
+PASS: 93/93 adaptive connectivity checks at original scale.
+PASS: 102/102 adaptive connectivity checks at expanded scale.
+Zero failed tests and zero execution errors.
+
+FND-04 — Regional routing and health
+PASS: 12/12 routing regression checks.
+CA remains the active region.
+US remains ineligible for customer traffic without authorization.
+
+FND-05 — Secrets and persistent storage
+PASS: 4/4 integrated storage and secret access checks.
+
+FND-06 — Reproducible startup
+PASS: Integrated shutdown and recreation.
+Persistent synthetic data retained across container recreation.
+
+FND-07 — Resource consumption
+PASS: Resource measurements captured for 34 running containers.
+Docker host: ARM64, 8 CPUs, approximately 7.75 GiB memory.
+Aggregate idle container memory: approximately 112 MiB.
+Aggregate container CPU snapshot: 0.42 percent.
+Formal workload capacity validation remains under WBS-005.
+
+FND-08 — Reusable validation framework
+PASS: Dynamic infrastructure discovery.
+PASS: Independent network policy evaluation.
+PASS: Desired-state reconciliation.
+PASS: Destination readiness before and after connectivity tests.
+PASS: Automatic adaptation to horizontal scaling.
+PASS: Four synthetic negative deployment tests.
+PASS: Live unauthorized network attachment detected.
+PASS: Original network isolation restored.
+PASS: Automated timestamped JSON evidence generation.
+
+SUPPORTING EVIDENCE
+
+foundation-validation-2026-12-14T22-49-56-427Z.json
+foundation-validation-2026-12-14T22-52-23-340Z.json
+WBS-001.05-resource-results.txt
+
+CLEANUP
+
+PASS: Original deployment scale restored.
+PASS: Zero remaining resilience-sim containers.
+PASS: Zero remaining resilience-sim networks.
+PASS: Zero remaining resilience-sim volumes.
+PASS: All four environment credentials retained and validated.
+
+LIMITATIONS
+
+Validation applies to temporary foundation probes.
+Actual banking service authentication and authorization,
+image digest drift, production capacity, service-specific
+resource limits and autoscaling-controller integration
+remain subject to subsequent engineering validation.
+
+EFFORT AND GOVERNANCE
+
+Activity baseline effort: 2.0 hours.
+Approved actual effort: 2.5 hours.
+Activity effort overrun: 0.5 hours.
+Overrun absorbed by accumulated rolling effort buffer.
+Remaining rolling effort buffer: 4.5 hours.
+
+No approved scope or schedule baseline changes.
+Technical acceptance: 8/8 criteria passed.
+Governance closure subject to register update and synchronization.

@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "name": "foundation-integrated-validation",
+  "environments": {
+    "dev": {
+      "composeFiles": [
+        "compose.yaml",
+        "infra/compose/network-test.yaml",
+        "infra/compose/service-isolation-test.yaml",
+        "infra/compose/routing-test.yaml",
+        "infra/compose/storage-test.yaml"
+      ],
+      "services": "all",
+      "scaleOverrides": {}
+    },
+    "sit": {
+      "composeFiles": [
+        "compose.yaml",
+        "infra/compose/service-isolation-test.yaml"
+      ],
+      "services": [
+        "ca-gmt-app",
+        "ca-gmt-db"
+      ],
+      "scaleOverrides": {}
+    },
+    "preprod": {
+      "composeFiles": [
+        "compose.yaml",
+        "infra/compose/service-isolation-test.yaml"
+      ],
+      "services": [
+        "ca-gmt-app",
+        "ca-gmt-db"
+      ],
+      "scaleOverrides": {}
+    },
+    "prod": {
+      "composeFiles": [
+        "compose.yaml",
+        "infra/compose/service-isolation-test.yaml"
+      ],
+      "services": [
+        "ca-gmt-app",
+        "ca-gmt-db"
+      ],
+      "scaleOverrides": {}
+    }
+  }
+}

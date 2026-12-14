@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "scope": "foundation-network-probes",
+  "defaultDecision": "deny",
+  "unknownServiceAction": "fail",
+  "rules": [
+    {
+      "id": "NET-001",
+      "sourceRole": "application",
+      "targetRole": "database",
+      "sameEnvironment": true,
+      "sameRegion": true,
+      "sameService": true,
+      "decision": "allow"
+    },
+    {
+      "id": "NET-006",
+      "sourceRole": "authorized-regional-probe",
+      "targetRole": "regional-data-probe",
+      "sameEnvironment": true,
+      "sameRegion": true,
+      "decision": "allow"
+    }
+  ]
+}

@@ -9,9 +9,9 @@ WBS-001.01,Define Compose environment and service inventory,2026-12-14,2026-12-1
 WBS-001.02,Configure DMZ private and data networks,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,2.5,1.5,WBS-001.01,Complete
 WBS-001.03,Configure regional routing and health probes,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,1.5,2,WBS-001.02,Complete
 WBS-001.04,Create isolated environment volumes and secrets,2026-12-15,2026-12-15,2026-12-14,2026-12-14,3,1.5,3.5,WBS-001.03,Complete
-WBS-001.05,Verify network boundaries and reproducible startup,2026-12-15,2026-12-15,,,2,,5,WBS-001.04,Planned
+WBS-001.05,Verify network boundaries and reproducible startup,2026-12-15,2026-12-15,2026-12-14,2026-12-14,2,2.5,5,WBS-001.04,Complete
 WBS-002,Build pipeline and immutable artifact foundation,2026-12-15,2026-12-17,,,,,,,Planned
-WBS-002.01,Configure repository checks and PR workflow,2026-12-15,2026-12-15,,,2,,,WBS-001.05,Planned
+WBS-002.01,Configure repository checks and PR workflow,2026-12-15,2026-12-15,,,2,,4.5,WBS-001.05,Planned
 WBS-002.02,Build ARM64 images and pin dependencies,2026-12-15,2026-12-16,,,3,,,WBS-002.01,Planned
 WBS-002.03,Publish immutable image manifests,2026-12-16,2026-12-16,,,2,,,WBS-002.02,Planned
 WBS-002.04,Configure unit and security CI checks,2026-12-16,2026-12-16,,,3,,,WBS-002.03,Planned
