@@ -1,0 +1,13 @@
+name: resilience-sim
+
+services:
+  foundation-check:
+    image: haproxy:3.2-alpine
+    platform: linux/arm64
+    command: ["haproxy", "-v"]
+    profiles:
+      - foundation
+    network_mode: none
+    restart: "no"
+    mem_limit: 32m
+    cpus: 0.25

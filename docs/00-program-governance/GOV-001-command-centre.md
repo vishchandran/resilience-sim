@@ -127,7 +127,7 @@ All financial projections and business scenarios are hypothetical. Engineering e
 
 ## 7. Live delivery and modeled cost
 
-Planned effort: 581h; remaining: 581h. No effort contingency. Dates provisional until G2.
+Planned effort: 581h; remaining: 579h. No effort contingency. Dates provisional until G2.
 
 Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central reserve retained: $46,600.
 
@@ -135,7 +135,9 @@ Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central res
 
 ### Daily tasks
 
-No execution tasks recorded; G2 pending.
+| Date | Task | WBS | Status |
+| --- | --- | --- | --- |
+| 2026-12-14 | Define Compose environment and service inventory | WBS-001.01 | Complete |
 
 ### Additional registers
 
@@ -183,7 +185,6 @@ Critical path and resource-constrained float: pending validation.
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| WBS-001.01 | Define Compose environment and service inventory | 2026-12-14 | 2 | Planned |
 | WBS-001.02 | Configure DMZ private and data networks | 2026-12-14 | 3 | Planned |
 | WBS-001.03 | Configure regional routing and health probes | 2026-12-14 | 3 | Planned |
 
@@ -219,12 +220,13 @@ No activities recorded for this reporting period.
 | PLAN-2 | Integrated plan and traceability review | 2026-12-14 | 0 | Complete |
 | PLAN-3 | Governance exception closure and G2 readiness | 2026-12-14 | 0 | Complete |
 | LIFE-G2 | G2 — Planning baseline approval | 2026-12-14 | 0 | Complete |
+| WBS-001.01 | Define Compose environment and service inventory | 2026-12-14 | 0 | Complete |
 
 ### Workstream effort progress
 
 | Workstream | Planned h | Remaining h |
 | --- | --- | --- |
-| WS01 | 13.0 | 13.0 |
+| WS01 | 13.0 | 11.0 |
 | WS02 | 31.0 | 31.0 |
 | WS03 | 83.0 | 83.0 |
 | WS04 | 47.0 | 47.0 |
@@ -240,7 +242,6 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-001.01 | Define Compose environment and service inventory | 0.0 |
 | WBS-001.02 | Configure DMZ private and data networks | 0.0 |
 | WBS-001.03 | Configure regional routing and health probes | 0.0 |
 | WBS-001.04 | Create isolated environment volumes and secrets | 0.0 |
@@ -255,6 +256,7 @@ No activities recorded for this reporting period.
 | WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
 | WBS-005.01 | Measure idle and peak container memory | 0.0 |
 | WBS-005.02 | Benchmark ARM64 CPU and storage | 0.0 |
+| WBS-005.03 | Tune resource limits and document feasibility | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
