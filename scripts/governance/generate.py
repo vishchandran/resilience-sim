@@ -767,12 +767,71 @@ _text=_schedule_re.sub(r'(?m)^\|\s*Critical activity\s*\|[^\n]*\n\|[ :|\-]+\|\s*
 dashboard.write_text(_text,encoding='utf8')
 
 # SIMPLIFIED WBS VIEW V1
-# Projection only: source records remain authoritative; buffer is not yet computed.
-fields=['id','activity','baseline_start','baseline_end','actual_start','actual_end','baseline_hours','actual_hours','buffer_hours','predecessors','status']
-with (GOV/'wbs-execution.csv').open('w',newline='',encoding='utf8') as f:
-    writer=csv.writer(f)
-    writer.writerow(['WBS ID','Activity','Planned Start','Planned End','Actual Start','Actual End','Planned Effort (h)','Actual Effort (h)','Available Buffer (h)','Depends On','Status'])
+# Rolling effort buffer projection.
+# Original baseline effort and schedule remain unchanged.
+fields = [
+    'id', 'activity', 'baseline_start', 'baseline_end',
+    'actual_start', 'actual_end', 'baseline_hours',
+    'actual_hours', 'buffer_hours', 'predecessors', 'status'
+]
+
+parents = {
+    r['parent_id'] for r in data['wbs']
+    if r.get('parent_id')
+}
+
+activities = sorted(
+    [
+        r for r in data['wbs']
+        if r['id'] not in parents
+        and float(r.get('baseline_hours') or 0) > 0
+        and str(r.get('start_work_hour') or '').strip() != ''
+    ],
+    key=lambda r: (
+        float(r['start_work_hour']),
+        r['id']
+    )
+)
+
+balance = 0.0
+buffers = {}
+
+for r in activities:
+    buffers[r['id']] = f"{max(0, balance):g}"
+
+    if r['status'] == 'Complete':
+        planned = float(r.get('baseline_hours') or 0)
+        actual = float(r.get('actual_hours') or 0)
+        balance += planned - actual
+    else:
+        # Future savings cannot be recognized in advance.
+        # Show available buffer only at the next open activity.
+        break
+
+with (GOV/'wbs-execution.csv').open(
+    'w', newline='', encoding='utf8'
+) as f:
+    writer = csv.writer(f, lineterminator='\n')
+    writer.writerow([
+        'WBS ID', 'Activity', 'Planned Start', 'Planned End',
+        'Actual Start', 'Actual End', 'Planned Effort (h)',
+        'Actual Effort (h)', 'Available Buffer (h)',
+        'Depends On', 'Status'
+    ])
+
     for r in data['wbs']:
-        writer.writerow([r.get(k,'') for k in fields])
-with dashboard.open('a',encoding='utf8') as f:
-    f.write('\n## Simplified WBS\n\n[11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Dependencies include the existing resource sequence; buffer is blank until the rolling scheduler is validated.\n')
+        row = dict(r)
+        row['buffer_hours'] = buffers.get(r['id'], '')
+        writer.writerow([row.get(k, '') for k in fields])
+
+with dashboard.open('a', encoding='utf8') as f:
+    f.write(
+        '\n## Simplified WBS\n\n'
+        '[11-column execution view](wbs-execution.csv) · '
+        '[Authoritative source](registers/wbs.csv). '
+        'Generated view: do not edit. '
+        'Unused effort buffer carries forward to the next activity. '
+        'Original baseline effort and dates remain unchanged.\n\n'
+        f'**Available effort buffer:** {max(0, balance):g} hours.\n\n'
+        f'**Unabsorbed effort overrun:** {max(0, -balance):g} hours.\n'
+    )

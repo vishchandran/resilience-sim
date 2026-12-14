@@ -1,0 +1,73 @@
+=== REGIONAL AND DMZ ISOLATION ===
+PASS: resilience-network-test-ca-authorized-probe-1 -> resilience-network-test-ca-data-probe-1 | allowed
+PASS: resilience-network-test-us-authorized-probe-1 -> resilience-network-test-us-data-probe-1 | allowed
+PASS: resilience-network-test-dmz-probe-1 -> resilience-network-test-ca-data-probe-1 | blocked
+PASS: resilience-network-test-dmz-probe-1 -> resilience-network-test-us-data-probe-1 | blocked
+PASS: resilience-network-test-ca-app-probe-1 -> resilience-network-test-ca-data-probe-1 | blocked
+PASS: resilience-network-test-us-app-probe-1 -> resilience-network-test-us-data-probe-1 | blocked
+PASS: resilience-network-test-ca-authorized-probe-1 -> resilience-network-test-us-data-probe-1 | blocked
+PASS: resilience-network-test-us-authorized-probe-1 -> resilience-network-test-ca-data-probe-1 | blocked
+PASS: resilience-network-test-integration-probe-1 -> resilience-network-test-ca-data-probe-1 | blocked
+PASS: resilience-network-test-integration-probe-1 -> resilience-network-test-us-data-probe-1 | blocked
+
+=== SERVICE MICROSEGMENTATION ===
+PASS: resilience-isolation-test-ca-gmt-app-1 -> resilience-isolation-test-ca-gmt-db-1 | allowed
+PASS: resilience-isolation-test-ca-gmt-app-1 -> resilience-isolation-test-ca-wire-db-1 | blocked
+PASS: resilience-isolation-test-ca-gmt-app-1 -> resilience-isolation-test-ca-ledger-db-1 | blocked
+PASS: resilience-isolation-test-ca-gmt-app-1 -> resilience-isolation-test-us-gmt-db-1 | blocked
+PASS: resilience-isolation-test-ca-gmt-app-1 -> resilience-isolation-test-us-wire-db-1 | blocked
+PASS: resilience-isolation-test-ca-gmt-app-1 -> resilience-isolation-test-us-ledger-db-1 | blocked
+PASS: resilience-isolation-test-ca-wire-app-1 -> resilience-isolation-test-ca-gmt-db-1 | blocked
+PASS: resilience-isolation-test-ca-wire-app-1 -> resilience-isolation-test-ca-wire-db-1 | allowed
+PASS: resilience-isolation-test-ca-wire-app-1 -> resilience-isolation-test-ca-ledger-db-1 | blocked
+PASS: resilience-isolation-test-ca-wire-app-1 -> resilience-isolation-test-us-gmt-db-1 | blocked
+PASS: resilience-isolation-test-ca-wire-app-1 -> resilience-isolation-test-us-wire-db-1 | blocked
+PASS: resilience-isolation-test-ca-wire-app-1 -> resilience-isolation-test-us-ledger-db-1 | blocked
+PASS: resilience-isolation-test-ca-ledger-app-1 -> resilience-isolation-test-ca-gmt-db-1 | blocked
+PASS: resilience-isolation-test-ca-ledger-app-1 -> resilience-isolation-test-ca-wire-db-1 | blocked
+PASS: resilience-isolation-test-ca-ledger-app-1 -> resilience-isolation-test-ca-ledger-db-1 | allowed
+PASS: resilience-isolation-test-ca-ledger-app-1 -> resilience-isolation-test-us-gmt-db-1 | blocked
+PASS: resilience-isolation-test-ca-ledger-app-1 -> resilience-isolation-test-us-wire-db-1 | blocked
+PASS: resilience-isolation-test-ca-ledger-app-1 -> resilience-isolation-test-us-ledger-db-1 | blocked
+PASS: resilience-isolation-test-us-gmt-app-1 -> resilience-isolation-test-ca-gmt-db-1 | blocked
+PASS: resilience-isolation-test-us-gmt-app-1 -> resilience-isolation-test-ca-wire-db-1 | blocked
+PASS: resilience-isolation-test-us-gmt-app-1 -> resilience-isolation-test-ca-ledger-db-1 | blocked
+PASS: resilience-isolation-test-us-gmt-app-1 -> resilience-isolation-test-us-gmt-db-1 | allowed
+PASS: resilience-isolation-test-us-gmt-app-1 -> resilience-isolation-test-us-wire-db-1 | blocked
+PASS: resilience-isolation-test-us-gmt-app-1 -> resilience-isolation-test-us-ledger-db-1 | blocked
+PASS: resilience-isolation-test-us-wire-app-1 -> resilience-isolation-test-ca-gmt-db-1 | blocked
+PASS: resilience-isolation-test-us-wire-app-1 -> resilience-isolation-test-ca-wire-db-1 | blocked
+PASS: resilience-isolation-test-us-wire-app-1 -> resilience-isolation-test-ca-ledger-db-1 | blocked
+PASS: resilience-isolation-test-us-wire-app-1 -> resilience-isolation-test-us-gmt-db-1 | blocked
+PASS: resilience-isolation-test-us-wire-app-1 -> resilience-isolation-test-us-wire-db-1 | allowed
+PASS: resilience-isolation-test-us-wire-app-1 -> resilience-isolation-test-us-ledger-db-1 | blocked
+PASS: resilience-isolation-test-us-ledger-app-1 -> resilience-isolation-test-ca-gmt-db-1 | blocked
+PASS: resilience-isolation-test-us-ledger-app-1 -> resilience-isolation-test-ca-wire-db-1 | blocked
+PASS: resilience-isolation-test-us-ledger-app-1 -> resilience-isolation-test-ca-ledger-db-1 | blocked
+PASS: resilience-isolation-test-us-ledger-app-1 -> resilience-isolation-test-us-gmt-db-1 | blocked
+PASS: resilience-isolation-test-us-ledger-app-1 -> resilience-isolation-test-us-wire-db-1 | blocked
+PASS: resilience-isolation-test-us-ledger-app-1 -> resilience-isolation-test-us-ledger-db-1 | allowed
+
+=== ENVIRONMENT ISOLATION ===
+PASS: resilience-sim-dev-ca-gmt-app-1 -> resilience-sim-dev-ca-gmt-db-1 | allowed
+PASS: resilience-sim-dev-ca-gmt-app-1 -> resilience-sim-sit-ca-gmt-db-1 | blocked
+PASS: resilience-sim-dev-ca-gmt-app-1 -> resilience-sim-preprod-ca-gmt-db-1 | blocked
+PASS: resilience-sim-dev-ca-gmt-app-1 -> resilience-sim-prod-ca-gmt-db-1 | blocked
+PASS: resilience-sim-sit-ca-gmt-app-1 -> resilience-sim-dev-ca-gmt-db-1 | blocked
+PASS: resilience-sim-sit-ca-gmt-app-1 -> resilience-sim-sit-ca-gmt-db-1 | allowed
+PASS: resilience-sim-sit-ca-gmt-app-1 -> resilience-sim-preprod-ca-gmt-db-1 | blocked
+PASS: resilience-sim-sit-ca-gmt-app-1 -> resilience-sim-prod-ca-gmt-db-1 | blocked
+PASS: resilience-sim-preprod-ca-gmt-app-1 -> resilience-sim-dev-ca-gmt-db-1 | blocked
+PASS: resilience-sim-preprod-ca-gmt-app-1 -> resilience-sim-sit-ca-gmt-db-1 | blocked
+PASS: resilience-sim-preprod-ca-gmt-app-1 -> resilience-sim-preprod-ca-gmt-db-1 | allowed
+PASS: resilience-sim-preprod-ca-gmt-app-1 -> resilience-sim-prod-ca-gmt-db-1 | blocked
+PASS: resilience-sim-prod-ca-gmt-app-1 -> resilience-sim-dev-ca-gmt-db-1 | blocked
+PASS: resilience-sim-prod-ca-gmt-app-1 -> resilience-sim-sit-ca-gmt-db-1 | blocked
+PASS: resilience-sim-prod-ca-gmt-app-1 -> resilience-sim-preprod-ca-gmt-db-1 | blocked
+PASS: resilience-sim-prod-ca-gmt-app-1 -> resilience-sim-prod-ca-gmt-db-1 | allowed
+
+=== VALIDATION SUMMARY ===
+Passed: 62 / 62
+Failed: 0
+Errors: 0
+RESULT: PASS

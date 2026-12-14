@@ -2,7 +2,7 @@
 
 **Program:** Enterprise Resilience Simulation Program\
 **Phase:** 02 — Planning\
-**Version:** 1.0\
+**Version:** 1.1\
 **Status:** Approved\
 **Approval Date:** December 13, 2026\
 **Approving Authority:** Program Owner\
@@ -20,6 +20,22 @@ design and conditional approval remain unchanged.
 <!-- FINAL-CONSISTENCY-V04 -->
 
 **Review notice:** Consolidated logical design; current document approval, visual review, individual requirements mapping and G2 remain pending. Historical approvals are preserved.
+
+
+### Version history
+
+| Version | Date | Phase | WBS / Decision reference | Change summary | Updated sections |
+|---|---|---|---|---|---|
+| 1.0 | Dec 13, 2026 | Planning | G2 | Approved architecture baseline | Entire document |
+| 1.1 | Dec 14, 2026 | Execution | WBS-001.02 / DEC-016 | Introduced service-specific database network isolation | [Section 2.4.1](#241-database-ownership-and-persistence-boundaries), [Section 2.5.2](#252-network-architecture-and-trust-boundaries), [Diagram INFRA-02A](assets/architecture/05-infrastructure/INFRA-02A-service-data-isolation.svg) |
+
+Version 1.1 was updated during Phase 03 — Execution,
+as part of WBS-001.02. The original G2 architecture
+baseline remains preserved in Git history.
+
+The December 13 approval date refers to the original
+architecture baseline. DEC-016 records approval of
+the execution design refinement on December 14, 2026.
 
 ## 1. Business Context & Architecture Overview
 
@@ -812,6 +828,17 @@ replication target extends this baseline as defined in Section 2.4.6.
 Cross-service database queries and direct modification of another
 service's records are prohibited.
 
+**Execution design refinement — DEC-016 (December 14, 2026)**
+
+Each service-owned PostgreSQL instance is assigned a dedicated
+logical data network. Only its owning application service and
+explicitly authorized infrastructure components may attach to it.
+
+Database authentication and authorization remain mandatory.
+Network isolation provides an additional independent security
+control against unauthorized direct database access.
+
+
 Redis supports rate limiting and eligible risk acceleration.
 It does not replace authoritative financial or screening records.
 
@@ -1383,6 +1410,32 @@ authorized services and interfaces.
 
 Data-store access is restricted to owning services and
 explicitly authorized infrastructure operations.
+
+**Service-level microsegmentation — DEC-016**
+
+![INFRA-02A — Service-specific database network isolation](assets/architecture/05-infrastructure/INFRA-02A-service-data-isolation.svg)
+
+
+The restricted data zone is subdivided into dedicated
+service-specific data networks.
+
+- Dedicated networks for ten primary database instances.
+- Dedicated networks for seven target replica instances.
+- No direct cross-service database connectivity.
+- No published database ports to the host.
+- Explicitly controlled replication and management paths.
+- Independent logical networks for each deployment environment.
+
+The network design applies least privilege and defense in depth
+to reduce lateral movement and contain the security blast radius.
+
+Representative network isolation was validated under WBS-001.02.
+Full database, replication and operational security assurance
+remain subject to subsequent implementation and testing.
+
+Validation evidence:
+[WBS-001.02](../03-execution/evidence/WBS-001.02-validation.txt).
+
 
 The network diagram represents logical security boundaries.
 Docker network segmentation and proxy configuration implement

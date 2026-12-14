@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="100%" viewBox="0 0 600 470"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">Service-specific database network isolation</title>
+  <desc id="desc">Dedicated data networks restrict direct database
+  connectivity to authorized service components.</desc>
+
+  <rect width="600" height="470" rx="12" fill="#FFFFFF"/>
+
+  <g font-family="Arial, Helvetica, sans-serif"
+     text-anchor="middle" fill="#172033">
+
+    <text x="300" y="28" font-size="20" font-weight="bold">
+      Service-specific data isolation
+    </text>
+
+    <rect x="15" y="48" width="570" height="112" rx="8"
+          fill="#F1F5F9" stroke="#64748B"/>
+
+    <text x="300" y="72" font-size="16" font-weight="bold">
+      Regional private application network
+    </text>
+
+    <g fill="#DBEAFE" stroke="#2563EB">
+      <rect x="30" y="95" width="160" height="45" rx="6"/>
+      <rect x="220" y="95" width="160" height="45" rx="6"/>
+      <rect x="410" y="95" width="160" height="45" rx="6"/>
+    </g>
+
+    <g font-size="16" font-weight="bold">
+      <text x="110" y="123">GMT Service</text>
+      <text x="300" y="123">Wire Service</text>
+      <text x="490" y="123">Ledger Service</text>
+    </g>
+
+    <g fill="#F0FDF4" stroke="#15803D" stroke-width="1.5">
+      <rect x="20" y="190" width="180" height="145" rx="8"/>
+      <rect x="210" y="190" width="180" height="145" rx="8"/>
+      <rect x="400" y="190" width="180" height="145" rx="8"/>
+    </g>
+
+    <g stroke="#15803D" stroke-width="2.5">
+      <path d="M110 140 V265"/>
+      <path d="M300 140 V265"/>
+      <path d="M490 140 V265"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="110" y="218">GMT Data Network</text>
+      <text x="300" y="218">Wire Data Network</text>
+      <text x="490" y="218">Ledger Data Network</text>
+    </g>
+
+    <g fill="#DCFCE7" stroke="#15803D">
+      <rect x="35" y="265" width="150" height="48" rx="6"/>
+      <rect x="225" y="265" width="150" height="48" rx="6"/>
+      <rect x="415" y="265" width="150" height="48" rx="6"/>
+    </g>
+
+    <g font-size="16" font-weight="bold">
+      <text x="110" y="294">GMT Database</text>
+      <text x="300" y="294">Wire Database</text>
+      <text x="490" y="294">Ledger Database</text>
+    </g>
+
+    <rect x="20" y="350" width="560" height="70" rx="8"
+          fill="#F1F5F9" stroke="#64748B"/>
+
+    <text x="300" y="375" font-size="17" font-weight="bold">
+      10 primary + 7 replica data networks
+    </text>
+
+    <text x="300" y="399" font-size="14">
+      Network isolation + authentication + authorization
+    </text>
+
+    <text x="300" y="445" font-size="12" fill="#475569">
+      Representative design | DEC-016 | WBS-001.02
+    </text>
+
+  </g>
+</svg>

@@ -67,7 +67,7 @@ No upcoming items with assigned due dates.
 | [INI-002 — Opportunity & Feasibility Assessment](../../docs/01-initiation/INI-002-opportunity-feasibility-assessment.md) | 1.0 | Approved |
 | [PLN-001 — Integrated Program Plan](../../docs/02-planning/PLN-001-integrated-program-plan.md) | 1.0 | Approved |
 | [PLN-002 — Requirements Specification](../../docs/02-planning/PLN-002-requirements-specification.md) | 1.3 | Approved |
-| [PLN-003 — Architecture & Design](../../docs/02-planning/PLN-003-architecture-and-design.md) | 1.0 | Approved |
+| [PLN-003 — Architecture & Design](../../docs/02-planning/PLN-003-architecture-and-design.md) | 1.1 | Approved |
 | [PLN-004 — Integrated Test Strategy](../../docs/02-planning/PLN-004-integrated-test-strategy.md) | 1.2 | Approved |
 | [PLN-005 — TPMO Exception Register](../../docs/02-planning/PLN-005-tpmo-exception-register.md) | 1.0 | Approved |
 | [GOV-001 — Governance Command Centre](../../docs/00-program-governance/GOV-001-command-centre.md) | 1.0 | Approved |
@@ -127,7 +127,7 @@ All financial projections and business scenarios are hypothetical. Engineering e
 
 ## 7. Live delivery and modeled cost
 
-Planned effort: 581h; remaining: 579h. No effort contingency. Dates provisional until G2.
+Planned effort: 581h; remaining: 576h. No effort contingency. Dates provisional until G2.
 
 Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central reserve retained: $46,600.
 
@@ -138,6 +138,7 @@ Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central res
 | Date | Task | WBS | Status |
 | --- | --- | --- | --- |
 | 2026-12-14 | Define Compose environment and service inventory | WBS-001.01 | Complete |
+| 2026-12-14 | Configure DMZ private and data networks | WBS-001.02 | Complete |
 
 ### Additional registers
 
@@ -185,7 +186,6 @@ Critical path and resource-constrained float: pending validation.
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| WBS-001.02 | Configure DMZ private and data networks | 2026-12-14 | 3 | Planned |
 | WBS-001.03 | Configure regional routing and health probes | 2026-12-14 | 3 | Planned |
 
 ### Upcoming activities — 2026-12-15 to 2026-12-21
@@ -221,12 +221,13 @@ No activities recorded for this reporting period.
 | PLAN-3 | Governance exception closure and G2 readiness | 2026-12-14 | 0 | Complete |
 | LIFE-G2 | G2 — Planning baseline approval | 2026-12-14 | 0 | Complete |
 | WBS-001.01 | Define Compose environment and service inventory | 2026-12-14 | 0 | Complete |
+| WBS-001.02 | Configure DMZ private and data networks | 2026-12-14 | 0 | Complete |
 
 ### Workstream effort progress
 
 | Workstream | Planned h | Remaining h |
 | --- | --- | --- |
-| WS01 | 13.0 | 11.0 |
+| WS01 | 13.0 | 8.0 |
 | WS02 | 31.0 | 31.0 |
 | WS03 | 83.0 | 83.0 |
 | WS04 | 47.0 | 47.0 |
@@ -242,7 +243,6 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-001.02 | Configure DMZ private and data networks | 0.0 |
 | WBS-001.03 | Configure regional routing and health probes | 0.0 |
 | WBS-001.04 | Create isolated environment volumes and secrets | 0.0 |
 | WBS-001.05 | Verify network boundaries and reproducible startup | 0.0 |
@@ -257,6 +257,7 @@ No activities recorded for this reporting period.
 | WBS-005.01 | Measure idle and peak container memory | 0.0 |
 | WBS-005.02 | Benchmark ARM64 CPU and storage | 0.0 |
 | WBS-005.03 | Tune resource limits and document feasibility | 0.0 |
+| WBS-006.01 | Define service-owned schemas and migrations | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
@@ -268,4 +269,8 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ## Simplified WBS
 
-[11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Dependencies include the existing resource sequence; buffer is blank until the rolling scheduler is validated.
+[11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
+
+**Available effort buffer:** 2 hours.
+
+**Unabsorbed effort overrun:** 0 hours.

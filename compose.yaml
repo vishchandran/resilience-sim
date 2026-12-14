@@ -11,3 +11,88 @@ services:
     restart: "no"
     mem_limit: 32m
     cpus: 0.25
+
+networks:
+  customer_dmz:
+    driver: bridge
+
+  ca_private:
+    driver: bridge
+    internal: true
+
+  ca_data:
+    driver: bridge
+    internal: true
+
+  us_private:
+    driver: bridge
+    internal: true
+
+  us_data:
+    driver: bridge
+    internal: true
+
+  integration_dmz:
+    driver: bridge
+  ca_gmt_data:
+    driver: bridge
+    internal: true
+  ca_wire_data:
+    driver: bridge
+    internal: true
+  ca_ledger_data:
+    driver: bridge
+    internal: true
+  us_gmt_data:
+    driver: bridge
+    internal: true
+  us_wire_data:
+    driver: bridge
+    internal: true
+  us_ledger_data:
+    driver: bridge
+    internal: true
+
+  ca_ciam_data:
+    driver: bridge
+    internal: true
+
+  ca_compliance_data:
+    driver: bridge
+    internal: true
+
+  us_compliance_data:
+    driver: bridge
+    internal: true
+
+  ca_fraud_data:
+    driver: bridge
+    internal: true
+
+  us_fraud_data:
+    driver: bridge
+    internal: true
+
+  ca_fx_data:
+    driver: bridge
+    internal: true
+
+  ca_reconciliation_data:
+    driver: bridge
+    internal: true
+
+  external_gmt_data:
+    driver: bridge
+    internal: true
+
+  external_wire_data:
+    driver: bridge
+    internal: true
+
+  external_gmt_replica_data:
+    driver: bridge
+    internal: true
+
+  external_wire_replica_data:
+    driver: bridge
+    internal: true

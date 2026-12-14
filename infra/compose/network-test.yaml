@@ -1,0 +1,58 @@
+services:
+  dmz-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    networks:
+      - customer_dmz
+
+  ca-app-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    networks:
+      - ca_private
+
+  ca-data-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["httpd", "-f", "-p", "8080"]
+    networks:
+      - ca_data
+
+  us-app-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    networks:
+      - us_private
+
+  us-data-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["httpd", "-f", "-p", "8080"]
+    networks:
+      - us_data
+
+  integration-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    networks:
+      - integration_dmz
+
+  ca-authorized-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    networks:
+      - ca_private
+      - ca_data
+
+  us-authorized-probe:
+    image: busybox:1.37
+    platform: linux/arm64
+    command: ["sleep", "3600"]
+    networks:
+      - us_private
+      - us_data

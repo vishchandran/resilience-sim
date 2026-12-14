@@ -5,9 +5,9 @@ PLAN-2,Integrated plan and traceability review,2026-12-14,2026-12-14,,2026-12-14
 PLAN-3,Governance exception closure and G2 readiness,2026-12-14,2026-12-14,,2026-12-14,0,,,PLAN-2,Complete
 LIFE-G2,G2 — Planning baseline approval,2026-12-14,2026-12-14,2026-12-14,2026-12-14,0,,,PLAN-3,Complete
 WBS-001,Compose environments and network boundaries,2026-12-14,2026-12-15,,,,,,,Planned
-WBS-001.01,Define Compose environment and service inventory,2026-12-14,2026-12-14,2026-12-14,2026-12-14,2,0.5,,LIFE-G2,Complete
-WBS-001.02,Configure DMZ private and data networks,2026-12-14,2026-12-14,,,3,,,WBS-001.01,Planned
-WBS-001.03,Configure regional routing and health probes,2026-12-14,2026-12-14,,,3,,,WBS-001.02,Planned
+WBS-001.01,Define Compose environment and service inventory,2026-12-14,2026-12-14,2026-12-14,2026-12-14,2,0.5,0,LIFE-G2,Complete
+WBS-001.02,Configure DMZ private and data networks,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,2.5,1.5,WBS-001.01,Complete
+WBS-001.03,Configure regional routing and health probes,2026-12-14,2026-12-14,,,3,,2,WBS-001.02,Planned
 WBS-001.04,Create isolated environment volumes and secrets,2026-12-15,2026-12-15,,,3,,,WBS-001.03,Planned
 WBS-001.05,Verify network boundaries and reproducible startup,2026-12-15,2026-12-15,,,2,,,WBS-001.04,Planned
 WBS-002,Build pipeline and immutable artifact foundation,2026-12-15,2026-12-17,,,,,,,Planned
