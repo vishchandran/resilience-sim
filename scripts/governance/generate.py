@@ -302,10 +302,45 @@ def weighted_progress(rows):
 progress = None
 workstreams = defaultdict(list)
 
+delivery_rows = [
+    r for r in leaves
+    if number(r, "baseline_hours") > 0
+]
+
+delivery_activities = [
+    r for r in delivery_rows
+    if r.get("activity_type") == "Activity"
+]
+
+baseline_effort = sum(
+    number(r, "baseline_hours") for r in delivery_rows
+)
+
+earned_effort = sum(
+    number(r, "baseline_hours")
+    * number(r, "completion_pct") / 100
+    for r in delivery_rows
+)
+
+actual_effort = sum(
+    number(r, "actual_hours") for r in delivery_rows
+)
+
+remaining_effort = sum(
+    number(r, "remaining_hours") for r in delivery_rows
+)
+
+completed_count = sum(
+    r["status"] == "Complete"
+    for r in delivery_activities
+)
+
 if program["wbs_baselined"]:
-    progress = weighted_progress(leaves)
-    for row in leaves:
-        workstreams[row["workstream"]].append(row)
+    progress = weighted_progress(delivery_rows)
+    for row in delivery_rows:
+        name = row["workstream"].strip()
+        if name:
+            workstreams[name].append(row)
 
 elements = [
     text(24, 38, "Delivery progress", 23, NAVY, 700)
@@ -321,34 +356,61 @@ if progress is None:
     ])
     height = 180
 else:
-    elements.append(
-        text(24, 80, f"Overall: {progress:.0f}%",
-             26, BLUE, 700)
-    )
+    elements.extend([
+        text(24, 80, f"Overall: {progress:.2f}%",
+             26, BLUE, 700),
 
-    for i, (name, rows) in enumerate(workstreams.items()):
-        y = 110 + i * 82
-        pct = weighted_progress(rows)
+        rect(24, 98, 512, 12,
+             "#E2E8F0", "#E2E8F0", 5)
+    ])
 
+    if progress > 0:
         elements.append(
-            text(24, y+17, name, 16, NAVY, 600)
+            rect(24, 98, 512*progress/100, 12,
+                 BLUE, BLUE, 1)
         )
 
-        if pct is not None:
-            elements.extend([
-                rect(24, y+30, 430, 18,
-                     "#E2E8F0", "#E2E8F0", 5),
-                rect(24, y+30, 430*pct/100, 18,
-                     BLUE, BLUE, 5),
-                text(490, y+45, f"{pct:.0f}%",
-                     17, NAVY, 700, "middle")
-            ])
-        else:
+    elements.extend([
+        text(24, 145, "Activities completed", 14, SLATE),
+        text(24, 172,
+             f"{completed_count} / {len(delivery_activities)}",
+             22, NAVY, 700),
+
+        text(290, 145, "Baseline effort earned", 14, SLATE),
+        text(290, 172,
+             f"{earned_effort:g} / {baseline_effort:g}h",
+             22, NAVY, 700),
+
+        text(24, 212, "Actual effort", 14, SLATE),
+        text(24, 239, f"{actual_effort:g}h",
+             22, NAVY, 700),
+
+        text(290, 212, "Remaining estimated effort", 14, SLATE),
+        text(290, 239, f"{remaining_effort:g}h",
+             22, NAVY, 700),
+
+        text(24, 285, "Workstream progress", 18, NAVY, 700)
+    ])
+
+    for i, (name, rows) in enumerate(sorted(workstreams.items())):
+        y = 300 + i * 82
+        pct = weighted_progress(rows)
+
+        elements.extend([
+            text(24, y+17, name, 16, NAVY, 600),
+            rect(24, y+30, 430, 18,
+                 "#E2E8F0", "#E2E8F0", 5),
+            text(490, y+45, f"{pct:.0f}%",
+                 17, NAVY, 700, "middle")
+        ])
+
+        if pct > 0:
             elements.append(
-                text(24, y+45, "Not estimated", 15, GREY)
+                rect(24, y+30, 430*pct/100, 18,
+                     BLUE, BLUE, 5)
             )
 
-    height = 130 + 82*len(workstreams)
+    height = 320 + 82*len(workstreams)
 
 save_svg(
     "delivery-progress.svg", 560, height,
