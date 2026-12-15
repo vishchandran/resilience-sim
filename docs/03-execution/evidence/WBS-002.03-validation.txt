@@ -1,0 +1,45 @@
+WBS-002.03 — Immutable Image Publication
+Tue 15 Dec 2026 01:36:19 UTC
+
+Publishing workflow: 49438471630
+Source commit: d5c10dbc109e1c73dced5cd283622eb56399abf5
+
+{
+  "service": "reference-service",
+  "version": "0.1.0",
+  "architecture": "linux/arm64",
+  "source_commit": "d5c10dbc109e1c73dced5cd283622eb56399abf5",
+  "image": "ghcr.io/vishchandran/resilience-sim/reference-service@sha256:1d9d9d559c1be39fa3e7c891991840d561e69c6776510968204e762ce7c9f021",
+  "build_workflow_run": 49438471630,
+  "validation": {
+    "publication": "passed",
+    "registry_retrieval": "passed",
+    "image_validation": "passed",
+    "runtime_validation": "passed",
+    "security_assessment": "pending",
+    "signature_verification": "pending"
+  },
+  "release_status": "candidate",
+  "production_approved": false
+}
+
+Validating: ghcr.io/vishchandran/resilience-sim/reference-service@sha256:1d9d9d559c1be39fa3e7c891991840d561e69c6776510968204e762ce7c9f021
+PASS: ARM64 architecture
+PASS: Linux operating system
+PASS: Non-root image configuration
+PASS: Native ARM64 execution
+PASS: Runtime identity
+No broken requirements found.
+PASS: Dependency consistency
+PASS: Dependency lock present
+PASS: Application entry point present
+PASS: All 8 image validation checks
+
+{"service":"reference-service","version":"0.1.0","architecture":"aarch64"}
+{"status":"UP"}
+{"status":"READY"}
+Status: running | Health: healthy | Restarts: 0
+
+Observation: Initial API requests returned empty responses during startup.
+Subsequent requests passed without restart or intervention.
+Security assessment and signature verification remain pending.
