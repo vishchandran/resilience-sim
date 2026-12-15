@@ -2,18 +2,27 @@ name: Image Publishing
 
 on:
   workflow_dispatch:
+    inputs:
+      image:
+        description: Image to publish
+        required: true
+        type: choice
+        default: reference-service
+        options:
+          - reference-service
+          - validation-probe
 
 permissions:
   contents: read
   packages: write
 
 concurrency:
-  group: reference-image-publication
+  group: resilience-image-publication
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish ARM64 Reference Image
+    name: Publish ARM64 Image
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
@@ -39,20 +48,40 @@ jobs:
               --password-stdin
 
       - name: Build and publish immutable image
+        env:
+          IMAGE_NAME: ${{ inputs.image }}
         run: |
           set -euo pipefail
 
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/reference-service"
+          case "$IMAGE_NAME" in
+            reference-service)
+              DOCKERFILE="infra/build/python/Dockerfile"
+              CONTEXT="services/reference-service"
+              EXTRA_ARGS=(--build-context bootstrap=infra/build/python/dependencies)
+              ;;
+            validation-probe)
+              DOCKERFILE="infra/build/validation/Dockerfile"
+              CONTEXT="infra/build/validation"
+              EXTRA_ARGS=()
+              ;;
+            *)
+              echo "Unsupported image: $IMAGE_NAME"
+              exit 1
+              ;;
+          esac
+
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/${IMAGE_NAME}"
 
           docker buildx build \
             --platform linux/arm64 \
-            --file infra/build/python/Dockerfile \
+            --file "$DOCKERFILE" \
+            "${EXTRA_ARGS[@]}" \
             --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --tag "${IMAGE}:sha-${GITHUB_SHA}" \
             --metadata-file /tmp/build-metadata.json \
             --push \
-            services/reference-service
+            "$CONTEXT"
 
           DIGEST=$(jq -er '."containerimage.digest"' /tmp/build-metadata.json)
 
