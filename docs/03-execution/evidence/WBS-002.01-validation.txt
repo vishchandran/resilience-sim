@@ -1,0 +1,62 @@
+WBS-002.01 — Repository Checks and PR Workflow
+Acceptance date: 2026-12-14
+Engineering baseline: 5f2cdc0
+
+ACCEPTANCE RESULTS
+CI-01 Repository permissions assessment: PASS
+CI-02 Governance workflow assessment: PASS
+CI-03 Independent Engineering CI: PASS
+CI-04 Automated repository validation: PASS
+CI-05 Positive PR validation: PASS
+CI-06 Negative PR validation: PASS
+CI-07 Branch protection enforcement: PASS
+CI-08 Governance regression: PASS
+
+ADDITIONAL SECURITY HARDENING
+All seven action references SHA-pinned: PASS
+Read-only workflow permissions: PASS
+Expanded governance consistency validation: PASS
+
+EVIDENCE REFERENCES
+PR #1: Engineering CI implementation
+PR #2: Governance CI redesign
+PR #3: Negative enforcement test; closed without merge
+PR #4: CI supply-chain hardening
+
+Positive PR validation: 49425519928
+Governance PR validation: 49425519902
+Negative CI validation: 49421052317
+Final Engineering CI: 49425848250
+Final Governance CI: 49425848102
+
+BRANCH PROTECTION
+Mandatory pull requests: Enforced
+Seven mandatory status checks: Enforced
+Administrator enforcement: Enabled
+Direct push rejection: Verified, GH006
+Failed PR merge prevention: Verified, BLOCKED
+Force pushes and branch deletion: Disabled
+
+OPERATING MODEL
+Engineering and governance PRs remain separate.
+Governance updates consolidated at end of working day.
+Critical issues and risks escalated immediately.
+Governance CI validates committed generated outputs.
+No automated bot publication directly to main.
+
+EFFORT
+Baseline hours: 2.0
+Approved actual hours: 1.5
+Effort saved: 0.5
+Cumulative rolling buffer hours: 5.0
+
+RESIDUAL LIMITATIONS
+Independent reviewer approvals not enforced.
+Signed commits not mandatory.
+Repository-wide mandatory SHA pinning not enabled.
+Comprehensive vulnerability scanning pending.
+Expanded governance consistency check positively tested;
+dedicated negative testing not performed.
+
+Technical acceptance: PASS
+Formal governance closure: Pending end-of-day update
