@@ -10,11 +10,11 @@ WORKDIR /app
 COPY --from=bootstrap bootstrap.lock /tmp/bootstrap.lock
 COPY requirements.lock .
 
-RUN python -m pip install \
+RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
     --require-hashes \
     --only-binary=:all: \
     -r /tmp/bootstrap.lock \
-    && python -m pip install \
+    && python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
     --require-hashes \
     --only-binary=:all: \
     -r requirements.lock \
