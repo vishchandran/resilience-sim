@@ -24,12 +24,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
       - name: Configure Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
 
@@ -45,8 +45,7 @@ jobs:
       - name: Verify committed dashboard consistency
         run: |
           if [ -n "$(git status --porcelain -- \
-            docs/00-program-governance/GOV-001-command-centre.md \
-            docs/00-program-governance/assets/)" ]; then
+            docs/00-program-governance/)" ]; then
             echo "Governance outputs are out of date."
             git status --short
             exit 1
