@@ -1,2 +1,4 @@
 id,description,severity,impact,resolution,owner,due_date,status
 ISS-001,Governance baseline review and publication pending,Medium,G2,GOV-001 accepted 2026-12-14; dynamic scheduling deferred to Execution,Program Owner,,Closed
+ISS-002,Python runtime and build dependency vulnerabilities,High,WBS-002.04 effort overrun and supply-chain exposure,Runtime remediation validated; hardened runtime published through PR #10. Build-time exposure accepted under EXC-009. RCA-001 verification and compensating controls pending.,WS02,2026-12-15,Open
+ISS-003,Docker network address pool exhaustion,High,Multi-environment deployment interrupted,Explicit environment-specific CIDRs implemented; adaptive regression 93/93 passed. RCA-002 and remaining configuration audit pending.,WS02,2026-12-15,Open

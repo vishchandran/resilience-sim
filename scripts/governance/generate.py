@@ -652,7 +652,7 @@ drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Appro
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
 remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
-md2=["", "## 7. Live delivery and modeled cost", "", f"Planned effort: {hours:g}h; remaining: {remaining:g}h. No effort contingency. Dates provisional until G2.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
+md2=["", "## 7. Live delivery and modeled cost", "", f"Planned effort: {hours:g}h; remaining: {remaining:g}h. G2 baseline approved. Earned effort savings are tracked separately.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
 for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
 md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
 with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
@@ -802,6 +802,7 @@ activities = sorted(
 )
 
 balance = 0.0
+projected_overrun = 0.0
 buffers = {}
 
 for r in activities:
@@ -813,7 +814,11 @@ for r in activities:
         balance += planned - actual
     else:
         # Future savings cannot be recognized in advance.
-        # Show available buffer only at the next open activity.
+        # Account for forecast overrun without recognizing future savings.
+        planned = float(r.get('baseline_hours') or 0)
+        actual = float(r.get('actual_hours') or 0)
+        remaining = float(r.get('remaining_hours') or 0)
+        projected_overrun = max(0, actual + remaining - planned)
         break
 
 with (GOV/'wbs-execution.csv').open(
@@ -840,6 +845,9 @@ with dashboard.open('a', encoding='utf8') as f:
         'Generated view: do not edit. '
         'Unused effort buffer carries forward to the next activity. '
         'Original baseline effort and dates remain unchanged.\n\n'
-        f'**Available effort buffer:** {max(0, balance):g} hours.\n\n'
+        f'**Earned effort buffer:** {max(0, balance):g} hours.\n\n'
+        f'**Projected open activity overrun:** {projected_overrun:g} hours.\n\n'
+        f'**Projected available buffer:** {max(0, balance - projected_overrun):g} hours.\n\n'
+        f'**Projected unabsorbed overrun:** {max(0, projected_overrun - balance):g} hours.\n\n'
         f'**Unabsorbed effort overrun:** {max(0, -balance):g} hours.\n'
     )

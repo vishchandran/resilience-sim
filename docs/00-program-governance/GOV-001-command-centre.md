@@ -57,7 +57,10 @@ No overdue items with assigned due dates.
 
 ### Upcoming items — next seven days
 
-No upcoming items with assigned due dates.
+| ID | Item | Due | Owner |
+| --- | --- | --- | --- |
+| ISS-002 | Python runtime and build dependency vulnerabilities | 2026-12-15 | WS02 |
+| ISS-003 | Docker network address pool exhaustion | 2026-12-15 | WS02 |
 
 ## 4. Artifact approvals
 
@@ -107,6 +110,7 @@ Baseline established; detailed coverage verification required.
 | EXC-006 | Multi-level approval hierarchy simplified | Active |
 | EXC-007 | Detailed resource utilization reporting simplified | Active |
 | EXC-008 | Subsidiary management plans consolidated | Active |
+| EXC-009 | Temporary build-time pip and vendored setuptools vulnerability exposure | Active |
 
 ## 6. Source registers
 
@@ -127,7 +131,7 @@ All financial projections and business scenarios are hypothetical. Engineering e
 
 ## 7. Live delivery and modeled cost
 
-Planned effort: 581h; remaining: 568h. No effort contingency. Dates provisional until G2.
+Planned effort: 581h; remaining: 560h. G2 baseline approved. Earned effort savings are tracked separately.
 
 Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central reserve retained: $46,600.
 
@@ -142,6 +146,10 @@ Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central res
 | 2026-12-14 | Configure regional routing and health probes | WBS-001.03 | Complete |
 | 2026-12-14 | Create isolated environment volumes and secrets | WBS-001.04 | Complete |
 | 2026-12-14 | Verify network boundaries and reproducible startup | WBS-001.05 | Complete |
+| 2026-12-14 | Repository checks and protected PR workflow | WBS-002.01 | Complete |
+| 2026-12-14 | ARM64 images and dependency pinning | WBS-002.02 | Complete |
+| 2026-12-14 | Immutable image publication | WBS-002.03 | Complete |
+| 2026-12-14 | Unit testing, security assessment and infrastructure remediation | WBS-002.04 | In Progress |
 
 ### Additional registers
 
@@ -193,10 +201,7 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| WBS-002.01 | Configure repository checks and PR workflow | 2026-12-15 | 2 | Planned |
-| WBS-002.02 | Build ARM64 images and pin dependencies | 2026-12-16 | 3 | Planned |
-| WBS-002.03 | Publish immutable image manifests | 2026-12-16 | 2 | Planned |
-| WBS-002.04 | Configure unit and security CI checks | 2026-12-16 | 3 | Planned |
+| WBS-002.04 | Configure unit and security CI checks | 2026-12-16 | 2 | In Progress |
 | WBS-002.05 | Verify clean build and promotion | 2026-12-17 | 2 | Planned |
 | WBS-003.01 | Implement CIAM customer and workforce token flows | 2026-12-17 | 4 | Planned |
 | WBS-003.02 | Configure dev CA and instance certificate issuance | 2026-12-17 | 3 | Planned |
@@ -224,13 +229,16 @@ No activities recorded for this reporting period.
 | WBS-001.03 | Configure regional routing and health probes | 2026-12-14 | 0 | Complete |
 | WBS-001.04 | Create isolated environment volumes and secrets | 2026-12-15 | 0 | Complete |
 | WBS-001.05 | Verify network boundaries and reproducible startup | 2026-12-15 | 0 | Complete |
+| WBS-002.01 | Configure repository checks and PR workflow | 2026-12-15 | 0 | Complete |
+| WBS-002.02 | Build ARM64 images and pin dependencies | 2026-12-16 | 0 | Complete |
+| WBS-002.03 | Publish immutable image manifests | 2026-12-16 | 0 | Complete |
 
 ### Workstream effort progress
 
 | Workstream | Planned h | Remaining h |
 | --- | --- | --- |
 | WS01 | 13.0 | Pending |
-| WS02 | 31.0 | 31.0 |
+| WS02 | 31.0 | 23.0 |
 | WS03 | 83.0 | 83.0 |
 | WS04 | 47.0 | 47.0 |
 | WS05 | 42.0 | 42.0 |
@@ -245,9 +253,6 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-002.01 | Configure repository checks and PR workflow | 0.0 |
-| WBS-002.02 | Build ARM64 images and pin dependencies | 0.0 |
-| WBS-002.03 | Publish immutable image manifests | 0.0 |
 | WBS-002.04 | Configure unit and security CI checks | 0.0 |
 | WBS-002.05 | Verify clean build and promotion | 0.0 |
 | WBS-004.01 | Configure OTel SDK and collector | 3.0 |
@@ -260,6 +265,9 @@ No activities recorded for this reporting period.
 | WBS-006.02 | Implement ledger accounts and balanced postings | 0.0 |
 | WBS-006.03 | Implement atomic reservation and release | 0.0 |
 | WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 0.0 |
+| WBS-006.05 | Test concurrent reservations and accounting invariants | 0.0 |
+| WBS-007.01 | Define banking API contracts and errors | 0.0 |
+| WBS-007.02 | Implement balance and history APIs | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
@@ -273,6 +281,12 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 [12-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
 
-**Available effort buffer:** 4.5 hours.
+**Earned effort buffer:** 6.5 hours.
+
+**Projected open activity overrun:** 5 hours.
+
+**Projected available buffer:** 1.5 hours.
+
+**Projected unabsorbed overrun:** 0 hours.
 
 **Unabsorbed effort overrun:** 0 hours.

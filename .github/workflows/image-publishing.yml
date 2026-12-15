@@ -11,6 +11,7 @@ on:
         options:
           - reference-service
           - validation-probe
+          - python-runtime
 
 permissions:
   contents: read
@@ -62,6 +63,11 @@ jobs:
             validation-probe)
               DOCKERFILE="infra/build/validation/Dockerfile"
               CONTEXT="infra/build/validation"
+              EXTRA_ARGS=()
+              ;;
+            python-runtime)
+              DOCKERFILE="infra/build/python-runtime/Dockerfile"
+              CONTEXT="infra/build/python-runtime"
               EXTRA_ARGS=()
               ;;
             *)
