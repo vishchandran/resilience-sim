@@ -50,3 +50,8 @@ tmp/
 # Protected local secret storage
 /secrets/
 *.secret
+
+# Track infrastructure build definitions
+!/infra/build/
+!/infra/build/python/
+!/infra/build/python/Dockerfile

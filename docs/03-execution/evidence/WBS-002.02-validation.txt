@@ -1,0 +1,83 @@
+WBS-002.02 — Build ARM64 images and pin dependencies
+Execution date: 2026-12-14
+
+VALIDATION RESULTS
+
+BLD-01 — Image and dependency inventory
+PASS: Existing infrastructure images inventoried.
+PASS: Native ARM64 compatibility verified.
+
+BLD-02 — Immutable infrastructure images
+PASS: 25 image references pinned across five Compose files.
+PASS: HAProxy, BusyBox and Python image digests verified.
+PASS: All three images executed on ARM64.
+
+BLD-03 — Reusable application Dockerfile
+PASS: Common Python application build template implemented.
+PASS: Non-root runtime identity configured.
+
+BLD-04 — Dependency locking
+PASS: 14 application dependencies version-locked.
+PASS: Package hashes enforced during installation.
+PASS: Binary-only dependency installation.
+PASS: Dependency consistency verified.
+
+BLD-05 — Native ARM64 build
+PASS: Reference FastAPI application image built.
+PASS: Linux ARM64 architecture verified.
+
+BLD-06 — Runtime validation
+PASS: 10/10 runtime validation checks.
+PASS: Application, liveness and readiness endpoints.
+PASS: Read-only filesystem and restricted privileges.
+
+BLD-07 — Repeatable builds
+PASS: Independent no-cache build completed.
+PASS: 11/11 image comparison checks.
+PASS: 3/3 API response comparison checks.
+PASS: Both containers healthy with zero failing streak.
+PASS: Reusable build script validated.
+PASS: Missing service dependencies correctly rejected.
+PASS: Automated image validator passed 8/8 checks.
+
+RESOURCE OBSERVATIONS
+
+Original container: 34.86 MiB / 96 MiB.
+Rebuilt container: 33.41 MiB / 96 MiB.
+Combined memory consumption: 68.27 MiB.
+Measurements represent idle reference workloads.
+
+BLD-08 — Foundation regression and CI
+
+PASS: 28/28 expected containers running.
+PASS: 46/46 network isolation checks.
+PASS: 12/12 routing checks.
+PASS: 4/4 environment credential checks.
+PASS: 4/4 storage and secret access checks.
+PASS: 20/20 Compose configuration checks.
+PASS: Repository whitespace validation.
+PASS: Temporary containers, networks and volumes removed.
+
+Foundation regression: 114/114 checks passed.
+
+CI validation: Pending engineering PR.
+
+LIMITATIONS AND FOLLOW-UP
+
+Functional repeatability demonstrated; byte-identical
+image reproducibility has not been established.
+
+Reference application is not a production banking service.
+Readiness does not yet validate downstream dependencies.
+Health check execution duration requires monitoring during
+capacity qualification.
+
+Dependency lock generation tooling is not fully
+transitively locked.
+
+Registry publication, immutable release manifests,
+vulnerability scanning and promotion validation are
+covered by subsequent WBS activities.
+
+Technical validation: PASS.
+Formal closure: Pending CI and governance review.
