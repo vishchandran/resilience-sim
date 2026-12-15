@@ -4,3 +4,7 @@ TASK-20261214-002,WBS-001.02,2026-12-14,Configure DMZ private and data networks,
 TASK-20261214-003,WBS-001.03,2026-12-14,Configure regional routing and health probes,3,1.5,0,Complete,,docs/03-execution/evidence/WBS-001.03-validation.txt
 TASK-20261214-004,WBS-001.04,2026-12-14,Create isolated environment volumes and secrets,3,1.5,0,Complete,,docs/03-execution/evidence/WBS-001.04-validation.txt
 TASK-20261214-005,WBS-001.05,2026-12-14,Verify network boundaries and reproducible startup,2,2.5,0,Complete,,docs/03-execution/evidence/WBS-001.05-validation.txt
+TASK-20261214-006,WBS-002.01,2026-12-14,Repository checks and protected PR workflow,2,1.5,0,Complete,,docs/03-execution/evidence/WBS-002.01-validation.txt
+TASK-20261214-007,WBS-002.02,2026-12-14,ARM64 images and dependency pinning,3,2.5,0,Complete,,docs/03-execution/evidence/WBS-002.02-validation.txt
+TASK-20261214-008,WBS-002.03,2026-12-14,Immutable image publication,2,1,0,Complete,,docs/03-execution/evidence/WBS-002.03-validation.txt
+TASK-20261214-009,WBS-002.04,2026-12-14,"Unit testing, security assessment and infrastructure remediation",3,6,2,In Progress,Actual effort provisional; compensating controls and CI enforcement pending,https://github.com/vishchandran/resilience-sim/commit/564aa4449b2b4bb63bd0702fd4783022e145c859

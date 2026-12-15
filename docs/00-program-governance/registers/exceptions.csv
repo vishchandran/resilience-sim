@@ -7,3 +7,4 @@ EXC-005,Standalone stakeholder communication plan waived,PLN-005,Program Owner,2
 EXC-006,Multi-level approval hierarchy simplified,PLN-005,Program Owner,2026-12-10,Program closure,Active,
 EXC-007,Detailed resource utilization reporting simplified,PLN-005,Program Owner,2026-12-10,Program closure,Active,
 EXC-008,Subsidiary management plans consolidated,PLN-005,Program Owner,2026-12-10,Program closure,Active,
+EXC-009,Temporary build-time pip and vendored setuptools vulnerability exposure,WBS-002.04 / Execution checkpoint 564aa44,Program Owner,2026-12-14,2027-01-13,Active,Build and CI only; includes initial pip bootstrap exposure. Weekly review; hash-pinned wheel-only dependencies; trusted index; least privilege; disposable environments. Compensating controls pending validation. Runtime exception prohibited. Remediate when fixed versions become available.
