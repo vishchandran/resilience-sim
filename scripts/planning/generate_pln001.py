@@ -2,24 +2,32 @@ from pathlib import Path
 from decimal import Decimal as D
 from collections import Counter
 from html import escape
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
+
+# Mandatory validation remains active under Python -O.
+def _require_condition(condition, message=None):
+    if not condition:
+        if message is None:
+            raise AssertionError()
+        raise AssertionError(message())
+
 
 root=Path.cwd()
 base=root/'docs/02-planning'
-assert (base/'PLN-002-requirements-specification.md').is_file(), 'Run from repository root'
+_require_condition(((base / 'PLN-002-requirements-specification.md').is_file()), lambda: ('Run from repository root'))
 assets=base/'assets/program-plan'
 assets.mkdir(parents=True,exist_ok=True)
 inc=[12,55,35,45,45,28]
-assert sum(inc)==220
+_require_condition((sum(inc) == 220), None)
 ar=[20,20,16,16,9,15,15,12,15,16,12,15,12,20]
 arr=[10,5,8,8,3,10,5,4,5,8,8,5,8,15]
 pr=[20,16,16,12,16,12,12,9,12,12]
 prr=[15,8,8,4,8,8,8,3,4,8]
 def rating(n): return 'Critical' if n>=17 else 'High' if n>=10 else 'Medium' if n>=5 else 'Low'
 a,b=[Counter(map(rating,x)) for x in (ar+pr,arr+prr)]
-assert sum(a.values())==sum(b.values())==24
+_require_condition((sum(a.values()) == sum(b.values()) == 24), None)
 investment=D('240024.60'); annual=D(48750); gross=D(133500); net=gross-annual; ret=5*net-investment; roi=100*ret/investment
-assert ret==D('183725.40')
+_require_condition((ret == D('183725.40')), None)
 BLUE='#355C80'; SLATE='#64748B'; GREEN='#40846D'; INK='#172B42'
 def svg(name,title,rows,footer='',maximum=None):
     # Each row has its own label and value line; bars never obscure text.

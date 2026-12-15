@@ -1,11 +1,19 @@
 from pathlib import Path
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 import hashlib
 import subprocess
 import sys
 import re
 import csv
 import json
+
+# Mandatory validation remains active under Python -O.
+def _require_condition(condition, message=None):
+    if not condition:
+        if message is None:
+            raise AssertionError()
+        raise AssertionError(message())
+
 
 base = Path("docs/00-program-governance")
 dashboard = base / "GOV-001-command-centre.md"
@@ -22,24 +30,20 @@ expected = {
 
 assets = sorted((base / "assets").glob("*.svg"))
 
-assert expected.issubset({p.name for p in assets}), (
-    "Required SVG assets missing"
-)
+_require_condition((expected.issubset({p.name for p in assets})), lambda: ('Required SVG assets missing'))
 
 for path in assets:
     root = ET.parse(path).getroot()
 
-    assert root.tag.split("}")[-1] == "svg", path.name
+    _require_condition((root.tag.split('}')[-1] == 'svg'), lambda: (path.name))
 
     dimensions = list(map(float, root.attrib["viewBox"].split()))
 
-    assert len(dimensions) == 4, path.name
-    assert dimensions[2] > 0 and dimensions[3] > 0, path.name
+    _require_condition((len(dimensions) == 4), lambda: (path.name))
+    _require_condition((dimensions[2] > 0 and dimensions[3] > 0), lambda: (path.name))
 
     for node in root.iter():
-        assert node.tag.split("}")[-1] not in (
-            "script", "foreignObject"
-        ), path.name
+        _require_condition((node.tag.split('}')[-1] not in ('script', 'foreignObject')), lambda: (path.name))
 
     print(f"PASS: {path.name}")
 
@@ -48,7 +52,7 @@ content = dashboard.read_text(encoding="utf-8")
 
 for link in re.findall(r"\]\(([^)]+)\)", content):
     if not link.startswith(("https://", "http://", "#")):
-        assert (base / link).exists(), f"Broken link: {link}"
+        _require_condition(((base / link).exists()), lambda: (f'Broken link: {link}'))
 
 print("PASS: Dashboard links")
 
@@ -70,7 +74,7 @@ authorization = [
     and r["record_type"] == "Authorization"
 ]
 
-assert len(authorization) == 1
+_require_condition((len(authorization) == 1), None)
 
 completed = sum(
     r["status"] in ("Complete", "Approved")
@@ -83,16 +87,14 @@ svg = (base / "assets/g2-readiness.svg").read_text(
     encoding="utf-8"
 )
 
-assert f"{completed} of {len(conditions)} conditions complete" in svg
-assert f"**Formal G2 authorization:** {status}" in content
+_require_condition((f'{completed} of {len(conditions)} conditions complete' in svg), None)
+_require_condition((f'**Formal G2 authorization:** {status}' in content), None)
 
 program = json.loads(
     (base / "registers/program.json").read_text(encoding="utf-8")
 )
 
-assert bool(program["execution_authorized"]) == (
-    status == "Approved"
-)
+_require_condition((bool(program['execution_authorized']) == (status == 'Approved')), None)
 
 print("PASS: G2 readiness and authorization consistency")
 
@@ -111,9 +113,7 @@ subprocess.run(
     check=True
 )
 
-assert before == snapshot(), (
-    "Non-deterministic generation or unexpected file changes"
-)
+_require_condition((before == snapshot()), lambda: ('Non-deterministic generation or unexpected file changes'))
 
 print("PASS: Deterministic generation")
 print("PASS: Governance source records preserved")

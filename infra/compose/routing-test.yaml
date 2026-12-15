@@ -1,7 +1,15 @@
 x-gateway: &gateway
-  image: python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+  image: ghcr.io/vishchandran/resilience-sim/python-runtime@sha256:45dd3c0ee52af545cdbfb7a53f297cb63069a352268e57b54dea6cbb1d3df77c
   platform: linux/arm64
   command: ["python", "-u", "/app/server.py"]
+  user: "10001:10001"
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /run/resilience:rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=10001,gid=10001
   volumes:
     - ./infra/routing/health/server.py:/app/server.py:ro
   mem_limit: 64m

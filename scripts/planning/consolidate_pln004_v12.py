@@ -1,5 +1,5 @@
 from pathlib import Path
-import argparse, re, html, xml.etree.ElementTree as ET
+import argparse, re, html, defusedxml.ElementTree as ET
 p=argparse.ArgumentParser(); p.add_argument('--apply',action='store_true'); a=p.parse_args()
 r=Path('docs/02-planning'); f=r/'PLN-004-integrated-test-strategy.md'; s=f.read_text(); out={}
 def rep(old,new):

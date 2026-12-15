@@ -7,13 +7,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+COPY --from=bootstrap bootstrap.lock /tmp/bootstrap.lock
 COPY requirements.lock .
 
 RUN python -m pip install \
     --require-hashes \
     --only-binary=:all: \
+    -r /tmp/bootstrap.lock \
+    && python -m pip install \
+    --require-hashes \
+    --only-binary=:all: \
     -r requirements.lock \
-    && python -m pip check
+    && python -m pip uninstall -y setuptools \
+    && python -m pip check \
+    && python -m pip uninstall -y pip \
+    && rm /tmp/bootstrap.lock
 
 RUN addgroup -S -g 10001 appgroup \
     && adduser -S -D -H -u 10001 \

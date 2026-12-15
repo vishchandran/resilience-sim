@@ -1,214 +1,214 @@
-WBS ID,Activity,Planned Start,Planned End,Actual Start,Actual End,Planned Effort (h),Actual Effort (h),Available Buffer (h),Depends On,Status
-LIFE-G1,G1 — Initiation authorization,2026-12-08,2026-12-08,2026-12-08,2026-12-08,0,,,,Complete
-PLAN-1,Requirements and architecture approved,2026-12-14,2026-12-14,,2026-12-14,0,,,LIFE-G1,Complete
-PLAN-2,Integrated plan and traceability review,2026-12-14,2026-12-14,,2026-12-14,0,,,PLAN-1,Complete
-PLAN-3,Governance exception closure and G2 readiness,2026-12-14,2026-12-14,,2026-12-14,0,,,PLAN-2,Complete
-LIFE-G2,G2 — Planning baseline approval,2026-12-14,2026-12-14,2026-12-14,2026-12-14,0,,,PLAN-3,Complete
-WBS-001,Compose environments and network boundaries,2026-12-14,2026-12-15,,,,,,,Planned
-WBS-001.01,Define Compose environment and service inventory,2026-12-14,2026-12-14,2026-12-14,2026-12-14,2,0.5,0,LIFE-G2,Complete
-WBS-001.02,Configure DMZ private and data networks,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,2.5,1.5,WBS-001.01,Complete
-WBS-001.03,Configure regional routing and health probes,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,1.5,2,WBS-001.02,Complete
-WBS-001.04,Create isolated environment volumes and secrets,2026-12-15,2026-12-15,2026-12-14,2026-12-14,3,1.5,3.5,WBS-001.03,Complete
-WBS-001.05,Verify network boundaries and reproducible startup,2026-12-15,2026-12-15,2026-12-14,2026-12-14,2,2.5,5,WBS-001.04,Complete
-WBS-002,Build pipeline and immutable artifact foundation,2026-12-15,2026-12-17,,,,,,,Planned
-WBS-002.01,Configure repository checks and PR workflow,2026-12-15,2026-12-15,,,2,,4.5,WBS-001.05,Planned
-WBS-002.02,Build ARM64 images and pin dependencies,2026-12-15,2026-12-16,,,3,,,WBS-002.01,Planned
-WBS-002.03,Publish immutable image manifests,2026-12-16,2026-12-16,,,2,,,WBS-002.02,Planned
-WBS-002.04,Configure unit and security CI checks,2026-12-16,2026-12-16,,,3,,,WBS-002.03,Planned
-WBS-002.05,Verify clean build and promotion,2026-12-16,2026-12-17,,,2,,,WBS-002.04,Planned
-WBS-003,Identity and certificate foundation,2026-12-17,2026-12-18,,,,,,,Planned
-WBS-003.01,Implement CIAM customer and workforce token flows,2026-12-17,2026-12-17,,,4,,,WBS-001.05;WBS-002.05,Planned
-WBS-003.02,Configure dev CA and instance certificate issuance,2026-12-17,2026-12-17,,,3,,,WBS-003.01,Planned
-WBS-003.03,Configure gateway JWT and JWKS validation,2026-12-18,2026-12-18,,,3,,,WBS-003.02,Planned
-WBS-003.04,Validate TLS and identity boundaries,2026-12-18,2026-12-18,,,2,,,WBS-003.03,Planned
-WBS-004,Telemetry foundation,2026-12-18,2026-12-21,,,,,,,Planned
-WBS-004.01,Configure OTel SDK and collector,2026-12-18,2026-12-18,,,3,,,WBS-001.05;WBS-003.04,Planned
-WBS-004.02,Configure Prometheus Loki Tempo and Grafana,2026-12-21,2026-12-21,,,4,,,WBS-004.01,Planned
-WBS-004.03,Verify telemetry correlation and resource limits,2026-12-21,2026-12-21,,,2,,,WBS-004.02,Planned
-WBS-005,ARM64 and resource feasibility benchmarks,2026-12-21,2026-12-22,,,,,,,Planned
-WBS-005.01,Measure idle and peak container memory,2026-12-21,2026-12-22,,,3,,,WBS-001.05;WBS-002.05;WBS-004.03,Planned
-WBS-005.02,Benchmark ARM64 CPU and storage,2026-12-22,2026-12-22,,,3,,,WBS-005.01,Planned
-WBS-005.03,Tune resource limits and document feasibility,2026-12-22,2026-12-22,,,3,,,WBS-005.02,Planned
-LIFE-M1,Foundation ready,2026-12-22,2026-12-22,,,0,,,WBS-005.03,Planned
-WBS-006,Service schemas and ledger reservation atomicity,2026-12-22,2026-12-25,,,,,,,Planned
-WBS-006.01,Define service-owned schemas and migrations,2026-12-22,2026-12-23,,,4,,,LIFE-M1;WBS-001.05;WBS-005.03,Planned
-WBS-006.02,Implement ledger accounts and balanced postings,2026-12-23,2026-12-23,,,4,,,WBS-006.01,Planned
-WBS-006.03,Implement atomic reservation and release,2026-12-23,2026-12-24,,,4,,,WBS-006.02,Planned
-WBS-006.04,Implement atomic debit clearing credit and reservation consumption,2026-12-24,2026-12-24,,,4,,,WBS-006.03,Planned
-WBS-006.05,Test concurrent reservations and accounting invariants,2026-12-24,2026-12-25,,,3,,,WBS-006.04,Planned
-WBS-007,Customer journeys and API contracts,2026-12-25,2026-12-29,,,,,,,Planned
-WBS-007.01,Define banking API contracts and errors,2026-12-25,2026-12-25,,,3,,,WBS-003.04;WBS-006.05,Planned
-WBS-007.02,Implement balance and history APIs,2026-12-25,2026-12-25,,,3,,,WBS-007.01,Planned
-WBS-007.03,Build customer login and account UI,2026-12-28,2026-12-28,,,4,,,WBS-007.02,Planned
-WBS-007.04,Build GMT and Wire submission and status UI,2026-12-28,2026-12-28,,,4,,,WBS-007.03,Planned
-WBS-007.05,Validate customer journeys,2026-12-29,2026-12-29,,,3,,,WBS-007.04,Planned
-WBS-008,Compliance fraud and FX services,2026-12-29,2026-12-31,,,,,,,Planned
-WBS-008.01,Implement mandatory AML and enhanced screening,2026-12-29,2026-12-29,,,4,,,WBS-007.05,Planned
-WBS-008.02,Implement shared fraud profile and stale handling,2026-12-29,2026-12-30,,,4,,,WBS-008.01,Planned
-WBS-008.03,Implement FX quotes expiry and reconfirmation,2026-12-30,2026-12-30,,,4,,,WBS-008.02,Planned
-WBS-008.04,Test screening bypass rules and cross-product flags,2026-12-30,2026-12-31,,,3,,,WBS-008.03,Planned
-WBS-009,Outbox inbox and idempotency,2026-12-31,2027-01-01,,,,,,,Planned
-WBS-009.01,Implement client idempotency and payload conflict checks,2026-12-31,2026-12-31,,,3,,,WBS-006.05;WBS-008.04,Planned
-WBS-009.02,Implement transactional outbox and durable submission intent,2026-12-31,2027-01-01,,,4,,,WBS-009.01,Planned
-WBS-009.03,Implement inbox deduplication and consumer acknowledgement,2027-01-01,2027-01-01,,,4,,,WBS-009.02,Planned
-WBS-009.04,Test crash replay and duplicate prevention,2027-01-01,2027-01-01,,,3,,,WBS-009.03,Planned
-WBS-010,GMT normal and degraded processing,2027-01-04,2027-01-06,,,,,,,Planned
-WBS-010.01,Implement GMT validation and screening orchestration,2027-01-04,2027-01-04,,,4,,,WBS-007.05;WBS-008.04;WBS-009.04,Planned
-WBS-010.02,Integrate FX reservation and ledger commitment,2027-01-04,2027-01-04,,,4,,,WBS-010.01,Planned
-WBS-010.03,Implement GMT network adapter and durable acceptance,2027-01-05,2027-01-05,,,4,,,WBS-010.02,Planned
-WBS-010.04,Implement pending unknown and confirmed failure handling,2027-01-05,2027-01-05,,,4,,,WBS-010.03,Planned
-WBS-010.05,Test GMT normal degraded and compensation paths,2027-01-06,2027-01-06,,,3,,,WBS-010.04,Planned
-WBS-011,Wire acceptance settlement and external adapters,2027-01-06,2027-01-08,,,,,,,Planned
-WBS-011.01,Implement Wire validation screening and reservation,2027-01-06,2027-01-06,,,4,,,WBS-007.05;WBS-008.04;WBS-009.04;WBS-010.05,Planned
-WBS-011.02,Implement durable bank acknowledgement and async submission,2027-01-06,2027-01-07,,,4,,,WBS-011.01,Planned
-WBS-011.03,Implement synthetic SWIFT windows and network adapter,2027-01-07,2027-01-07,,,4,,,WBS-011.02,Planned
-WBS-011.04,Implement settlement accounting and confirmed failure handling,2027-01-07,2027-01-08,,,4,,,WBS-011.03,Planned
-WBS-011.05,Test Wire lifecycle and unknown outcomes,2027-01-08,2027-01-08,,,3,,,WBS-011.04,Planned
-WBS-012,Reconciliation and customer status history,2027-01-08,2027-01-12,,,,,,,Planned
-WBS-012.01,Implement authoritative reconciliation APIs,2027-01-08,2027-01-11,,,4,,,WBS-010.05;WBS-011.05,Planned
-WBS-012.02,Implement scheduled and on-demand reconciliation,2027-01-11,2027-01-11,,,3,,,WBS-012.01,Planned
-WBS-012.03,Implement customer status history and escalation,2027-01-11,2027-01-11,,,3,,,WBS-012.02,Planned
-WBS-012.04,Test external success with accounting failure,2027-01-12,2027-01-12,,,3,,,WBS-012.03,Planned
-WBS-013,Replication and financial integrity validation,2027-01-12,2027-01-14,,,,,,,Planned
-WBS-013.01,Configure ledger and critical service replication,2027-01-12,2027-01-12,,,4,,,WBS-006.05;WBS-009.04;WBS-012.04,Planned
-WBS-013.02,Implement acknowledged durability checks,2027-01-12,2027-01-13,,,3,,,WBS-013.01,Planned
-WBS-013.03,Validate replica catch-up and fencing prerequisites,2027-01-13,2027-01-13,,,3,,,WBS-013.02,Planned
-WBS-013.04,Test financial integrity and zero acknowledged loss,2027-01-13,2027-01-14,,,4,,,WBS-013.03,Planned
-LIFE-M2,Banking platform ready,2027-01-14,2027-01-14,,,0,,,WBS-013.04,Planned
-WBS-014,Correlated metrics logs traces and alerts,2027-01-14,2027-01-18,,,,,,,Planned
-WBS-014.01,Instrument payment spans and correlation IDs,2027-01-14,2027-01-14,,,4,,,LIFE-M2;WBS-004.03;WBS-012.04,Planned
-WBS-014.02,Implement service and dependency metrics,2027-01-14,2027-01-14,,,3,,,WBS-014.01,Planned
-WBS-014.03,Implement structured logs and trace linkage,2027-01-15,2027-01-15,,,3,,,WBS-014.02,Planned
-WBS-014.04,Configure direct alerts and independent notification,2027-01-15,2027-01-15,,,4,,,WBS-014.03,Planned
-WBS-014.05,Validate detection visibility and telemetry overhead,2027-01-15,2027-01-18,,,3,,,WBS-014.04,Planned
-WBS-015,SLO error budgets and durable audit,2027-01-18,2027-01-19,,,,,,,Planned
-WBS-015.01,Implement SLO and error-budget calculations,2027-01-18,2027-01-18,,,4,,,WBS-013.04;WBS-014.05,Planned
-WBS-015.02,Implement planned change and experiment classification,2027-01-18,2027-01-19,,,3,,,WBS-015.01,Planned
-WBS-015.03,Implement durable mandatory audit and retention,2027-01-19,2027-01-19,,,4,,,WBS-015.02,Planned
-WBS-015.04,Test stale telemetry and audit outage behavior,2027-01-19,2027-01-19,,,3,,,WBS-015.03,Planned
-WBS-016,Executive overview topology and observability UI,2027-01-20,2027-01-22,,,,,,,Planned
-WBS-016.01,Build executive overview and business status tiles,2027-01-20,2027-01-20,,,4,,,WBS-014.05;WBS-015.04,Planned
-WBS-016.02,Build service topology and dependency drilldown,2027-01-20,2027-01-20,,,4,,,WBS-016.01,Planned
-WBS-016.03,Build metrics logs traces navigation,2027-01-21,2027-01-21,,,4,,,WBS-016.02,Planned
-WBS-016.04,Implement REST SSE freshness and access controls,2027-01-21,2027-01-21,,,4,,,WBS-016.03,Planned
-WBS-016.05,Validate dashboard responsive layout,2027-01-22,2027-01-22,,,2,,,WBS-016.04,Planned
-WBS-017,Service authorization and distributed revocation,2027-01-22,2027-01-26,,,,,,,Planned
-WBS-017.01,Implement service mTLS authorization policies,2027-01-22,2027-01-22,,,4,,,WBS-003.04;WBS-007.05;WBS-016.05,Planned
-WBS-017.02,Implement durable session revocation distribution,2027-01-22,2027-01-25,,,4,,,WBS-017.01,Planned
-WBS-017.03,Implement instance credential revocation and connection termination,2027-01-25,2027-01-25,,,4,,,WBS-017.02,Planned
-WBS-017.04,Test stale revocation and unauthorized access,2027-01-25,2027-01-26,,,3,,,WBS-017.03,Planned
-WBS-018,Test catalogue and synthetic fixtures,2027-01-26,2027-01-27,,,,,,,Planned
-WBS-018.01,Define test catalogue and evidence schema,2027-01-26,2027-01-26,,,3,,,WBS-007.05;WBS-017.04,Planned
-WBS-018.02,Create synthetic fixtures and environment reset,2027-01-26,2027-01-26,,,3,,,WBS-018.01,Planned
-WBS-018.03,Implement contract and critical domain test harness,2027-01-26,2027-01-27,,,4,,,WBS-018.02,Planned
-LIFE-M3,Observability ready,2027-01-27,2027-01-27,,,0,,,WBS-018.03,Planned
-WBS-019,Timeout retry isolation and scaling controls,2027-01-27,2027-01-29,,,,,,,Planned
-WBS-019.01,Implement bounded retries timeouts and jitter,2027-01-27,2027-01-27,,,4,,,LIFE-M3;WBS-010.05;WBS-011.05;WBS-014.05,Planned
-WBS-019.02,Implement circuit breakers bulkheads and backpressure,2027-01-27,2027-01-28,,,4,,,WBS-019.01,Planned
-WBS-019.03,Implement horizontal scaling and readiness controls,2027-01-28,2027-01-28,,,4,,,WBS-019.02,Planned
-WBS-019.04,Validate retry amplification and capacity,2027-01-28,2027-01-29,,,3,,,WBS-019.03,Planned
-WBS-020,Regional failover fencing and readiness,2027-01-29,2027-02-02,,,,,,,Planned
-WBS-020.01,Implement regional health and replication readiness,2027-01-29,2027-01-29,,,4,,,WBS-013.04;WBS-019.04,Planned
-WBS-020.02,Implement fencing promotion and traffic steering,2027-01-29,2027-02-01,,,4,,,WBS-020.01,Planned
-WBS-020.03,Implement manual and automatic failover authorization,2027-02-01,2027-02-01,,,4,,,WBS-020.02,Planned
-WBS-020.04,Implement resync and controlled failback,2027-02-01,2027-02-02,,,4,,,WBS-020.03,Planned
-WBS-020.05,Test unsafe and unknown readiness blocking,2027-02-02,2027-02-02,,,3,,,WBS-020.04,Planned
-WBS-021,Security detection and containment controls,2027-02-02,2027-02-04,,,,,,,Planned
-WBS-021.01,Implement security detection rules and incident grouping,2027-02-02,2027-02-03,,,4,,,WBS-014.05;WBS-017.04;WBS-020.05,Planned
-WBS-021.02,Implement targeted routing and network isolation,2027-02-03,2027-02-03,,,4,,,WBS-021.01,Planned
-WBS-021.03,Implement authorized OCS containment and audit,2027-02-03,2027-02-04,,,4,,,WBS-021.02,Planned
-WBS-021.04,Verify isolation independently and preserve evidence,2027-02-04,2027-02-04,,,3,,,WBS-021.03,Planned
-WBS-022,Traffic experiments and recovery modules,2027-02-04,2027-02-08,,,,,,,Planned
-WBS-022.01,Build traffic management and scaling UI,2027-02-04,2027-02-04,,,4,,,WBS-016.05;WBS-019.04;WBS-020.05;WBS-021.04,Planned
-WBS-022.02,Build experiment controls and safety stops,2027-02-05,2027-02-05,,,4,,,WBS-022.01,Planned
-WBS-022.03,Build recovery readiness and authorization UI,2027-02-05,2027-02-05,,,4,,,WBS-022.02,Planned
-WBS-022.04,Validate role restrictions and action feedback,2027-02-08,2027-02-08,,,3,,,WBS-022.03,Planned
-WBS-023,Workload and fault injection preparation,2027-02-08,2027-02-09,,,,,,,Planned
-WBS-023.01,Implement k6 workload mixes and fixtures,2027-02-08,2027-02-08,,,3,,,WBS-018.03;WBS-019.04;WBS-022.04,Planned
-WBS-023.02,Configure Toxiproxy fault controls,2027-02-08,2027-02-09,,,3,,,WBS-023.01,Planned
-WBS-023.03,Implement experiment isolation and emergency stop,2027-02-09,2027-02-09,,,3,,,WBS-023.02,Planned
-WBS-024,Cyber recovery assurance and protected restoration,2027-02-09,2027-02-11,,,,,,,Planned
-WBS-024.01,Implement protected backup and isolated restore,2027-02-09,2027-02-09,,,4,,,WBS-013.04;WBS-020.05;WBS-021.04;WBS-023.03,Planned
-WBS-024.02,Implement trusted evidence reconstruction and reconciliation,2027-02-10,2027-02-10,,,4,,,WBS-024.01,Planned
-WBS-024.03,Implement four-dimension recovery assurance,2027-02-10,2027-02-10,,,4,,,WBS-024.02,Planned
-WBS-024.04,Implement independent cyber clearance and recovery blocking,2027-02-11,2027-02-11,,,4,,,WBS-024.03,Planned
-WBS-024.05,Validate trusted restoration and unknown outcomes,2027-02-11,2027-02-11,,,4,,,WBS-024.04,Planned
-WBS-025,Trusted release verification and emergency suspension,2027-02-12,2027-02-16,,,,,,,Planned
-WBS-025.01,Implement SBOM scanning signing and provenance,2027-02-12,2027-02-12,,,4,,,WBS-002.05;WBS-017.04;WBS-024.05,Planned
-WBS-025.02,Separate build publish release and deployment permissions,2027-02-12,2027-02-12,,,4,,,WBS-025.01,Planned
-WBS-025.03,Implement independent artifact verification and protected release,2027-02-15,2027-02-15,,,4,,,WBS-025.02,Planned
-WBS-025.04,Implement emergency pipeline suspension and trusted restoration,2027-02-15,2027-02-15,,,4,,,WBS-025.03,Planned
-WBS-025.05,Validate rollback and credential boundaries,2027-02-16,2027-02-16,,,3,,,WBS-025.04,Planned
-WBS-026,Security posture and business recovery visibility,2027-02-16,2027-02-18,,,,,,,Planned
-WBS-026.01,Build security posture and incident drilldown,2027-02-16,2027-02-16,,,4,,,WBS-016.05;WBS-021.04;WBS-024.05;WBS-025.05,Planned
-WBS-026.02,Build business recovery and financial impact views,2027-02-16,2027-02-17,,,4,,,WBS-026.01,Planned
-WBS-026.03,Implement continuous assurance inventory and control status,2027-02-17,2027-02-17,,,4,,,WBS-026.02,Planned
-WBS-026.04,Validate independent status and stale behavior,2027-02-17,2027-02-18,,,3,,,WBS-026.03,Planned
-WBS-027,Operational and cyber scenario harnesses,2027-02-18,2027-02-22,,,,,,,Planned
-WBS-027.01,Implement operational scenario harnesses RS01–08,2027-02-18,2027-02-18,,,5,,,WBS-023.03;WBS-024.05;WBS-025.05;WBS-026.04,Planned
-WBS-027.02,Implement cyber scenario harnesses CYB01–11,2027-02-18,2027-02-19,,,6,,,WBS-027.01,Planned
-WBS-027.03,Implement timing evidence and reconciliation capture,2027-02-19,2027-02-22,,,4,,,WBS-027.02,Planned
-WBS-027.04,Validate scenario reset and safety controls,2027-02-22,2027-02-22,,,3,,,WBS-027.03,Planned
-WBS-028,Incremental integration and engineering validation,2027-02-22,2027-02-23,,,,,,,Planned
-WBS-028.01,Run incremental contract and component integration,2027-02-22,2027-02-22,,,4,,,WBS-018.03;WBS-022.04;WBS-026.04;WBS-027.04,Planned
-WBS-028.02,Validate cross-service financial and security invariants,2027-02-23,2027-02-23,,,4,,,WBS-028.01,Planned
-WBS-028.03,Resolve integration defects and confirm SIT readiness,2027-02-23,2027-02-23,,,4,,,WBS-028.02,Planned
-LIFE-M4,Resilience and cybersecurity ready,2027-02-24,2027-02-24,,,0,,,WBS-028.03,Planned
-WBS-029,Formal operational scenarios and evidence,2027-02-24,2027-02-26,,,,,,,Planned
-WBS-029.01,Execute RS01 three times and retain recovery evidence,2027-02-24,2027-02-24,,,3,,,LIFE-M4;WBS-028.03,Planned
-WBS-029.02,Execute RS02 three times and retain recovery evidence,2027-02-24,2027-02-24,,,3,,,WBS-029.01,Planned
-WBS-029.03,Execute RS03 three times and retain recovery evidence,2027-02-24,2027-02-25,,,3,,,WBS-029.02,Planned
-WBS-029.04,Execute RS04 three times and retain recovery evidence,2027-02-25,2027-02-25,,,3,,,WBS-029.03,Planned
-WBS-029.05,Execute RS05 three times and retain recovery evidence,2027-02-25,2027-02-25,,,3,,,WBS-029.04,Planned
-WBS-029.06,Execute RS06 three times and retain recovery evidence,2027-02-25,2027-02-26,,,3,,,WBS-029.05,Planned
-WBS-029.07,Execute RS07 three times and retain recovery evidence,2027-02-26,2027-02-26,,,3,,,WBS-029.06,Planned
-WBS-029.08,Execute RS08 three times and retain recovery evidence,2027-02-26,2027-02-26,,,3,,,WBS-029.07,Planned
-WBS-030,Formal cyber scenarios and evidence,2027-03-01,2027-03-08,,,,,,,Planned
-WBS-030.01,Execute CYB-01 three times and retain security evidence,2027-03-01,2027-03-01,,,4,,,WBS-028.03;WBS-029.08,Planned
-WBS-030.02,Execute CYB-02 three times and retain security evidence,2027-03-01,2027-03-01,,,4,,,WBS-030.01,Planned
-WBS-030.03,Execute CYB-03 three times and retain security evidence,2027-03-02,2027-03-02,,,4,,,WBS-030.02,Planned
-WBS-030.04,Execute CYB-04 three times and retain security evidence,2027-03-02,2027-03-02,,,4,,,WBS-030.03,Planned
-WBS-030.05,Execute CYB-05 three times and retain security evidence,2027-03-03,2027-03-03,,,4,,,WBS-030.04,Planned
-WBS-030.06,Execute CYB-06 three times and retain security evidence,2027-03-03,2027-03-03,,,4,,,WBS-030.05,Planned
-WBS-030.07,Execute CYB-07 three times and retain security evidence,2027-03-04,2027-03-04,,,4,,,WBS-030.06,Planned
-WBS-030.08,Execute CYB-08 three times and retain security evidence,2027-03-04,2027-03-04,,,4,,,WBS-030.07,Planned
-WBS-030.09,Execute CYB-09 three times and retain security evidence,2027-03-05,2027-03-05,,,4,,,WBS-030.08,Planned
-WBS-030.10,Execute CYB-10 three times and retain security evidence,2027-03-05,2027-03-05,,,4,,,WBS-030.09,Planned
-WBS-030.11,Execute CYB-11 three times and retain security evidence,2027-03-08,2027-03-08,,,4,,,WBS-030.10,Planned
-WBS-031,Performance security assessments and regression,2027-03-08,2027-03-10,,,,,,,Planned
-WBS-031.01,Run workload suite and assess latency resource and SLO targets,2027-03-08,2027-03-09,,,5,,,WBS-028.03;WBS-030.11,Planned
-WBS-031.02,Run SAST SCA image secrets and configuration assessments,2027-03-09,2027-03-09,,,4,,,WBS-031.01,Planned
-WBS-031.03,Run DAST and penetration assessment,2027-03-09,2027-03-10,,,5,,,WBS-031.02,Planned
-WBS-031.04,Run critical journey regression and resolve findings,2027-03-10,2027-03-10,,,5,,,WBS-031.03,Planned
-WBS-032,UAT OAT remediation and G3 review,2027-03-10,2027-03-12,,,,,,,Planned
-WBS-032.01,Conduct business UAT and financial reconciliation,2027-03-10,2027-03-11,,,4,,,WBS-029.08;WBS-030.11;WBS-031.04,Planned
-WBS-032.02,Conduct SRE OAT and recovery review,2027-03-11,2027-03-11,,,4,,,WBS-032.01,Planned
-WBS-032.03,Remediate and retest mandatory failures,2027-03-11,2027-03-12,,,6,,,WBS-032.02,Planned
-WBS-032.04,Review G3 evidence and operational handbook,2027-03-12,2027-03-12,,,3,,,WBS-032.03,Planned
-LIFE-M5,Integrated acceptance,2027-03-15,2027-03-15,,,0,,,WBS-032.04,Planned
-LIFE-G3,G3 — Pre-Production authorization,2027-03-15,2027-03-15,,,0,,,LIFE-M5,Planned
-WBS-033,Preproduction rehearsal and G4 clearance,2027-03-15,2027-03-17,,,,,,,Planned
-WBS-033.01,Prepare isolated Pre-Production and immutable release,2027-03-15,2027-03-15,,,3,,,LIFE-G3;WBS-032.04,Planned
-WBS-033.02,Rehearse deployment and schema migration,2027-03-15,2027-03-15,,,4,,,WBS-033.01,Planned
-WBS-033.03,Rehearse rollback and recovery,2027-03-15,2027-03-16,,,4,,,WBS-033.02,Planned
-WBS-033.04,Complete security clearance and regression,2027-03-16,2027-03-16,,,4,,,WBS-033.03,Planned
-WBS-033.05,Complete KT reverse KT and readiness review,2027-03-16,2027-03-17,,,3,,,WBS-033.04,Planned
-LIFE-G4,Production authorization,2027-03-17,2027-03-17,,,0,,,WBS-033.05,Planned
-WBS-034,Production deployment reconciliation and cleanup,2027-03-17,2027-03-18,,,,,,,Planned
-WBS-034.01,Deploy authorized production release,2027-03-17,2027-03-17,,,3,,,LIFE-G4;WBS-033.05,Planned
-WBS-034.02,Validate customer journeys and financial reconciliation,2027-03-17,2027-03-17,,,3,,,WBS-034.01,Planned
-WBS-034.03,Verify production recovery controls,2027-03-18,2027-03-18,,,3,,,WBS-034.02,Planned
-WBS-034.04,Remove simulation tooling and temporary privileges,2027-03-18,2027-03-18,,,3,,,WBS-034.03,Planned
-WBS-035,Postcleanup validation and G5 review,2027-03-18,2027-03-19,,,,,,,Planned
-WBS-035.01,Run post-cleanup regression and reconcile,2027-03-18,2027-03-19,,,4,,,WBS-034.04,Planned
-WBS-035.02,Confirm production monitoring and operational acceptance,2027-03-19,2027-03-19,,,3,,,WBS-035.01,Planned
-LIFE-G5,Warranty authorization,2027-03-19,2027-03-19,,,0,,,WBS-035.02,Planned
-WBS-036,Warranty monitoring reconciliation and assurance,2027-03-20,2027-04-02,,,,,,,Planned
-WBS-036.01,Review daily health and error budgets,2027-03-20,2027-04-02,,,7,,,LIFE-G5;WBS-035.02,Planned
-WBS-036.02,Review daily financial reconciliation and incidents,2027-03-20,2027-04-02,,,7,,,WBS-036.01,Planned
-WBS-037,Warranty regression evidence and G6 handover,2027-04-05,2027-04-06,,,,,,,Planned
-WBS-037.01,Run Warranty regression and final reconciliation,2027-04-05,2027-04-05,,,4,,,WBS-036.02,Planned
-WBS-037.02,Transfer residual risks and continuous assurance,2027-04-05,2027-04-05,,,3,,,WBS-037.01,Planned
-WBS-037.03,Archive evidence and complete closure review,2027-04-05,2027-04-06,,,3,,,WBS-037.02,Planned
-LIFE-M6,Production and Warranty complete,2027-04-06,2027-04-06,,,0,,,WBS-037.03,Planned
-LIFE-G6,G6 — Program closure approval,2027-04-06,2027-04-06,,,0,,,LIFE-M6,Planned
+WBS ID,WS,Activity,Planned Start,Planned End,Actual Start,Actual End,Planned Effort (h),Actual Effort (h),Available Buffer (h),Depends On,Status
+LIFE-G1,,G1 — Initiation authorization,2026-12-08,2026-12-08,2026-12-08,2026-12-08,0,,,,Complete
+PLAN-1,,Requirements and architecture approved,2026-12-14,2026-12-14,,2026-12-14,0,,,LIFE-G1,Complete
+PLAN-2,,Integrated plan and traceability review,2026-12-14,2026-12-14,,2026-12-14,0,,,PLAN-1,Complete
+PLAN-3,,Governance exception closure and G2 readiness,2026-12-14,2026-12-14,,2026-12-14,0,,,PLAN-2,Complete
+LIFE-G2,,G2 — Planning baseline approval,2026-12-14,2026-12-14,2026-12-14,2026-12-14,0,,,PLAN-3,Complete
+WBS-001,WS01,Compose environments and network boundaries,2026-12-14,2026-12-15,,,,,,,Planned
+WBS-001.01,WS01,Define Compose environment and service inventory,2026-12-14,2026-12-14,2026-12-14,2026-12-14,2,0.5,0,LIFE-G2,Complete
+WBS-001.02,WS01,Configure DMZ private and data networks,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,2.5,1.5,WBS-001.01,Complete
+WBS-001.03,WS01,Configure regional routing and health probes,2026-12-14,2026-12-14,2026-12-14,2026-12-14,3,1.5,2,WBS-001.02,Complete
+WBS-001.04,WS01,Create isolated environment volumes and secrets,2026-12-15,2026-12-15,2026-12-14,2026-12-14,3,1.5,3.5,WBS-001.03,Complete
+WBS-001.05,WS01,Verify network boundaries and reproducible startup,2026-12-15,2026-12-15,2026-12-14,2026-12-14,2,2.5,5,WBS-001.04,Complete
+WBS-002,WS02,Build pipeline and immutable artifact foundation,2026-12-15,2026-12-17,,,,,,,Planned
+WBS-002.01,WS02,Configure repository checks and PR workflow,2026-12-15,2026-12-15,,,2,,4.5,WBS-001.05,Planned
+WBS-002.02,WS02,Build ARM64 images and pin dependencies,2026-12-15,2026-12-16,,,3,,,WBS-002.01,Planned
+WBS-002.03,WS02,Publish immutable image manifests,2026-12-16,2026-12-16,,,2,,,WBS-002.02,Planned
+WBS-002.04,WS02,Configure unit and security CI checks,2026-12-16,2026-12-16,,,3,,,WBS-002.03,Planned
+WBS-002.05,WS02,Verify clean build and promotion,2026-12-16,2026-12-17,,,2,,,WBS-002.04,Planned
+WBS-003,WS05,Identity and certificate foundation,2026-12-17,2026-12-18,,,,,,,Planned
+WBS-003.01,WS05,Implement CIAM customer and workforce token flows,2026-12-17,2026-12-17,,,4,,,WBS-001.05;WBS-002.05,Planned
+WBS-003.02,WS05,Configure dev CA and instance certificate issuance,2026-12-17,2026-12-17,,,3,,,WBS-003.01,Planned
+WBS-003.03,WS05,Configure gateway JWT and JWKS validation,2026-12-18,2026-12-18,,,3,,,WBS-003.02,Planned
+WBS-003.04,WS05,Validate TLS and identity boundaries,2026-12-18,2026-12-18,,,2,,,WBS-003.03,Planned
+WBS-004,WS06,Telemetry foundation,2026-12-18,2026-12-21,,,,,,,Planned
+WBS-004.01,WS06,Configure OTel SDK and collector,2026-12-18,2026-12-18,,,3,,,WBS-001.05;WBS-003.04,Planned
+WBS-004.02,WS06,Configure Prometheus Loki Tempo and Grafana,2026-12-21,2026-12-21,,,4,,,WBS-004.01,Planned
+WBS-004.03,WS06,Verify telemetry correlation and resource limits,2026-12-21,2026-12-21,,,2,,,WBS-004.02,Planned
+WBS-005,WS10,ARM64 and resource feasibility benchmarks,2026-12-21,2026-12-22,,,,,,,Planned
+WBS-005.01,WS10,Measure idle and peak container memory,2026-12-21,2026-12-22,,,3,,,WBS-001.05;WBS-002.05;WBS-004.03,Planned
+WBS-005.02,WS10,Benchmark ARM64 CPU and storage,2026-12-22,2026-12-22,,,3,,,WBS-005.01,Planned
+WBS-005.03,WS10,Tune resource limits and document feasibility,2026-12-22,2026-12-22,,,3,,,WBS-005.02,Planned
+LIFE-M1,,Foundation ready,2026-12-22,2026-12-22,,,0,,,WBS-005.03,Planned
+WBS-006,WS04,Service schemas and ledger reservation atomicity,2026-12-22,2026-12-25,,,,,,,Planned
+WBS-006.01,WS04,Define service-owned schemas and migrations,2026-12-22,2026-12-23,,,4,,,LIFE-M1;WBS-001.05;WBS-005.03,Planned
+WBS-006.02,WS04,Implement ledger accounts and balanced postings,2026-12-23,2026-12-23,,,4,,,WBS-006.01,Planned
+WBS-006.03,WS04,Implement atomic reservation and release,2026-12-23,2026-12-24,,,4,,,WBS-006.02,Planned
+WBS-006.04,WS04,Implement atomic debit clearing credit and reservation consumption,2026-12-24,2026-12-24,,,4,,,WBS-006.03,Planned
+WBS-006.05,WS04,Test concurrent reservations and accounting invariants,2026-12-24,2026-12-25,,,3,,,WBS-006.04,Planned
+WBS-007,WS03,Customer journeys and API contracts,2026-12-25,2026-12-29,,,,,,,Planned
+WBS-007.01,WS03,Define banking API contracts and errors,2026-12-25,2026-12-25,,,3,,,WBS-003.04;WBS-006.05,Planned
+WBS-007.02,WS03,Implement balance and history APIs,2026-12-25,2026-12-25,,,3,,,WBS-007.01,Planned
+WBS-007.03,WS03,Build customer login and account UI,2026-12-28,2026-12-28,,,4,,,WBS-007.02,Planned
+WBS-007.04,WS03,Build GMT and Wire submission and status UI,2026-12-28,2026-12-28,,,4,,,WBS-007.03,Planned
+WBS-007.05,WS03,Validate customer journeys,2026-12-29,2026-12-29,,,3,,,WBS-007.04,Planned
+WBS-008,WS03,Compliance fraud and FX services,2026-12-29,2026-12-31,,,,,,,Planned
+WBS-008.01,WS03,Implement mandatory AML and enhanced screening,2026-12-29,2026-12-29,,,4,,,WBS-007.05,Planned
+WBS-008.02,WS03,Implement shared fraud profile and stale handling,2026-12-29,2026-12-30,,,4,,,WBS-008.01,Planned
+WBS-008.03,WS03,Implement FX quotes expiry and reconfirmation,2026-12-30,2026-12-30,,,4,,,WBS-008.02,Planned
+WBS-008.04,WS03,Test screening bypass rules and cross-product flags,2026-12-30,2026-12-31,,,3,,,WBS-008.03,Planned
+WBS-009,WS04,Outbox inbox and idempotency,2026-12-31,2027-01-01,,,,,,,Planned
+WBS-009.01,WS04,Implement client idempotency and payload conflict checks,2026-12-31,2026-12-31,,,3,,,WBS-006.05;WBS-008.04,Planned
+WBS-009.02,WS04,Implement transactional outbox and durable submission intent,2026-12-31,2027-01-01,,,4,,,WBS-009.01,Planned
+WBS-009.03,WS04,Implement inbox deduplication and consumer acknowledgement,2027-01-01,2027-01-01,,,4,,,WBS-009.02,Planned
+WBS-009.04,WS04,Test crash replay and duplicate prevention,2027-01-01,2027-01-01,,,3,,,WBS-009.03,Planned
+WBS-010,WS03,GMT normal and degraded processing,2027-01-04,2027-01-06,,,,,,,Planned
+WBS-010.01,WS03,Implement GMT validation and screening orchestration,2027-01-04,2027-01-04,,,4,,,WBS-007.05;WBS-008.04;WBS-009.04,Planned
+WBS-010.02,WS03,Integrate FX reservation and ledger commitment,2027-01-04,2027-01-04,,,4,,,WBS-010.01,Planned
+WBS-010.03,WS03,Implement GMT network adapter and durable acceptance,2027-01-05,2027-01-05,,,4,,,WBS-010.02,Planned
+WBS-010.04,WS03,Implement pending unknown and confirmed failure handling,2027-01-05,2027-01-05,,,4,,,WBS-010.03,Planned
+WBS-010.05,WS03,Test GMT normal degraded and compensation paths,2027-01-06,2027-01-06,,,3,,,WBS-010.04,Planned
+WBS-011,WS03,Wire acceptance settlement and external adapters,2027-01-06,2027-01-08,,,,,,,Planned
+WBS-011.01,WS03,Implement Wire validation screening and reservation,2027-01-06,2027-01-06,,,4,,,WBS-007.05;WBS-008.04;WBS-009.04;WBS-010.05,Planned
+WBS-011.02,WS03,Implement durable bank acknowledgement and async submission,2027-01-06,2027-01-07,,,4,,,WBS-011.01,Planned
+WBS-011.03,WS03,Implement synthetic SWIFT windows and network adapter,2027-01-07,2027-01-07,,,4,,,WBS-011.02,Planned
+WBS-011.04,WS03,Implement settlement accounting and confirmed failure handling,2027-01-07,2027-01-08,,,4,,,WBS-011.03,Planned
+WBS-011.05,WS03,Test Wire lifecycle and unknown outcomes,2027-01-08,2027-01-08,,,3,,,WBS-011.04,Planned
+WBS-012,WS03,Reconciliation and customer status history,2027-01-08,2027-01-12,,,,,,,Planned
+WBS-012.01,WS03,Implement authoritative reconciliation APIs,2027-01-08,2027-01-11,,,4,,,WBS-010.05;WBS-011.05,Planned
+WBS-012.02,WS03,Implement scheduled and on-demand reconciliation,2027-01-11,2027-01-11,,,3,,,WBS-012.01,Planned
+WBS-012.03,WS03,Implement customer status history and escalation,2027-01-11,2027-01-11,,,3,,,WBS-012.02,Planned
+WBS-012.04,WS03,Test external success with accounting failure,2027-01-12,2027-01-12,,,3,,,WBS-012.03,Planned
+WBS-013,WS04,Replication and financial integrity validation,2027-01-12,2027-01-14,,,,,,,Planned
+WBS-013.01,WS04,Configure ledger and critical service replication,2027-01-12,2027-01-12,,,4,,,WBS-006.05;WBS-009.04;WBS-012.04,Planned
+WBS-013.02,WS04,Implement acknowledged durability checks,2027-01-12,2027-01-13,,,3,,,WBS-013.01,Planned
+WBS-013.03,WS04,Validate replica catch-up and fencing prerequisites,2027-01-13,2027-01-13,,,3,,,WBS-013.02,Planned
+WBS-013.04,WS04,Test financial integrity and zero acknowledged loss,2027-01-13,2027-01-14,,,4,,,WBS-013.03,Planned
+LIFE-M2,,Banking platform ready,2027-01-14,2027-01-14,,,0,,,WBS-013.04,Planned
+WBS-014,WS06,Correlated metrics logs traces and alerts,2027-01-14,2027-01-18,,,,,,,Planned
+WBS-014.01,WS06,Instrument payment spans and correlation IDs,2027-01-14,2027-01-14,,,4,,,LIFE-M2;WBS-004.03;WBS-012.04,Planned
+WBS-014.02,WS06,Implement service and dependency metrics,2027-01-14,2027-01-14,,,3,,,WBS-014.01,Planned
+WBS-014.03,WS06,Implement structured logs and trace linkage,2027-01-15,2027-01-15,,,3,,,WBS-014.02,Planned
+WBS-014.04,WS06,Configure direct alerts and independent notification,2027-01-15,2027-01-15,,,4,,,WBS-014.03,Planned
+WBS-014.05,WS06,Validate detection visibility and telemetry overhead,2027-01-15,2027-01-18,,,3,,,WBS-014.04,Planned
+WBS-015,WS06,SLO error budgets and durable audit,2027-01-18,2027-01-19,,,,,,,Planned
+WBS-015.01,WS06,Implement SLO and error-budget calculations,2027-01-18,2027-01-18,,,4,,,WBS-013.04;WBS-014.05,Planned
+WBS-015.02,WS06,Implement planned change and experiment classification,2027-01-18,2027-01-19,,,3,,,WBS-015.01,Planned
+WBS-015.03,WS06,Implement durable mandatory audit and retention,2027-01-19,2027-01-19,,,4,,,WBS-015.02,Planned
+WBS-015.04,WS06,Test stale telemetry and audit outage behavior,2027-01-19,2027-01-19,,,3,,,WBS-015.03,Planned
+WBS-016,WS08,Executive overview topology and observability UI,2027-01-20,2027-01-22,,,,,,,Planned
+WBS-016.01,WS08,Build executive overview and business status tiles,2027-01-20,2027-01-20,,,4,,,WBS-014.05;WBS-015.04,Planned
+WBS-016.02,WS08,Build service topology and dependency drilldown,2027-01-20,2027-01-20,,,4,,,WBS-016.01,Planned
+WBS-016.03,WS08,Build metrics logs traces navigation,2027-01-21,2027-01-21,,,4,,,WBS-016.02,Planned
+WBS-016.04,WS08,Implement REST SSE freshness and access controls,2027-01-21,2027-01-21,,,4,,,WBS-016.03,Planned
+WBS-016.05,WS08,Validate dashboard responsive layout,2027-01-22,2027-01-22,,,2,,,WBS-016.04,Planned
+WBS-017,WS05,Service authorization and distributed revocation,2027-01-22,2027-01-26,,,,,,,Planned
+WBS-017.01,WS05,Implement service mTLS authorization policies,2027-01-22,2027-01-22,,,4,,,WBS-003.04;WBS-007.05;WBS-016.05,Planned
+WBS-017.02,WS05,Implement durable session revocation distribution,2027-01-22,2027-01-25,,,4,,,WBS-017.01,Planned
+WBS-017.03,WS05,Implement instance credential revocation and connection termination,2027-01-25,2027-01-25,,,4,,,WBS-017.02,Planned
+WBS-017.04,WS05,Test stale revocation and unauthorized access,2027-01-25,2027-01-26,,,3,,,WBS-017.03,Planned
+WBS-018,WS10,Test catalogue and synthetic fixtures,2027-01-26,2027-01-27,,,,,,,Planned
+WBS-018.01,WS10,Define test catalogue and evidence schema,2027-01-26,2027-01-26,,,3,,,WBS-007.05;WBS-017.04,Planned
+WBS-018.02,WS10,Create synthetic fixtures and environment reset,2027-01-26,2027-01-26,,,3,,,WBS-018.01,Planned
+WBS-018.03,WS10,Implement contract and critical domain test harness,2027-01-26,2027-01-27,,,4,,,WBS-018.02,Planned
+LIFE-M3,,Observability ready,2027-01-27,2027-01-27,,,0,,,WBS-018.03,Planned
+WBS-019,WS07,Timeout retry isolation and scaling controls,2027-01-27,2027-01-29,,,,,,,Planned
+WBS-019.01,WS07,Implement bounded retries timeouts and jitter,2027-01-27,2027-01-27,,,4,,,LIFE-M3;WBS-010.05;WBS-011.05;WBS-014.05,Planned
+WBS-019.02,WS07,Implement circuit breakers bulkheads and backpressure,2027-01-27,2027-01-28,,,4,,,WBS-019.01,Planned
+WBS-019.03,WS07,Implement horizontal scaling and readiness controls,2027-01-28,2027-01-28,,,4,,,WBS-019.02,Planned
+WBS-019.04,WS07,Validate retry amplification and capacity,2027-01-28,2027-01-29,,,3,,,WBS-019.03,Planned
+WBS-020,WS07,Regional failover fencing and readiness,2027-01-29,2027-02-02,,,,,,,Planned
+WBS-020.01,WS07,Implement regional health and replication readiness,2027-01-29,2027-01-29,,,4,,,WBS-013.04;WBS-019.04,Planned
+WBS-020.02,WS07,Implement fencing promotion and traffic steering,2027-01-29,2027-02-01,,,4,,,WBS-020.01,Planned
+WBS-020.03,WS07,Implement manual and automatic failover authorization,2027-02-01,2027-02-01,,,4,,,WBS-020.02,Planned
+WBS-020.04,WS07,Implement resync and controlled failback,2027-02-01,2027-02-02,,,4,,,WBS-020.03,Planned
+WBS-020.05,WS07,Test unsafe and unknown readiness blocking,2027-02-02,2027-02-02,,,3,,,WBS-020.04,Planned
+WBS-021,WS05,Security detection and containment controls,2027-02-02,2027-02-04,,,,,,,Planned
+WBS-021.01,WS05,Implement security detection rules and incident grouping,2027-02-02,2027-02-03,,,4,,,WBS-014.05;WBS-017.04;WBS-020.05,Planned
+WBS-021.02,WS05,Implement targeted routing and network isolation,2027-02-03,2027-02-03,,,4,,,WBS-021.01,Planned
+WBS-021.03,WS05,Implement authorized OCS containment and audit,2027-02-03,2027-02-04,,,4,,,WBS-021.02,Planned
+WBS-021.04,WS05,Verify isolation independently and preserve evidence,2027-02-04,2027-02-04,,,3,,,WBS-021.03,Planned
+WBS-022,WS08,Traffic experiments and recovery modules,2027-02-04,2027-02-08,,,,,,,Planned
+WBS-022.01,WS08,Build traffic management and scaling UI,2027-02-04,2027-02-04,,,4,,,WBS-016.05;WBS-019.04;WBS-020.05;WBS-021.04,Planned
+WBS-022.02,WS08,Build experiment controls and safety stops,2027-02-05,2027-02-05,,,4,,,WBS-022.01,Planned
+WBS-022.03,WS08,Build recovery readiness and authorization UI,2027-02-05,2027-02-05,,,4,,,WBS-022.02,Planned
+WBS-022.04,WS08,Validate role restrictions and action feedback,2027-02-08,2027-02-08,,,3,,,WBS-022.03,Planned
+WBS-023,WS09,Workload and fault injection preparation,2027-02-08,2027-02-09,,,,,,,Planned
+WBS-023.01,WS09,Implement k6 workload mixes and fixtures,2027-02-08,2027-02-08,,,3,,,WBS-018.03;WBS-019.04;WBS-022.04,Planned
+WBS-023.02,WS09,Configure Toxiproxy fault controls,2027-02-08,2027-02-09,,,3,,,WBS-023.01,Planned
+WBS-023.03,WS09,Implement experiment isolation and emergency stop,2027-02-09,2027-02-09,,,3,,,WBS-023.02,Planned
+WBS-024,WS07,Cyber recovery assurance and protected restoration,2027-02-09,2027-02-11,,,,,,,Planned
+WBS-024.01,WS07,Implement protected backup and isolated restore,2027-02-09,2027-02-09,,,4,,,WBS-013.04;WBS-020.05;WBS-021.04;WBS-023.03,Planned
+WBS-024.02,WS07,Implement trusted evidence reconstruction and reconciliation,2027-02-10,2027-02-10,,,4,,,WBS-024.01,Planned
+WBS-024.03,WS07,Implement four-dimension recovery assurance,2027-02-10,2027-02-10,,,4,,,WBS-024.02,Planned
+WBS-024.04,WS07,Implement independent cyber clearance and recovery blocking,2027-02-11,2027-02-11,,,4,,,WBS-024.03,Planned
+WBS-024.05,WS07,Validate trusted restoration and unknown outcomes,2027-02-11,2027-02-11,,,4,,,WBS-024.04,Planned
+WBS-025,WS02,Trusted release verification and emergency suspension,2027-02-12,2027-02-16,,,,,,,Planned
+WBS-025.01,WS02,Implement SBOM scanning signing and provenance,2027-02-12,2027-02-12,,,4,,,WBS-002.05;WBS-017.04;WBS-024.05,Planned
+WBS-025.02,WS02,Separate build publish release and deployment permissions,2027-02-12,2027-02-12,,,4,,,WBS-025.01,Planned
+WBS-025.03,WS02,Implement independent artifact verification and protected release,2027-02-15,2027-02-15,,,4,,,WBS-025.02,Planned
+WBS-025.04,WS02,Implement emergency pipeline suspension and trusted restoration,2027-02-15,2027-02-15,,,4,,,WBS-025.03,Planned
+WBS-025.05,WS02,Validate rollback and credential boundaries,2027-02-16,2027-02-16,,,3,,,WBS-025.04,Planned
+WBS-026,WS08,Security posture and business recovery visibility,2027-02-16,2027-02-18,,,,,,,Planned
+WBS-026.01,WS08,Build security posture and incident drilldown,2027-02-16,2027-02-16,,,4,,,WBS-016.05;WBS-021.04;WBS-024.05;WBS-025.05,Planned
+WBS-026.02,WS08,Build business recovery and financial impact views,2027-02-16,2027-02-17,,,4,,,WBS-026.01,Planned
+WBS-026.03,WS08,Implement continuous assurance inventory and control status,2027-02-17,2027-02-17,,,4,,,WBS-026.02,Planned
+WBS-026.04,WS08,Validate independent status and stale behavior,2027-02-17,2027-02-18,,,3,,,WBS-026.03,Planned
+WBS-027,WS09,Operational and cyber scenario harnesses,2027-02-18,2027-02-22,,,,,,,Planned
+WBS-027.01,WS09,Implement operational scenario harnesses RS01–08,2027-02-18,2027-02-18,,,5,,,WBS-023.03;WBS-024.05;WBS-025.05;WBS-026.04,Planned
+WBS-027.02,WS09,Implement cyber scenario harnesses CYB01–11,2027-02-18,2027-02-19,,,6,,,WBS-027.01,Planned
+WBS-027.03,WS09,Implement timing evidence and reconciliation capture,2027-02-19,2027-02-22,,,4,,,WBS-027.02,Planned
+WBS-027.04,WS09,Validate scenario reset and safety controls,2027-02-22,2027-02-22,,,3,,,WBS-027.03,Planned
+WBS-028,WS10,Incremental integration and engineering validation,2027-02-22,2027-02-23,,,,,,,Planned
+WBS-028.01,WS10,Run incremental contract and component integration,2027-02-22,2027-02-22,,,4,,,WBS-018.03;WBS-022.04;WBS-026.04;WBS-027.04,Planned
+WBS-028.02,WS10,Validate cross-service financial and security invariants,2027-02-23,2027-02-23,,,4,,,WBS-028.01,Planned
+WBS-028.03,WS10,Resolve integration defects and confirm SIT readiness,2027-02-23,2027-02-23,,,4,,,WBS-028.02,Planned
+LIFE-M4,,Resilience and cybersecurity ready,2027-02-24,2027-02-24,,,0,,,WBS-028.03,Planned
+WBS-029,WS10,Formal operational scenarios and evidence,2027-02-24,2027-02-26,,,,,,,Planned
+WBS-029.01,WS10,Execute RS01 three times and retain recovery evidence,2027-02-24,2027-02-24,,,3,,,LIFE-M4;WBS-028.03,Planned
+WBS-029.02,WS10,Execute RS02 three times and retain recovery evidence,2027-02-24,2027-02-24,,,3,,,WBS-029.01,Planned
+WBS-029.03,WS10,Execute RS03 three times and retain recovery evidence,2027-02-24,2027-02-25,,,3,,,WBS-029.02,Planned
+WBS-029.04,WS10,Execute RS04 three times and retain recovery evidence,2027-02-25,2027-02-25,,,3,,,WBS-029.03,Planned
+WBS-029.05,WS10,Execute RS05 three times and retain recovery evidence,2027-02-25,2027-02-25,,,3,,,WBS-029.04,Planned
+WBS-029.06,WS10,Execute RS06 three times and retain recovery evidence,2027-02-25,2027-02-26,,,3,,,WBS-029.05,Planned
+WBS-029.07,WS10,Execute RS07 three times and retain recovery evidence,2027-02-26,2027-02-26,,,3,,,WBS-029.06,Planned
+WBS-029.08,WS10,Execute RS08 three times and retain recovery evidence,2027-02-26,2027-02-26,,,3,,,WBS-029.07,Planned
+WBS-030,WS10,Formal cyber scenarios and evidence,2027-03-01,2027-03-08,,,,,,,Planned
+WBS-030.01,WS10,Execute CYB-01 three times and retain security evidence,2027-03-01,2027-03-01,,,4,,,WBS-028.03;WBS-029.08,Planned
+WBS-030.02,WS10,Execute CYB-02 three times and retain security evidence,2027-03-01,2027-03-01,,,4,,,WBS-030.01,Planned
+WBS-030.03,WS10,Execute CYB-03 three times and retain security evidence,2027-03-02,2027-03-02,,,4,,,WBS-030.02,Planned
+WBS-030.04,WS10,Execute CYB-04 three times and retain security evidence,2027-03-02,2027-03-02,,,4,,,WBS-030.03,Planned
+WBS-030.05,WS10,Execute CYB-05 three times and retain security evidence,2027-03-03,2027-03-03,,,4,,,WBS-030.04,Planned
+WBS-030.06,WS10,Execute CYB-06 three times and retain security evidence,2027-03-03,2027-03-03,,,4,,,WBS-030.05,Planned
+WBS-030.07,WS10,Execute CYB-07 three times and retain security evidence,2027-03-04,2027-03-04,,,4,,,WBS-030.06,Planned
+WBS-030.08,WS10,Execute CYB-08 three times and retain security evidence,2027-03-04,2027-03-04,,,4,,,WBS-030.07,Planned
+WBS-030.09,WS10,Execute CYB-09 three times and retain security evidence,2027-03-05,2027-03-05,,,4,,,WBS-030.08,Planned
+WBS-030.10,WS10,Execute CYB-10 three times and retain security evidence,2027-03-05,2027-03-05,,,4,,,WBS-030.09,Planned
+WBS-030.11,WS10,Execute CYB-11 three times and retain security evidence,2027-03-08,2027-03-08,,,4,,,WBS-030.10,Planned
+WBS-031,WS10,Performance security assessments and regression,2027-03-08,2027-03-10,,,,,,,Planned
+WBS-031.01,WS10,Run workload suite and assess latency resource and SLO targets,2027-03-08,2027-03-09,,,5,,,WBS-028.03;WBS-030.11,Planned
+WBS-031.02,WS10,Run SAST SCA image secrets and configuration assessments,2027-03-09,2027-03-09,,,4,,,WBS-031.01,Planned
+WBS-031.03,WS10,Run DAST and penetration assessment,2027-03-09,2027-03-10,,,5,,,WBS-031.02,Planned
+WBS-031.04,WS10,Run critical journey regression and resolve findings,2027-03-10,2027-03-10,,,5,,,WBS-031.03,Planned
+WBS-032,WS10,UAT OAT remediation and G3 review,2027-03-10,2027-03-12,,,,,,,Planned
+WBS-032.01,WS10,Conduct business UAT and financial reconciliation,2027-03-10,2027-03-11,,,4,,,WBS-029.08;WBS-030.11;WBS-031.04,Planned
+WBS-032.02,WS10,Conduct SRE OAT and recovery review,2027-03-11,2027-03-11,,,4,,,WBS-032.01,Planned
+WBS-032.03,WS10,Remediate and retest mandatory failures,2027-03-11,2027-03-12,,,6,,,WBS-032.02,Planned
+WBS-032.04,WS10,Review G3 evidence and operational handbook,2027-03-12,2027-03-12,,,3,,,WBS-032.03,Planned
+LIFE-M5,,Integrated acceptance,2027-03-15,2027-03-15,,,0,,,WBS-032.04,Planned
+LIFE-G3,,G3 — Pre-Production authorization,2027-03-15,2027-03-15,,,0,,,LIFE-M5,Planned
+WBS-033,WS11,Preproduction rehearsal and G4 clearance,2027-03-15,2027-03-17,,,,,,,Planned
+WBS-033.01,WS11,Prepare isolated Pre-Production and immutable release,2027-03-15,2027-03-15,,,3,,,LIFE-G3;WBS-032.04,Planned
+WBS-033.02,WS11,Rehearse deployment and schema migration,2027-03-15,2027-03-15,,,4,,,WBS-033.01,Planned
+WBS-033.03,WS11,Rehearse rollback and recovery,2027-03-15,2027-03-16,,,4,,,WBS-033.02,Planned
+WBS-033.04,WS11,Complete security clearance and regression,2027-03-16,2027-03-16,,,4,,,WBS-033.03,Planned
+WBS-033.05,WS11,Complete KT reverse KT and readiness review,2027-03-16,2027-03-17,,,3,,,WBS-033.04,Planned
+LIFE-G4,,Production authorization,2027-03-17,2027-03-17,,,0,,,WBS-033.05,Planned
+WBS-034,WS11,Production deployment reconciliation and cleanup,2027-03-17,2027-03-18,,,,,,,Planned
+WBS-034.01,WS11,Deploy authorized production release,2027-03-17,2027-03-17,,,3,,,LIFE-G4;WBS-033.05,Planned
+WBS-034.02,WS11,Validate customer journeys and financial reconciliation,2027-03-17,2027-03-17,,,3,,,WBS-034.01,Planned
+WBS-034.03,WS11,Verify production recovery controls,2027-03-18,2027-03-18,,,3,,,WBS-034.02,Planned
+WBS-034.04,WS11,Remove simulation tooling and temporary privileges,2027-03-18,2027-03-18,,,3,,,WBS-034.03,Planned
+WBS-035,WS11,Postcleanup validation and G5 review,2027-03-18,2027-03-19,,,,,,,Planned
+WBS-035.01,WS11,Run post-cleanup regression and reconcile,2027-03-18,2027-03-19,,,4,,,WBS-034.04,Planned
+WBS-035.02,WS11,Confirm production monitoring and operational acceptance,2027-03-19,2027-03-19,,,3,,,WBS-035.01,Planned
+LIFE-G5,,Warranty authorization,2027-03-19,2027-03-19,,,0,,,WBS-035.02,Planned
+WBS-036,WS11,Warranty monitoring reconciliation and assurance,2027-03-20,2027-04-02,,,,,,,Planned
+WBS-036.01,WS11,Review daily health and error budgets,2027-03-20,2027-04-02,,,7,,,LIFE-G5;WBS-035.02,Planned
+WBS-036.02,WS11,Review daily financial reconciliation and incidents,2027-03-20,2027-04-02,,,7,,,WBS-036.01,Planned
+WBS-037,WS11,Warranty regression evidence and G6 handover,2027-04-05,2027-04-06,,,,,,,Planned
+WBS-037.01,WS11,Run Warranty regression and final reconciliation,2027-04-05,2027-04-05,,,4,,,WBS-036.02,Planned
+WBS-037.02,WS11,Transfer residual risks and continuous assurance,2027-04-05,2027-04-05,,,3,,,WBS-037.01,Planned
+WBS-037.03,WS11,Archive evidence and complete closure review,2027-04-05,2027-04-06,,,3,,,WBS-037.02,Planned
+LIFE-M6,,Production and Warranty complete,2027-04-06,2027-04-06,,,0,,,WBS-037.03,Planned
+LIFE-G6,,G6 — Program closure approval,2027-04-06,2027-04-06,,,0,,,LIFE-M6,Planned

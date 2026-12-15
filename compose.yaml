@@ -15,84 +15,137 @@ services:
 networks:
   customer_dmz:
     driver: bridge
-
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_0:?Subnet required}"
   ca_private:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_1:?Subnet required}"
     internal: true
-
   ca_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_2:?Subnet required}"
     internal: true
-
   us_private:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_3:?Subnet required}"
     internal: true
-
   us_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_4:?Subnet required}"
     internal: true
-
   integration_dmz:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_5:?Subnet required}"
   ca_gmt_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_6:?Subnet required}"
     internal: true
   ca_wire_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_7:?Subnet required}"
     internal: true
   ca_ledger_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_8:?Subnet required}"
     internal: true
   us_gmt_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_9:?Subnet required}"
     internal: true
   us_wire_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_10:?Subnet required}"
     internal: true
   us_ledger_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_11:?Subnet required}"
     internal: true
-
   ca_ciam_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_12:?Subnet required}"
     internal: true
-
   ca_compliance_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_13:?Subnet required}"
     internal: true
-
   us_compliance_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_14:?Subnet required}"
     internal: true
-
   ca_fraud_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_15:?Subnet required}"
     internal: true
-
   us_fraud_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_16:?Subnet required}"
     internal: true
-
   ca_fx_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_17:?Subnet required}"
     internal: true
-
   ca_reconciliation_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_18:?Subnet required}"
     internal: true
-
   external_gmt_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_19:?Subnet required}"
     internal: true
-
   external_wire_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_20:?Subnet required}"
     internal: true
-
   external_gmt_replica_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_21:?Subnet required}"
     internal: true
-
   external_wire_replica_data:
     driver: bridge
+    ipam:
+      config:
+        - subnet: "${NETWORK_SUBNET_22:?Subnet required}"
     internal: true

@@ -1,6 +1,9 @@
 from pathlib import Path
-import argparse, xml.etree.ElementTree as ET
-from xml.sax.saxutils import escape
+import argparse, defusedxml.ElementTree as ET
+from functools import partial
+from html import escape as html_escape
+
+escape = partial(html_escape, quote=False)
 p=argparse.ArgumentParser(); p.add_argument('--apply',action='store_true'); a=p.parse_args()
 root=Path('docs/02-planning'); md=root/'PLN-002-requirements-specification.md'; val=root/'assets/cyber-validation.svg'; supply=root/'assets/cyber-supply.svg'
 def replace(s,old,new):

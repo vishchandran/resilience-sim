@@ -10,8 +10,8 @@ ROUTER="${PROJECT}-global-router-1"
 PASSED=0
 
 cleanup() {
-    docker exec "$GW1" rm -f /tmp/not-ready >/dev/null 2>&1 || true
-    docker exec "$GW2" rm -f /tmp/not-ready >/dev/null 2>&1 || true
+    docker exec "$GW1" rm -f /run/resilience/not-ready >/dev/null 2>&1 || true
+    docker exec "$GW2" rm -f /run/resilience/not-ready >/dev/null 2>&1 || true
 }
 
 trap cleanup EXIT
@@ -87,14 +87,14 @@ check_traffic 10 10
 
 echo
 echo "SCENARIO 2: Partial degradation"
-docker exec "$GW1" touch /tmp/not-ready
+docker exec "$GW1" touch /run/resilience/not-ready
 sleep 10
 check_region ca 200
 check_traffic 0 20
 
 echo
 echo "SCENARIO 3: Complete CA outage"
-docker exec "$GW2" touch /tmp/not-ready
+docker exec "$GW2" touch /run/resilience/not-ready
 sleep 10
 check_region ca 503
 check_region us 200
@@ -113,14 +113,14 @@ pass "20/20 requests rejected without standby failover"
 
 echo
 echo "SCENARIO 4: Progressive recovery"
-docker exec "$GW1" rm -f /tmp/not-ready
+docker exec "$GW1" rm -f /run/resilience/not-ready
 sleep 10
 check_region ca 200
 check_traffic 20 0
 
 echo
 echo "SCENARIO 5: Full restoration"
-docker exec "$GW2" rm -f /tmp/not-ready
+docker exec "$GW2" rm -f /run/resilience/not-ready
 sleep 10
 check_region ca 200
 check_traffic 10 10

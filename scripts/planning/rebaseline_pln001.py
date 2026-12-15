@@ -1,5 +1,5 @@
 from pathlib import Path
-import argparse, xml.etree.ElementTree as ET
+import argparse, defusedxml.ElementTree as ET
 from html import escape
 p=argparse.ArgumentParser(); p.add_argument('--apply',action='store_true'); args=p.parse_args()
 base=Path('docs/02-planning'); doc=base/'PLN-001-integrated-program-plan.md'; s=doc.read_text(); old=s

@@ -1,5 +1,5 @@
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as ET
 from html import escape
 root=Path('docs/02-planning'); assets=root/'assets/test-strategy'; assets.mkdir(parents=True,exist_ok=True)
 def diagram(name,title,items):

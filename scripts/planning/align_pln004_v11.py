@@ -1,5 +1,5 @@
 from pathlib import Path
-import argparse, xml.etree.ElementTree as ET
+import argparse, defusedxml.ElementTree as ET
 p=argparse.ArgumentParser(); p.add_argument('--apply',action='store_true'); args=p.parse_args()
 root=Path('docs/02-planning'); doc=root/'PLN-004-integrated-test-strategy.md'; s=doc.read_text(); changes={}
 def replace(a,b):
