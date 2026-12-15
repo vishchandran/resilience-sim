@@ -1,6 +1,6 @@
 services:
   authorized-probe:
-    image: busybox:1.37
+    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     platform: linux/arm64
     command: ["sleep", "3600"]
     network_mode: none
@@ -13,7 +13,7 @@ services:
     restart: "no"
 
   unauthorized-probe:
-    image: busybox:1.37
+    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
     platform: linux/arm64
     command: ["sleep", "3600"]
     network_mode: none

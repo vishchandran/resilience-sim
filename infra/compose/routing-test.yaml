@@ -1,5 +1,5 @@
 x-gateway: &gateway
-  image: python:3.12-alpine
+  image: python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
   platform: linux/arm64
   command: ["python", "-u", "/app/server.py"]
   volumes:
@@ -9,7 +9,7 @@ x-gateway: &gateway
   restart: "no"
 
 x-haproxy: &haproxy
-  image: haproxy:3.2-alpine
+  image: haproxy:3.2-alpine@sha256:eafff59d618230cbbfac285637a1d4e8320b44f36d5fafde41926e86b2bb126e
   platform: linux/arm64
   mem_limit: 32m
   cpus: 0.25
