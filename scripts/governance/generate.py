@@ -692,7 +692,7 @@ drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Appro
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
 remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
-md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g}h; actual: {actual_effort:g}h; remaining: {remaining:g}h; forecast: {actual_effort+remaining:g}h.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", f"Modeled blended rate: ${modeled_rate:,.2f}/h; forecast base cost: ${(actual_effort+remaining)*modeled_rate:,.0f}; forecast saving: ${base_cost-(actual_effort+remaining)*modeled_rate:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
+md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g}h; actual: {actual_effort:g}h; remaining: {remaining:g}h; forecast: {actual_effort+remaining:g}h.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", f"Modeled blended rate: ${modeled_rate:,.2f}/h; forecast base cost: ${(actual_effort+remaining)*modeled_rate:,.0f}; forecast saving: ${base_cost-(actual_effort+remaining)*modeled_rate:,.0f}.", "", "![Program financial performance](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
 for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
 md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
 with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
@@ -735,19 +735,341 @@ with dashboard.open('a',encoding='utf8') as f:
  f.write('\n### Workstream effort progress\n\n'+table(['Workstream','Planned h','Remaining h'],[(ws,sum(float(r['baseline_hours'] or 0) for r in data['wbs'] if r['workstream']==ws),sum(float(r['remaining_hours'] or 0) for r in data['wbs'] if r['workstream']==ws)) for ws in sorted({r['workstream'] for r in data['wbs'] if r['workstream']})])+'\n')
  f.write('\n### Technical sequencing sensitivity (not resource float)\n\n'+table(['ID','Activity','Technical float h'],[(r['id'],r['activity'],r['technical_float_hours']) for r in active if r['technical_float_hours'] and float(r['technical_float_hours'])<=8][:15])+'\n')
  f.write('\nWarranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.\n')
-# Time-phase existing budget proportionally to planned human effort; not a new estimate.
-alloc=defaultdict(float)
+# Cumulative modeled cost performance.
+from math import ceil
+
+alloc = defaultdict(float)
 for r in data['daily-capacity']:
- if r['kind']=='Human':alloc[r['date']]+=float(r['hours'])
-all_days=sorted(set(alloc)|{r['date'] for r in data['cost-tracker']}); total=sum(alloc.values()); origin=date.fromisoformat(all_days[0])-timedelta(days=1); span=max(1,(date.fromisoformat(all_days[-1])-origin).days)
-planned=base_cost; actual=base_cost; pp=[(55,50)]; ap=[(55,50)]; low=min(0,base_cost-spent); scale=max(1,base_cost-low)
-for d in all_days:
- planned-=base_cost*alloc[d]/total;actual-=sum(float(r['modeled_base_cost']) for r in data['cost-tracker'] if r['date']==d); x=55+480*(date.fromisoformat(d)-origin).days/span;pp.append((x,50+140*(base_cost-planned)/scale))
- if d<=str(asof):ap.append((x,50+140*(base_cost-actual)/scale))
-el=[text(15,23,'Base budget remaining — CAD',16),text(55,43,f'${base_cost:,.0f}',12),text(55,210,str(origin),11),text(535,210,all_days[-1],11,anchor='end'),text(15,235,'Blue: planned allocation · Green: modeled consumption',12),text(15,255,f'Reserve retained: ${reserve-drawn:,.0f}',12)]
-for pts,color in [(pp,'#315f9b'),(ap,'#15803d')]:
- el.append('<polyline points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'" fill="none" stroke="'+color+'" stroke-width="2"/>')
-save_svg('cost-burndown.svg',560,270,el,'Planned versus modeled base budget remaining')
+    if r['kind'] == 'Human':
+        alloc[date.fromisoformat(r['date'])] += float(r['hours'])
+
+consumption = defaultdict(float)
+for r in data['cost-tracker']:
+    consumption[date.fromisoformat(r['date'])] += float(
+        r['modeled_base_cost']
+    )
+
+total = sum(alloc.values())
+
+if total <= 0 or hours <= 0 or base_cost <= 0:
+    raise ValueError("Invalid financial performance baseline")
+
+planned_today = base_cost * sum(
+    h for d, h in alloc.items() if d <= asof
+) / total
+
+earned_value = earned_effort * modeled_rate
+forecast = (actual_effort + remaining) * modeled_rate
+saving = base_cost - forecast
+cost_variance = earned_value - spent
+schedule_variance = earned_value - planned_today
+
+cpi = earned_value / spent if spent > 0 else None
+spi = earned_value / planned_today if planned_today > 0 else None
+
+approved_budget = base_cost + reserve
+reserve_available = reserve - drawn
+budget_remaining = base_cost - spent
+
+BLUE = '#315f9b'
+GREEN = '#15803d'
+SLATE = '#64748b'
+RED = '#b91c1c'
+GRID = '#cbd5e1'
+LIGHT = '#e2e8f0'
+
+def money(value):
+    return f'${value:,.0f}'
+
+def signed_money(value):
+    return ('+' if value >= 0 else '-') + money(abs(value))
+
+def line(x1, y1, x2, y2, color, width=1, dash=''):
+    return (
+        f'<line x1="{x1}" y1="{y1}" '
+        f'x2="{x2}" y2="{y2}" stroke="{color}" '
+        f'stroke-width="{width}" '
+        f'stroke-dasharray="{dash}"/>'
+    )
+
+def cost_rect(x, y, width, height, color, radius=3):
+    return (
+        f'<rect x="{x}" y="{y}" width="{max(0,width):.2f}" '
+        f'height="{height}" rx="{radius}" fill="{color}"/>'
+    )
+
+def polyline(points, color, dash=''):
+    coords = ' '.join(f'{x:.2f},{y:.2f}' for x, y in points)
+    return (
+        f'<polyline points="{coords}" fill="none" '
+        f'stroke="{color}" stroke-width="2.5" '
+        f'stroke-linejoin="round" '
+        f'stroke-dasharray="{dash}"/>'
+    )
+
+def dot(x, y, color):
+    return (
+        f'<circle cx="{x}" cy="{y}" r="4" '
+        f'fill="{color}" stroke="white" stroke-width="1"/>'
+    )
+
+el = [
+    text(20, 30, 'Program financial performance', 20),
+    text(20, 52, f'Reporting date: {asof} | CAD', 12, SLATE),
+
+    text(20, 83, 'Total approved budget', 13),
+    text(20, 115, money(approved_budget), 29),
+]
+
+base_width = 660 * base_cost / approved_budget
+
+el.extend([
+    cost_rect(20, 132, base_width-2, 14, BLUE),
+    cost_rect(20+base_width, 132, 660-base_width, 14, SLATE),
+
+    text(20, 169, 'Base budget', 12),
+    text(20, 194, money(base_cost), 22, BLUE),
+
+    text(370, 169, 'Contingency', 12),
+    text(370, 194, money(reserve), 22),
+    text(370, 211, f'{reserve/base_cost:.0%} of base budget', 11),
+
+    line(20, 229, 680, 229, GRID),
+
+    text(20, 254, 'Actual cost to date', 13),
+    text(20, 281, money(spent), 24),
+
+    text(370, 254, 'Remaining base budget', 13),
+    text(370, 281, money(budget_remaining), 24),
+
+    text(20, 311, 'Delivery completion', 13),
+    text(20, 337, f'{earned_effort/hours:.2%}', 22),
+
+    text(370, 311, 'Base budget consumed', 13),
+    text(370, 337, f'{spent/base_cost:.2%}', 22),
+
+    line(20, 355, 680, 355, GRID),
+    text(20, 382, 'Cost and delivery performance', 17),
+])
+
+comparison_max = max(
+    planned_today, spent, earned_value, 1
+)
+
+for label, value, yy, color in [
+    ('Planned cost to date', planned_today, 411, SLATE),
+    ('Actual cost to date', spent, 456, BLUE),
+    ('Budgeted value of completed work', earned_value, 501, GREEN),
+]:
+    el.append(text(20, yy, label, 13))
+    el.append(text(
+        680, yy, money(value), 14, anchor='end'
+    ))
+    el.append(cost_rect(20, yy+8, 660, 15, LIGHT))
+    el.append(cost_rect(
+        20, yy+8, 660*value/comparison_max, 15, color
+    ))
+
+cpi_label = f'{cpi:.2f}' if cpi is not None else 'N/A'
+spi_label = f'{spi:.2f}' if spi is not None else 'N/A'
+
+el.extend([
+    text(20, 556, 'Cost efficiency (CPI)', 13),
+    text(
+        20, 584, cpi_label, 24,
+        GREEN if cpi is not None and cpi >= 1 else SLATE
+    ),
+
+    text(370, 556, 'Schedule performance (SPI)', 13),
+    text(
+        370, 584, spi_label, 24,
+        GREEN if spi is not None and spi >= 1 else SLATE
+    ),
+
+    text(
+        20, 608,
+        'Cost variance: ' + signed_money(cost_variance),
+        12, GREEN if cost_variance >= 0 else RED
+    ),
+
+    text(
+        370, 608,
+        'Schedule variance: ' + signed_money(schedule_variance),
+        12, GREEN if schedule_variance >= 0 else RED
+    ),
+])
+
+if cpi is not None:
+    el.append(text(
+        20, 633,
+        f'${cpi:.2f} of budgeted work delivered per $1 consumed.',
+        12
+    ))
+
+el.append(text(
+    20, 653,
+    'Actual cost above plan alone does not indicate overspending.',
+    11, SLATE
+))
+
+el.extend([
+    line(20, 671, 680, 671, GRID),
+    text(20, 698, 'Forecast and contingency', 17),
+
+    text(20, 726, 'Forecast base cost', 13),
+    text(20, 753, money(forecast), 23),
+
+    text(
+        370, 726,
+        'Forecast saving' if saving >= 0 else 'Forecast overrun',
+        13
+    ),
+    text(
+        370, 753, money(abs(saving)), 23,
+        GREEN if saving >= 0 else RED
+    ),
+
+    text(20, 783, 'Contingency utilized', 13),
+    text(20, 809, money(drawn), 21),
+
+    text(370, 783, 'Contingency available', 13),
+    text(370, 809, money(reserve_available), 21),
+])
+
+if forecast > approved_budget:
+    health = 'RED - forecast exceeds approved funding'
+    health_color = RED
+elif forecast > base_cost or cost_variance < 0:
+    health = 'AMBER - cost pressure requires review'
+    health_color = SLATE
+else:
+    health = 'GREEN - within base budget'
+    health_color = GREEN
+
+el.extend([
+    text(20, 844, 'Financial health', 13),
+    text(20, 868, health, 16, health_color),
+
+    line(20, 887, 680, 887, GRID),
+    text(20, 915, 'Cumulative cost trend', 17),
+])
+
+origin = min(set(alloc) | set(consumption) | {asof})
+origin -= timedelta(days=1)
+finish = max(set(alloc) | set(consumption) | {asof})
+span = max(1, (finish-origin).days)
+
+left, right = 80, 670
+top, bottom = 950, 1155
+
+upper = max(base_cost, forecast, spent, 1)
+tick = max(1, ceil(upper/5/10000)*10000)
+ceiling = tick*5
+
+def xpos(d):
+    return left + (right-left)*(d-origin).days/span
+
+def ypos(value):
+    return bottom - (bottom-top)*value/ceiling
+
+for i in range(6):
+    value = i*tick
+    yy = ypos(value)
+    el.append(line(left, yy, right, yy, GRID))
+    label = '$0' if value == 0 else f'${value/1000:g}k'
+    el.append(text(
+        left-10, yy+4, label, 11, anchor='end'
+    ))
+
+planned_points = [(xpos(origin), ypos(0))]
+actual_points = [(xpos(origin), ypos(0))]
+forecast_points = [(xpos(asof), ypos(spent))]
+
+planned_cumulative = 0
+actual_cumulative = 0
+future_cumulative = 0
+
+future_hours = sum(
+    h for d, h in alloc.items() if d > asof
+)
+
+for i in range(1, span+1):
+    day = origin + timedelta(days=i)
+
+    planned_cumulative += base_cost*alloc[day]/total
+    planned_points.append((
+        xpos(day), ypos(planned_cumulative)
+    ))
+
+    if day <= asof:
+        actual_cumulative += consumption[day]
+        actual_points.append((
+            xpos(day), ypos(actual_cumulative)
+        ))
+    elif future_hours > 0:
+        future_cumulative += alloc[day]
+        projected = spent + (
+            forecast-spent
+        )*future_cumulative/future_hours
+        forecast_points.append((
+            xpos(day), ypos(projected)
+        ))
+
+el.append(line(
+    left, ypos(base_cost), right, ypos(base_cost),
+    SLATE, 1, '3 4'
+))
+
+el.append(polyline(planned_points, SLATE))
+el.append(polyline(actual_points, BLUE))
+
+if len(forecast_points) > 1:
+    el.append(polyline(forecast_points, GREEN, '7 4'))
+
+today_x = xpos(asof)
+
+el.append(line(
+    today_x, top, today_x, bottom, SLATE, 1, '3 3'
+))
+
+el.append(dot(today_x, ypos(planned_today), SLATE))
+el.append(dot(today_x, ypos(spent), BLUE))
+
+el.append(text(
+    max(left+50, min(right-50, today_x)),
+    939, 'Reporting date', 11, SLATE, anchor='middle'
+))
+
+el.extend([
+    text(left, 1177, str(origin), 11),
+    text(right, 1177, str(finish), 11, anchor='end'),
+
+    line(20, 1202, 48, 1202, SLATE, 3),
+    text(56, 1206, 'Planned', 12),
+
+    line(220, 1202, 248, 1202, BLUE, 3),
+    text(256, 1206, 'Actual', 12),
+
+    line(420, 1202, 448, 1202, GREEN, 3, '7 4'),
+    text(456, 1206, 'Forecast', 12),
+
+    text(20, 1235, 'All financial figures are hypothetical.', 12),
+    text(
+        20, 1255,
+        'Actual cost is modeled from recorded effort.',
+        11, SLATE
+    ),
+    text(
+        20, 1273,
+        'Contingency is excluded from CPI and SPI calculations.',
+        11, SLATE
+    ),
+])
+
+save_svg(
+    'cost-burndown.svg', 700, 1290, el,
+    'Program financial performance'
+)
 with dashboard.open('a',encoding='utf8') as f:f.write('\nCost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. Modeled consumption is derived automatically from recorded actual hours using the blended base-budget allocation rate. It does not represent actual expenditure.\n')
 
 

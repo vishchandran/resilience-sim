@@ -137,7 +137,7 @@ Base budget: $233,000; modeled consumption: $8,622; remaining: $224,378. Central
 
 Modeled blended rate: $401.03/h; forecast base cost: $231,596; forecast saving: $1,404.
 
-![Modeled cost burndown](assets/cost-burndown.svg)
+![Program financial performance](assets/cost-burndown.svg)
 
 ### Daily tasks
 
