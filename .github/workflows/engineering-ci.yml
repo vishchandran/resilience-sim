@@ -198,7 +198,7 @@ jobs:
           while IFS= read -r -d '' lock; do
             echo "Auditing $lock"
             python -m pip_audit --require-hashes -r "$lock"
-          done < <(git ls-files -z '*requirements.lock')
+          done < <(git ls-files -z '*.lock')
 
   container-security:
     name: Container Security
