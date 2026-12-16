@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Non-destructive PLN-003 v0.3 review candidate. Run from repository root."""
 from pathlib import Path
-import re, hashlib, html, xml.etree.ElementTree as ET
+import re, hashlib, html, defusedxml.ElementTree as ET
 P=Path('docs/02-planning/PLN-003-architecture-and-design.md')
 ROOT=P.parent/'assets/architecture/cybersecurity'
 MARK='<!-- CYBER-AMENDMENT-V03 -->'

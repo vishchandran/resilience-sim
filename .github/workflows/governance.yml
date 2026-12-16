@@ -33,6 +33,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install governance dependencies
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r scripts/governance/dependencies/requirements.lock
+          python -m pip check
+
       - name: Validate governance registers
         run: python scripts/governance/validate.py
 

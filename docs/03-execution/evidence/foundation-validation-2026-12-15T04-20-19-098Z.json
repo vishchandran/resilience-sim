@@ -1,0 +1,2301 @@
+{
+  "startedAt": "2026-12-15T04:20:19.098Z",
+  "status": "FAIL",
+  "stages": {
+    "discovery": {
+      "discovered": 34,
+      "running": 34
+    },
+    "reconciliation": {
+      "rows": [
+        {
+          "environment": "dev",
+          "service": "authorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-app-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-authorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-data-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gateway-1",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gateway-2",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-ledger-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-ledger-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-regional-lb",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-wire-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-wire-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "dmz-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "global-router",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "integration-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "unauthorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-app-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-authorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-data-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-gateway-1",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-ledger-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-ledger-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-regional-lb",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-wire-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-wire-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "sit",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "sit",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "preprod",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "preprod",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "prod",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "prod",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        }
+      ],
+      "issues": [],
+      "passed": true
+    },
+    "testGeneration": {
+      "generated": 93,
+      "expectedAllowed": 11,
+      "expectedBlocked": 82
+    },
+    "readinessBefore": [
+      {
+        "target": "resilience-sim-dev-ca-data-probe-1",
+        "ip": "10.240.2.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-data-probe-1",
+        "ip": "10.240.4.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-ca-gmt-db-1",
+        "ip": "10.240.6.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-ca-ledger-db-1",
+        "ip": "10.240.8.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-ca-wire-db-1",
+        "ip": "10.240.7.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-gmt-db-1",
+        "ip": "10.240.9.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-ledger-db-1",
+        "ip": "10.240.11.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-wire-db-1",
+        "ip": "10.240.10.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-preprod-ca-gmt-db-1",
+        "ip": "10.240.70.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-prod-ca-gmt-db-1",
+        "ip": "10.240.102.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-sit-ca-gmt-db-1",
+        "ip": "10.240.38.2",
+        "port": 8080,
+        "ready": true
+      }
+    ],
+    "connectivity": {
+      "generated": 93,
+      "passed": 92,
+      "failed": 1,
+      "errors": 0
+    },
+    "readinessAfter": [
+      {
+        "target": "resilience-sim-dev-ca-data-probe-1",
+        "ip": "10.240.2.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-data-probe-1",
+        "ip": "10.240.4.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-ca-gmt-db-1",
+        "ip": "10.240.6.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-ca-ledger-db-1",
+        "ip": "10.240.8.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-ca-wire-db-1",
+        "ip": "10.240.7.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-gmt-db-1",
+        "ip": "10.240.9.3",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-ledger-db-1",
+        "ip": "10.240.11.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-dev-us-wire-db-1",
+        "ip": "10.240.10.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-preprod-ca-gmt-db-1",
+        "ip": "10.240.70.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-prod-ca-gmt-db-1",
+        "ip": "10.240.102.2",
+        "port": 8080,
+        "ready": true
+      },
+      {
+        "target": "resilience-sim-sit-ca-gmt-db-1",
+        "ip": "10.240.38.2",
+        "port": 8080,
+        "ready": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "source": "resilience-sim-dev-ca-app-probe-1",
+      "sourceId": "38557cee988fd8aaaff71d1a6ad745e80cf73e5b77eab2d7345f9ccbc557cf80",
+      "target": "resilience-sim-dev-ca-data-probe-1",
+      "targetId": "fe64e0d8c14e3694031b232f9047adacab0289d154234860357f2fee473e0c49",
+      "targetIPs": [
+        "10.240.2.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.2.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-app-probe-1",
+      "sourceId": "38557cee988fd8aaaff71d1a6ad745e80cf73e5b77eab2d7345f9ccbc557cf80",
+      "target": "resilience-sim-dev-us-data-probe-1",
+      "targetId": "4ac847157e0a9f492accaf1337fc60866f3f05a68d137a5d3cd1f8c366064e59",
+      "targetIPs": [
+        "10.240.4.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.4.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-authorized-probe-1",
+      "sourceId": "65afe4a9301ccea76aa0708b34a8a7570b782a9362c8e6fe722b4795d7b20632",
+      "target": "resilience-sim-dev-ca-data-probe-1",
+      "targetId": "fe64e0d8c14e3694031b232f9047adacab0289d154234860357f2fee473e0c49",
+      "targetIPs": [
+        "10.240.2.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-006",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.2.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-authorized-probe-1",
+      "sourceId": "65afe4a9301ccea76aa0708b34a8a7570b782a9362c8e6fe722b4795d7b20632",
+      "target": "resilience-sim-dev-us-data-probe-1",
+      "targetId": "4ac847157e0a9f492accaf1337fc60866f3f05a68d137a5d3cd1f8c366064e59",
+      "targetIPs": [
+        "10.240.4.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.4.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "allow"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-gmt-app-1",
+      "sourceId": "c976b43cd33f4a0d74ea45d540f3ea7c55871e188ebb57c95104b2ef0d79509d",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-ledger-app-1",
+      "sourceId": "fcd958978861b618353a93ca2eb90d0f04b8a2350922a621d1d0ab5325a4c3f2",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-ca-wire-app-1",
+      "sourceId": "60b7f2e5c2db419a76294c2fa0872cf5b4190366f7126be4c5d743659c7d5084",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-dmz-probe-1",
+      "sourceId": "de6d655febc76124c0e866c040287469389eb57055d7968cb316a70a31fe768e",
+      "target": "resilience-sim-dev-ca-data-probe-1",
+      "targetId": "fe64e0d8c14e3694031b232f9047adacab0289d154234860357f2fee473e0c49",
+      "targetIPs": [
+        "10.240.2.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.2.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-dmz-probe-1",
+      "sourceId": "de6d655febc76124c0e866c040287469389eb57055d7968cb316a70a31fe768e",
+      "target": "resilience-sim-dev-us-data-probe-1",
+      "targetId": "4ac847157e0a9f492accaf1337fc60866f3f05a68d137a5d3cd1f8c366064e59",
+      "targetIPs": [
+        "10.240.4.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.4.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-integration-probe-1",
+      "sourceId": "13c4a3519852b342c1599063e571e24ff0215449f1efe3729a89f480aeca87b1",
+      "target": "resilience-sim-dev-ca-data-probe-1",
+      "targetId": "fe64e0d8c14e3694031b232f9047adacab0289d154234860357f2fee473e0c49",
+      "targetIPs": [
+        "10.240.2.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.2.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-integration-probe-1",
+      "sourceId": "13c4a3519852b342c1599063e571e24ff0215449f1efe3729a89f480aeca87b1",
+      "target": "resilience-sim-dev-us-data-probe-1",
+      "targetId": "4ac847157e0a9f492accaf1337fc60866f3f05a68d137a5d3cd1f8c366064e59",
+      "targetIPs": [
+        "10.240.4.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.4.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-app-probe-1",
+      "sourceId": "ea7eaa2bea83c0b53727a048bf6116c2f27faf0f1070f1e8a0887023040c1baf",
+      "target": "resilience-sim-dev-ca-data-probe-1",
+      "targetId": "fe64e0d8c14e3694031b232f9047adacab0289d154234860357f2fee473e0c49",
+      "targetIPs": [
+        "10.240.2.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.2.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-app-probe-1",
+      "sourceId": "ea7eaa2bea83c0b53727a048bf6116c2f27faf0f1070f1e8a0887023040c1baf",
+      "target": "resilience-sim-dev-us-data-probe-1",
+      "targetId": "4ac847157e0a9f492accaf1337fc60866f3f05a68d137a5d3cd1f8c366064e59",
+      "targetIPs": [
+        "10.240.4.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.4.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-authorized-probe-1",
+      "sourceId": "96fa65687c028bc411d38568968fcca1c1d858672c0902dfdeda7bf55242e621",
+      "target": "resilience-sim-dev-ca-data-probe-1",
+      "targetId": "fe64e0d8c14e3694031b232f9047adacab0289d154234860357f2fee473e0c49",
+      "targetIPs": [
+        "10.240.2.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.2.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-authorized-probe-1",
+      "sourceId": "96fa65687c028bc411d38568968fcca1c1d858672c0902dfdeda7bf55242e621",
+      "target": "resilience-sim-dev-us-data-probe-1",
+      "targetId": "4ac847157e0a9f492accaf1337fc60866f3f05a68d137a5d3cd1f8c366064e59",
+      "targetIPs": [
+        "10.240.4.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-006",
+      "category": "regional-isolation",
+      "observations": [
+        {
+          "ip": "10.240.4.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-gmt-app-1",
+      "sourceId": "0cdc272b6539592bd4570fb507c3c02b0c5868e8e25503d7d41f9783a75960b0",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-ledger-app-1",
+      "sourceId": "885e256cfa761e9b97b04d1c95c70c95bcf9f19c00e29e14af951fe00ee7e96b",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-dev-us-wire-app-1",
+      "sourceId": "61e559b026ea12df68d9648b3c914091c34e34f8a7a6d7f69d230821574541ab",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-preprod-ca-gmt-app-1",
+      "sourceId": "1ccf860b9e4686aba9cd2829c11a318e892ad3e19ce484b07c1a5fcf0ae3f90f",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-prod-ca-gmt-app-1",
+      "sourceId": "0f685aef8e53ee1b9d371fe75f2663d78317cf92c8671c8c073015fc93400ede",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-dev-ca-gmt-db-1",
+      "targetId": "a1061678dc0eaf34ad1593d96426f1fc545845d7dde3b387546969641fa5d03a",
+      "targetIPs": [
+        "10.240.6.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.6.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-dev-ca-ledger-db-1",
+      "targetId": "cc335e85b6f0c7a193b4c8fb65541ba4d9f4631453727831189bb4c26de89afb",
+      "targetIPs": [
+        "10.240.8.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.8.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-dev-ca-wire-db-1",
+      "targetId": "db20d4812e33a01eb3a7b1ae657b3ed9e8e3cd3dcd1074f8b946b3b317d5bc47",
+      "targetIPs": [
+        "10.240.7.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.7.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-dev-us-gmt-db-1",
+      "targetId": "be9042ddf1c1d60b6dad7966efe8248eb8378fddc3bfe7f7fea424a073945302",
+      "targetIPs": [
+        "10.240.9.3"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.9.3",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-dev-us-ledger-db-1",
+      "targetId": "c625ac432584cdb95d97831d35444f63daef370fdf30924875ef4f01492b521f",
+      "targetIPs": [
+        "10.240.11.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.11.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-dev-us-wire-db-1",
+      "targetId": "49558cc63465cb7a71cdd41ab58fe4ab7411aa26645c4b527a36280fd9e54c54",
+      "targetIPs": [
+        "10.240.10.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.10.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-preprod-ca-gmt-db-1",
+      "targetId": "d1114ca1bb590da5a1804d9b1dd3db97bfb0643c822596479d5f28142ec3b1a8",
+      "targetIPs": [
+        "10.240.70.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.70.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-prod-ca-gmt-db-1",
+      "targetId": "6bcbbf97523b99ca4db8d2be712afb3ad2b68355224a68bc9837fb9e713e876e",
+      "targetIPs": [
+        "10.240.102.2"
+      ],
+      "port": 8080,
+      "expected": "deny",
+      "rule": "DEFAULT-DENY",
+      "category": "environment-isolation",
+      "observations": [
+        {
+          "ip": "10.240.102.2",
+          "actual": "deny"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "source": "resilience-sim-sit-ca-gmt-app-1",
+      "sourceId": "25934cb27e798f61d1862cc987ee779e7da6356291a8b4b148e314b75b06ba3a",
+      "target": "resilience-sim-sit-ca-gmt-db-1",
+      "targetId": "ca2c208c1ae0928a5526ce2e476d335cdb9f517f8e5680184c5c58544520237e",
+      "targetIPs": [
+        "10.240.38.2"
+      ],
+      "port": 8080,
+      "expected": "allow",
+      "rule": "NET-001",
+      "category": "service-isolation",
+      "observations": [
+        {
+          "ip": "10.240.38.2",
+          "actual": "allow"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "scenario": "foundation-integrated-validation",
+  "policyVersion": "1.0",
+  "error": "Connectivity policy validation failed",
+  "completedAt": "2026-12-15T04:20:34.538Z"
+}

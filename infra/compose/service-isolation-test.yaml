@@ -1,60 +1,60 @@
 services:
   ca-gmt-app:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["sleep", "3600"]
     networks: [ca_private, ca_gmt_data]
 
   ca-gmt-db:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["httpd", "-f", "-p", "8080"]
     networks: [ca_gmt_data]
 
   ca-wire-app:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["sleep", "3600"]
     networks: [ca_private, ca_wire_data]
 
   ca-wire-db:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["httpd", "-f", "-p", "8080"]
     networks: [ca_wire_data]
 
   ca-ledger-app:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["sleep", "3600"]
     networks: [ca_private, ca_ledger_data]
 
   ca-ledger-db:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["httpd", "-f", "-p", "8080"]
     networks: [ca_ledger_data]
 
   us-gmt-app:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["sleep", "3600"]
     networks: [us_private, us_gmt_data]
 
   us-gmt-db:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["httpd", "-f", "-p", "8080"]
     networks: [us_gmt_data]
 
   us-wire-app:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["sleep", "3600"]
     networks: [us_private, us_wire_data]
 
   us-wire-db:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["httpd", "-f", "-p", "8080"]
     networks: [us_wire_data]
 
   us-ledger-app:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["sleep", "3600"]
     networks: [us_private, us_ledger_data]
 
   us-ledger-db:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     command: ["httpd", "-f", "-p", "8080"]
     networks: [us_ledger_data]

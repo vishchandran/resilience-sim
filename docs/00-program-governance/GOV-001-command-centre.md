@@ -279,7 +279,7 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ## Simplified WBS
 
-[11-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
+[12-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
 
 **Earned effort buffer:** 6.5 hours.
 

@@ -17,6 +17,7 @@ IMAGE="resilience-sim/${SERVICE}:${VERSION}"
 
 for file in \
   "$DOCKERFILE" \
+  "infra/build/python/dependencies/bootstrap.lock" \
   "$CONTEXT/requirements.lock" \
   "$CONTEXT/application/main.py" \
   "$CONTEXT/.dockerignore"
@@ -32,6 +33,7 @@ echo "Building: $IMAGE"
 docker buildx build \
   --platform linux/arm64 \
   --file "$DOCKERFILE" \
+  --build-context bootstrap=infra/build/python/dependencies \
   --tag "$IMAGE" \
   --load \
   --progress=plain \

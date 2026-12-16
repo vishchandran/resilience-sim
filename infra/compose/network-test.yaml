@@ -1,48 +1,48 @@
 services:
   dmz-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["sleep", "3600"]
     networks:
       - customer_dmz
 
   ca-app-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["sleep", "3600"]
     networks:
       - ca_private
 
   ca-data-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["httpd", "-f", "-p", "8080"]
     networks:
       - ca_data
 
   us-app-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["sleep", "3600"]
     networks:
       - us_private
 
   us-data-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["httpd", "-f", "-p", "8080"]
     networks:
       - us_data
 
   integration-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["sleep", "3600"]
     networks:
       - integration_dmz
 
   ca-authorized-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["sleep", "3600"]
     networks:
@@ -50,7 +50,7 @@ services:
       - ca_data
 
   us-authorized-probe:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb
     platform: linux/arm64
     command: ["sleep", "3600"]
     networks:

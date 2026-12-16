@@ -2,20 +2,28 @@
 """Prepare v0.4 review candidate from exact v0.3; no git operations."""
 from pathlib import Path
 import re, argparse, hashlib
+
+# Mandatory validation remains active under Python -O.
+def _require_condition(condition, message=None):
+    if not condition:
+        if message is None:
+            raise AssertionError()
+        raise AssertionError(message())
+
 p=argparse.ArgumentParser(); p.add_argument('--root',type=Path,default=Path.cwd()); p.add_argument('--apply',action='store_true'); a=p.parse_args()
-f=a.root/'docs/02-planning/PLN-003-architecture-and-design.md'; s=f.read_text(); assert 'Version:** 0.3 (review candidate)' in s, 'Expected v0.3 baseline'
+f=a.root/'docs/02-planning/PLN-003-architecture-and-design.md'; s=f.read_text(); _require_condition(('Version:** 0.3 (review candidate)' in s), lambda: ('Expected v0.3 baseline'))
 original=s
 blocks={}
 for m in re.finditer(r'#### Cybersecurity amendment — section 2\.(\d+)\n\n(.*?)(?=\n### 2\.|\Z)',s,re.S): blocks[int(m[1])]=m[2].strip()
-assert len(blocks)==12
+_require_condition((len(blocks) == 12), None)
 s=re.sub(r'\n---\n\n#### Cybersecurity amendment — section 2\.\d+\n\n.*?(?=\n### 2\.|\Z)','\n\n',s,flags=re.S)
 def insert(anchor,body):
  global s
- assert s.count(anchor)==1,anchor
+ _require_condition((s.count(anchor) == 1), lambda: (anchor))
  s=s.replace(anchor,anchor+'\n\n'+body+'\n',1)
 def before(anchor,body):
  global s
- assert s.count(anchor)==1,anchor
+ _require_condition((s.count(anchor) == 1), lambda: (anchor))
  s=s.replace(anchor,body+'\n\n'+anchor,1)
 def cy(n):
  for b in blocks.values():
@@ -58,14 +66,14 @@ s += '\n\n##### Current v0.4 review disposition\n\nHistorical v0.2 approval abov
 # Explicit individual candidate-to-existing or proposed new decision mapping.
 groups={1:[1],35:[2,41,42,43,44,45,46,48],30:[3,4,15,16],38:[5,24,27,31,47],23:[6,25],29:[7,32,33,34,35,36,37,38,40],41:[8,9],42:[10,11,12,14,26],40:[13],44:[17,30+0] if False else [17,28,29],32:[18,19,20,21,22,23],12:[],25:[],45:[49,50,51,52,53,54,55,56,58,59],47:[],49:[69,70,71],50:[72,73,76],51:[74,75],28:[60],52:[39],53:[30,57],54:[61,62,63,64,65,66,67,68]}
 # 28 is financial preservation, 29 independent verification, retain explicit review of mapping.
-lookup={i:k for k,ids in groups.items() for i in ids}; assert set(lookup)==set(range(1,77)),set(range(1,77))-set(lookup)
-labels='''Four planes|Logical assurance module|Reuse observability|Async detection|OCS execution|Explicit access|Independent assurance|Local JWT|Durable revocation|Service authorization|Unique instance identity|Targeted revoke and terminate|Workforce permissions|Distributed prevention|Reuse telemetry|Structured events|Durable audit|Direct and correlated detection|Versioned rules|Incident grouping|Independent alert delivery|Unknown monitoring|CI events|Targeted containment|Inbound and outbound isolation|Revoke and terminate connections|Human authorization|Preserve financial state|Independent containment verification|Emergency CI suspension|Allowlisted OCS|Security readiness|Failed or unknown blocks|InfoSec authorization|Four assurance dimensions|Separate authorization and clearance|Cyber timing|Shared dependency assessment|Protected restoration|Zero loss and integrity|Six modules|Persistent posture|Independent statuses|Restricted drilldown|REST/SSE reuse|Existing persistence|Independent execution and audit|Business impact|Integrated assessments|Immutable artifact|SBOM|Digest signature provenance|Separate permissions|Short-lived credentials|Independent eligibility|Protected workflows|Emergency suspension|CI events|Inventory trace|CYB-11|Continuous assurance|Inventory|Periodic and event assessments|Versioned policies|Formal change|Independent validation|Lifecycle trace|G6 transfer|Reuse|On-demand scans|No extra permanent containers|Retain targets|Storage|Five validations|Rebaseline|Single host limitation'''.split('|');assert len(labels)==76
+lookup={i:k for k,ids in groups.items() for i in ids}; _require_condition((set(lookup) == set(range(1, 77))), lambda: (set(range(1, 77)) - set(lookup)))
+labels='''Four planes|Logical assurance module|Reuse observability|Async detection|OCS execution|Explicit access|Independent assurance|Local JWT|Durable revocation|Service authorization|Unique instance identity|Targeted revoke and terminate|Workforce permissions|Distributed prevention|Reuse telemetry|Structured events|Durable audit|Direct and correlated detection|Versioned rules|Incident grouping|Independent alert delivery|Unknown monitoring|CI events|Targeted containment|Inbound and outbound isolation|Revoke and terminate connections|Human authorization|Preserve financial state|Independent containment verification|Emergency CI suspension|Allowlisted OCS|Security readiness|Failed or unknown blocks|InfoSec authorization|Four assurance dimensions|Separate authorization and clearance|Cyber timing|Shared dependency assessment|Protected restoration|Zero loss and integrity|Six modules|Persistent posture|Independent statuses|Restricted drilldown|REST/SSE reuse|Existing persistence|Independent execution and audit|Business impact|Integrated assessments|Immutable artifact|SBOM|Digest signature provenance|Separate permissions|Short-lived credentials|Independent eligibility|Protected workflows|Emergency suspension|CI events|Inventory trace|CYB-11|Continuous assurance|Inventory|Periodic and event assessments|Versioned policies|Formal change|Independent validation|Lifecycle trace|G6 transfer|Reuse|On-demand scans|No extra permanent containers|Retain targets|Storage|Five validations|Rebaseline|Single host limitation'''.split('|');_require_condition((len(labels) == 76), None)
 reg='##### Cybersecurity decision reconciliation — review candidate\n\nOriginal ADR IDs retained. Proposed extensions and new ADR-052–054 require final review; this crosswalk is not implementation evidence.\n\n| Candidate | Decision | Canonical reference |\n|---|---|---|\n'+''.join(f'| CY-ADR-{i:02d} | {labels[i-1]} | ADR-{lookup[i]:03d} |\n' for i in range(1,77))+'\nProposed new ADR-052: protected restoration; ADR-053: emergency release suspension; ADR-054: continuous security assurance.\n'
 before('#### 2.12.2 Requirements traceability',reg)
-assert len(re.findall(r'^### 2\.\d+ ',s,re.M))==12
-assert all(f'CY-{i:02d}.svg' in s for i in range(1,23))
+_require_condition((len(re.findall('^### 2\\.\\d+ ', s, re.M)) == 12), None)
+_require_condition((all((f'CY-{i:02d}.svg' in s for i in range(1, 23)))), None)
 refs=re.findall(r'!\[[^\]]*\]\(([^)]+\.svg)\)',s); missing=[x for x in refs if not (f.parent/x).exists()]
 print('Source SHA256:',hashlib.sha256(original.encode()).hexdigest()); print('SVG references:',len(refs),'missing:',len(missing)); print('76 candidate mappings; 12 sections; 22 cyber references retained. Visual review and canonical ADR wording still pending.')
 if a.apply:
- backup=f.with_suffix('.md.v03-backup'); assert not backup.exists(),backup; backup.write_text(original); f.write_text(s); print('Written:',f,'Backup:',backup)
+ backup=f.with_suffix('.md.v03-backup'); _require_condition((not backup.exists()), lambda: (backup)); backup.write_text(original); f.write_text(s); print('Written:',f,'Backup:',backup)
 else: print('Dry run only; use --apply to write review candidate.')

@@ -38,8 +38,37 @@ docker run --rm \
     test "$(id -g)" = "10001"
     echo "PASS: Runtime identity"
 
-    python -m pip check
-    echo "PASS: Dependency consistency"
+    python -c "
+from importlib.metadata import version
+from pathlib import Path
+import re
+
+lock = Path(\"/app/requirements.lock\").read_text()
+packages = re.findall(r\"(?m)^([A-Za-z0-9_.-]+)==([^\\s]+)\", lock)
+
+if not packages:
+    raise SystemExit(\"FAIL: No locked dependencies found\")
+
+for name, expected in packages:
+    actual = version(name)
+    if actual != expected:
+        raise SystemExit(f\"FAIL: {name}: {actual} != {expected}\")
+
+print(f\"PASS: All {len(packages)} locked dependency versions verified\")
+"
+
+    python -c "
+from importlib.util import find_spec
+
+for name in (\"pip\", \"setuptools\"):
+    if find_spec(name) is not None:
+        raise SystemExit(f\"FAIL: Unnecessary runtime package: {name}\")
+
+print(\"PASS: Package management tooling absent\")
+"
+
+    python -c "from application.main import app"
+    echo "PASS: Application import"
 
     test -f /app/requirements.lock
     echo "PASS: Dependency lock present"
@@ -48,4 +77,4 @@ docker run --rm \
     echo "PASS: Application entry point present"
   '
 
-echo "PASS: All 8 image validation checks"
+echo "PASS: All 10 image validation checks"

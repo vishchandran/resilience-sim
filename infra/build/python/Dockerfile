@@ -1,5 +1,7 @@
 FROM python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
 
+RUN apk add --no-cache krb5-libs=1.22.4-r0
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -7,13 +9,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+COPY --from=bootstrap bootstrap.lock /tmp/bootstrap.lock
 COPY requirements.lock .
 
-RUN python -m pip install \
+RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
+    --require-hashes \
+    --only-binary=:all: \
+    -r /tmp/bootstrap.lock \
+    && python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
     --require-hashes \
     --only-binary=:all: \
     -r requirements.lock \
-    && python -m pip check
+    && python -m pip uninstall -y setuptools \
+    && python -m pip check \
+    && python -m pip uninstall -y pip \
+    && rm /tmp/bootstrap.lock
 
 RUN addgroup -S -g 10001 appgroup \
     && adduser -S -D -H -u 10001 \

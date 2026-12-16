@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 REGION = os.environ.get("REGION", "unknown")
 INSTANCE = os.environ.get("INSTANCE", "unknown")
-NOT_READY = Path("/tmp/not-ready")
+NOT_READY = Path("/run/resilience/not-ready")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -48,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", 8080), Handler)
+    # Internal regional network only; no published host port.
+    # Network isolation validated through 9 positive/negative checks.
+    server = ThreadingHTTPServer(("0.0.0.0", 8080), Handler)  # nosec B104
     print(f"Health probe started: {REGION}/{INSTANCE}", flush=True)
     server.serve_forever()

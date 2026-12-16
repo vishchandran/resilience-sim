@@ -8,6 +8,14 @@ import sys
 
 from validate import validate
 
+# Mandatory validation remains active under Python -O.
+def _require_condition(condition, message=None):
+    if not condition:
+        if message is None:
+            raise AssertionError()
+        raise AssertionError(message())
+
+
 ROOT = Path(__file__).resolve().parents[2]
 GOV = ROOT / "docs/00-program-governance"
 BASE = GOV / "registers"
@@ -641,7 +649,7 @@ base_cost=sum(float(r["amount"]) for r in data["financial-baseline"] if r["id"] 
 reserve=46600
 spent=sum(float(r["modeled_base_cost"]) for r in data["cost-tracker"])
 drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
-assert 0<=drawn<=reserve
+_require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
 remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
 md2=["", "## 7. Live delivery and modeled cost", "", f"Planned effort: {hours:g}h; remaining: {remaining:g}h. G2 baseline approved. Earned effort savings are tracked separately.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
@@ -770,7 +778,7 @@ dashboard.write_text(_text,encoding='utf8')
 # Rolling effort buffer projection.
 # Original baseline effort and schedule remain unchanged.
 fields = [
-    'id', 'activity', 'baseline_start', 'baseline_end',
+    'id', 'workstream', 'activity', 'baseline_start', 'baseline_end',
     'actual_start', 'actual_end', 'baseline_hours',
     'actual_hours', 'buffer_hours', 'predecessors', 'status'
 ]
@@ -818,7 +826,7 @@ with (GOV/'wbs-execution.csv').open(
 ) as f:
     writer = csv.writer(f, lineterminator='\n')
     writer.writerow([
-        'WBS ID', 'Activity', 'Planned Start', 'Planned End',
+        'WBS ID', 'WS', 'Activity', 'Planned Start', 'Planned End',
         'Actual Start', 'Actual End', 'Planned Effort (h)',
         'Actual Effort (h)', 'Available Buffer (h)',
         'Depends On', 'Status'
@@ -832,7 +840,7 @@ with (GOV/'wbs-execution.csv').open(
 with dashboard.open('a', encoding='utf8') as f:
     f.write(
         '\n## Simplified WBS\n\n'
-        '[11-column execution view](wbs-execution.csv) · '
+        '[12-column execution view](wbs-execution.csv) · '
         '[Authoritative source](registers/wbs.csv). '
         'Generated view: do not edit. '
         'Unused effort buffer carries forward to the next activity. '

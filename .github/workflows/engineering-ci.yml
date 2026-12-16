@@ -100,6 +100,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate IPAM network policy
+        if: matrix.environment == 'dev'
+        run: node scripts/engineering/validation/ipam.mjs
+
       - name: Validate Compose configuration
         env:
           TARGET_ENV: ${{ matrix.environment }}
@@ -122,3 +126,132 @@ jobs:
               -f "infra/compose/${override}.yaml" \
               config --quiet
           done
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+
+      - name: Install verified dependencies
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/reference-service/requirements.lock -r tests/dependencies/requirements.lock
+          python -m pip check
+
+      - name: Execute unit tests
+        env:
+          PYTHONPATH: services/reference-service
+        run: python -m pytest tests -q -W error::DeprecationWarning
+
+  source-security:
+    name: Source Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+
+      - name: Install verified scanner dependencies
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.lock
+          python -m pip check
+
+      - name: Enforce static security policy
+        run: python -m bandit -r services infra scripts tests -ll
+
+  dependency-security:
+    name: Dependency Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+
+      - name: Install verified scanner dependencies
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.lock
+          python -m pip check
+
+      - name: Audit locked dependencies
+        run: |
+          set -e
+          while IFS= read -r -d '' lock; do
+            echo "Auditing $lock"
+            python -m pip_audit --require-hashes -r "$lock"
+          done < <(git ls-files -z '*.lock')
+
+  container-security:
+    name: Container Security
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - name: Build reference service
+        run: bash scripts/engineering/build-service.sh reference-service ci-security
+
+      - name: Validate runtime image
+        run: bash scripts/engineering/validate-image.sh resilience-sim/reference-service:ci-security
+
+      - name: Enforce container vulnerability policy
+        run: |
+          set -e
+          docker save resilience-sim/reference-service:ci-security \
+            -o "$RUNNER_TEMP/reference-service.tar"
+
+          docker run --rm \
+            -v "$RUNNER_TEMP/reference-service.tar:/scan/image.tar:ro" \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --input /scan/image.tar \
+            --scanners vuln \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --exit-code 1
+
+  secret-security:
+    name: Secret Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan Git history and repository files
+        run: |
+          set -e
+          IMAGE="ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+
+          docker pull "$IMAGE"
+
+          docker run --rm --network none \
+            -v "$PWD:/repo:ro" \
+            "$IMAGE" git /repo \
+            --log-opts="--all" --redact=100 --exit-code=1
+
+          docker run --rm --network none \
+            -v "$PWD:/repo:ro" \
+            "$IMAGE" dir /repo \
+            --redact=100 --exit-code=1
