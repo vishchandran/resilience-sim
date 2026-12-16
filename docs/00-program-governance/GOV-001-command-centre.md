@@ -3,7 +3,7 @@
 
 **Version:** 1.0
 
-**Snapshot reporting date (not live):** 2026-12-14
+**Snapshot reporting date (not live):** 2026-12-15
 
 **Status:** Approved governance framework
 
@@ -131,9 +131,11 @@ All financial projections and business scenarios are hypothetical. Engineering e
 
 ## 7. Live delivery and modeled cost
 
-Planned effort: 581h; remaining: 560h. G2 baseline approved. Earned effort savings are tracked separately.
+Baseline effort: 581h; actual: 21.5h; remaining: 556h; forecast: 577.5h.
 
-Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central reserve retained: $46,600.
+Base budget: $233,000; modeled consumption: $8,622; remaining: $224,378. Central reserve retained: $46,600.
+
+Modeled blended rate: $401.03/h; forecast base cost: $231,596; forecast saving: $1,404.
 
 ![Modeled cost burndown](assets/cost-burndown.svg)
 
@@ -141,6 +143,8 @@ Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central res
 
 | Date | Task | WBS | Status |
 | --- | --- | --- | --- |
+| 2026-12-15 | Complete CI and security enforcement | WBS-002.04 | Complete |
+| 2026-12-15 | Clean build and artifact promotion | WBS-002.05 | Complete |
 | 2026-12-14 | Define Compose environment and service inventory | WBS-001.01 | Complete |
 | 2026-12-14 | Configure DMZ private and data networks | WBS-001.02 | Complete |
 | 2026-12-14 | Configure regional routing and health probes | WBS-001.03 | Complete |
@@ -149,7 +153,6 @@ Base budget: $233,000; modeled consumption: $0; remaining: $233,000. Central res
 | 2026-12-14 | Repository checks and protected PR workflow | WBS-002.01 | Complete |
 | 2026-12-14 | ARM64 images and dependency pinning | WBS-002.02 | Complete |
 | 2026-12-14 | Immutable image publication | WBS-002.03 | Complete |
-| 2026-12-14 | Unit testing, security assessment and infrastructure remediation | WBS-002.04 | In Progress |
 
 ### Additional registers
 
@@ -190,19 +193,17 @@ Resource-constrained float is not established; technical-only float requires res
 Critical path and resource-constrained float: pending validation.
 ![Integrated schedule](assets/integrated-schedule.svg)
 
-## Delivery outlook — as of 2026-12-14
+## Delivery outlook — as of 2026-12-15
 
 
-### Scheduled for 2026-12-14
+### Scheduled for 2026-12-15
 
 No activities recorded for this reporting period.
 
-### Upcoming activities — 2026-12-15 to 2026-12-21
+### Upcoming activities — 2026-12-16 to 2026-12-22
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| WBS-002.04 | Configure unit and security CI checks | 2026-12-16 | 2 | In Progress |
-| WBS-002.05 | Verify clean build and promotion | 2026-12-17 | 2 | Planned |
 | WBS-003.01 | Implement CIAM customer and workforce token flows | 2026-12-17 | 4 | Planned |
 | WBS-003.02 | Configure dev CA and instance certificate issuance | 2026-12-17 | 3 | Planned |
 | WBS-003.03 | Configure gateway JWT and JWKS validation | 2026-12-18 | 3 | Planned |
@@ -211,12 +212,15 @@ No activities recorded for this reporting period.
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2026-12-21 | 4 | Planned |
 | WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | 2 | Planned |
 | WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | 3 | Planned |
+| WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | 3 | Planned |
+| WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | 3 | Planned |
+| WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | 4 | Planned |
 
-### Blocked or overdue as of 2026-12-14
+### Blocked or overdue as of 2026-12-15
 
 No activities recorded for this reporting period.
 
-### Completed — 2026-12-14 to 2026-12-14
+### Completed — 2026-12-14 to 2026-12-15
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
@@ -232,13 +236,15 @@ No activities recorded for this reporting period.
 | WBS-002.01 | Configure repository checks and PR workflow | 2026-12-15 | 0 | Complete |
 | WBS-002.02 | Build ARM64 images and pin dependencies | 2026-12-16 | 0 | Complete |
 | WBS-002.03 | Publish immutable image manifests | 2026-12-16 | 0 | Complete |
+| WBS-002.04 | Configure unit and security CI checks | 2026-12-16 | 0 | Complete |
+| WBS-002.05 | Verify clean build and promotion | 2026-12-17 | 0 | Complete |
 
 ### Workstream effort progress
 
 | Workstream | Planned h | Remaining h |
 | --- | --- | --- |
 | WS01 | 13.0 | Pending |
-| WS02 | 31.0 | 23.0 |
+| WS02 | 31.0 | 19.0 |
 | WS03 | 83.0 | 83.0 |
 | WS04 | 47.0 | 47.0 |
 | WS05 | 42.0 | 42.0 |
@@ -253,8 +259,6 @@ No activities recorded for this reporting period.
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-002.04 | Configure unit and security CI checks | 0.0 |
-| WBS-002.05 | Verify clean build and promotion | 0.0 |
 | WBS-004.01 | Configure OTel SDK and collector | 3.0 |
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 3.0 |
 | WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
@@ -268,10 +272,12 @@ No activities recorded for this reporting period.
 | WBS-006.05 | Test concurrent reservations and accounting invariants | 0.0 |
 | WBS-007.01 | Define banking API contracts and errors | 0.0 |
 | WBS-007.02 | Implement balance and history APIs | 0.0 |
+| WBS-007.03 | Build customer login and account UI | 0.0 |
+| WBS-007.04 | Build GMT and Wire submission and status UI | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
-Cost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. No actual cost is inferred from effort.
+Cost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. Modeled consumption is derived automatically from recorded actual hours using the blended base-budget allocation rate. It does not represent actual expenditure.
 
 [Work package Gantt chart](assets/work-package-schedule.svg) · [Detailed activity schedule](registers/wbs.csv)
 
@@ -279,13 +285,13 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ## Simplified WBS
 
-[12-column execution view](wbs-execution.csv) · [Authoritative source](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
+[WBS — Delivery and Execution Tracker](wbs-execution.csv) · [Technical scheduling register](registers/wbs.csv). Generated view: do not edit. Unused effort buffer carries forward to the next activity. Original baseline effort and dates remain unchanged.
 
-**Earned effort buffer:** 6.5 hours.
+**Earned effort buffer:** 3.5 hours.
 
-**Projected open activity overrun:** 5 hours.
+**Projected open activity overrun:** 0 hours.
 
-**Projected available buffer:** 1.5 hours.
+**Projected available buffer:** 3.5 hours.
 
 **Projected unabsorbed overrun:** 0 hours.
 

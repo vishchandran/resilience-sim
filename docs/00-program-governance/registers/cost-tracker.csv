@@ -1,1 +1,12 @@
 id,date,wbs_id,modeled_base_cost,description,evidence_ref
+COST-TASK-20261214-001,2026-12-14,WBS-001.01,200.51635111876075,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-001.01-validation.txt
+COST-TASK-20261214-002,2026-12-14,WBS-001.02,1002.5817555938038,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-001.02-validation.txt
+COST-TASK-20261214-003,2026-12-14,WBS-001.03,601.5490533562822,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-001.03-validation.txt
+COST-TASK-20261214-004,2026-12-14,WBS-001.04,601.5490533562822,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-001.04-validation.txt
+COST-TASK-20261214-005,2026-12-14,WBS-001.05,1002.5817555938038,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-001.05-validation.txt
+COST-TASK-20261214-006,2026-12-14,WBS-002.01,601.5490533562822,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-002.01-validation.txt
+COST-TASK-20261214-007,2026-12-14,WBS-002.02,1002.5817555938038,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-002.02-validation.txt
+COST-TASK-20261214-008,2026-12-14,WBS-002.03,401.0327022375215,Hypothetical effort-based budget allocation,docs/03-execution/evidence/WBS-002.03-validation.txt
+COST-TASK-20261214-009,2026-12-14,WBS-002.04,2406.196213425129,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/commit/564aa4449b2b4bb63bd0702fd4783022e145c859
+COST-TASK-20261215-001,2026-12-15,WBS-002.04,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/12
+COST-TASK-20261215-002,2026-12-15,WBS-002.05,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/14
