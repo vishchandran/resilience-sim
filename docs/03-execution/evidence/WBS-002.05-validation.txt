@@ -1,0 +1,39 @@
+WBS-002.05 — Clean Build and Artifact Promotion
+Validation date: 2026-12-15
+
+RESULT: PASS — Build, publication and DEV routing promotion
+
+Clean ARM64 builds: 2/2 passed.
+Reference image validation: 10/10 passed.
+Published image vulnerability scans: zero detected findings.
+Immutable image publication: 2/2 passed.
+Routing regression: 12/12 passed.
+Integrated connectivity: 46/46 passed.
+Adaptive validation: 93/93 passed.
+Infrastructure inventory: 34/34 running.
+
+Publication workflow runs:
+49688233216 — reference-service
+49688237399 — python-runtime
+
+Adaptive validation evidence:
+foundation-validation-2026-12-16T01-24-31-682Z.json
+
+Operational observations:
+- Gateway recreation disrupted traffic distribution.
+- Regional load balancer restart restored routing.
+- Stale backend IP resolution is the suspected cause.
+- Dynamic DNS resolution and recreation testing remain
+  preventive follow-up actions.
+- Three non-DEV application containers exited normally.
+- Containers restarted and adaptive regression passed.
+- Exact termination trigger remains unconfirmed.
+
+Release restrictions:
+- Reference image retained as a validated candidate.
+- Published reference API smoke test remains pending.
+- Corrected routing runtime deployed to DEV.
+- No production release authorization.
+- SBOM and signing deferred to WBS-025.01.
+- Alpine EOL metadata warning retained as a scan limitation.
+- Clean build does not establish bit-identical reproducibility.

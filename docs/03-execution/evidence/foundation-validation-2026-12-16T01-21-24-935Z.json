@@ -1,0 +1,296 @@
+{
+  "startedAt": "2026-12-16T01:21:24.935Z",
+  "status": "FAIL",
+  "stages": {
+    "discovery": {
+      "discovered": 34,
+      "running": 31
+    },
+    "reconciliation": {
+      "rows": [
+        {
+          "environment": "dev",
+          "service": "authorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-app-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-authorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-data-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gateway-1",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gateway-2",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-ledger-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-ledger-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-regional-lb",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-wire-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "ca-wire-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "dmz-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "global-router",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "integration-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "unauthorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-app-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-authorized-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-data-probe",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-gateway-1",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-ledger-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-ledger-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-regional-lb",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-wire-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "dev",
+          "service": "us-wire-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "sit",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 0,
+          "status": "FAIL"
+        },
+        {
+          "environment": "sit",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "preprod",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 0,
+          "status": "FAIL"
+        },
+        {
+          "environment": "preprod",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        },
+        {
+          "environment": "prod",
+          "service": "ca-gmt-app",
+          "expected": 1,
+          "discovered": 1,
+          "running": 0,
+          "status": "FAIL"
+        },
+        {
+          "environment": "prod",
+          "service": "ca-gmt-db",
+          "expected": 1,
+          "discovered": 1,
+          "running": 1,
+          "status": "PASS"
+        }
+      ],
+      "issues": [
+        "sit/ca-gmt-app: expected=1, discovered=1, running=0",
+        "preprod/ca-gmt-app: expected=1, discovered=1, running=0",
+        "prod/ca-gmt-app: expected=1, discovered=1, running=0"
+      ],
+      "passed": false
+    }
+  },
+  "results": [],
+  "scenario": "foundation-integrated-validation",
+  "error": "sit/ca-gmt-app: expected=1, discovered=1, running=0; preprod/ca-gmt-app: expected=1, discovered=1, running=0; prod/ca-gmt-app: expected=1, discovered=1, running=0",
+  "completedAt": "2026-12-16T01:21:25.458Z"
+}
