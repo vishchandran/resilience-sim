@@ -647,12 +647,52 @@ extra = ["daily-tasks","daily-capacity","financial-baseline","cost-tracker","con
 for n in extra: data[n]=load(n)
 base_cost=sum(float(r["amount"]) for r in data["financial-baseline"] if r["id"] in ("FIN-1","FIN-2","FIN-3"))
 reserve=46600
-spent=sum(float(r["modeled_base_cost"]) for r in data["cost-tracker"])
+baseline_effort = sum(
+    float(r["baseline_hours"] or 0) for r in data["wbs"]
+)
+actual_effort = sum(
+    float(r["actual_hours"] or 0) for r in data["daily-tasks"]
+)
+modeled_rate = base_cost / baseline_effort if baseline_effort else 0
+
+# Derived cost entries: daily actual effort is the source.
+data["cost-tracker"] = [
+    {
+        "id": "COST-" + r["id"],
+        "date": r["date"],
+        "wbs_id": r["wbs_id"],
+        "modeled_base_cost": str(
+            float(r["actual_hours"] or 0) * modeled_rate
+        ),
+        "description": "Hypothetical effort-based budget allocation",
+        "evidence_ref": r["evidence_ref"],
+    }
+    for r in data["daily-tasks"]
+    if float(r["actual_hours"] or 0) > 0
+]
+
+with (GOV / "registers/cost-tracker.csv").open(
+    "w", newline="", encoding="utf8"
+) as f:
+    writer = csv.DictWriter(
+        f,
+        fieldnames=[
+            "id", "date", "wbs_id", "modeled_base_cost",
+            "description", "evidence_ref"
+        ],
+        lineterminator="\n"
+    )
+    writer.writeheader()
+    writer.writerows(data["cost-tracker"])
+
+spent = sum(
+    float(r["modeled_base_cost"]) for r in data["cost-tracker"]
+)
 drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
 remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
-md2=["", "## 7. Live delivery and modeled cost", "", f"Planned effort: {hours:g}h; remaining: {remaining:g}h. G2 baseline approved. Earned effort savings are tracked separately.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
+md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g}h; actual: {actual_effort:g}h; remaining: {remaining:g}h; forecast: {actual_effort+remaining:g}h.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", f"Modeled blended rate: ${modeled_rate:,.2f}/h; forecast base cost: ${(actual_effort+remaining)*modeled_rate:,.0f}; forecast saving: ${base_cost-(actual_effort+remaining)*modeled_rate:,.0f}.", "", "![Modeled cost burndown](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
 for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
 md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
 with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
@@ -708,7 +748,7 @@ el=[text(15,23,'Base budget remaining — CAD',16),text(55,43,f'${base_cost:,.0f
 for pts,color in [(pp,'#315f9b'),(ap,'#15803d')]:
  el.append('<polyline points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'" fill="none" stroke="'+color+'" stroke-width="2"/>')
 save_svg('cost-burndown.svg',560,270,el,'Planned versus modeled base budget remaining')
-with dashboard.open('a',encoding='utf8') as f:f.write('\nCost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. No actual cost is inferred from effort.\n')
+with dashboard.open('a',encoding='utf8') as f:f.write('\nCost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. Modeled consumption is derived automatically from recorded actual hours using the blended base-budget allocation rate. It does not represent actual expenditure.\n')
 
 
 # RESPONSIVE SCHEDULE VIEWS
@@ -778,9 +818,9 @@ dashboard.write_text(_text,encoding='utf8')
 # Rolling effort buffer projection.
 # Original baseline effort and schedule remain unchanged.
 fields = [
-    'id', 'workstream', 'activity', 'baseline_start', 'baseline_end',
+    'id', 'workstream', 'status', 'activity', 'baseline_start', 'baseline_end',
     'actual_start', 'actual_end', 'baseline_hours',
-    'actual_hours', 'buffer_hours', 'predecessors', 'status'
+    'actual_hours', 'buffer_hours', 'predecessors'
 ]
 
 parents = {
@@ -826,10 +866,10 @@ with (GOV/'wbs-execution.csv').open(
 ) as f:
     writer = csv.writer(f, lineterminator='\n')
     writer.writerow([
-        'WBS ID', 'WS', 'Activity', 'Planned Start', 'Planned End',
+        'WBS ID', 'WS', 'Status', 'Activity', 'Planned Start', 'Planned End',
         'Actual Start', 'Actual End', 'Planned Effort (h)',
         'Actual Effort (h)', 'Available Buffer (h)',
-        'Depends On', 'Status'
+        'Depends On'
     ])
 
     for r in data['wbs']:
@@ -840,8 +880,8 @@ with (GOV/'wbs-execution.csv').open(
 with dashboard.open('a', encoding='utf8') as f:
     f.write(
         '\n## Simplified WBS\n\n'
-        '[12-column execution view](wbs-execution.csv) · '
-        '[Authoritative source](registers/wbs.csv). '
+        '[WBS — Delivery and Execution Tracker](wbs-execution.csv) · '
+        '[Technical scheduling register](registers/wbs.csv). '
         'Generated view: do not edit. '
         'Unused effort buffer carries forward to the next activity. '
         'Original baseline effort and dates remain unchanged.\n\n'
