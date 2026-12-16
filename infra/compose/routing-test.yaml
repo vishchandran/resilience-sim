@@ -1,5 +1,5 @@
 x-gateway: &gateway
-  image: ghcr.io/vishchandran/resilience-sim/python-runtime@sha256:45dd3c0ee52af545cdbfb7a53f297cb63069a352268e57b54dea6cbb1d3df77c
+  image: ghcr.io/vishchandran/resilience-sim/python-runtime@sha256:e9d415c3331db27f219671615d229f90aaecf7e43b7225afee5984808a68d719
   platform: linux/arm64
   command: ["python", "-u", "/app/server.py"]
   user: "10001:10001"
