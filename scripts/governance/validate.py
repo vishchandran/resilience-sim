@@ -190,6 +190,33 @@ def validate(verbose=True):
             if start and end and start > end:
                 errors.append(f"{rid}: Invalid {prefix} date sequence")
 
+        # Completed records require actual delivery dates.
+        if row.get("status") == "Complete":
+            if not row.get("actual_start"):
+                errors.append(f"{rid}: Complete but actual start missing")
+
+            if not row.get("actual_end"):
+                errors.append(f"{rid}: Complete but actual end missing")
+
+            try:
+                if float(row.get("completion_pct") or 0) != 100:
+                    errors.append(
+                        f"{rid}: Complete but completion is not 100%"
+                    )
+            except ValueError:
+                errors.append(f"{rid}: Invalid completion percentage")
+
+            try:
+                if float(row.get("remaining_hours") or 0) != 0:
+                    errors.append(
+                        f"{rid}: Complete but remaining effort exists"
+                    )
+            except ValueError:
+                errors.append(f"{rid}: Invalid remaining effort")
+
+        if row.get("actual_end") and not row.get("actual_start"):
+            errors.append(f"{rid}: Actual end exists without actual start")
+
         change = row.get("change_ref", "")
 
         if change and ids.get(change) != "changes":

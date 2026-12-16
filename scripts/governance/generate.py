@@ -872,9 +872,68 @@ with (GOV/'wbs-execution.csv').open(
         'Depends On'
     ])
 
+    children = defaultdict(list)
+    for item in data['wbs']:
+        if item.get('parent_id'):
+            children[item['parent_id']].append(item)
+
+    def descendant_leaves(item):
+        descendants = children.get(item['id'], [])
+        if not descendants:
+            return [item]
+        return [
+            leaf
+            for child in descendants
+            for leaf in descendant_leaves(child)
+        ]
+
     for r in data['wbs']:
         row = dict(r)
         row['buffer_hours'] = buffers.get(r['id'], '')
+
+        if r['id'] in children:
+            leaves = descendant_leaves(r)
+            statuses = [item['status'] for item in leaves]
+
+            starts = [
+                item['actual_start'] for item in leaves
+                if item.get('actual_start')
+            ]
+            ends = [
+                item['actual_end'] for item in leaves
+                if item.get('actual_end')
+            ]
+
+            complete = all(s == 'Complete' for s in statuses)
+
+            if complete:
+                row['status'] = 'Complete'
+            elif 'Blocked' in statuses:
+                row['status'] = 'Blocked'
+            elif starts or any(
+                s in ('Complete', 'In Progress')
+                for s in statuses
+            ):
+                row['status'] = 'In Progress'
+            else:
+                row['status'] = 'Planned'
+
+            row['actual_start'] = min(starts) if starts else ''
+            row['actual_end'] = max(ends) if complete and ends else ''
+
+            planned = sum(
+                float(item.get('baseline_hours') or 0)
+                for item in leaves
+            )
+
+            actual = sum(
+                float(item.get('actual_hours') or 0)
+                for item in leaves
+            )
+
+            row['baseline_hours'] = f"{planned:g}"
+            row['actual_hours'] = f"{actual:g}" if starts else ''
+
         writer.writerow([row.get(k, '') for k in fields])
 
 with dashboard.open('a', encoding='utf8') as f:
