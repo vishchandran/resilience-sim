@@ -1,5 +1,6 @@
 """GOV-001 V2: executive presentation over validated governance data."""
 
+from report_details import build_details
 from datetime import date, timedelta
 from pathlib import Path
 from html import escape
@@ -114,11 +115,7 @@ def render(ctx):
         save(name+".svg", 660, h, e, title)
 
     # Preserve the full generated legacy report as supporting detail.
-    detail = gov / "GOV-001-detailed-report.md"
-    detail.write_text(
-        dashboard.read_text(encoding="utf-8"),
-        encoding="utf-8"
-    )
+    legacy_report = dashboard.read_text(encoding="utf-8")
 
     # 01 — Executive summary.
     rag = program["overall_rag"]
@@ -604,7 +601,6 @@ def render(ctx):
         ]),
         f"**Formal G2 authorization:** {ctx['authorization_status']}",
         "",
-        "[Detailed governance report](GOV-001-detailed-report.md) · "
         "[Artifact register](registers/artifacts.csv) · "
         "[Traceability register](registers/traceability.csv)",
         "",
@@ -615,5 +611,6 @@ def render(ctx):
         "approved snapshot date, not real-time monitoring.",
         ""
     ]
+    md.extend(build_details(legacy_report))
     dashboard.write_text("\n".join(line.rstrip() for line in md),encoding="utf-8")
     print("GENERATED: GOV-001 V2 executive dashboard")

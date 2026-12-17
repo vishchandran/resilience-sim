@@ -121,15 +121,24 @@ print("\nAUTOMATED OUTPUT VALIDATION: PASS")
 
 
 # GOV001 V2 OUTPUT VALIDATION
-detail = base / "GOV-001-detailed-report.md"
-_require_condition(detail.is_file(), lambda: "Missing detailed report")
 
-for link in re.findall(r"\]\(([^)]+)\)", detail.read_text(encoding="utf-8")):
-    if not link.startswith(("https://", "http://", "#")):
-        _require_condition(
-            (base / link).exists(),
-            lambda: f"Broken supporting report link: {link}"
-        )
+_require_condition(
+    not (base / "GOV-001-detailed-report.md").exists(),
+    lambda: "Obsolete supporting report still exists"
+)
+
+_require_condition(
+    content.count("<details>") == 5
+    and content.count("</details>") == 5
+    and content.count("<summary>") == 5
+    and content.count("</summary>") == 5,
+    lambda: "Invalid collapsible supporting sections"
+)
+
+_require_condition(
+    content.count("## Detailed Program Management") == 1,
+    lambda: "Missing or duplicated supporting content"
+)
 
 sections = re.findall(r"(?m)^## (0[1-6]) — ", content)
 _require_condition(
@@ -151,5 +160,6 @@ _require_condition(
 )
 
 print("PASS: Six-section executive dashboard")
-print("PASS: Supporting report links")
+print("PASS: Single authoritative governance report")
+print("PASS: Collapsible supporting sections")
 print("PASS: Executive visual assets")
