@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "platform": "linux/arm64",
+  "images": [
+    {
+      "id": "python",
+      "reference": "python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7",
+      "dockerfiles": [
+        "infra/build/python/Dockerfile",
+        "infra/build/python-runtime/Dockerfile"
+      ],
+      "package_refresh": "apk upgrade --no-cache"
+    },
+    {
+      "id": "alpine",
+      "reference": "alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
+      "dockerfiles": [
+        "infra/build/validation/Dockerfile"
+      ],
+      "package_refresh": "apk upgrade --no-cache"
+    }
+  ]
+}

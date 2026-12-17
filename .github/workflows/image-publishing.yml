@@ -39,6 +39,9 @@ jobs:
           test "$(uname -m)" = "aarch64"
           docker buildx version
 
+      - name: Validate approved base images
+        run: node scripts/engineering/validation/base-images.mjs
+
       - name: Authenticate to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -78,7 +81,7 @@ jobs:
 
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/${IMAGE_NAME}"
 
-          docker buildx build \
+          docker buildx build --no-cache \
             --platform linux/arm64 \
             --file "$DOCKERFILE" \
             "${EXTRA_ARGS[@]}" \

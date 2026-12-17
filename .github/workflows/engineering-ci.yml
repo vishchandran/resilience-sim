@@ -83,6 +83,9 @@ jobs:
             node --check "$file"
           done < <(find scripts -type f -name '*.mjs' -print0)
 
+      - name: Validate approved base images
+        run: node scripts/engineering/validation/base-images.mjs
+
       - name: Validate Python scripts
         run: python -m compileall -q scripts infra
 
