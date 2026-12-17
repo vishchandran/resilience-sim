@@ -8,6 +8,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read
@@ -80,6 +82,9 @@ jobs:
           while IFS= read -r -d '' file; do
             node --check "$file"
           done < <(find scripts -type f -name '*.mjs' -print0)
+
+      - name: Validate approved base images
+        run: node scripts/engineering/validation/base-images.mjs
 
       - name: Validate Python scripts
         run: python -m compileall -q scripts infra
@@ -208,26 +213,95 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Assess change impact
+        id: impact
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          IMPACT=full
+          CLASSIFIER=scripts/engineering/ci/change-impact.py
+
+          if [[ "$EVENT" == "pull_request" || "$EVENT" == "push" ]]; then
+            if git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null &&
+               git cat-file -e "$BASE_SHA:$CLASSIFIER" 2>/dev/null; then
+              TRUSTED=$(mktemp)
+              trap 'rm -f "$TRUSTED"' EXIT
+              git show "$BASE_SHA:$CLASSIFIER" > "$TRUSTED"
+              python3 "$TRUSTED" --self-test
+              IMPACT=$(python3 "$TRUSTED" --base "$BASE_SHA")
+            fi
+          fi
+
+          case "$IMPACT" in
+            full|governance-only) ;;
+            *) exit 1 ;;
+          esac
+
+          echo "scope=$IMPACT" >> "$GITHUB_OUTPUT"
+          echo "Container security scope: $IMPACT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record governance-only outcome
+        if: steps.impact.outputs.scope == 'governance-only'
+        run: |
+          echo "Container scan not applicable to governance-only changes."
+          echo "No application artifact publication authorized."
 
       - name: Build reference service
+        if: steps.impact.outputs.scope == 'full'
         run: bash scripts/engineering/build-service.sh reference-service ci-security
 
       - name: Validate runtime image
+        if: steps.impact.outputs.scope == 'full'
         run: bash scripts/engineering/validate-image.sh resilience-sim/reference-service:ci-security
 
-      - name: Enforce container vulnerability policy
+      - name: Build companion images
+        if: steps.impact.outputs.scope == 'full'
         run: |
-          set -e
-          docker save resilience-sim/reference-service:ci-security \
-            -o "$RUNNER_TEMP/reference-service.tar"
+          set -euo pipefail
+          docker buildx build --no-cache --platform linux/arm64 --load \
+            -t resilience-sim/python-runtime:ci-security \
+            infra/build/python-runtime
 
-          docker run --rm \
-            -v "$RUNNER_TEMP/reference-service.tar:/scan/image.tar:ro" \
-            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-            image --input /scan/image.tar \
-            --scanners vuln \
-            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-            --exit-code 1
+          docker buildx build --no-cache --platform linux/arm64 --load \
+            -t resilience-sim/validation-probe:ci-security \
+            infra/build/validation
+
+      - name: Enforce container vulnerability policy
+        if: steps.impact.outputs.scope == 'full'
+        run: |
+          set -euo pipefail
+          FAILED=0
+
+          for image in reference-service python-runtime validation-probe
+          do
+            echo "Scanning $image"
+            docker save "resilience-sim/$image:ci-security" \
+              -o "$RUNNER_TEMP/$image.tar"
+
+            if docker run --rm \
+              -v "$RUNNER_TEMP/$image.tar:/scan/image.tar:ro" \
+              aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+              image --input /scan/image.tar \
+              --scanners vuln \
+              --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+              --format json \
+              --exit-code 0 > "$RUNNER_TEMP/$image.json" && \
+              node scripts/engineering/security/evaluate-scan.mjs engineering "$RUNNER_TEMP/$image.json"
+            then
+              echo "PASS: $image" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAIL: $image" >> "$GITHUB_STEP_SUMMARY"
+              FAILED=1
+            fi
+
+            rm -f "$RUNNER_TEMP/$image.tar"
+          done
+
+          exit "$FAILED"
 
   secret-security:
     name: Secret Security

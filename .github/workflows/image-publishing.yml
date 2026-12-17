@@ -39,6 +39,9 @@ jobs:
           test "$(uname -m)" = "aarch64"
           docker buildx version
 
+      - name: Validate approved base images
+        run: node scripts/engineering/validation/base-images.mjs
+
       - name: Authenticate to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -48,7 +51,7 @@ jobs:
               --username "${{ github.actor }}" \
               --password-stdin
 
-      - name: Build and publish immutable image
+      - name: Build, scan and publish immutable image
         env:
           IMAGE_NAME: ${{ inputs.image }}
         run: |
@@ -78,18 +81,25 @@ jobs:
 
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/${IMAGE_NAME}"
 
-          docker buildx build \
+          docker buildx build --no-cache \
             --platform linux/arm64 \
             --file "$DOCKERFILE" \
             "${EXTRA_ARGS[@]}" \
             --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --tag "${IMAGE}:sha-${GITHUB_SHA}" \
-            --metadata-file /tmp/build-metadata.json \
-            --push \
+            --load \
             "$CONTEXT"
 
-          DIGEST=$(jq -er '."containerimage.digest"' /tmp/build-metadata.json)
+          bash scripts/engineering/security/release-gate.sh \
+            "${IMAGE}:sha-${GITHUB_SHA}" \
+            "$RUNNER_TEMP/publication-image.json"
+
+          docker push "${IMAGE}:sha-${GITHUB_SHA}"
+
+          DIGEST=$(docker buildx imagetools inspect \
+            "${IMAGE}:sha-${GITHUB_SHA}" \
+            --format '{{json .Manifest.Digest}}' | jq -er '.')
 
           echo "Published image: ${IMAGE}@${DIGEST}"
           docker buildx imagetools inspect "${IMAGE}@${DIGEST}"
