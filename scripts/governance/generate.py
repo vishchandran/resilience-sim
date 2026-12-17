@@ -1272,3 +1272,8 @@ with dashboard.open('a', encoding='utf8') as f:
         f'**Projected unabsorbed overrun:** {max(0, projected_overrun - balance):g} hours.\n\n'
         f'**Unabsorbed effort overrun:** {max(0, -balance):g} hours.\n'
     )
+
+
+# GOV001 V2 EXECUTIVE PRESENTATION
+from executive_dashboard import render
+render(globals())
