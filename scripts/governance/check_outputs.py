@@ -118,3 +118,38 @@ _require_condition((before == snapshot()), lambda: ('Non-deterministic generatio
 print("PASS: Deterministic generation")
 print("PASS: Governance source records preserved")
 print("\nAUTOMATED OUTPUT VALIDATION: PASS")
+
+
+# GOV001 V2 OUTPUT VALIDATION
+detail = base / "GOV-001-detailed-report.md"
+_require_condition(detail.is_file(), lambda: "Missing detailed report")
+
+for link in re.findall(r"\]\(([^)]+)\)", detail.read_text(encoding="utf-8")):
+    if not link.startswith(("https://", "http://", "#")):
+        _require_condition(
+            (base / link).exists(),
+            lambda: f"Broken supporting report link: {link}"
+        )
+
+sections = re.findall(r"(?m)^## (0[1-6]) — ", content)
+_require_condition(
+    sections == ["01", "02", "03", "04", "05", "06"],
+    lambda: "Invalid executive section structure"
+)
+
+required = {
+    "exec-summary.svg", "exec-timeline.svg",
+    "exec-effort.svg", "exec-delivery.svg",
+    "exec-workstreams.svg", "exec-budget.svg",
+    "exec-earned-value.svg", "exec-financial-index.svg",
+    "exec-cost-trend.svg", "exec-outlook.svg",
+    "exec-assurance.svg"
+}
+_require_condition(
+    required.issubset({p.name for p in assets}),
+    lambda: "Executive SVG assets missing"
+)
+
+print("PASS: Six-section executive dashboard")
+print("PASS: Supporting report links")
+print("PASS: Executive visual assets")
