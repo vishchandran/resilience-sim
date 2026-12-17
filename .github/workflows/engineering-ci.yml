@@ -215,19 +215,26 @@ jobs:
       - name: Validate runtime image
         run: bash scripts/engineering/validate-image.sh resilience-sim/reference-service:ci-security
 
+      - name: Build companion images
+        run: |
+          docker buildx build --no-cache --platform linux/arm64 --load -t resilience-sim/python-runtime:ci-security infra/build/python-runtime
+          docker buildx build --no-cache --platform linux/arm64 --load -t resilience-sim/validation-probe:ci-security infra/build/validation
+
       - name: Enforce container vulnerability policy
         run: |
           set -e
-          docker save resilience-sim/reference-service:ci-security \
-            -o "$RUNNER_TEMP/reference-service.tar"
-
-          docker run --rm \
-            -v "$RUNNER_TEMP/reference-service.tar:/scan/image.tar:ro" \
-            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-            image --input /scan/image.tar \
-            --scanners vuln \
-            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-            --exit-code 1
+          for image in reference-service python-runtime validation-probe; do
+            echo "Scanning $image"
+            docker run --rm --entrypoint apk "resilience-sim/$image:ci-security" info -v
+            docker save "resilience-sim/$image:ci-security" -o "$RUNNER_TEMP/$image.tar"
+            docker run --rm \
+              -v "$RUNNER_TEMP/$image.tar:/scan/image.tar:ro" \
+              aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+              image --input /scan/image.tar \
+              --scanners vuln \
+              --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+              --exit-code 1
+          done
 
   secret-security:
     name: Secret Security
