@@ -91,18 +91,9 @@ jobs:
             --load \
             "$CONTEXT"
 
-          docker save "${IMAGE}:sha-${GITHUB_SHA}" \
-            -o "$RUNNER_TEMP/publication-image.tar"
-
-          docker run --rm \
-            -v "$RUNNER_TEMP/publication-image.tar:/scan/image.tar:ro" \
-            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-            image --input /scan/image.tar \
-            --scanners vuln \
-            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-            --format json \
-            --exit-code 0 > "$RUNNER_TEMP/publication-image.json" && \
-            node scripts/engineering/security/evaluate-scan.mjs publication "$RUNNER_TEMP/publication-image.json"
+          bash scripts/engineering/security/release-gate.sh \
+            "${IMAGE}:sha-${GITHUB_SHA}" \
+            "$RUNNER_TEMP/publication-image.json"
 
           docker push "${IMAGE}:sha-${GITHUB_SHA}"
 
