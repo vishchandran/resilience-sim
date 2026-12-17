@@ -288,7 +288,9 @@ jobs:
               image --input /scan/image.tar \
               --scanners vuln \
               --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-              --exit-code 1
+              --format json \
+              --exit-code 0 > "$RUNNER_TEMP/$image.json" && \
+              node scripts/engineering/security/evaluate-scan.mjs engineering "$RUNNER_TEMP/$image.json"
             then
               echo "PASS: $image" >> "$GITHUB_STEP_SUMMARY"
             else

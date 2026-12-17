@@ -100,7 +100,9 @@ jobs:
             image --input /scan/image.tar \
             --scanners vuln \
             --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-            --exit-code 1
+            --format json \
+            --exit-code 0 > "$RUNNER_TEMP/publication-image.json" && \
+            node scripts/engineering/security/evaluate-scan.mjs publication "$RUNNER_TEMP/publication-image.json"
 
           docker push "${IMAGE}:sha-${GITHUB_SHA}"
 
