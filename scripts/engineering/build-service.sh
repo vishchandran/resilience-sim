@@ -28,9 +28,12 @@ do
   fi
 done
 
+node scripts/engineering/validation/base-images.mjs
+
 echo "Building: $IMAGE"
 
 docker buildx build \
+  --build-arg "ALPINE_UPDATES=$(date -u +%F)" \
   --platform linux/arm64 \
   --file "$DOCKERFILE" \
   --build-context bootstrap=infra/build/python/dependencies \
