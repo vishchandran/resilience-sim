@@ -33,7 +33,7 @@ if [[ -n "${SECURITY_SCAN_DB:-}" ]]; then
   node scripts/engineering/security/verify-scan-db.mjs \
     "$CACHE" || scan_failed
 
-  docker run --rm --network none \
+  docker run --user "$(id -u):$(id -g)" --rm --network none \
     -v "$ARCHIVE:/scan/image.tar:ro" \
     -v "$CACHE:/cache" \
     "$SCANNER" image --input /scan/image.tar \
@@ -50,7 +50,7 @@ if [[ -n "${SECURITY_SCAN_DB:-}" ]]; then
 
 else
 
-  docker run --rm \
+  docker run --user "$(id -u):$(id -g)" --rm \
     -v "$ARCHIVE:/scan/image.tar:ro" \
     "$SCANNER" image --input /scan/image.tar \
     --scanners vuln \

@@ -13,7 +13,7 @@ if [[ -e "$CACHE/db/trivy.db" ]]; then
   exit 1
 fi
 
-docker run --rm \
+docker run --user "$(id -u):$(id -g)" --rm \
   -v "$CACHE:/cache" \
   "$SCANNER" image \
   --cache-dir /cache \
