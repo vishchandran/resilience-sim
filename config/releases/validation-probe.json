@@ -1,0 +1,7 @@
+{
+  "service": "validation-probe",
+  "architecture": "linux/arm64",
+  "image": "ghcr.io/vishchandran/resilience-sim/validation-probe@sha256:cf5ef779159dcb720f421269ef4362a347f7d65cfaa14cdfab8a28f3d260a6bb",
+  "release_status": "candidate",
+  "production_approved": false
+}
