@@ -143,3 +143,62 @@ jobs:
           path: security-reports/
           retention-days: 90
           if-no-files-found: warn
+
+  controlled-execution:
+    name: Controlled Security Remediation
+    needs: assess
+    if: >-
+      needs.assess.result == 'success' &&
+      github.repository == 'vishchandran/resilience-sim' &&
+      github.ref == 'refs/heads/main' &&
+      (
+        github.event_name == 'schedule' ||
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          github.event.workflow_run.conclusion == 'failure'
+        )
+      )
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    environment: security-remediation
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted execution source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify trusted execution context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$GITHUB_REPOSITORY" = "vishchandran/resilience-sim"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          CURRENT_MAIN="$(gh api             repos/vishchandran/resilience-sim/git/ref/heads/main             --jq '.object.sha')"
+          test "$CURRENT_MAIN" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          echo "PASS: Trusted main execution context"
+
+      - name: Validate protected GitHub App authentication
+        env:
+          SEC004_APP_ID: ${{ vars.SEC004_APP_ID }}
+          SEC004_APP_PRIVATE_KEY: ${{ secrets.SEC004_APP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/engineering/security/verify-github-app.mjs
+
+      - name: Retain authentication evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sec004-controlled-authentication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/github-app-preflight.json
+          retention-days: 90
+          if-no-files-found: warn
