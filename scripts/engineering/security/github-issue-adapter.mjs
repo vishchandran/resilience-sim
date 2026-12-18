@@ -145,7 +145,7 @@ export function createLiveIssueAdapter({
     verifyContext,
     writesEnabled,
 
-    request(args, payload) {
+    async request(args, payload) {
       const options = {
         encoding: 'utf8',
         timeout: 120000,
@@ -157,15 +157,82 @@ export function createLiveIssueAdapter({
         options.input = JSON.stringify(payload);
       }
 
-      try {
-        return JSON.parse(
-          execFileSync('gh', args, options)
-        );
-      } catch {
-        throw new Error(
-          'GitHub issue API request failed'
-        );
+      const methodIndex = args.indexOf('--method');
+      const method = methodIndex >= 0
+        ? args[methodIndex + 1]
+        : 'GET';
+
+      const readOnly =
+        method === 'GET' && payload === undefined;
+
+      const maxAttempts = readOnly ? 3 : 1;
+
+      for (
+        let attempt = 1;
+        attempt <= maxAttempts;
+        attempt++
+      ) {
+        let response;
+
+        try {
+          response = execFileSync('gh', args, options);
+        } catch (error) {
+          const stderr = String(error.stderr || '');
+
+          const match = stderr.match(
+            /HTTP\s+([1-5][0-9]{2})/i
+          );
+
+          const status = match
+            ? Number(match[1])
+            : null;
+
+          const transient =
+            [429, 500, 502, 503, 504].includes(status) ||
+            error.code === 'ETIMEDOUT' ||
+            /connection reset|temporary failure|i\/o timeout|TLS handshake timeout|unexpected EOF/i
+              .test(stderr);
+
+          const category = status
+            ? `HTTP ${status}`
+            : error.code === 'ETIMEDOUT'
+              ? 'TIMEOUT'
+              : transient
+                ? 'TRANSIENT_TRANSPORT_FAILURE'
+                : 'CLI_FAILURE';
+
+          if (readOnly && transient &&
+              attempt < maxAttempts) {
+            console.warn(
+              `GitHub issue API read: ${category}; ` +
+              `retry ${attempt}/${maxAttempts - 1}`
+            );
+
+            await new Promise(resolve =>
+              setTimeout(resolve, 2000 * attempt)
+            );
+
+            continue;
+          }
+
+          throw new Error(
+            `GitHub issue API ${method} failed: ` +
+            `${category}; attempt ${attempt}/${maxAttempts}`
+          );
+        }
+
+        try {
+          return JSON.parse(response);
+        } catch {
+          throw new Error(
+            'GitHub issue API returned invalid JSON'
+          );
+        }
       }
+
+      throw new Error(
+        'GitHub issue API retry limit exceeded'
+      );
     },
 
     record(result) {
