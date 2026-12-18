@@ -2,7 +2,7 @@
 
 Generated from [authoritative CSV](engineering-issues-register.csv) and WBS forecasts. Do not edit manually.
 
-| ID | GitHub issue ref | Issue | Description | Priority | Owner | Status | Target resolution date |
+| ID | Ref | Issue | Description | Priority | Owner | Status | Target |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ISS-001 | [28](https://github.com/vishchandran/resilience-sim/issues/28) | Alpine BusyBox vulnerabilities | BusyBox system utilities contain vulnerabilities. Required ARM64 patches are unavailable in the assessed repositories. | High | Platform Engineering | Awaiting upstream patch | Before Pre-Prod — Mar 15, 2027 [LIFE-G3] |
 | ISS-002 | [29](https://github.com/vishchandran/resilience-sim/issues/29) | Alpine SQLite vulnerability | The operating system SQLite library contains a vulnerability. An updated package is required. | High | Platform Engineering | Awaiting upstream patch | Before Pre-Prod — Mar 15, 2027 [LIFE-G3] |
