@@ -166,6 +166,7 @@ jobs:
     environment: security-remediation
     permissions:
       contents: read
+      actions: read
     steps:
       - name: Checkout trusted execution source
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -185,6 +186,66 @@ jobs:
           test "$CURRENT_MAIN" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
           echo "PASS: Trusted main execution context"
+
+
+      - name: Download same-run assessment evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSESSMENT_ARTIFACT: security-remediation-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+
+          test ! -e security-reports
+
+          mkdir -p security-reports
+
+          gh run download "$GITHUB_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$ASSESSMENT_ARTIFACT" \
+            --dir security-reports
+
+          echo "PASS: Same-run assessment evidence downloaded"
+
+      - name: Verify assessment evidence integrity
+        run: |
+          set -euo pipefail
+
+          test -d security-reports/runs
+
+          mapfile -t RUNS < <(
+            find security-reports/runs \
+              -mindepth 1 -maxdepth 1 -type d
+          )
+
+          test "${#RUNS[@]}" -eq 1
+
+          RUN="${RUNS[0]}"
+
+          test -f "$RUN/evidence-integrity.json"
+          test -f "$RUN/execution-completion.json"
+          test -f "$RUN/remediation-eligibility.json"
+          test -f "$RUN/github/execution-manifest.json"
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            verify "$RUN"
+
+          jq -e '
+            .execution == "PASS"
+            and .executionCleanup == "PASS"
+            and .writeAuthorized == false
+            and .publicationAuthorized == false
+            and .issueClosureAuthorized == false
+          ' "$RUN/execution-completion.json"
+
+          jq -e '
+            .writeAuthorized == false
+            and .publicationAuthorized == false
+            and .issueClosureAuthorized == false
+          ' "$RUN/github/execution-manifest.json"
+
+          echo "SEC004_RUN=$RUN" >> "$GITHUB_ENV"
+
+          echo "PASS: Same-run evidence integrity verified"
 
       - name: Validate protected GitHub App authentication
         env:
