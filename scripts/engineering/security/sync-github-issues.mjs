@@ -50,6 +50,14 @@ function gh(args) {
   });
 }
 
+execFileSync('node', [
+  'scripts/engineering/security/evidence-integrity.mjs',
+  'verify',
+  run
+], { stdio: 'inherit' });
+
+console.log('PASS: Source-bound evidence verified');
+
 const completion = read(
   `${run}/execution-completion.json`
 );
