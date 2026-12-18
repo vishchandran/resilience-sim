@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "environment": "dev",
+  "root_validity_days": 3650,
+  "issuer_validity_days": 1095,
+  "instance_validity_days": 90,
+  "expiry_warning_days": 30,
+  "ca_key_bits": 3072,
+  "instance_key_bits": 2048,
+  "signature_digest": "sha256",
+  "identities": [
+    {
+      "id": "ciam-01.ca.dev.resilience.internal",
+      "service": "ciam",
+      "region": "ca",
+      "usage": "serverAuth,clientAuth"
+    },
+    {
+      "id": "gateway-01.ca.dev.resilience.internal",
+      "service": "gateway",
+      "region": "ca",
+      "usage": "serverAuth,clientAuth"
+    },
+    {
+      "id": "gmt-01.ca.dev.resilience.internal",
+      "service": "gmt",
+      "region": "ca",
+      "usage": "serverAuth,clientAuth"
+    },
+    {
+      "id": "gmt-02.ca.dev.resilience.internal",
+      "service": "gmt",
+      "region": "ca",
+      "usage": "serverAuth,clientAuth"
+    }
+  ]
+}
