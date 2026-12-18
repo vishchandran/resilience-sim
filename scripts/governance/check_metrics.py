@@ -3,7 +3,7 @@
 from pathlib import Path
 import csv
 import json
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
 
 gov = Path("docs/00-program-governance")
 registers = gov / "registers"
