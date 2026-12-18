@@ -54,6 +54,11 @@ jobs:
         run: |
           set -euo pipefail
 
+          mkdir -p security-reports
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            start > security-reports/execution-start.json
+
           bash scripts/engineering/security/run-remediation.sh
 
           RUN=$(find security-reports/runs \
@@ -62,6 +67,12 @@ jobs:
 
           test -n "$RUN"
           test -s "$RUN/execution-completion.json"
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            seal "$RUN" security-reports/execution-start.json
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            verify "$RUN"
 
           echo "SEC004_RUN=$RUN" >> "$GITHUB_ENV"
 
