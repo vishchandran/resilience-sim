@@ -1285,7 +1285,7 @@ from engineering_issues import CLOSED
 open_engineering = [r for r in engineering_issues if r['Status'].strip().lower() not in CLOSED]
 critical_high = sum(r['Priority'] in ('Critical', 'High') for r in open_engineering)
 issue_summary = (f'**Engineering issues:** {len(open_engineering)} open; {critical_high} Critical/High. '
-                 '[Engineering issues register](engineering-issues-register.csv).\n\n')
+                 '[Engineering issues register](engineering-issues-register.md).\n\n')
 report = dashboard.read_text(encoding='utf-8')
 marker = '### Priority issues\n'
 if report.count(marker) != 1:
