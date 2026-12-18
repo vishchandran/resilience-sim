@@ -10,6 +10,15 @@ import { planUpdates } from './github-issue-updates.mjs';
 import { planExecution } from './plan-github-execution.mjs';
 import { authorizeExecution } from './authorize-execution.mjs';
 
+import {
+  executeIssueRegistration
+} from './execute-issue-registration.mjs';
+
+import {
+  createLiveIssueAdapter
+} from './github-issue-adapter.mjs';
+
+
 const REPO = 'vishchandran/resilience-sim';
 
 const IMAGES = [
@@ -291,7 +300,8 @@ if (mode === '--apply-controlled') {
       sourceVerified: true,
       mode: 'CONTROLLED_EXECUTION',
       issueWritesEnabled: true,
-      registrationEnabled: false,
+      registrationEnabled:
+        process.env.SEC004_REGISTRATION_ENABLED === 'true',
       prWritesEnabled: false,
       patchVerified: false
     }
@@ -412,6 +422,73 @@ for (const operation of manifest.operations) {
 
   console.log(
     `Issue #${operation.issue}: ${entry.result}`
+  );
+}
+
+
+if (mode === '--apply-controlled') {
+  verifyControlledContext();
+
+  const registrationContext = JSON.parse(
+    execFileSync('python3', [
+      'scripts/engineering/security/read-registration-context.py'
+    ], {
+      encoding: 'utf8',
+      timeout: 30000
+    })
+  );
+
+  assert.equal(registrationContext.schema_version, 1);
+  assert.equal(
+    registrationContext.governanceApprovalRequired,
+    true
+  );
+  assert.equal(
+    registrationContext.writeAuthorized,
+    false
+  );
+
+  const registrationEnabled =
+    process.env.SEC004_REGISTRATION_ENABLED === 'true';
+
+  const adapter = createLiveIssueAdapter({
+    output,
+    writesEnabled: registrationEnabled,
+
+    verifyContext() {
+      verifyControlledContext();
+
+      execFileSync('node', [
+        'scripts/engineering/security/evidence-integrity.mjs',
+        'verify',
+        run
+      ], {
+        stdio: 'ignore'
+      });
+    }
+  });
+
+  const registration = await executeIssueRegistration({
+    authorization,
+    findings: association.unmatched,
+    register: registrationContext.register,
+    target: registrationContext.target,
+    adapter
+  });
+
+  write(
+    `${output}/registration-execution.json`,
+    registration
+  );
+
+  console.log(
+    `Pending registrations: ${
+      registration.pendingRegistrations.length
+    }`
+  );
+
+  console.log(
+    'PASS: Issue registration orchestration completed'
   );
 }
 

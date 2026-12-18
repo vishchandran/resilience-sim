@@ -208,3 +208,41 @@ test('Incorrect installation repository rejected and revoked', async () => {
     'revoke'
   ]);
 });
+
+test('Registration feature flag disabled by default', () => {
+  const child = executionEnvironment(env, 'app-token');
+
+  assert.equal(
+    child.SEC004_REGISTRATION_ENABLED,
+    undefined
+  );
+});
+
+test('Explicit registration feature flag forwarded', () => {
+  const child = executionEnvironment({
+    ...env,
+    SEC004_REGISTRATION_ENABLED: 'true'
+  }, 'app-token');
+
+  assert.equal(
+    child.SEC004_REGISTRATION_ENABLED,
+    'true'
+  );
+
+  assert.equal(
+    child.SEC004_APP_PRIVATE_KEY,
+    undefined
+  );
+});
+
+test('Invalid registration feature flag not forwarded', () => {
+  const child = executionEnvironment({
+    ...env,
+    SEC004_REGISTRATION_ENABLED: 'yes'
+  }, 'app-token');
+
+  assert.equal(
+    child.SEC004_REGISTRATION_ENABLED,
+    undefined
+  );
+});

@@ -55,6 +55,10 @@ export function executionEnvironment(env, token) {
     }
   }
 
+  if (env.SEC004_REGISTRATION_ENABLED === 'true') {
+    child.SEC004_REGISTRATION_ENABLED = 'true';
+  }
+
   child.GH_TOKEN = token;
   child.GH_PROMPT_DISABLED = '1';
   child.GIT_TERMINAL_PROMPT = '0';
