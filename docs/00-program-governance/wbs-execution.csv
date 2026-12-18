@@ -16,8 +16,8 @@ WBS-002.02,WS02,Complete,Build ARM64 images and pin dependencies,2026-12-15,2026
 WBS-002.03,WS02,Complete,Publish immutable image manifests,2026-12-16,2026-12-16,2026-12-14,2026-12-14,2,1,5.5,WBS-002.02
 WBS-002.04,WS02,Complete,Configure unit and security CI checks,2026-12-16,2026-12-16,2026-12-14,2026-12-15,3,7,6.5,WBS-002.03
 WBS-002.05,WS02,Complete,Verify clean build and promotion,2026-12-16,2026-12-17,2026-12-15,2026-12-15,2,1,2.5,WBS-002.04
-WBS-003,WS05,Planned,Identity and certificate foundation,2026-12-17,2026-12-18,,,12,,,
-WBS-003.01,WS05,Planned,Implement CIAM customer and workforce token flows,2026-12-17,2026-12-17,,,4,,3.5,WBS-001.05;WBS-002.05
+WBS-003,WS05,In Progress,Identity and certificate foundation,2026-12-17,2026-12-18,2026-12-17,,12,3.4,,
+WBS-003.01,WS05,In Progress,Implement CIAM customer and workforce token flows,2026-12-17,2026-12-17,2026-12-17,,4,3.4,3.5,WBS-001.05;WBS-002.05
 WBS-003.02,WS05,Planned,Configure dev CA and instance certificate issuance,2026-12-17,2026-12-17,,,3,,,WBS-003.01
 WBS-003.03,WS05,Planned,Configure gateway JWT and JWKS validation,2026-12-18,2026-12-18,,,3,,,WBS-003.02
 WBS-003.04,WS05,Planned,Validate TLS and identity boundaries,2026-12-18,2026-12-18,,,2,,,WBS-003.03

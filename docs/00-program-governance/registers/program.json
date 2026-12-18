@@ -1,9 +1,9 @@
 {
   "program": "Enterprise Resilience Simulation Program",
   "governance_version": "1.0",
-  "reporting_date": "2026-12-15",
+  "reporting_date": "2026-12-17",
   "owner": "Program Owner",
-  "overall_rag": "GREEN",
+  "overall_rag": "AMBER",
   "current_phase": "03 \u2014 Execution",
   "previous_gate": "G2 \u2014 Approved",
   "next_gate": "G3 \u2014 Execution closure",

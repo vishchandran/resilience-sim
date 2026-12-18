@@ -163,3 +163,13 @@ print("PASS: Six-section executive dashboard")
 print("PASS: Single authoritative governance report")
 print("PASS: Collapsible supporting sections")
 print("PASS: Executive visual assets")
+
+
+# Executive metric reconciliation
+import subprocess
+import sys
+
+subprocess.run(
+    [sys.executable, "scripts/governance/check_metrics.py"],
+    check=True
+)

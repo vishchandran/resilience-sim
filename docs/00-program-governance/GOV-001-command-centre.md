@@ -1,6 +1,6 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Executive Command Centre V2
-**Reporting snapshot:** 2026-12-15
+**Reporting snapshot:** 2026-12-17
 **Generated view — do not edit manually.**
 
 ## 01 — Executive Summary
@@ -40,7 +40,7 @@
 ![Earned value](assets/exec-earned-value.svg)
 ![Financial indices](assets/exec-financial-index.svg)
 ![Cumulative cost trend](assets/exec-cost-trend.svg)
-**Financial health:** GREEN - within base budget
+**Financial health:** AMBER - cost pressure requires review
 
 ## 04 — Management Attention
 ### Priority risks
@@ -69,8 +69,6 @@
 ![Seven-day outlook](assets/exec-outlook.svg)
 | ID | Activity | Forecast finish | Remaining h |
 | --- | --- | --- | --- |
-| WBS-003.01 | Implement CIAM customer and workforce token flows | 2026-12-17 | 4 |
-| WBS-003.02 | Configure dev CA and instance certificate issuance | 2026-12-17 | 3 |
 | WBS-003.03 | Configure gateway JWT and JWKS validation | 2026-12-18 | 3 |
 | WBS-003.04 | Validate TLS and identity boundaries | 2026-12-18 | 2 |
 | WBS-004.01 | Configure OTel SDK and collector | 2026-12-18 | 3 |
@@ -80,9 +78,16 @@
 | WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | 3 |
 | WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | 3 |
 | WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | 4 |
+| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | 4 |
+| WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 4 |
+| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 4 |
+| WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 3 |
 
 ### Blocked or overdue
-No blocked or overdue activities recorded.
+| ID | Activity | Forecast finish | Status |
+| --- | --- | --- | --- |
+| WBS-003.01 | Implement CIAM customer and workforce token flows | 2026-12-17 | In Progress |
+| WBS-003.02 | Configure dev CA and instance certificate issuance | 2026-12-17 | Planned |
 
 ## 06 — Lifecycle & Governance Assurance
 ![Governance assurance](assets/exec-assurance.svg)
@@ -115,6 +120,9 @@ Expand the relevant section for supporting governance information. Executive met
 
 | Date | Task | WBS | Status |
 | --- | --- | --- | --- |
+| 2026-12-17 | SEC-004 patch remediation management | Pending | In Progress |
+| 2026-12-17 | CIAM implementation - retrospective effort estimate | WBS-003.01 | In Progress |
+| 2026-12-16 | Security remediation and governance enhancements | Pending | Complete |
 | 2026-12-15 | Complete CI and security enforcement | WBS-002.04 | Complete |
 | 2026-12-15 | Clean build and artifact promotion | WBS-002.05 | Complete |
 | 2026-12-14 | Define Compose environment and service inventory | WBS-001.01 | Complete |
@@ -122,9 +130,6 @@ Expand the relevant section for supporting governance information. Executive met
 | 2026-12-14 | Configure regional routing and health probes | WBS-001.03 | Complete |
 | 2026-12-14 | Create isolated environment volumes and secrets | WBS-001.04 | Complete |
 | 2026-12-14 | Verify network boundaries and reproducible startup | WBS-001.05 | Complete |
-| 2026-12-14 | Repository checks and protected PR workflow | WBS-002.01 | Complete |
-| 2026-12-14 | ARM64 images and dependency pinning | WBS-002.02 | Complete |
-| 2026-12-14 | Immutable image publication | WBS-002.03 | Complete |
 
 ### Recently completed activities
 
@@ -180,15 +185,15 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ### Effort-buffer calculations
 
-**Earned effort buffer:** 3.5 hours.
+**Completed WBS activity savings (WBS-only):** 3.5 hours.
 
 **Projected open activity overrun:** 0 hours.
 
-**Projected available buffer:** 3.5 hours.
+**Projected WBS-only available buffer:** 3.5 hours.
 
 **Projected unabsorbed overrun:** 0 hours.
 
-**Unabsorbed effort overrun:** 0 hours.
+**Unabsorbed WBS-only effort overrun:** 0 hours.
 
 </details>
 
@@ -211,12 +216,12 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ### Governance items due or overdue
 
-No overdue items with assigned due dates.
-
 | ID | Item | Due | Owner |
 | --- | --- | --- | --- |
 | ISS-002 | Python runtime and build dependency vulnerabilities | 2026-12-15 | WS02 |
 | ISS-003 | Docker network address pool exhaustion | 2026-12-15 | WS02 |
+
+No upcoming items with assigned due dates.
 
 </details>
 

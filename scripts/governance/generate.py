@@ -695,7 +695,13 @@ drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Appro
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
 remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
-md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g}h; actual: {actual_effort:g}h; remaining: {remaining:g}h; forecast: {actual_effort+remaining:g}h.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", f"Modeled blended rate: ${modeled_rate:,.2f}/h; forecast base cost: ${(actual_effort+remaining)*modeled_rate:,.0f}; forecast saving: ${base_cost-(actual_effort+remaining)*modeled_rate:,.0f}.", "", "![Program financial performance](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
+non_wbs_remaining = sum(
+    float(r["remaining_hours"] or 0)
+    for r in data["daily-tasks"]
+    if not r["wbs_id"].strip()
+    and r["status"] != "Complete"
+)
+md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g}h; actual: {actual_effort:g}h; remaining WBS: {remaining:g}h; remaining non-WBS: {non_wbs_remaining:g}h; forecast: {actual_effort+remaining+non_wbs_remaining:g}h.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", f"Modeled blended rate: ${modeled_rate:,.2f}/h; forecast base cost: ${(actual_effort+remaining+non_wbs_remaining)*modeled_rate:,.0f}; forecast saving: ${base_cost-(actual_effort+remaining+non_wbs_remaining)*modeled_rate:,.0f}.", "", "![Program financial performance](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
 for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
 md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
 with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
@@ -762,7 +768,20 @@ planned_today = base_cost * sum(
 ) / total
 
 earned_value = earned_effort * modeled_rate
-forecast = (actual_effort + remaining) * modeled_rate
+program_remaining_wbs_effort = remaining
+program_remaining_non_wbs_effort = sum(
+    float(r["remaining_hours"] or 0)
+    for r in data["daily-tasks"]
+    if not r["wbs_id"].strip()
+    and r["status"] != "Complete"
+)
+program_remaining_effort = (
+    program_remaining_wbs_effort
+    + program_remaining_non_wbs_effort
+)
+program_forecast_effort = actual_effort + program_remaining_effort
+program_earned_variance = earned_effort - actual_effort
+forecast = program_forecast_effort * modeled_rate
 saving = base_cost - forecast
 cost_variance = earned_value - spent
 schedule_variance = earned_value - planned_today
@@ -1182,8 +1201,10 @@ for r in activities:
         # Account for forecast overrun without recognizing future savings.
         planned = float(r.get('baseline_hours') or 0)
         actual = float(r.get('actual_hours') or 0)
-        remaining = float(r.get('remaining_hours') or 0)
-        projected_overrun = max(0, actual + remaining - planned)
+        activity_remaining = float(r.get('remaining_hours') or 0)
+        projected_overrun = max(
+            0, actual + activity_remaining - planned
+        )
         break
 
 with (GOV/'wbs-execution.csv').open(
@@ -1269,11 +1290,11 @@ with dashboard.open('a', encoding='utf8') as f:
         'Generated view: do not edit. '
         'Unused effort buffer carries forward to the next activity. '
         'Original baseline effort and dates remain unchanged.\n\n'
-        f'**Earned effort buffer:** {max(0, balance):g} hours.\n\n'
+        f'**Completed WBS activity savings (WBS-only):** {max(0, balance):g} hours.\n\n'
         f'**Projected open activity overrun:** {projected_overrun:g} hours.\n\n'
-        f'**Projected available buffer:** {max(0, balance - projected_overrun):g} hours.\n\n'
+        f'**Projected WBS-only available buffer:** {max(0, balance - projected_overrun):g} hours.\n\n'
         f'**Projected unabsorbed overrun:** {max(0, projected_overrun - balance):g} hours.\n\n'
-        f'**Unabsorbed effort overrun:** {max(0, -balance):g} hours.\n'
+        f'**Unabsorbed WBS-only effort overrun:** {max(0, -balance):g} hours.\n'
     )
 
 
