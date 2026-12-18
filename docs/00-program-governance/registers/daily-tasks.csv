@@ -10,3 +10,6 @@ TASK-20261214-008,WBS-002.03,2026-12-14,Immutable image publication,2,1,0,Comple
 TASK-20261214-009,WBS-002.04,2026-12-14,"Unit testing, security assessment and infrastructure remediation",3,6,0,Complete,,https://github.com/vishchandran/resilience-sim/commit/564aa4449b2b4bb63bd0702fd4783022e145c859
 TASK-20261215-001,WBS-002.04,2026-12-15,Complete CI and security enforcement,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/12
 TASK-20261215-002,WBS-002.05,2026-12-15,Clean build and artifact promotion,2,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/14
+TASK-20261216-001,,2026-12-16,Security remediation and governance enhancements,0,5,0,Complete,,Program Owner retrospective effort estimate
+TASK-20261217-001,,2026-12-17,SEC-004 patch remediation management,13,3,10,In Progress,,https://github.com/vishchandran/resilience-sim/issues/27
+TASK-20261217-002,WBS-003.01,2026-12-17,CIAM implementation - retrospective effort estimate,4,3.4,0.6,In Progress,Security acceptance outstanding,Program Owner progress confirmation

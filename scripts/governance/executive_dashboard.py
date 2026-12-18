@@ -29,7 +29,10 @@ def render(ctx):
 
     hours = ctx["hours"]
     actual = ctx["actual_effort"]
-    remaining = ctx["remaining"]
+    remaining = ctx["program_remaining_effort"]
+    forecast_effort = ctx["program_forecast_effort"]
+    remaining_wbs = ctx["program_remaining_wbs_effort"]
+    remaining_non_wbs = ctx["program_remaining_non_wbs_effort"]
     earned = ctx["earned_effort"]
     base = ctx["base_cost"]
     spent = ctx["spent"]
@@ -41,7 +44,7 @@ def render(ctx):
     ev = ctx["earned_value"]
     cpi = ctx["cpi"]
     spi = ctx["spi"]
-    balance = ctx["balance"]
+    balance = ctx["program_earned_variance"]
     overrun = ctx["projected_overrun"]
 
     wbs = data["wbs"]
@@ -59,7 +62,7 @@ def render(ctx):
         return float(r.get(key) or 0)
 
     def money(v):
-        return f"${v:,.0f}"
+        return ("-" if v < 0 else "") + f"${abs(v):,.0f}"
 
     def signed(v, suffix="h"):
         return f"{v:+,.2f}".rstrip("0").rstrip(".") + suffix
@@ -144,7 +147,7 @@ def render(ctx):
         ("Earned completion", f"{earned/hours:.2%}", NAVY),
         ("Baseline closure", baseline_end, NAVY),
         ("Forecast closure", forecast_end, NAVY),
-        ("Earned effort buffer", signed(balance),
+        ("Net earned effort variance", signed(balance),
          GREEN if balance >= 0 else RED),
         ("Forecast base saving", money(saving),
          GREEN if saving >= 0 else RED),
@@ -332,13 +335,15 @@ def render(ctx):
     # 02 — Delivery and schedule.
     cards("exec-effort", "Integrated effort performance", [
         ("Approved baseline", f"{hours:g}h", NAVY),
-        ("Forecast total", f"{actual+remaining:g}h", BLUE),
+        ("Forecast total", f"{forecast_effort:g}h", BLUE),
         ("Actual effort", f"{actual:g}h", NAVY),
         ("Remaining effort", f"{remaining:g}h", NAVY),
-        ("Earned buffer", signed(balance),
+        ("Remaining WBS effort", f"{remaining_wbs:g}h", NAVY),
+        ("Remaining non-WBS effort", f"{remaining_non_wbs:g}h", NAVY),
+        ("Net earned variance", signed(balance),
          GREEN if balance >= 0 else RED),
-        ("Projected open overrun", f"{overrun:g}h",
-         RED if overrun else SLATE),
+        ("Forecast effort variance", signed(forecast_effort-hours),
+         RED if forecast_effort > hours else GREEN),
     ])
 
     bars("exec-delivery", "Delivery performance", [
@@ -482,7 +487,7 @@ def render(ctx):
     blocked = [
         r for r in activities
         if r["status"]!="Complete" and (
-            r["status"]=="Blocked" or r["forecast_end"]<str(asof)
+            r["status"]=="Blocked" or r["forecast_end"]<=str(asof)
         )
     ]
     capacity = sum(
