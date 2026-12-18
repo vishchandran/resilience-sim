@@ -51,6 +51,8 @@
 | AR-017 | CI/CD identity compromise | DevOps / Security | Monitor available alerts; independently verify releases and emergency suspension | Not assigned |
 
 ### Priority issues
+**Engineering issues:** 12 open; 8 Critical/High. [Engineering issues register](engineering-issues-register.md).
+
 | ID | Issue | Owner | Resolution / action | Due |
 | --- | --- | --- | --- | --- |
 | ISS-002 | Python runtime and build dependency vulnerabilities | WS02 | Corrected immutable images published; mandatory CI controls implemented. Runtime regression passed. EXC-009 and residual preventive actions remain under review. | 2026-12-15 |

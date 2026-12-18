@@ -46,6 +46,9 @@ names = [
 
 data = {name: load(name) for name in names}
 
+from engineering_issues import refresh
+engineering_issues = refresh(GOV)
+
 # Visual design system
 NAVY = "#18344E"
 SLATE = "#475569"
@@ -1277,3 +1280,14 @@ with dashboard.open('a', encoding='utf8') as f:
 # GOV001 V2 EXECUTIVE PRESENTATION
 from executive_dashboard import render
 render(globals())
+
+from engineering_issues import CLOSED
+open_engineering = [r for r in engineering_issues if r['Status'].strip().lower() not in CLOSED]
+critical_high = sum(r['Priority'] in ('Critical', 'High') for r in open_engineering)
+issue_summary = (f'**Engineering issues:** {len(open_engineering)} open; {critical_high} Critical/High. '
+                 '[Engineering issues register](engineering-issues-register.md).\n\n')
+report = dashboard.read_text(encoding='utf-8')
+marker = '### Priority issues\n'
+if report.count(marker) != 1:
+    raise ValueError('Missing or duplicate priority issues section')
+dashboard.write_text(report.replace(marker, marker + issue_summary), encoding='utf-8')
