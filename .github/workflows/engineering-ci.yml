@@ -157,7 +157,25 @@ jobs:
       - name: Execute unit tests
         env:
           PYTHONPATH: services/reference-service
-        run: python -m pytest tests -q -W error::DeprecationWarning
+        run: python -m pytest tests/unit/reference-service -q -W error::DeprecationWarning
+
+      - name: Install isolated CIAM dependencies
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/ciam-venv"
+          PY="$RUNNER_TEMP/ciam-venv/bin/python"
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/ciam/requirements.lock -r tests/dependencies/requirements.lock
+
+          "$PY" -m pip check
+
+      - name: Execute isolated CIAM unit tests
+        env:
+          PYTHONPATH: services/ciam
+        run: |
+          "$RUNNER_TEMP/ciam-venv/bin/python" -m pytest tests/unit/ciam -q -W error::DeprecationWarning
 
   source-security:
     name: Source Security
@@ -261,6 +279,27 @@ jobs:
         if: steps.impact.outputs.scope == 'full'
         run: bash scripts/engineering/validate-image.sh resilience-sim/reference-service:ci-security
 
+      - name: Build CIAM service
+        if: steps.impact.outputs.scope == 'full'
+        run: bash scripts/engineering/build-service.sh ciam ci-security
+
+      - name: Retrieve approved PostgreSQL image
+        if: steps.impact.outputs.scope == 'full'
+        run: |
+          set -euo pipefail
+
+          IMAGE=$(jq -er '
+            .candidates[] |
+            select(.id == "postgresql") |
+            .reference
+          ' config/security/remediation-candidates.json)
+
+          docker pull --platform linux/arm64 "$IMAGE"
+
+          test "$(docker image inspect "$IMAGE" --format '{{.Architecture}}')" = "arm64"
+
+          docker tag "$IMAGE" resilience-sim/postgresql:ci-security
+
       - name: Build companion images
         if: steps.impact.outputs.scope == 'full'
         run: |
@@ -273,38 +312,100 @@ jobs:
             -t resilience-sim/validation-probe:ci-security \
             infra/build/validation
 
+      - name: Verify CIAM runtime identity
+        if: steps.impact.outputs.scope == 'full'
+        run: |
+          set -euo pipefail
+
+          IMAGE=resilience-sim/ciam:ci-security
+
+          test "$(docker image inspect "$IMAGE" --format '{{.Architecture}}')" = "arm64"
+          test "$(docker image inspect "$IMAGE" --format '{{.Config.User}}')" = "10001:10001"
+
+          docker run --rm --network none --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --entrypoint python "$IMAGE" \
+            -c 'import fastapi, argon2, jwt, cryptography, psycopg; print("PASS: CIAM runtime dependencies")'
+
+      - name: Execute CIAM integration regression
+        if: steps.impact.outputs.scope == 'full'
+        env:
+          CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
+        run: |
+          set -euo pipefail
+          bash scripts/engineering/ciam/validate-integration.sh \
+            2>&1 | tee "$RUNNER_TEMP/ciam-integration.txt"
+
       - name: Enforce container vulnerability policy
         if: steps.impact.outputs.scope == 'full'
         run: |
           set -euo pipefail
           FAILED=0
 
-          for image in reference-service python-runtime validation-probe
+          CACHE=$(mktemp -d "$RUNNER_TEMP/security-db.XXXXXX")
+          trap 'rm -rf "$CACHE"' EXIT
+
+          bash scripts/engineering/security/prepare-scan-db.sh "$CACHE"
+
+          export SECURITY_SCAN_DB="$CACHE"
+
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
+
+          cp "$CACHE/snapshot.json" "$RUNNER_TEMP/security-database-snapshot.json"
+
+          for image in reference-service python-runtime validation-probe ciam postgresql
           do
             echo "Scanning $image"
-            docker save "resilience-sim/$image:ci-security" \
-              -o "$RUNNER_TEMP/$image.tar"
 
-            if docker run --rm \
-              -v "$RUNNER_TEMP/$image.tar:/scan/image.tar:ro" \
-              aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-              image --input /scan/image.tar \
-              --scanners vuln \
-              --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
-              --format json \
-              --exit-code 0 > "$RUNNER_TEMP/$image.json" && \
-              node scripts/engineering/security/evaluate-scan.mjs engineering "$RUNNER_TEMP/$image.json"
+            GATE_EXIT=0
+
+            bash scripts/engineering/security/release-gate.sh \
+              "resilience-sim/$image:ci-security" \
+              "$RUNNER_TEMP/$image.json" || GATE_EXIT=$?
+
+            case "$GATE_EXIT" in
+              0)
+                echo "$image: Publication policy PASS" >> "$GITHUB_STEP_SUMMARY"
+                ;;
+              1)
+                echo "$image: Publication BLOCKED by findings" >> "$GITHUB_STEP_SUMMARY"
+                ;;
+              *)
+                echo "$image: Scanner execution FAILED" >> "$GITHUB_STEP_SUMMARY"
+                FAILED=1
+                continue
+                ;;
+            esac
+
+            if node scripts/engineering/security/evaluate-scan.mjs \
+              engineering "$RUNNER_TEMP/$image.json"
             then
-              echo "PASS: $image" >> "$GITHUB_STEP_SUMMARY"
+              echo "$image: Engineering assessment PASS" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "FAIL: $image" >> "$GITHUB_STEP_SUMMARY"
               FAILED=1
             fi
-
-            rm -f "$RUNNER_TEMP/$image.tar"
           done
 
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
+
           exit "$FAILED"
+
+      - name: Retain container security evidence
+        if: always() && steps.impact.outputs.scope == 'full'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engineering-container-security-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/security-database-snapshot.json
+            ${{ runner.temp }}/reference-service.json
+            ${{ runner.temp }}/python-runtime.json
+            ${{ runner.temp }}/validation-probe.json
+            ${{ runner.temp }}/ciam-integration.txt
+            ${{ runner.temp }}/ciam.json
+            ${{ runner.temp }}/postgresql.json
+          retention-days: 90
+          if-no-files-found: error
 
   secret-security:
     name: Secret Security
