@@ -1,0 +1,132 @@
+name: Continuous Security Patch Remediation
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Published Image Vulnerability Monitoring
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  packages: read
+  issues: read
+
+concurrency:
+  group: continuous-security-patch-remediation
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    name: Assess and Validate Security Remediation
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       github.event.workflow_run.conclusion == 'failure')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout approved source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate execution environment
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "aarch64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --version
+          docker buildx version
+          gh --version
+
+      - name: Execute security automation regression
+        run: node --test tests/unit/security/*.test.mjs
+
+      - name: Execute integrated remediation lifecycle
+        run: |
+          set -euo pipefail
+
+          bash scripts/engineering/security/run-remediation.sh
+
+          RUN=$(find security-reports/runs \
+            -mindepth 1 -maxdepth 1 -type d |
+            sort | tail -1)
+
+          test -n "$RUN"
+          test -s "$RUN/execution-completion.json"
+
+          echo "SEC004_RUN=$RUN" >> "$GITHUB_ENV"
+
+      - name: Reconcile current engineering issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          node scripts/engineering/security/sync-github-issues.mjs \
+            "$SEC004_RUN" --dry-run
+
+      - name: Generate execution summary
+        run: |
+          set -euo pipefail
+
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const run = process.env.SEC004_RUN;
+
+          const read = file => JSON.parse(
+            fs.readFileSync(`${run}/${file}`, 'utf8')
+          );
+
+          const completion = read('execution-completion.json');
+          const lifecycle = read('lifecycle-comparison.json');
+          const manifest = read('github/execution-manifest.json');
+
+          assert.equal(completion.execution, 'PASS');
+          assert.equal(completion.executionCleanup, 'PASS');
+          assert.equal(manifest.writeAuthorized, false);
+          assert.equal(manifest.publicationAuthorized, false);
+          assert.equal(manifest.issueClosureAuthorized, false);
+
+          const summary = [
+            '## Continuous Security Patch Remediation',
+            '',
+            `- Source commit: ${process.env.GITHUB_SHA}`,
+            `- Execution: ${completion.execution}`,
+            `- Decision: ${lifecycle.decision}`,
+            `- Proposed operations: ${manifest.operations.length}`,
+            '- Repository writes: Disabled',
+            '- Publication: Not authorized',
+            '- Issue closure: Not authorized',
+            '',
+            '### Proposed operations',
+            '',
+            ...manifest.operations.map(
+              operation => `- ${operation.type}`
+            )
+          ];
+
+          fs.appendFileSync(
+            process.env.GITHUB_STEP_SUMMARY,
+            summary.join('\n') + '\n'
+          );
+          JS
+
+      - name: Retain remediation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: security-remediation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/
+          retention-days: 90
+          if-no-files-found: warn

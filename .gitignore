@@ -55,3 +55,6 @@ tmp/
 !/infra/build/
 !/infra/build/python/
 !/infra/build/python/Dockerfile
+
+# Generated security assessment evidence
+/security-reports/
