@@ -19,6 +19,7 @@ updates:
   - package-ecosystem: "pip"
     directories:
       - "/services/reference-service"
+      - "/services/ciam"
       - "/scripts/governance/dependencies"
       - "/tests/dependencies"
     schedule:

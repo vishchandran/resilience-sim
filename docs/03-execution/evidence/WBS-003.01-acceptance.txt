@@ -1,0 +1,73 @@
+WBS-003.01 — CIAM Engineering Acceptance
+Recorded: 2026-12-18T21:21:40Z
+Baseline: 94ce0f00c68099c012511805e5d233b1769bdb55
+
+LOCAL ENGINEERING ACCEPTANCE
+Unit tests: 10/10 PASS
+Integration scenarios: 17/17 PASS
+Database permission enforcement: 8/8 PASS
+Static security: 0 medium, 0 high
+ARM64 build: PASS
+Non-root runtime: PASS
+Resource cleanup: PASS
+
+VULNERABILITY DATABASE SNAPSHOT
+{
+  "schema_version": 1,
+  "databaseSha256": "f229158e874a4ebf300a47046610aebfd1756b2646abd7ea86e3b5780329a9d4",
+  "metadata": {
+    "Version": 2,
+    "NextUpdate": "2026-12-19T19:11:35.278705177Z",
+    "UpdatedAt": "2026-12-18T19:11:35.278705825Z",
+    "DownloadedAt": "2026-12-18T21:19:44.393459472Z"
+  }
+}
+
+CONTAINER SECURITY ASSESSMENT
+{
+  "schema_version": 1,
+  "assessed_at": "2026-12-18T21:20:00.605Z",
+  "work_package": "WBS-003.01",
+  "images": [
+    {
+      "service": "ciam",
+      "totalFindings": 13,
+      "severity": {
+        "CRITICAL": 0,
+        "HIGH": 4,
+        "MEDIUM": 6,
+        "LOW": 3,
+        "UNKNOWN": 0
+      },
+      "scannerExecution": "PASS",
+      "engineeringAssessment": "PASS",
+      "publicationPolicy": "BLOCKED"
+    },
+    {
+      "service": "postgresql",
+      "totalFindings": 78,
+      "severity": {
+        "CRITICAL": 1,
+        "HIGH": 33,
+        "MEDIUM": 37,
+        "LOW": 7,
+        "UNKNOWN": 0
+      },
+      "scannerExecution": "PASS",
+      "engineeringAssessment": "PASS",
+      "publicationPolicy": "BLOCKED"
+    }
+  ],
+  "publicationAuthorized": false
+}
+
+OUTSTANDING CONTROLS
+Image publication: NOT AUTHORIZED
+Hosted CI acceptance: PENDING
+Production deployment: NOT AUTHORIZED
+TLS and certificate foundation: WBS-003.02
+Gateway JWT/JWKS validation: WBS-003.03
+TLS boundary validation: WBS-003.04
+CIAM-specific automated remediation coverage: pending
+Existing standalone scanner cache defect: follow-up required
+Existing security issues remain open

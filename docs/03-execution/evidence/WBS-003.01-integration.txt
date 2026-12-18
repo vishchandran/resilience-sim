@@ -1,0 +1,155 @@
+
+=== CIAM integration validation ===
+Fri 18 Dec 2026 02:58:25 UTC
+PASS: infra/build/python/Dockerfile
+PASS: infra/build/python-runtime/Dockerfile
+PASS: infra/build/validation/Dockerfile
+PASS: Central base-image inventory validated
+Building: resilience-sim/ciam:0.1.0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.35kB done
+#1 DONE 0.0s
+
+#2 [context bootstrap] load .dockerignore
+#2 transferring bootstrap: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 92B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 907B done
+#5 DONE 0.0s
+
+#6 [stage-0 1/8] FROM docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+#6 resolve docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7 0.0s done
+#6 DONE 0.0s
+
+#7 [context bootstrap] load from client
+#7 transferring bootstrap: 36B done
+#7 DONE 0.0s
+
+#8 [stage-0 4/8] COPY --from=bootstrap bootstrap.lock /tmp/bootstrap.lock
+#8 CACHED
+
+#9 [stage-0 6/8] RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple     --require-hashes     --only-binary=:all:     -r /tmp/bootstrap.lock     && python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple     --require-hashes     --only-binary=:all:     -r requirements.lock     && python -m pip uninstall -y setuptools     && python -m pip check     && python -m pip uninstall -y pip     && rm /tmp/bootstrap.lock
+#9 CACHED
+
+#10 [stage-0 5/8] COPY requirements.lock .
+#10 CACHED
+
+#11 [stage-0 3/8] WORKDIR /app
+#11 CACHED
+
+#12 [stage-0 2/8] RUN apk upgrade --no-cache
+#12 CACHED
+
+#13 [stage-0 7/8] RUN addgroup -S -g 10001 appgroup     && adduser -S -D -H -u 10001        -G appgroup appuser
+#13 CACHED
+
+#14 [stage-0 8/8] COPY application/ ./application/
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:91c592922dc948773d7b25e911dea415d99a41599b381beb9f9baad72ed64422 done
+#15 exporting config sha256:c0107e344eeb76aff77a3aca1886b2ae4e8644b8bb9c745ca9ba3874e046bb1b done
+#15 exporting attestation manifest sha256:67a0078cb5b737f83d2f514562647599d85b564fb52ad34ade994efa7019fc41 done
+#15 exporting manifest list sha256:0c27e5837035fbb7c3d4e3b71d51605f7706e9ed606b757f75f56852edf4e180 done
+#15 naming to docker.io/resilience-sim/ciam:0.1.0 done
+#15 unpacking to docker.io/resilience-sim/ciam:0.1.0 done
+#15 DONE 0.0s
+Image=sha256:0c27e5837035fbb7c3d4e3b71d51605f7706e9ed606b757f75f56852edf4e180 Architecture=arm64 OS=linux User=10001:10001
+PASS: Application image built
+docker.io/library/postgres@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767: Pulling from library/postgres
+Digest: sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767
+Status: Image is up to date for postgres@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767
+docker.io/library/postgres:17-alpine@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767
+30aef89d5b963663ef57584acacb05c4fabc7bb91ad75e7e69e3fb3789668740
+resilience-ciam-validation-6970-data
+41ade0b595ee35f2071904c741ac997c6a64d3472e9a7f60a85265acca4f8e17
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE ROLE
+REVOKE
+REVOKE
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+PASS: Three synthetic validation identities created
+9a9efde1966d9f77e49911bc75b9d6687ebda4bc6cc91bd18730d36f185f64d8
+
+=== Functional and concurrent authentication ===
+PASS INT-01: Startup and readiness
+PASS INT-02: Customer login
+PASS INT-03: Workforce login
+PASS INT-04: Cross-domain rejection
+PASS INT-05: Incorrect password rejection
+PASS INT-06: Disabled account rejection
+PASS INT-07: Secure cookie attributes
+PASS INT-08: Untrusted origin rejection
+PASS INT-09: Refresh rotation
+PASS INT-10: Replay revokes session
+PASS INT-11: Concurrent refresh protection (5 rounds)
+PASS INT-12: Logout and refresh rejection
+
+=== Application restart ===
+resilience-ciam-validation-6970-app
+PASS INT-13: Session survived application restart
+
+=== Database outage and recovery ===
+resilience-ciam-validation-6970-db
+PASS INT-14: Database outage fails closed
+resilience-ciam-validation-6970-db
+PASS: CIAM readiness restored
+
+=== Negative database permission tests ===
+SET
+NOTICE:  PASS INT-15: Eight unauthorized database operations denied
+DO
+RESET
+
+=== Authentication audit validation ===
+NOTICE:  PASS INT-16: Audit content and digest validation
+DO
+
+=== Bounded concurrent authentication workload ===
+Load results: requests=40 success=11 capacity_rejected=29
+resilience-ciam-validation-6970-app 45.06MiB / 96MiB CPU=31.77%
+resilience-ciam-validation-6970-db 13.76MiB / 96MiB CPU=9.32%
+PASS INT-17: Bounded workload within enforced memory limits
+
+=== Final audit summary ===
+ identity_domain |   event_type   | outcome  | count
+-----------------+----------------+----------+-------
+ customer        | login          | rejected |     2
+ customer        | login          | success  |    19
+ customer        | logout         | success  |     1
+ customer        | refresh        | rejected |     7
+ customer        | refresh        | success  |     7
+ customer        | refresh_replay | rejected |     6
+ workforce       | login          | rejected |     1
+ workforce       | login          | success  |     1
+(8 rows)
+
+
+PASS: All 17 CIAM integration scenarios completed.
