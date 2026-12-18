@@ -106,7 +106,7 @@ def render(ctx):
                 txt(640, y, display, 15, NAVY, 700, "end"),
                 rect(20, y+9, 620, 15, LIGHT, LIGHT, 3),
                 rect(20, y+9,
-                     620*min(1,max(0,value/maximum)),
+                     round(620*min(1,max(0,value/maximum)), 2),
                      15, color, color, 3)
             ])
         h = 65 + len(items)*53
