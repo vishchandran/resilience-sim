@@ -151,7 +151,7 @@ async function main() {
         sourceCommit: process.env.GITHUB_SHA,
         ...state,
         recorded_at: new Date().toISOString()
-      }, null, 2) + '\\n'
+      }, null, 2) + '\n'
     );
   }
 
