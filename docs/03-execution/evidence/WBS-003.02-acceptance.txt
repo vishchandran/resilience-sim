@@ -1,0 +1,54 @@
+WBS-003.02 — DEV CA and Instance Certificate Issuance
+Assessment date: 2026-12-18T21:57:36Z
+
+Architecture references: SEC-12, SEC-13, ADR-042
+Validation references: SEC-V10, applicable SEC-V12
+Environment: DEV
+Root CA: RSA 3072, SHA-256, 3650 days
+Issuing CA: RSA 3072, SHA-256, 1095 days
+Instance certificates: RSA 2048, SHA-256, 90 days
+Readiness threshold: 30 days
+
+OpenSSL 3.6.2 7 Apr 2026 (Library: OpenSSL 3.6.2 7 Apr 2026)
+
+Local engineering regression:
+PASS PKI-01: Root CA self-signature and trust
+PASS PKI-02: Intermediate CA trust
+PASS PKI-03: All instance certificate chains
+PASS PKI-04: All instance hostnames
+PASS PKI-05: Client and server purposes
+PASS PKI-06: All certificate/key pairs and readiness
+PASS PKI-07: Four unique instance keys and six unique serials
+PASS PKI-08: Protected key and directory permissions
+PASS PKI-09: Unauthorized instance rejected
+PASS PKI-10: Incorrect CSR identity rejected
+PASS PKI-11: Malformed CSR rejected
+PASS PKI-12: Insufficient key strength rejected
+PASS PKI-13: Incorrect hostname rejected
+PASS PKI-14: Untrusted certificate rejected
+PASS PKI-15: Mismatched private key rejected
+PASS PKI-16: Expired instance certificate rejected
+PASS PKI-17: Valid certificate below 30-day readiness threshold rejected
+PASS PKI-18: Duplicate instance provisioning rejected
+PASS PKI-19: Existing CA replacement rejected
+PASS PKI-20: Replacement ready; original identity not activated or replaced
+PASS PKI-21: Non-CA instance cannot issue trusted certificates
+PASS: Replacement signing audit retained
+PASS PKI-22: Existing validation PKI material preserved
+PASS: All 22 PKI validation scenarios completed.
+
+DEV certificate readiness: PASS, four instances
+Private-key protection: PASS
+Git exclusion: PASS
+Persistent infrastructure added: NONE
+Hosted CI acceptance: Pending
+Runtime TLS activation: Not performed
+Certificate revocation enforcement: Not implemented
+Production PKI approval: Not established
+Publication authorization: FALSE
+
+Limitations:
+CA keys protected locally, not physically offline.
+Local audit records are not tamper-resistant.
+Administrator authorization relies on trusted local access.
+Historical issuance records predate standalone signing audit.

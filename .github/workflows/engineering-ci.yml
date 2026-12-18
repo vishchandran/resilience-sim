@@ -89,6 +89,12 @@ jobs:
       - name: Execute security automation unit tests
         run: node --test tests/unit/security/*.test.mjs
 
+      - name: Execute certificate authority regression
+        run: |
+          set -euo pipefail
+          openssl version
+          bash tests/unit/pki/test-certificates.sh
+
       - name: Validate Python scripts
         run: python -m compileall -q scripts infra
 
