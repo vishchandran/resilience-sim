@@ -251,10 +251,12 @@ jobs:
         env:
           SEC004_APP_ID: ${{ vars.SEC004_APP_ID }}
           SEC004_APP_PRIVATE_KEY: ${{ secrets.SEC004_APP_PRIVATE_KEY }}
+          SEC004_REGISTRATION_ENABLED: "true"
+          SEC004_REMEDIATION_ENABLED: "true"
         run: |
           set -euo pipefail
           node scripts/engineering/security/execute-controlled-remediation.mjs \
-            "$SEC004_RUN" --dry-run
+            "$SEC004_RUN" --apply-controlled
 
       - name: Retain controlled execution evidence
         if: always()
