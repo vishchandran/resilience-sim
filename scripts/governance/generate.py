@@ -46,6 +46,9 @@ names = [
 
 data = {name: load(name) for name in names}
 
+from engineering_issues import refresh
+refresh(GOV)
+
 # Visual design system
 NAVY = "#18344E"
 SLATE = "#475569"
