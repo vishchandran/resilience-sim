@@ -247,7 +247,7 @@ jobs:
 
           echo "PASS: Same-run evidence integrity verified"
 
-      - name: Execute protected remediation dry run
+      - name: Execute protected controlled remediation
         env:
           SEC004_APP_ID: ${{ vars.SEC004_APP_ID }}
           SEC004_APP_PRIVATE_KEY: ${{ secrets.SEC004_APP_PRIVATE_KEY }}

@@ -134,12 +134,57 @@ async function main() {
 
   fs.rmSync(report, { force: true });
 
+  const credentialReport = path.join(
+    run,
+    'github',
+    'credential-lifecycle.json'
+  );
+
+  fs.rmSync(credentialReport, { force: true });
+
+  function recordCredentialLifecycle(state) {
+    fs.writeFileSync(
+      credentialReport,
+      JSON.stringify({
+        schema_version: 1,
+        repository: REPO,
+        sourceCommit: process.env.GITHUB_SHA,
+        ...state,
+        recorded_at: new Date().toISOString()
+      }, null, 2) + '\\n'
+    );
+  }
+
   const result = await executeWithToken({
     run,
     mode,
     env: process.env,
     authenticate: createInstallationToken,
-    revoke: revokeInstallationToken,
+    async revoke(token) {
+      try {
+        await revokeInstallationToken(token);
+      } catch {
+        recordCredentialLifecycle({
+          tokenRevocation: 'FAIL'
+        });
+
+        console.error(
+          'FAIL: Installation token revocation'
+        );
+
+        throw new Error(
+          'Installation token revocation failed'
+        );
+      }
+
+      recordCredentialLifecycle({
+        tokenRevocation: 'PASS'
+      });
+
+      console.log(
+        'PASS: Installation token revoked'
+      );
+    },
 
     verify(directory) {
       const env = executionEnvironment(
