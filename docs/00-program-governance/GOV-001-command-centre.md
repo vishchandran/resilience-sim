@@ -51,7 +51,7 @@
 | AR-017 | CI/CD identity compromise | DevOps / Security | Monitor available alerts; independently verify releases and emergency suspension | Not assigned |
 
 ### Priority issues
-**Engineering issues:** 12 open; 8 Critical/High. [Engineering issues register](engineering-issues-register.csv).
+**Engineering issues:** 12 open; 8 Critical/High. [Engineering issues register](engineering-issues-register.md).
 
 | ID | Issue | Owner | Resolution / action | Due |
 | --- | --- | --- | --- | --- |
