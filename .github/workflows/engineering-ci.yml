@@ -354,6 +354,14 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
+      - name: Validate dedicated GitHub App authentication
+        env:
+          SEC004_APP_ID: ${{ vars.SEC004_APP_ID }}
+          SEC004_APP_PRIVATE_KEY: ${{ secrets.SEC004_APP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          node scripts/engineering/security/verify-github-app.mjs
+
       - name: Validate execution environment
         run: |
           set -euo pipefail
