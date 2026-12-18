@@ -332,3 +332,116 @@ jobs:
             -v "$PWD:/repo:ro" \
             "$IMAGE" dir /repo \
             --redact=100 --exit-code=1
+
+  sec004-hosted-acceptance:
+    name: SEC-004 Hosted Acceptance
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'feat/sec-004-patch-remediation'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      packages: read
+      issues: read
+
+    steps:
+      - name: Checkout acceptance source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Validate execution environment
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "aarch64"
+          node --version
+          docker buildx version
+          gh --version
+
+      - name: Execute security regression
+        run: node --test tests/unit/security/*.test.mjs
+
+      - name: Execute source-bound remediation lifecycle
+        run: |
+          set -euo pipefail
+
+          mkdir -p security-reports
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            start > security-reports/execution-start.json
+
+          bash scripts/engineering/security/run-remediation.sh
+
+          RUN=$(find security-reports/runs \
+            -mindepth 1 -maxdepth 1 -type d |
+            sort | tail -1)
+
+          test -n "$RUN"
+          test -s "$RUN/execution-completion.json"
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            seal "$RUN" security-reports/execution-start.json
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            verify "$RUN"
+
+          echo "SEC004_RUN=$RUN" >> "$GITHUB_ENV"
+
+      - name: Execute live read-only reconciliation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          node scripts/engineering/security/sync-github-issues.mjs \
+            "$SEC004_RUN" --dry-run
+
+      - name: Verify acceptance evidence
+        run: |
+          set -euo pipefail
+
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const run = process.env.SEC004_RUN;
+
+          const read = file => JSON.parse(
+            fs.readFileSync(`${run}/${file}`, 'utf8')
+          );
+
+          const completion = read('execution-completion.json');
+          const integrity = read('evidence-integrity.json');
+          const manifest = read('github/execution-manifest.json');
+
+          assert.equal(completion.execution, 'PASS');
+          assert.equal(completion.executionCleanup, 'PASS');
+          assert.equal(manifest.writeAuthorized, false);
+          assert.equal(manifest.publicationAuthorized, false);
+          assert.equal(manifest.issueClosureAuthorized, false);
+
+          console.log(JSON.stringify({
+            execution: completion.execution,
+            decision: completion.decision,
+            source: integrity.source,
+            proposedOperations: manifest.operations,
+            writeAuthorized: false,
+            publicationAuthorized: false,
+            issueClosureAuthorized: false
+          }, null, 2));
+
+          console.log('PASS: Hosted remediation acceptance');
+          JS
+
+      - name: Retain hosted acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sec004-hosted-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/
+          retention-days: 90
+          if-no-files-found: warn
