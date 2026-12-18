@@ -383,10 +383,10 @@ export function createLivePRAdapter({
     ['remote', 'get-url', 'origin']
   ).trim();
 
-  assert.equal(
-    origin,
-    `https://github.com/${REPO}`
-  );
+  assert.ok([
+    `https://github.com/${REPO}`,
+    `https://github.com/${REPO}.git`
+  ].includes(origin));
 
   return createPRAdapter({
     verifyContext,

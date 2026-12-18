@@ -19,6 +19,24 @@ import {
 } from './github-issue-adapter.mjs';
 
 
+
+import {
+  prepareRemediation
+} from './prepare-remediation-pr.mjs';
+
+import {
+  recoverRegistrations,
+  prepareRegistrationPR
+} from './prepare-registration-pr.mjs';
+
+import {
+  createLivePRAdapter
+} from './github-pr-adapter.mjs';
+
+import {
+  executeSecurityProposals
+} from './execute-security-proposals.mjs';
+
 const REPO = 'vishchandran/resilience-sim';
 
 const IMAGES = [
@@ -239,6 +257,7 @@ if (mode === '--apply-existing') {
 }
 
 let authorization = null;
+let remediationCandidate = null;
 
 function currentMainCommit() {
   return JSON.parse(gh([
@@ -287,6 +306,33 @@ if (mode === '--apply-controlled') {
 
   assert.equal(integrity.source.commit, sourceCommit);
 
+
+  const remediationEnabled =
+    process.env.SEC004_REMEDIATION_ENABLED === 'true';
+
+  if (
+    remediationEnabled &&
+    eligibility.prAuthorized === true
+  ) {
+    remediationCandidate = prepareRemediation({
+      root: process.cwd(),
+      sourceCommit,
+      patch: fs.readFileSync(
+        `${run}/candidate.patch`, 'utf8'
+      ),
+      expectedHash:
+        integrity.evidence['candidate.patch'],
+      proposals: read(
+        `${run}/remediation-proposals.json`
+      )
+    });
+
+    write(
+      `${output}/remediation-pr-candidate.json`,
+      remediationCandidate
+    );
+  }
+
   authorization = authorizeExecution({
     manifest,
     completion,
@@ -302,8 +348,9 @@ if (mode === '--apply-controlled') {
       issueWritesEnabled: true,
       registrationEnabled:
         process.env.SEC004_REGISTRATION_ENABLED === 'true',
-      prWritesEnabled: false,
-      patchVerified: false
+      prWritesEnabled: remediationEnabled,
+      patchVerified:
+        remediationCandidate?.validation === 'PASS'
     }
   });
 
@@ -490,6 +537,89 @@ if (mode === '--apply-controlled') {
   console.log(
     'PASS: Issue registration orchestration completed'
   );
+
+  const remediationEnabled =
+    process.env.SEC004_REMEDIATION_ENABLED === 'true';
+
+  let registrationCandidate = null;
+
+  if (registrationEnabled) {
+    const currentIssues = await adapter.listIssues();
+
+    const recovered = recoverRegistrations({
+      issues: currentIssues,
+      findings: reconciliation.actions,
+      register: registrationContext.register,
+      target: registrationContext.target
+    });
+
+    write(
+      `${output}/registration-recovery.json`,
+      recovered
+    );
+
+    const combined = new Map();
+
+    for (const result of [
+      ...registration.results,
+      ...recovered.results
+    ]) {
+      combined.set(result.issue, result);
+    }
+
+    registrationCandidate = prepareRegistrationPR({
+      root: process.cwd(),
+      sourceCommit: verifyControlledContext(),
+      registrations: [...combined.values()]
+    });
+
+    if (registrationCandidate) {
+      write(
+        `${output}/registration-pr-candidate.json`,
+        registrationCandidate
+      );
+    }
+  }
+
+  if (registrationCandidate || remediationCandidate) {
+    const prAdapter = createLivePRAdapter({
+      writesEnabled: true,
+
+      verifyContext() {
+        verifyControlledContext();
+
+        execFileSync('node', [
+          'scripts/engineering/security/evidence-integrity.mjs',
+          'verify',
+          run
+        ], {
+          stdio: 'ignore'
+        });
+      }
+    });
+
+    const prResults = await executeSecurityProposals({
+      authorization,
+      registration: registrationCandidate,
+      remediation: remediationCandidate,
+      registrationEnabled,
+      remediationEnabled,
+      adapter: prAdapter,
+
+      record(entry) {
+        fs.appendFileSync(
+          `${output}/pr-execution-journal.jsonl`,
+          JSON.stringify(entry) + '\\n'
+        );
+      }
+    });
+
+    write(
+      `${output}/pr-execution-result.json`,
+      prResults
+    );
+  }
+
 }
 
 console.log(JSON.stringify(journal, null, 2));
