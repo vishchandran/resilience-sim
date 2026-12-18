@@ -8,6 +8,7 @@ import { reconcile } from './reconcile-issues.mjs';
 import { associate } from './associate-issues.mjs';
 import { planUpdates } from './github-issue-updates.mjs';
 import { planExecution } from './plan-github-execution.mjs';
+import { authorizeExecution } from './authorize-execution.mjs';
 
 const REPO = 'vishchandran/resilience-sim';
 
@@ -22,7 +23,8 @@ const mode = process.argv[3] || '--dry-run';
 
 assert.ok([
   '--dry-run',
-  '--apply-existing'
+  '--apply-existing',
+  '--apply-controlled'
 ].includes(mode));
 
 function read(file) {
@@ -227,6 +229,82 @@ if (mode === '--apply-existing') {
   ), 'Non-update operations require separate review');
 }
 
+let authorization = null;
+
+function currentMainCommit() {
+  return JSON.parse(gh([
+    'api',
+    `repos/${REPO}/git/ref/heads/main`
+  ])).object.sha;
+}
+
+function verifyControlledContext() {
+  assert.equal(process.env.GITHUB_ACTIONS, 'true');
+  assert.equal(process.env.GITHUB_REPOSITORY, REPO);
+  assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
+
+  assert.equal(
+    process.env.GITHUB_WORKFLOW_REF,
+    `${REPO}/.github/workflows/patch-remediation.yml@refs/heads/main`
+  );
+
+  assert.ok([
+    'schedule',
+    'workflow_dispatch',
+    'workflow_run'
+  ].includes(process.env.GITHUB_EVENT_NAME));
+
+  const sourceCommit = execFileSync(
+    'git', ['rev-parse', 'HEAD'],
+    { encoding: 'utf8' }
+  ).trim();
+
+  assert.equal(sourceCommit, process.env.GITHUB_SHA);
+  assert.equal(sourceCommit, currentMainCommit());
+
+  return sourceCommit;
+}
+
+if (mode === '--apply-controlled') {
+  const sourceCommit = verifyControlledContext();
+
+  const evidence = read(
+    `${run}/eligibility-evidence.json`
+  );
+
+  const integrity = read(
+    `${run}/evidence-integrity.json`
+  );
+
+  assert.equal(integrity.source.commit, sourceCommit);
+
+  authorization = authorizeExecution({
+    manifest,
+    completion,
+    eligibility,
+    evidence,
+    context: {
+      repository: REPO,
+      sourceRef: process.env.GITHUB_REF,
+      sourceCommit,
+      currentMainCommit: currentMainCommit(),
+      sourceVerified: true,
+      mode: 'CONTROLLED_EXECUTION',
+      issueWritesEnabled: true,
+      registrationEnabled: false,
+      prWritesEnabled: false,
+      patchVerified: false
+    }
+  });
+
+  write(
+    `${output}/execution-authorization.json`,
+    authorization
+  );
+
+  console.log('PASS: Controlled execution authorization');
+}
+
 function currentIssue(number) {
   return JSON.parse(gh([
     'api',
@@ -279,7 +357,28 @@ for (const operation of manifest.operations) {
   journal.operations.push(entry);
   write(journalPath, journal);
 
-  if (mode === '--apply-existing') {
+  const controlledUpdate =
+    mode === '--apply-controlled' &&
+    authorization.operations.some(item =>
+      item.type === 'UPDATE_EXISTING_ISSUE' &&
+      item.issue === operation.issue &&
+      item.authorized === true &&
+      item.disposition === 'EXECUTE_EXISTING_UPDATE' &&
+      item.originalBodyHash === operation.originalBodyHash &&
+      item.proposedBodyHash === operation.proposedBodyHash
+    );
+
+  if (mode === '--apply-existing' || controlledUpdate) {
+    if (controlledUpdate) {
+      verifyControlledContext();
+
+      execFileSync('node', [
+        'scripts/engineering/security/evidence-integrity.mjs',
+        'verify',
+        run
+      ], { stdio: 'ignore' });
+    }
+
     const latest = currentIssue(operation.issue);
 
     assert.equal(latest.state, 'open');

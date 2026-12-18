@@ -177,6 +177,38 @@ function verify(directory) {
   assert.equal(manifest.publicationAuthorized, false);
   assert.equal(manifest.issueClosureAuthorized, false);
 
+  const completion = read(path.join(
+    directory, 'execution-completion.json'
+  ));
+
+  const eligibility = read(path.join(
+    directory, 'remediation-eligibility.json'
+  ));
+
+  assert.equal(
+    manifest.completed_at,
+    completion.completed_at
+  );
+
+  assert.ok(
+    Date.parse(manifest.started_at) <=
+    Date.parse(manifest.completed_at)
+  );
+
+  if (eligibility.prAuthorized === true) {
+    assert.ok(
+      manifest.evidence['candidate.patch'],
+      'Eligible remediation requires a sealed patch'
+    );
+
+    assert.ok(
+      fs.statSync(
+        path.join(directory, 'candidate.patch')
+      ).size > 0,
+      'Eligible remediation requires a non-empty patch'
+    );
+  }
+
   validateAge(manifest.completed_at);
   validateSource(manifest.source, sourceIdentity());
 
