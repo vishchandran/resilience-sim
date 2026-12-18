@@ -4,8 +4,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-FIELDS = ["ID", "GitHub issue ref", "Issue", "Description", "Priority",
-          "Owner", "Status", "Target resolution date"]
+FIELDS = ["ID", "Ref", "Issue", "Description", "Priority",
+          "Owner", "Status", "Target"]
 CLOSED = {"closed", "resolved", "complete", "completed"}
 
 
@@ -17,10 +17,10 @@ def render_markdown(rows):
              "| " + " | ".join(FIELDS) + " |",
              "| " + " | ".join(["---"] * len(FIELDS)) + " |"]
     for row in rows:
-        url = row["GitHub issue ref"]
+        url = row["Ref"]
         match = re.fullmatch(r"https://github\.com/vishchandran/resilience-sim/issues/([1-9][0-9]*)", url)
         if not match:
-            raise ValueError("Invalid GitHub issue reference: " + row["ID"])
+            raise ValueError("Invalid Reference: " + row["ID"])
         values = [cell(row[k]) for k in FIELDS]
         values[1] = f"[{match[1]}]({url})"
         lines.append("| " + " | ".join(values) + " |")
@@ -39,18 +39,18 @@ def refresh(gov):
     for row in rows:
         if None in row or any(not row.get(k) for k in FIELDS):
             raise ValueError("Incomplete issue record")
-        if row["ID"] in ids or row["GitHub issue ref"] in refs:
+        if row["ID"] in ids or row["Ref"] in refs:
             raise ValueError("Duplicate issue identifier or reference")
         ids.add(row["ID"])
-        refs.add(row["GitHub issue ref"])
+        refs.add(row["Ref"])
         if row["Status"].strip().lower() in CLOSED:
             continue
-        match = re.fullmatch(r"(.+) — .+ \[([^\]]+)\]", row["Target resolution date"])
+        match = re.fullmatch(r"(.+) — .+ \[([^\]]+)\]", row["Target"])
         if not match or match[2] not in wbs:
             raise ValueError("Invalid WBS reference: " + row["ID"])
         label, key = match.groups()
         forecast = date.fromisoformat(wbs[key]["forecast_end"])
-        row["Target resolution date"] = f"{label} — {forecast:%b %d, %Y} [{key}]"
+        row["Target"] = f"{label} — {forecast:%b %d, %Y} [{key}]"
     markdown = render_markdown(rows)
     with path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n", quoting=csv.QUOTE_ALL)
