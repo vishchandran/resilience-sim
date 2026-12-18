@@ -1,0 +1,268 @@
+name: Continuous Security Patch Remediation
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Published Image Vulnerability Monitoring
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  packages: read
+  issues: read
+
+concurrency:
+  group: continuous-security-patch-remediation
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    name: Assess and Validate Security Remediation
+    if: >-
+      (github.ref == 'refs/heads/main' &&
+       (github.event_name != 'workflow_run' ||
+        github.event.workflow_run.conclusion == 'failure')) ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/feat/sec-004-patch-remediation')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout approved source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate execution environment
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "aarch64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --version
+          docker buildx version
+          gh --version
+
+      - name: Execute security automation regression
+        run: node --test tests/unit/security/*.test.mjs
+
+      - name: Execute integrated remediation lifecycle
+        run: |
+          set -euo pipefail
+
+          mkdir -p security-reports
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            start > security-reports/execution-start.json
+
+          bash scripts/engineering/security/run-remediation.sh
+
+          RUN=$(find security-reports/runs \
+            -mindepth 1 -maxdepth 1 -type d |
+            sort | tail -1)
+
+          test -n "$RUN"
+          test -s "$RUN/execution-completion.json"
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            seal "$RUN" security-reports/execution-start.json
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            verify "$RUN"
+
+          echo "SEC004_RUN=$RUN" >> "$GITHUB_ENV"
+
+      - name: Reconcile current engineering issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          node scripts/engineering/security/sync-github-issues.mjs \
+            "$SEC004_RUN" --dry-run
+
+      - name: Generate execution summary
+        run: |
+          set -euo pipefail
+
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const run = process.env.SEC004_RUN;
+
+          const read = file => JSON.parse(
+            fs.readFileSync(`${run}/${file}`, 'utf8')
+          );
+
+          const completion = read('execution-completion.json');
+          const lifecycle = read('lifecycle-comparison.json');
+          const manifest = read('github/execution-manifest.json');
+
+          assert.equal(completion.execution, 'PASS');
+          assert.equal(completion.executionCleanup, 'PASS');
+          assert.equal(manifest.writeAuthorized, false);
+          assert.equal(manifest.publicationAuthorized, false);
+          assert.equal(manifest.issueClosureAuthorized, false);
+
+          const summary = [
+            '## Continuous Security Patch Remediation',
+            '',
+            `- Source commit: ${process.env.GITHUB_SHA}`,
+            `- Execution: ${completion.execution}`,
+            `- Decision: ${lifecycle.decision}`,
+            `- Proposed operations: ${manifest.operations.length}`,
+            '- Repository writes: Disabled',
+            '- Publication: Not authorized',
+            '- Issue closure: Not authorized',
+            '',
+            '### Proposed operations',
+            '',
+            ...manifest.operations.map(
+              operation => `- ${operation.type}`
+            )
+          ];
+
+          fs.appendFileSync(
+            process.env.GITHUB_STEP_SUMMARY,
+            summary.join('\n') + '\n'
+          );
+          JS
+
+      - name: Retain remediation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: security-remediation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/
+          retention-days: 90
+          if-no-files-found: warn
+
+  controlled-execution:
+    name: Controlled Security Remediation
+    needs: assess
+    if: >-
+      needs.assess.result == 'success' &&
+      github.repository == 'vishchandran/resilience-sim' &&
+      github.ref == 'refs/heads/main' &&
+      (
+        github.event_name == 'schedule' ||
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          github.event.workflow_run.conclusion == 'failure'
+        )
+      )
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    environment: security-remediation
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout trusted execution source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify trusted execution context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$GITHUB_REPOSITORY" = "vishchandran/resilience-sim"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          CURRENT_MAIN="$(gh api             repos/vishchandran/resilience-sim/git/ref/heads/main             --jq '.object.sha')"
+          test "$CURRENT_MAIN" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          echo "PASS: Trusted main execution context"
+
+
+      - name: Download same-run assessment evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSESSMENT_ARTIFACT: security-remediation-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+
+          test ! -e security-reports
+
+          mkdir -p security-reports
+
+          gh run download "$GITHUB_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$ASSESSMENT_ARTIFACT" \
+            --dir security-reports
+
+          echo "PASS: Same-run assessment evidence downloaded"
+
+      - name: Verify assessment evidence integrity
+        run: |
+          set -euo pipefail
+
+          test -d security-reports/runs
+
+          mapfile -t RUNS < <(
+            find security-reports/runs \
+              -mindepth 1 -maxdepth 1 -type d
+          )
+
+          test "${#RUNS[@]}" -eq 1
+
+          RUN="${RUNS[0]}"
+
+          test -f "$RUN/evidence-integrity.json"
+          test -f "$RUN/execution-completion.json"
+          test -f "$RUN/remediation-eligibility.json"
+          test -f "$RUN/github/execution-manifest.json"
+
+          node scripts/engineering/security/evidence-integrity.mjs \
+            verify "$RUN"
+
+          jq -e '
+            .execution == "PASS"
+            and .executionCleanup == "PASS"
+            and .writeAuthorized == false
+            and .publicationAuthorized == false
+            and .issueClosureAuthorized == false
+          ' "$RUN/execution-completion.json"
+
+          jq -e '
+            .writeAuthorized == false
+            and .publicationAuthorized == false
+            and .issueClosureAuthorized == false
+          ' "$RUN/github/execution-manifest.json"
+
+          echo "SEC004_RUN=$RUN" >> "$GITHUB_ENV"
+
+          echo "PASS: Same-run evidence integrity verified"
+
+      - name: Execute protected remediation dry run
+        env:
+          SEC004_APP_ID: ${{ vars.SEC004_APP_ID }}
+          SEC004_APP_PRIVATE_KEY: ${{ secrets.SEC004_APP_PRIVATE_KEY }}
+          SEC004_REGISTRATION_ENABLED: "true"
+          SEC004_REMEDIATION_ENABLED: "true"
+        run: |
+          set -euo pipefail
+          node scripts/engineering/security/execute-controlled-remediation.mjs \
+            "$SEC004_RUN" --apply-controlled
+
+      - name: Retain controlled execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sec004-controlled-authentication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/runs/*/github/
+          retention-days: 90
+          if-no-files-found: warn

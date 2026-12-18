@@ -1,0 +1,516 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../../.."
+
+ROOT="$PWD"
+SECURITY="$ROOT/scripts/engineering/security"
+EVIDENCE="$ROOT/security-reports"
+RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+RUN="$EVIDENCE/runs/$RUN_ID"
+
+mkdir -p "$RUN"
+
+LOCK="$ROOT/security-reports/.remediation-lock"
+
+if ! mkdir "$LOCK" 2>/dev/null; then
+  echo "BLOCKED: Another remediation execution holds the lock"
+  exit 75
+fi
+
+CACHE=""
+WORKTREE=""
+
+cleanup() {
+  local result=$?
+  local cleanup_failed=0
+
+  trap - EXIT
+  set +e
+
+  cd "$ROOT"
+
+  if [[ -n "$WORKTREE" ]]; then
+    if [[ -d "$WORKTREE" ]]; then
+      git worktree remove --force "$WORKTREE" ||
+        cleanup_failed=1
+    fi
+  fi
+
+  for image in reference-service python-runtime validation-probe
+  do
+    for variant in baseline candidate
+    do
+      local tag="resilience-sim/$image:$RUN_ID-$variant"
+
+      if docker image inspect "$tag" >/dev/null 2>&1; then
+        docker image rm "$tag" >/dev/null 2>&1 ||
+          cleanup_failed=1
+      fi
+    done
+  done
+
+  if [[ -n "$CACHE" ]]; then
+    rm -rf "$CACHE" || cleanup_failed=1
+  fi
+
+
+  if [[ "$cleanup_failed" -ne 0 ]]; then
+    echo "ERROR: Temporary resource cleanup incomplete"
+    result=1
+  fi
+
+  if [[ "$result" -eq 0 ]]; then
+    node --input-type=module - "$RUN" <<'JS'
+import fs from 'node:fs';
+
+const path =
+  `${process.argv[2]}/eligibility-evidence.json`;
+
+const evidence = JSON.parse(
+  fs.readFileSync(path, 'utf8')
+);
+
+evidence.executionCleanup = 'PASS';
+
+fs.writeFileSync(
+  path,
+  JSON.stringify(evidence, null, 2) + '\n'
+);
+JS
+
+    if [[ "$?" -ne 0 ]]; then
+      result=1
+    else
+      if grep -q '"decision": "PROPOSE_REBUILD"' \
+        "$RUN/lifecycle-comparison.json"
+      then
+        echo "Rebuild recommendation retained for review"
+      else
+        node "$SECURITY/remediation-eligibility.mjs" \
+          "$RUN/eligibility-evidence.json" \
+          "$RUN/remediation-eligibility.json" ||
+          result=1
+      fi
+    fi
+  fi
+
+  if [[ "$result" -eq 0 ]]; then
+    node --input-type=module - "$RUN" <<'JS'
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const directory = process.argv[2];
+
+const eligibility = JSON.parse(fs.readFileSync(
+  `${directory}/remediation-eligibility.json`, 'utf8'
+));
+
+assert.notEqual(eligibility.decision, 'VALIDATION_FAILED');
+assert.equal(eligibility.publicationAuthorized, false);
+assert.equal(eligibility.issueClosureAuthorized, false);
+
+const result = {
+  schema_version: 1,
+  execution: 'PASS',
+  completed_at: new Date().toISOString(),
+  decision: eligibility.decision,
+  executionCleanup: 'PASS',
+  prEligible: eligibility.prAuthorized === true,
+  writeAuthorized: false,
+  publicationAuthorized: false,
+  issueClosureAuthorized: false
+};
+
+fs.writeFileSync(
+  `${directory}/execution-completion.json`,
+  JSON.stringify(result, null, 2) + '\n'
+);
+
+console.log(JSON.stringify(result, null, 2));
+JS
+
+    if [[ "$?" -ne 0 ]]; then
+      result=1
+    fi
+  fi
+
+  rm -f "$LOCK/owner" || result=1
+  rmdir "$LOCK" || result=1
+
+  if [[ "$result" -ne 0 ]]; then
+    rm -f "$RUN/execution-completion.json"
+
+    node --input-type=module - "$RUN" "$result" <<'JS'
+import fs from 'node:fs';
+
+const directory = process.argv[2];
+
+const result = {
+  schema_version: 1,
+  decision: 'VALIDATION_FAILED',
+  exitCode: Number(process.argv[3]),
+  prAuthorized: false,
+  publicationAuthorized: false,
+  issueClosureAuthorized: false
+};
+
+fs.writeFileSync(
+  `${directory}/final-decision.json`,
+  JSON.stringify(result, null, 2) + '\n'
+);
+
+console.log(JSON.stringify(result, null, 2));
+JS
+
+    rm -f "$RUN/remediation-eligibility.json"
+
+    echo "FAILED: Remediation execution"
+    echo "Evidence: $RUN"
+  fi
+
+  exit "$result"
+}
+
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+printf '%s\\n' "$$" > "$LOCK/owner"
+
+CACHE=$(mktemp -d "${TMPDIR:-/tmp}/sec004-db.XXXXXX")
+
+
+echo "=== SEC-004 remediation execution: $RUN_ID ==="
+
+echo "=== Stage 1: Initialize vulnerability database ==="
+
+bash "$SECURITY/prepare-scan-db.sh" "$CACHE" \
+  > "$RUN/database.log" 2>&1
+
+cp "$CACHE/snapshot.json" "$RUN/database-snapshot.json"
+
+export SECURITY_SCAN_DB="$CACHE"
+
+node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
+echo "=== Stage 2: Discover available patches ==="
+
+node "$SECURITY/discover-patches.mjs" \
+  "$EVIDENCE/patch-discovery.json" \
+  > "$RUN/discovery.log" 2>&1
+
+cp "$EVIDENCE/patch-discovery.json" "$RUN/"
+
+echo "PASS: Patch discovery"
+
+echo "=== Stage 3: Assess candidate images ==="
+
+node "$SECURITY/assess-remediation.mjs" \
+  > "$RUN/assessment.log" 2>&1
+
+cp "$EVIDENCE/remediation-assessment.json" "$RUN/"
+
+echo "PASS: Candidate assessment"
+
+echo "=== Stage 4: Preliminary remediation decisions ==="
+
+node "$SECURITY/decide-remediation.mjs"
+
+cp "$EVIDENCE/remediation-decisions.json" "$RUN/"
+
+echo "=== Stage 5: Generate configuration proposals ==="
+
+node "$SECURITY/propose-remediation.mjs"
+
+cp "$EVIDENCE/remediation-proposals.json" "$RUN/"
+
+PROPOSALS=$(node --input-type=module -e '
+import fs from "node:fs";
+const data = JSON.parse(fs.readFileSync(
+  "security-reports/remediation-proposals.json", "utf8"
+));
+console.log(data.proposals.length);
+')
+
+echo "Configuration proposals: $PROPOSALS"
+
+echo "=== Scan published immutable images ==="
+
+bash "$SECURITY/scan-published.sh" "$RUN/published"
+
+echo "=== Stage 6: Isolated build workspace ==="
+
+WORKTREE=$(mktemp -d "${TMPDIR:-/tmp}/sec004-build.XXXXXX")
+rmdir "$WORKTREE"
+
+git worktree add --detach "$WORKTREE" HEAD
+
+mkdir -p "$RUN/regression"
+
+build_images() {
+  local variant="$1"
+
+  echo "Building reference service: $variant"
+
+  docker buildx build \
+    --no-cache \
+    --platform linux/arm64 \
+    --file infra/build/python/Dockerfile \
+    --build-context bootstrap=infra/build/python/dependencies \
+    --tag "resilience-sim/reference-service:$RUN_ID-$variant" \
+    --load services/reference-service \
+    > "$RUN/regression/reference-service-$variant-build.log" 2>&1
+
+  bash scripts/engineering/validate-image.sh \
+    "resilience-sim/reference-service:$RUN_ID-$variant"
+
+  echo "Building Python runtime: $variant"
+
+  docker buildx build \
+    --no-cache \
+    --platform linux/arm64 \
+    --load \
+    -t "resilience-sim/python-runtime:$RUN_ID-$variant" \
+    infra/build/python-runtime \
+    > "$RUN/regression/python-runtime-$variant-build.log" 2>&1
+
+  docker run --rm \
+    --network none \
+    --read-only \
+    --cap-drop ALL \
+    --security-opt no-new-privileges:true \
+    --entrypoint python \
+    "resilience-sim/python-runtime:$RUN_ID-$variant" \
+    -c 'import platform; assert platform.machine() == "aarch64"; print("PASS: Python runtime execution")'
+
+  echo "Building validation probe: $variant"
+
+  docker buildx build \
+    --no-cache \
+    --platform linux/arm64 \
+    --load \
+    -t "resilience-sim/validation-probe:$RUN_ID-$variant" \
+    infra/build/validation \
+    > "$RUN/regression/validation-probe-$variant-build.log" 2>&1
+
+  docker run --rm \
+    --network none \
+    --read-only \
+    --cap-drop ALL \
+    --security-opt no-new-privileges:true \
+    --entrypoint /bin/sh \
+    "resilience-sim/validation-probe:$RUN_ID-$variant" \
+    -ec 'test "$(uname -m)" = aarch64; echo "PASS: Validation probe execution"'
+}
+
+scan_images() {
+  local variant="$1"
+
+  for image in reference-service python-runtime validation-probe
+  do
+    echo "Scanning $image: $variant"
+
+    local report="$RUN/regression/$image-$variant.json"
+    local gate_exit=0
+
+    rm -f "$report"
+
+    bash "$SECURITY/release-gate.sh" \
+      "resilience-sim/$image:$RUN_ID-$variant" \
+      "$report" \
+      > "$RUN/regression/$image-$variant-scan.log" 2>&1 \
+      || gate_exit=$?
+
+    node "$SECURITY/evaluate-scan.mjs" \
+      engineering "$report" \
+      > "$RUN/regression/$image-$variant-evaluation.log"
+
+    node --input-type=module - "$report" "$gate_exit" <<'JS'
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const report = JSON.parse(fs.readFileSync(
+  process.argv[2], 'utf8'
+));
+
+assert.equal(report.SchemaVersion, 2);
+assert.equal(report.ArtifactType, 'container_image');
+assert.ok(report.Results.length > 0);
+
+const count = report.Results.reduce(
+  (total, target) =>
+    total + (target.Vulnerabilities || []).length, 0
+);
+
+assert.equal(Number(process.argv[3]), count ? 1 : 0);
+
+console.log(`Findings: ${count}`);
+console.log(`Publication: ${count ? 'BLOCKED' : 'PASS'}`);
+JS
+  done
+}
+
+cd "$WORKTREE"
+
+echo "=== Stage 7: Build and scan baseline images ==="
+
+build_images baseline
+scan_images baseline
+
+bash "$SECURITY/run-functional-regression.sh" \
+  "$WORKTREE" \
+  "$RUN/regression/baseline-functional.log"
+
+
+echo "=== Stage 8: Apply candidate configuration ==="
+
+node --input-type=module - \
+  "$RUN/remediation-proposals.json" <<'JS'
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const report = JSON.parse(fs.readFileSync(
+  process.argv[2], 'utf8'
+));
+
+const allowed = new Set([
+  'config/security/base-images.json',
+  'infra/build/python/Dockerfile',
+  'infra/build/python-runtime/Dockerfile',
+  'infra/build/validation/Dockerfile'
+]);
+
+for (const proposal of report.proposals) {
+  assert.equal(proposal.publicationAuthorized, false);
+  assert.equal(proposal.issueClosureAuthorized, false);
+  assert.equal(proposal.humanApprovalRequired, true);
+
+  for (const change of proposal.changes) {
+    assert.ok(allowed.has(change.path));
+    assert.match(change.proposed, /@sha256:[a-f0-9]{64}$/);
+
+    const source = fs.readFileSync(change.path, 'utf8');
+
+    assert.equal(
+      source.split(change.current).length - 1, 1
+    );
+
+    fs.writeFileSync(
+      change.path,
+      source.replace(change.current, change.proposed)
+    );
+
+    console.log(`Updated: ${change.path}`);
+  }
+}
+JS
+
+node scripts/engineering/validation/base-images.mjs
+
+echo "=== Stage 9: Build and scan candidate images ==="
+
+build_images candidate
+scan_images candidate
+
+bash "$SECURITY/run-functional-regression.sh" \
+  "$WORKTREE" \
+  "$RUN/regression/candidate-functional.log"
+
+
+git diff --check
+
+git diff > "$RUN/candidate.patch"
+
+cd "$ROOT"
+
+echo "=== Stage 10: Final runtime comparison ==="
+
+node --input-type=module - "$RUN" <<'JS'
+import fs from 'node:fs';
+
+import {
+  compare,
+  decide
+} from './scripts/engineering/security/compare-runtime.mjs';
+
+const directory = process.argv[2];
+
+const results = [];
+
+for (const image of [
+  'reference-service',
+  'python-runtime',
+  'validation-probe'
+]) {
+  const baseline = JSON.parse(fs.readFileSync(
+    `${directory}/regression/${image}-baseline.json`,
+    'utf8'
+  ));
+
+  const candidate = JSON.parse(fs.readFileSync(
+    `${directory}/regression/${image}-candidate.json`,
+    'utf8'
+  ));
+
+  results.push(compare(image, baseline, candidate));
+}
+
+const result = {
+  schema_version: 1,
+  results,
+  decision: decide(results),
+  runtimeValidation: 'PASS',
+  fullFunctionalRegressionRequired: true,
+  humanApprovalRequired: true,
+  prAuthorized: false,
+  publicationAuthorized: false,
+  issueClosureAuthorized: false
+};
+
+fs.writeFileSync(
+  `${directory}/final-decision.json`,
+  JSON.stringify(result, null, 2) + '\n'
+);
+
+console.log(JSON.stringify(result, null, 2));
+JS
+
+node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
+git diff --exit-code -- \
+  config/security/base-images.json \
+  config/releases/ \
+  infra/build/python/Dockerfile \
+  infra/build/python-runtime/Dockerfile \
+  infra/build/validation/Dockerfile
+
+echo "PASS: Approved configuration unchanged"
+
+echo "=== Final lifecycle comparison ==="
+
+node "$SECURITY/finalize-remediation.mjs" "$RUN"
+
+node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
+node --input-type=module - "$RUN" <<'JS'
+import fs from 'node:fs';
+
+const path =
+  `${process.argv[2]}/eligibility-evidence.json`;
+
+const evidence = JSON.parse(
+  fs.readFileSync(path, 'utf8')
+);
+
+evidence.databaseValidation = 'PASS';
+evidence.configurationValidation = 'PASS';
+
+fs.writeFileSync(
+  path,
+  JSON.stringify(evidence, null, 2) + '\n'
+);
+JS
+
+echo "Evidence: $RUN"
+echo "PASS: Remediation execution completed"
