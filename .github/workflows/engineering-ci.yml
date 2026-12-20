@@ -428,6 +428,26 @@ jobs:
 
           echo "PASS: Gateway interoperability cleanup"
 
+      - name: Execute DEV CA TLS boundary regression
+        if: steps.impact.outputs.scope == 'full'
+        env:
+          CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
+          GATEWAY_VALIDATION_IMAGE: resilience-sim/api-gateway:ci-security
+        run: |
+          set -euo pipefail
+
+          bash scripts/engineering/pki/validate-hosted-tls.sh \
+            2>&1 | tee "$RUNNER_TEMP/tls-boundaries.txt"
+
+          grep -F "PASS: TLS validation mode — dev-ca" "$RUNNER_TEMP/tls-boundaries.txt"
+          grep -F "PASS: All 12 gateway interoperability scenarios" "$RUNNER_TEMP/tls-boundaries.txt"
+          grep -F "PASS: All 12 TLS and mutual TLS boundary scenarios" "$RUNNER_TEMP/tls-boundaries.txt"
+          grep -F "PASS: Hosted TLS validation" "$RUNNER_TEMP/tls-boundaries.txt"
+
+          test ! -e secrets/dev/pki
+
+          echo "PASS: Disposable hosted PKI removed"
+
       - name: Enforce container vulnerability policy
         if: steps.impact.outputs.scope == 'full'
         run: |
@@ -497,6 +517,7 @@ jobs:
             ${{ runner.temp }}/postgresql.json
             ${{ runner.temp }}/api-gateway.json
             ${{ runner.temp }}/gateway-interoperability.txt
+            ${{ runner.temp }}/tls-boundaries.txt
             ${{ runner.temp }}/gateway-configuration.txt
           retention-days: 90
           if-no-files-found: error
