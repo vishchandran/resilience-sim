@@ -38,6 +38,21 @@ APP="${PREFIX}-app"
 NET="${PREFIX}-net"
 VOL="${PREFIX}-data"
 GATEWAY="${PREFIX}-gateway"
+
+TLS_MODE="${GATEWAY_VALIDATION_TLS_MODE:-self-signed}"
+
+case "$TLS_MODE" in
+    self-signed)
+        TLS_HOST="$APP"
+        ;;
+    dev-ca)
+        TLS_HOST="ciam-01.ca.dev.resilience.internal"
+        ;;
+    *)
+        echo "FAIL: Unsupported TLS validation mode"
+        exit 1
+        ;;
+esac
 GATEWAY_IMAGE="${GATEWAY_VALIDATION_IMAGE:-resilience-sim/api-gateway:0.1.0}"
 
 SECRET_DIR="$(mktemp -d)"
@@ -63,13 +78,38 @@ openssl genpkey \
     -pkeyopt rsa_keygen_bits:2048 \
     -out "$SECRET_DIR/signing.pem" 2>/dev/null
 
-openssl req -x509 -newkey rsa:2048 -nodes \
-    -days 2 \
-    -subj "/CN=$APP" \
-    -addext "subjectAltName=DNS:$APP" \
-    -keyout "$SECRET_DIR/validation.key" \
-    -out "$SECRET_DIR/validation.crt" \
-    2>/dev/null
+if [[ "$TLS_MODE" == "dev-ca" ]]; then
+    PKI="$PWD/secrets/dev/pki"
+    INSTANCE="$PKI/instances/$TLS_HOST"
+
+    bash scripts/engineering/pki/validate-certificate.sh \
+        "$TLS_HOST" \
+        "$INSTANCE/instance.crt" \
+        "$INSTANCE/instance.key"
+
+    cp "$INSTANCE/instance.key" \
+        "$SECRET_DIR/validation.key"
+
+    cat "$INSTANCE/instance.crt" \
+        "$PKI/trust/issuing-ca.crt" \
+        > "$SECRET_DIR/server-chain.crt"
+
+    cp "$PKI/trust/root-ca.crt" \
+        "$SECRET_DIR/validation.crt"
+
+    echo "PASS: DEV CA trust material prepared"
+else
+    openssl req -x509 -newkey rsa:2048 -nodes \
+        -days 2 \
+        -subj "/CN=$APP" \
+        -addext "subjectAltName=DNS:$APP" \
+        -keyout "$SECRET_DIR/validation.key" \
+        -out "$SECRET_DIR/validation.crt" \
+        2>/dev/null
+
+    cp "$SECRET_DIR/validation.crt" \
+        "$SECRET_DIR/server-chain.crt"
+fi
 
 chmod 644 "$SECRET_DIR/"*
 chmod 777 "$STATE_DIR"
@@ -125,7 +165,7 @@ wait_db() {
 
 wait_app() {
     for attempt in $(seq 1 60); do
-        if docker exec -e CIAM_VALIDATION_TLS_HOST="$APP" "$APP" python -c '
+        if docker exec -e CIAM_VALIDATION_TLS_HOST="$TLS_HOST" "$APP" python -c '
 import os
 import ssl
 import http.client
@@ -189,6 +229,8 @@ docker run -d \
     --name "$APP" \
     --platform linux/arm64 \
     --network "$NET" \
+    --network-alias "$TLS_HOST" \
+    --no-healthcheck \
     --memory 96m \
     --memory-swap 96m \
     --cpus 0.5 \
@@ -202,13 +244,14 @@ docker run -d \
     -v "$SECRET_DIR/app-password:/run/secrets/app-password:ro" \
     -v "$SECRET_DIR/signing.pem:/run/secrets/signing.pem:ro" \
     -v "$SECRET_DIR/validation.key:/run/secrets/validation.key:ro" \
+    -v "$SECRET_DIR/server-chain.crt:/run/secrets/server-chain.crt:ro" \
     -v "$SECRET_DIR/validation.crt:/run/secrets/validation.crt:ro" \
     "$APP_IMAGE" \
     uvicorn application.main:app \
     --host 0.0.0.0 --port 8080 \
     --no-access-log \
     --ssl-keyfile /run/secrets/validation.key \
-    --ssl-certfile /run/secrets/validation.crt
+    --ssl-certfile /run/secrets/server-chain.crt
 
 wait_app
 
@@ -225,7 +268,7 @@ docker run -d \
     --read-only \
     --cap-drop ALL \
     --security-opt no-new-privileges \
-    -e GATEWAY_CIAM_ORIGIN="https://$APP:8080" \
+    -e GATEWAY_CIAM_ORIGIN="https://$TLS_HOST:8080" \
     -e GATEWAY_CIAM_CA_FILE=/run/trust/validation.crt \
     -v "$SECRET_DIR/validation.crt:/run/trust/validation.crt:ro" \
     "$GATEWAY_IMAGE" \
@@ -262,7 +305,7 @@ run_gateway_test() {
         --network "$NET" \
         --memory 128m \
         --cpus 0.5 \
-        -e CIAM_HOST="$APP" \
+        -e CIAM_HOST="$TLS_HOST" \
         -e GATEWAY_HOST="$GATEWAY" \
         -v "$SECRET_DIR/validation-password:/run/secrets/validation-password:ro" \
         -v "$SECRET_DIR/validation.crt:/run/trust/validation.crt:ro" \
@@ -346,6 +389,7 @@ echo "=========================================="
 echo "PASS: All 12 gateway interoperability scenarios"
 echo "PASS: Actual CIAM-issued JWTs"
 echo "PASS: HTTPS JWKS retrieval"
+echo "PASS: TLS validation mode — $TLS_MODE"
 echo "PASS: Customer/workforce isolation"
 echo "PASS: Cached authentication during outage"
 echo "PASS: Cold-start fail-closed behaviour"
