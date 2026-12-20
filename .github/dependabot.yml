@@ -20,6 +20,7 @@ updates:
     directories:
       - "/services/reference-service"
       - "/services/ciam"
+      - "/services/api-gateway"
       - "/scripts/governance/dependencies"
       - "/tests/dependencies"
     schedule:
