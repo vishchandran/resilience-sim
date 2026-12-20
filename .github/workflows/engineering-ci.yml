@@ -183,6 +183,24 @@ jobs:
         run: |
           "$RUNNER_TEMP/ciam-venv/bin/python" -m pytest tests/unit/ciam -q -W error::DeprecationWarning
 
+      - name: Install isolated gateway dependencies
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/gateway-venv"
+          PY="$RUNNER_TEMP/gateway-venv/bin/python"
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/api-gateway/requirements.lock -r tests/dependencies/requirements.lock
+
+          "$PY" -m pip check
+
+      - name: Execute isolated gateway unit tests
+        env:
+          PYTHONPATH: services/api-gateway
+        run: |
+          "$RUNNER_TEMP/gateway-venv/bin/python" -m pytest tests/unit/api-gateway -q -W error::DeprecationWarning
+
   source-security:
     name: Source Security
     runs-on: ubuntu-latest
@@ -289,6 +307,10 @@ jobs:
         if: steps.impact.outputs.scope == 'full'
         run: bash scripts/engineering/build-service.sh ciam ci-security
 
+      - name: Build API Gateway
+        if: steps.impact.outputs.scope == 'full'
+        run: bash scripts/engineering/build-service.sh api-gateway ci-security
+
       - name: Retrieve approved PostgreSQL image
         if: steps.impact.outputs.scope == 'full'
         run: |
@@ -334,6 +356,39 @@ jobs:
             --entrypoint python "$IMAGE" \
             -c 'import fastapi, argon2, jwt, cryptography, psycopg; print("PASS: CIAM runtime dependencies")'
 
+      - name: Verify gateway runtime identity
+        if: steps.impact.outputs.scope == 'full'
+        run: |
+          set -euo pipefail
+
+          IMAGE=resilience-sim/api-gateway:ci-security
+
+          test "$(docker image inspect "$IMAGE" --format '{{.Architecture}}')" = "arm64"
+          test "$(docker image inspect "$IMAGE" --format '{{.Config.User}}')" = "10001:10001"
+
+          docker run --rm --network none --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --memory 64m \
+            --entrypoint python "$IMAGE" \
+            -c 'import fastapi, jwt, cryptography; print("PASS: Gateway runtime dependencies")'
+
+          if docker run --rm --network none --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --memory 64m \
+            --entrypoint python "$IMAGE" \
+            -c 'import application.main' \
+            > "$RUNNER_TEMP/gateway-configuration.txt" 2>&1
+          then
+            echo "FAIL: Gateway accepted missing configuration"
+            exit 1
+          fi
+
+          grep -F "GATEWAY_CIAM_ORIGIN" "$RUNNER_TEMP/gateway-configuration.txt"
+
+          echo "PASS: Mandatory gateway configuration enforced"
+
       - name: Execute CIAM integration regression
         if: steps.impact.outputs.scope == 'full'
         env:
@@ -342,6 +397,36 @@ jobs:
           set -euo pipefail
           bash scripts/engineering/ciam/validate-integration.sh \
             2>&1 | tee "$RUNNER_TEMP/ciam-integration.txt"
+
+      - name: Execute gateway interoperability regression
+        if: steps.impact.outputs.scope == 'full'
+        env:
+          CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
+          GATEWAY_VALIDATION_IMAGE: resilience-sim/api-gateway:ci-security
+        run: |
+          set -euo pipefail
+
+          bash scripts/engineering/gateway/validate-interoperability.sh \
+            2>&1 | tee "$RUNNER_TEMP/gateway-interoperability.txt"
+
+          grep -F "PASS: All 12 gateway interoperability scenarios" "$RUNNER_TEMP/gateway-interoperability.txt"
+
+          if docker ps -a --format '{{.Names}}' | grep '^resilience-ciam-validation-'; then
+            echo "FAIL: Validation containers remain"
+            exit 1
+          fi
+
+          if docker network ls --format '{{.Name}}' | grep '^resilience-ciam-validation-'; then
+            echo "FAIL: Validation networks remain"
+            exit 1
+          fi
+
+          if docker volume ls --format '{{.Name}}' | grep '^resilience-ciam-validation-'; then
+            echo "FAIL: Validation volumes remain"
+            exit 1
+          fi
+
+          echo "PASS: Gateway interoperability cleanup"
 
       - name: Enforce container vulnerability policy
         if: steps.impact.outputs.scope == 'full'
@@ -360,7 +445,7 @@ jobs:
 
           cp "$CACHE/snapshot.json" "$RUNNER_TEMP/security-database-snapshot.json"
 
-          for image in reference-service python-runtime validation-probe ciam postgresql
+          for image in reference-service python-runtime validation-probe ciam postgresql api-gateway
           do
             echo "Scanning $image"
 
@@ -410,6 +495,9 @@ jobs:
             ${{ runner.temp }}/ciam-integration.txt
             ${{ runner.temp }}/ciam.json
             ${{ runner.temp }}/postgresql.json
+            ${{ runner.temp }}/api-gateway.json
+            ${{ runner.temp }}/gateway-interoperability.txt
+            ${{ runner.temp }}/gateway-configuration.txt
           retention-days: 90
           if-no-files-found: error
 

@@ -1,0 +1,49 @@
+WBS-003.03 — Gateway JWT/JWKS Validation
+
+Evidence type: Local engineering acceptance
+Recorded UTC: 2026-12-20T22:38:11.206392+00:00
+
+Unit regression: PASS (39/39)
+Runtime interoperability: PASS (12/12)
+Authenticated workload: PASS (200 requests)
+Customer/workforce boundary: PASS
+Modified JWT rejection: PASS
+HTTPS JWKS retrieval: PASS
+Cached authentication during CIAM outage: PASS
+Cold-start fail-closed behaviour: PASS
+Authentication recovery: PASS
+Mandatory configuration enforcement: PASS
+ARM64 runtime: PASS
+Non-root runtime identity: PASS
+Gateway memory allocation: 64 MiB
+Final observed gateway memory: 49.54 MiB
+Source security: 0 high, 0 medium, 37 low
+Container scan execution: PASS
+Local publication security policy: PASS
+
+Detected vulnerability findings: 0
+CRITICAL: 0
+HIGH: 0
+MEDIUM: 0
+LOW: 0
+UNKNOWN: 0
+
+Scanned targets:
+- os-pkgs: alpine
+- lang-pkgs: python-pkg
+
+Local evidence SHA256:
+4b4a042a5340d4ca21034d80a2b375c0cc2466d8f41c12ccd66109e354514011  final-source-validation.txt
+845cda6e355024d525b9661662eea40902515efa158ac019aca6fdd65c32a8c5  final-interoperability.txt
+8e8dab35909c861c917d73fbeef32ec3abce5a56423c76603ed24342568a5ce2  gateway-security.json
+ca590e3d6467b236905b4bc66de58687509f632716e759918e3c4e33ba8ec549  missing-configuration.txt
+
+Limitations:
+- Disposable TLS certificate used for interoperability.
+- Full DEV CA activation and mTLS remain WBS-003.04.
+- Workload is a resource smoke test, not capacity certification.
+- Zero detected findings does not establish absence of vulnerabilities.
+- Hosted CI acceptance pending.
+
+Publication authorization: FALSE
+Deployment authorization: FALSE
