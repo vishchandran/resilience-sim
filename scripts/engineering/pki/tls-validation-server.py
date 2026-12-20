@@ -57,7 +57,11 @@ context.load_verify_locations(
     cafile="/run/tls/root-ca.crt"
 )
 
-server = HTTPServer(("0.0.0.0", 8080), Handler)
+# Bind only to the validation service's internal network address.
+server = HTTPServer(
+    ("gmt-01.ca.dev.resilience.internal", 8080),
+    Handler,
+)
 
 server.socket = context.wrap_socket(
     server.socket,

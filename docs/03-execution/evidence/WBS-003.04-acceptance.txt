@@ -1,6 +1,6 @@
 WBS-003.04 — TLS and Identity Boundary Validation
 
-Recorded UTC: 2026-12-20T22:57:00.522326+00:00
+Recorded UTC: 2026-12-20T23:09:24.046210+00:00
 Evidence type: Local engineering acceptance
 
 DEV certificate readiness: PASS (4/4)
@@ -20,15 +20,22 @@ Gateway inbound HTTPS: PASS
 Temporary infrastructure cleanup: PASS
 
 Observed resource utilization:
-Gateway: 37.61 MiB / 64 MiB
+Gateway: 37.60 MiB / 64 MiB
 Temporary endpoint: 11.98 MiB / 32 MiB
 
 Local evidence SHA256:
 051b8ab66cc81a52d3edddf82799c7ea25f2e97a3199b8a143d4444c2e6253fd  dev-ca-interoperability.txt
-4585c162a26d6cfc3b7dc5ca684378d1b60288bb417923b4471c9ee7fb325821  tls-boundaries.txt
-7a076a06aca3113f496d6127b5a6c197d0beac407454e2f0b43fbfc5f42c66d8  pki-regression.txt
-0494384f1116ebabbf1ee7368b09d7110b957c65807468637f1d16b760c03d96  self-signed-regression.txt
-247ea3046dd4f240aa0c58f4f3c43d7898af0434572eb9923dd4018b8296ada7  hosted-provisioning-regression.txt
+ebe24ced1ece47988a87ded6f1d1c0759673dd8f6203ae05bb54621cafae5f85  tls-boundaries.txt
+ffb23590f98f917359cb63a097f363580dcaf8ac23b2443c8b527dc68a6225b1  pki-regression.txt
+a8c8321b55fec9d1fb0d617e22f53cf76db74f77d52fc2b38484094569464ca9  self-signed-regression.txt
+043c17ba0aa3641546afa671a91c130af9a2a7df09f6e2c7b7e599d4af771141  hosted-provisioning-regression.txt
+
+Security correction:
+- Validation endpoint restricted to its internal service address.
+- Corrected TLS regression: PASS (12/12).
+- Disposable hosted provisioning regression: PASS.
+- Local evidence hashes reconciled after regression execution.
+- Mandatory hosted source security acceptance pending.
 
 Limitations:
 - Temporary service endpoint, not banking application.
