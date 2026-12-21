@@ -11,7 +11,8 @@ assert.equal(inventory.platform, 'linux/arm64');
 const expected = [
   'infra/build/python/Dockerfile',
   'infra/build/python-runtime/Dockerfile',
-  'infra/build/validation/Dockerfile'
+  'infra/build/validation/Dockerfile',
+  'infra/build/postgresql/Dockerfile'
 ];
 
 const validated = [];

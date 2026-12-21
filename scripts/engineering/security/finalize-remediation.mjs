@@ -10,6 +10,11 @@ import {
   evaluate
 } from './remediation-eligibility.mjs';
 
+import {
+  compare,
+  decide
+} from './compare-runtime.mjs';
+
 const directory = process.argv[2];
 
 assert.ok(directory);
@@ -49,14 +54,48 @@ const results = images.map(image =>
   )
 );
 
-const lifecycle = decideLifecycle(results);
+const publishedLifecycle = decideLifecycle(results);
+
+const postgresql = compare(
+  'postgresql',
+  read('regression/postgresql-baseline.json'),
+  read('regression/postgresql-candidate.json')
+);
+
+const managedResults = [
+  ...results.map(item => item.remediation),
+  postgresql
+];
+
+const managedDecision = decide(managedResults);
+
+let decision = publishedLifecycle.decision;
+
+if (
+  decision === 'HOLD_FOR_REVIEW' ||
+  managedDecision === 'HOLD_FOR_REVIEW'
+) {
+  decision = 'HOLD_FOR_REVIEW';
+} else if (
+  managedDecision === 'PROPOSE_RUNTIME_REMEDIATION'
+) {
+  decision = 'PROPOSE_RUNTIME_REMEDIATION';
+}
+
+const lifecycle = {
+  ...publishedLifecycle,
+  decision,
+  managedResults,
+  managedDecision,
+  unpublishedImages: ['postgresql']
+};
 
 write('lifecycle-comparison.json', lifecycle);
 
 const evidence = {
   schema_version: 1,
   decision: lifecycle.decision,
-  results: results.map(item => item.remediation),
+  results: managedResults,
   runtimeValidation: 'PASS',
   publishedImageComparison: 'PASS',
   functionalRegression: 'PENDING',
@@ -72,9 +111,18 @@ for (const variant of ['baseline', 'candidate']) {
     'utf8'
   );
 
-  assert.ok(log.includes(
-    'PASS: Reference service functional regression'
-  ));
+  for (const marker of [
+    'PASS: Reference service functional regression',
+    'PASS: PostgreSQL functional regression — 10/10',
+    'PASS: All 17 CIAM integration scenarios completed',
+    'PASS: All 12 gateway interoperability scenarios',
+    'PASS: Managed PostgreSQL application regression'
+  ]) {
+    assert.ok(
+      log.includes(marker),
+      `Missing ${variant} regression evidence: ${marker}`
+    );
+  }
 }
 
 evidence.functionalRegression = 'PASS';

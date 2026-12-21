@@ -75,3 +75,34 @@ docker run --rm \
 
 grep -q '^PASS: Reference service functional regression$' \
   "$REPORT"
+
+
+# BEGIN MANAGED POSTGRESQL REGRESSION
+
+: "${POSTGRES_VALIDATION_IMAGE:?Managed PostgreSQL image required}"
+
+bash scripts/engineering/postgresql/validate-regression.sh \
+  2>&1 | tee -a "$REPORT"
+
+grep -Fq \
+  'PASS: PostgreSQL functional regression — 10/10' \
+  "$REPORT"
+
+bash scripts/engineering/ciam/validate-integration.sh \
+  2>&1 | tee -a "$REPORT"
+
+grep -Fq \
+  'PASS: All 17 CIAM integration scenarios completed' \
+  "$REPORT"
+
+bash scripts/engineering/gateway/validate-interoperability.sh \
+  2>&1 | tee -a "$REPORT"
+
+grep -Fq \
+  'PASS: All 12 gateway interoperability scenarios' \
+  "$REPORT"
+
+echo "PASS: Managed PostgreSQL application regression" \
+  | tee -a "$REPORT"
+
+# END MANAGED POSTGRESQL REGRESSION

@@ -3,33 +3,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../../.."
 
-DB_IMAGE="$(node --input-type=module -e '
-import fs from "node:fs";
-import assert from "node:assert/strict";
+DB_IMAGE="${POSTGRES_VALIDATION_IMAGE:-resilience-sim/postgresql:validation}"
 
-const inventory = JSON.parse(
-    fs.readFileSync(
-        "config/security/remediation-candidates.json",
-        "utf8"
-    )
-);
-
-const candidates = inventory.candidates.filter(
-    candidate => candidate.id === "postgresql"
-);
-
-assert.equal(candidates.length, 1);
-assert.equal(candidates[0].source, "external-image");
-
-const reference = candidates[0].reference;
-
-assert.match(
-    reference,
-    /^postgres:17-alpine@sha256:[a-f0-9]{64}$/
-);
-
-console.log(reference);
-')"
 APP_IMAGE="${CIAM_VALIDATION_IMAGE:-resilience-sim/ciam:0.1.0}"
 
 PREFIX="resilience-ciam-validation-$$"
@@ -77,7 +52,16 @@ test "$(docker image inspect "$APP_IMAGE"     --format '{{.Architecture}}')" = "
 
 test "$(docker image inspect "$APP_IMAGE"     --format '{{.Config.User}}')" = "10001:10001"
 
-docker pull --platform linux/arm64 "$DB_IMAGE"
+if [[ -z "${POSTGRES_VALIDATION_IMAGE:-}" ]]; then
+    docker buildx build \
+        --no-cache \
+        --platform linux/arm64 \
+        --load \
+        --tag "$DB_IMAGE" \
+        infra/build/postgresql
+fi
+
+test "$(docker image inspect "$DB_IMAGE" --format '{{.Architecture}}')" = "arm64"
 
 docker network create --internal "$NET"
 docker volume create "$VOL"
@@ -92,6 +76,8 @@ docker run -d \
     -e POSTGRES_DB=ciam \
     -e POSTGRES_USER=ciam_admin \
     -e POSTGRES_PASSWORD_FILE=/run/secrets/admin-password \
+    -e POSTGRES_INITDB_ARGS="--auth-local=scram-sha-256 --auth-host=scram-sha-256" \
+    -e POSTGRES_HOST_AUTH_METHOD=scram-sha-256 \
     -v "$SECRET_DIR/admin-password:/run/secrets/admin-password:ro" \
     -v "$VOL:/var/lib/postgresql/data" \
     "$DB_IMAGE" \
@@ -131,9 +117,11 @@ urllib.request.urlopen(
 }
 
 db() {
-    docker exec -i "$DB" \
-        psql -X -v ON_ERROR_STOP=1 \
-        -U ciam_admin -d ciam "$@"
+    docker exec -i "$DB" sh -ec '
+        export PGPASSWORD="$(cat /run/secrets/admin-password)"
+        exec psql -X -v ON_ERROR_STOP=1 \
+            -U ciam_admin -d ciam "$@"
+    ' sh "$@"
 }
 
 wait_db

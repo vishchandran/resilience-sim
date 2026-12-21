@@ -37,7 +37,7 @@ cleanup() {
     fi
   fi
 
-  for image in reference-service python-runtime validation-probe
+  for image in reference-service python-runtime validation-probe postgresql
   do
     for variant in baseline candidate
     do
@@ -302,12 +302,40 @@ build_images() {
     --entrypoint /bin/sh \
     "resilience-sim/validation-probe:$RUN_ID-$variant" \
     -ec 'test "$(uname -m)" = aarch64; echo "PASS: Validation probe execution"'
+
+  echo "Building managed PostgreSQL: $variant"
+
+  docker buildx build \
+    --no-cache \
+    --platform linux/arm64 \
+    --load \
+    -t "resilience-sim/postgresql:$RUN_ID-$variant" \
+    infra/build/postgresql \
+    > "$RUN/regression/postgresql-$variant-build.log" 2>&1
+
+  test "$(docker image inspect \
+    "resilience-sim/postgresql:$RUN_ID-$variant" \
+    --format '{{.Architecture}}')" = "arm64"
+
+  docker run --rm \
+    --network none \
+    --entrypoint /bin/sh \
+    "resilience-sim/postgresql:$RUN_ID-$variant" \
+    -ec '
+      test "$(command -v gosu)" = /usr/bin/gosu
+      apk info --who-owns /usr/bin/gosu
+      test "$(gosu postgres id -u)" = 70
+      postgres --version
+      test "$POSTGRES_HOST_AUTH_METHOD" = scram-sha-256
+      echo "PASS: Managed PostgreSQL runtime"
+    '
+
 }
 
 scan_images() {
   local variant="$1"
 
-  for image in reference-service python-runtime validation-probe
+  for image in reference-service python-runtime validation-probe postgresql
   do
     echo "Scanning $image: $variant"
 
@@ -358,6 +386,7 @@ echo "=== Stage 7: Build and scan baseline images ==="
 build_images baseline
 scan_images baseline
 
+POSTGRES_VALIDATION_IMAGE="resilience-sim/postgresql:$RUN_ID-baseline" \
 bash "$SECURITY/run-functional-regression.sh" \
   "$WORKTREE" \
   "$RUN/regression/baseline-functional.log"
@@ -378,7 +407,8 @@ const allowed = new Set([
   'config/security/base-images.json',
   'infra/build/python/Dockerfile',
   'infra/build/python-runtime/Dockerfile',
-  'infra/build/validation/Dockerfile'
+  'infra/build/validation/Dockerfile',
+  'infra/build/postgresql/Dockerfile'
 ]);
 
 for (const proposal of report.proposals) {
@@ -413,6 +443,7 @@ echo "=== Stage 9: Build and scan candidate images ==="
 build_images candidate
 scan_images candidate
 
+POSTGRES_VALIDATION_IMAGE="resilience-sim/postgresql:$RUN_ID-candidate" \
 bash "$SECURITY/run-functional-regression.sh" \
   "$WORKTREE" \
   "$RUN/regression/candidate-functional.log"
@@ -441,7 +472,8 @@ const results = [];
 for (const image of [
   'reference-service',
   'python-runtime',
-  'validation-probe'
+  'validation-probe',
+  'postgresql'
 ]) {
   const baseline = JSON.parse(fs.readFileSync(
     `${directory}/regression/${image}-baseline.json`,
@@ -483,7 +515,8 @@ git diff --exit-code -- \
   config/releases/ \
   infra/build/python/Dockerfile \
   infra/build/python-runtime/Dockerfile \
-  infra/build/validation/Dockerfile
+  infra/build/validation/Dockerfile \
+  infra/build/postgresql/Dockerfile
 
 echo "PASS: Approved configuration unchanged"
 

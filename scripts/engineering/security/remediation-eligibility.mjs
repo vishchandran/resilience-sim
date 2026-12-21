@@ -50,7 +50,8 @@ export function evaluate(evidence) {
   const expected = [
     'reference-service',
     'python-runtime',
-    'validation-probe'
+    'validation-probe',
+    'postgresql'
   ];
 
   const names = evidence.results.map(item => item.image);

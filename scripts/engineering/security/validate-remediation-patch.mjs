@@ -5,7 +5,8 @@ const ALLOWED = new Set([
   'config/security/base-images.json',
   'infra/build/python/Dockerfile',
   'infra/build/python-runtime/Dockerfile',
-  'infra/build/validation/Dockerfile'
+  'infra/build/validation/Dockerfile',
+  'infra/build/postgresql/Dockerfile'
 ]);
 
 export function patchHash(patch) {
