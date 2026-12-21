@@ -1,7 +1,7 @@
 {
   "service": "python-runtime",
   "architecture": "linux/arm64",
-  "image": "ghcr.io/vishchandran/resilience-sim/python-runtime@sha256:e9d415c3331db27f219671615d229f90aaecf7e43b7225afee5984808a68d719",
+  "image": "ghcr.io/vishchandran/resilience-sim/python-runtime@sha256:ba55845aeeb7b6bf7fc08c8263cbd5252faa003dfaf14a50aabc01097244327d",
   "release_status": "candidate",
   "production_approved": false
 }

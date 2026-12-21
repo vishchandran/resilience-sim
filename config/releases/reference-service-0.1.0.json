@@ -2,9 +2,9 @@
   "service": "reference-service",
   "version": "0.1.0",
   "architecture": "linux/arm64",
-  "source_commit": "35f099ca6761b5a4080e13542b945e67f4bcda5c",
-  "image": "ghcr.io/vishchandran/resilience-sim/reference-service@sha256:e73e5eca93fd83786b78ed262c4c654a58f4cf35c2e27150501f2e4819df85d0",
-  "build_workflow_run": 49688233216,
+  "source_commit": "15c1cd2981c05d8719788a7a8c0fa963c707f29a",
+  "image": "ghcr.io/vishchandran/resilience-sim/reference-service@sha256:e3d0409cb3a8fc57cfd99838154c5c7d68c2061aaeea5a8d1fc274517bc062f6",
+  "build_workflow_run": 50708623326,
   "validation": {
     "publication": "passed",
     "registry_retrieval": "passed",
