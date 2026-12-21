@@ -504,7 +504,7 @@ jobs:
 
       - name: Retain container security evidence
         if: always() && steps.impact.outputs.scope == 'full'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: engineering-container-security-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -655,7 +655,7 @@ jobs:
 
       - name: Retain hosted acceptance evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: sec004-hosted-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
           path: security-reports/
