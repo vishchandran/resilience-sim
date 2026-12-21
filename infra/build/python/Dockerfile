@@ -11,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY --from=bootstrap bootstrap.lock /tmp/bootstrap.lock
-COPY requirements.lock .
+COPY requirements.txt .
 
 RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
     --require-hashes \
@@ -20,7 +20,7 @@ RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org
     && python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
     --require-hashes \
     --only-binary=:all: \
-    -r requirements.lock \
+    -r requirements.txt \
     && python -m pip uninstall -y setuptools \
     && python -m pip check \
     && python -m pip uninstall -y pip \

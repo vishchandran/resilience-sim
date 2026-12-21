@@ -59,8 +59,8 @@ docker run --rm \
       --index-url https://pypi.org/simple \
       --require-hashes \
       --only-binary=:all: \
-      -r services/reference-service/requirements.lock \
-      -r tests/dependencies/requirements.lock
+      -r services/reference-service/requirements.txt \
+      -r tests/dependencies/requirements.txt
 
     /tmp/regression-env/bin/python -m pip check
 

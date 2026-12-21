@@ -18,7 +18,7 @@ IMAGE="resilience-sim/${SERVICE}:${VERSION}"
 for file in \
   "$DOCKERFILE" \
   "infra/build/python/dependencies/bootstrap.lock" \
-  "$CONTEXT/requirements.lock" \
+  "$CONTEXT/requirements.txt" \
   "$CONTEXT/application/main.py" \
   "$CONTEXT/.dockerignore"
 do
