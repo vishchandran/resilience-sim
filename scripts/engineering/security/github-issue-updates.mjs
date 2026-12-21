@@ -123,6 +123,11 @@ export function planUpdates(association, issues) {
 
     const issue = matches[0];
 
+    if (action.action === 'REVIEW_CLOSED_ISSUE') {
+      assert.equal(issue.state, 'CLOSED');
+      continue;
+    }
+
     assert.equal(issue.state, 'OPEN');
 
     if (action.action === 'NO_CHANGE') {

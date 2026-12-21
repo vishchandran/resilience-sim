@@ -100,9 +100,49 @@ test('Missing existing issue blocks association', () => {
   );
 });
 
-test('Closed existing issue blocks association', () => {
+test('Closed issue without findings preserves closure', () => {
   const existing = issues();
   existing[0].state = 'CLOSED';
+
+  const result = associate(
+    reconcile([], []), config(), existing
+  );
+
+  assert.equal(result.actions.length, 0);
+  assert.equal(result.unmatched.length, 0);
+  assert.equal(result.writeAuthorized, false);
+  assert.equal(result.closureAuthorized, false);
+});
+
+test('Closed issue recurrence requires engineering review', () => {
+  const existing = issues();
+  existing[0].state = 'CLOSED';
+
+  const result = associate(findings(), config(), existing);
+
+  assert.equal(result.actions.length, 1);
+  assert.equal(result.actions[0].action, 'REVIEW_CLOSED_ISSUE');
+  assert.equal(result.actions[0].findings.length, 2);
+  assert.equal(result.unmatched.length, 0);
+  assert.equal(result.actions[0].writeAuthorized, false);
+  assert.equal(result.actions[0].closureAuthorized, false);
+});
+
+test('Historical exposure marker cannot suppress recurrence', () => {
+  const existing = issues();
+  const initial = associate(findings(), config(), existing);
+
+  existing[0].state = 'CLOSED';
+  existing[0].body = initial.actions[0].marker;
+
+  const result = associate(findings(), config(), existing);
+
+  assert.equal(result.actions[0].action, 'REVIEW_CLOSED_ISSUE');
+});
+
+test('Invalid issue state remains rejected', () => {
+  const existing = issues();
+  existing[0].state = 'UNKNOWN';
 
   assert.throws(() =>
     associate(findings(), config(), existing)

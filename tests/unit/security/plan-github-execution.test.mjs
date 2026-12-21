@@ -191,3 +191,43 @@ test('Wrong repository rejected', () => {
 
   assert.throws(() => planExecution(data));
 });
+
+test('Closed issue recurrence is review-only', () => {
+  const data = input();
+
+  data.updates.updates = [];
+
+  data.association.actions = [{
+    issue: 29,
+    action: 'REVIEW_CLOSED_ISSUE',
+    writeAuthorized: false,
+    closureAuthorized: false,
+    findings: [{
+      fingerprint: 'b'.repeat(64),
+      id: 'CVE-TEST-002',
+      package: 'sqlite-libs'
+    }]
+  }];
+
+  const result = planExecution(data);
+
+  assert.equal(result.operations.length, 1);
+
+  const operation = result.operations[0];
+
+  assert.equal(operation.type, 'REVIEW_EXISTING_ASSOCIATION');
+  assert.equal(operation.reason, 'CLOSED_ISSUE_RECURRENCE');
+  assert.equal(operation.issue, 29);
+  assert.equal(operation.authorized, false);
+  assert.equal(result.writeAuthorized, false);
+  assert.equal(result.issueClosureAuthorized, false);
+  assert.equal(result.publicationAuthorized, false);
+});
+
+test('Closed issue recurrence cannot authorize a body update', () => {
+  const data = input();
+
+  data.association.actions[0].action = 'REVIEW_CLOSED_ISSUE';
+
+  assert.throws(() => planExecution(data));
+});
