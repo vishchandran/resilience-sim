@@ -49,13 +49,24 @@ def request(host, context, path="/validation/service"):
 def rejected(host, context, label, certificate_error=False):
     try:
         request(host, context)
+
     except ssl.SSLCertVerificationError:
+        if not certificate_error:
+            raise
+
         print(f"PASS {label}")
         return
-    except ssl.SSLError:
+
+    except (ssl.SSLError, ConnectionResetError, BrokenPipeError) as exc:
         if certificate_error:
             raise
-        print(f"PASS {label}")
+
+        # A transport failure is provisional until the
+        # orchestration verifies server-side TLS evidence.
+        print(
+            f"PROVISIONAL {label}: "
+            f"{type(exc).__name__}"
+        )
         return
 
     raise AssertionError(f"FAIL {label}")
@@ -150,4 +161,4 @@ assert request(GMT, gateway_context)[0] == 200
 
 print("PASS MTLS-07: Authorized service remains available")
 
-print("PASS: All 12 TLS and mutual TLS boundary scenarios")
+print("PASS: Client-side TLS boundary checks completed")
