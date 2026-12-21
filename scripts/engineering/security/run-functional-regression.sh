@@ -75,3 +75,99 @@ docker run --rm \
 
 grep -q '^PASS: Reference service functional regression$' \
   "$REPORT"
+
+
+# BEGIN MANAGED POSTGRESQL REGRESSION
+
+: "${POSTGRES_VALIDATION_IMAGE:?Managed PostgreSQL image required}"
+
+# Build application dependencies from the workspace under assessment.
+# Never rely on images left behind by previous development activity.
+
+REGRESSION_TAG="sec004-regression-$(date -u +%Y%m%d%H%M%S)-$$"
+
+export CIAM_VALIDATION_IMAGE="resilience-sim/ciam:$REGRESSION_TAG"
+export GATEWAY_VALIDATION_IMAGE="resilience-sim/api-gateway:$REGRESSION_TAG"
+
+cleanup_application_images() {
+    local rc=0
+
+    for image in "$CIAM_VALIDATION_IMAGE" "$GATEWAY_VALIDATION_IMAGE"; do
+        if docker image inspect "$image" >/dev/null 2>&1; then
+            docker image rm "$image" >/dev/null || rc=1
+        fi
+
+        if docker image inspect "$image" >/dev/null 2>&1; then
+            rc=1
+        fi
+    done
+
+    if [[ "$rc" -eq 0 ]]; then
+        echo "PASS: Regression application image cleanup"
+    else
+        echo "FAIL: Regression application image cleanup"
+    fi
+
+    return "$rc"
+}
+
+finish_regression() {
+    local rc=$?
+    trap - EXIT
+
+    if ! cleanup_application_images >> "$REPORT" 2>&1; then
+        rc=1
+    fi
+
+    exit "$rc"
+}
+
+trap finish_regression EXIT
+
+echo "=== Build source-bound application dependencies ===" \
+    | tee -a "$REPORT"
+
+bash scripts/engineering/build-service.sh ciam "$REGRESSION_TAG" \
+    2>&1 | tee -a "$REPORT"
+
+bash scripts/engineering/build-service.sh api-gateway "$REGRESSION_TAG" \
+    2>&1 | tee -a "$REPORT"
+
+for image in "$CIAM_VALIDATION_IMAGE" "$GATEWAY_VALIDATION_IMAGE"; do
+    test "$(docker image inspect "$image" \
+        --format '{{.Architecture}}')" = "arm64"
+
+    docker image inspect "$image" \
+        --format 'Image={{.Id}} Architecture={{.Architecture}} OS={{.Os}}' \
+        | tee -a "$REPORT"
+done
+
+echo "PASS: Source-bound application dependencies built" \
+    | tee -a "$REPORT"
+
+
+bash scripts/engineering/postgresql/validate-regression.sh \
+  2>&1 | tee -a "$REPORT"
+
+grep -Fq \
+  'PASS: PostgreSQL functional regression — 10/10' \
+  "$REPORT"
+
+bash scripts/engineering/ciam/validate-integration.sh \
+  2>&1 | tee -a "$REPORT"
+
+grep -Fq \
+  'PASS: All 17 CIAM integration scenarios completed' \
+  "$REPORT"
+
+bash scripts/engineering/gateway/validate-interoperability.sh \
+  2>&1 | tee -a "$REPORT"
+
+grep -Fq \
+  'PASS: All 12 gateway interoperability scenarios' \
+  "$REPORT"
+
+echo "PASS: Managed PostgreSQL application regression" \
+  | tee -a "$REPORT"
+
+# END MANAGED POSTGRESQL REGRESSION

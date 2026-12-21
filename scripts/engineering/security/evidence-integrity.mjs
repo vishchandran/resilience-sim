@@ -12,6 +12,10 @@ const REQUIRED = [
   'database-snapshot.json',
   'remediation-proposals.json',
   'published/inventory.json',
+  'regression/postgresql-baseline.json',
+  'regression/postgresql-candidate.json',
+  'regression/baseline-functional.log',
+  'regression/candidate-functional.log',
   ...[
     'reference-service',
     'python-runtime',

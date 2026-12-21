@@ -147,8 +147,18 @@ console.log('PASS: Successful and recent execution evidence');
 
 const findings = [];
 
-for (const image of IMAGES) {
-  const reportPath = `${run}/published/${image}.json`;
+const assessmentSources = [
+  ...IMAGES.map(image => ({
+    image,
+    reportPath: `${run}/published/${image}.json`
+  })),
+  {
+    image: 'postgresql',
+    reportPath: `${run}/regression/postgresql-baseline.json`
+  }
+];
+
+for (const { image, reportPath } of assessmentSources) {
 
   execFileSync('node', [
     'scripts/engineering/security/evaluate-scan.mjs',
@@ -177,7 +187,7 @@ for (const image of IMAGES) {
   }
 }
 
-console.log(`Published findings: ${findings.length}`);
+console.log(`Published and managed findings: ${findings.length}`);
 
 const pages = JSON.parse(gh([
   'api',

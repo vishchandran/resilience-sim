@@ -30,7 +30,10 @@ export function associate(reconciliation, config, issues) {
     );
 
     assert.equal(matches.length, 1);
-    assert.equal(matches[0].state, 'OPEN');
+    assert.ok(
+      ['OPEN', 'CLOSED'].includes(matches[0].state),
+      `Invalid issue state: #${association.issue}`
+    );
 
     assert.ok(Array.isArray(association.packages));
     assert.ok(association.packages.length > 0);
@@ -110,9 +113,11 @@ export function associate(reconciliation, config, issues) {
         0
       ),
       marker,
-      action: (issue.body || '').includes(marker)
-        ? 'NO_CHANGE'
-        : 'PROPOSE_EXISTING_ISSUE_UPDATE',
+      action: issue.state === 'CLOSED'
+        ? 'REVIEW_CLOSED_ISSUE'
+        : (issue.body || '').includes(marker)
+          ? 'NO_CHANGE'
+          : 'PROPOSE_EXISTING_ISSUE_UPDATE',
       writeAuthorized: false,
       closureAuthorized: false
     });

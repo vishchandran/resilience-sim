@@ -311,22 +311,18 @@ jobs:
         if: steps.impact.outputs.scope == 'full'
         run: bash scripts/engineering/build-service.sh api-gateway ci-security
 
-      - name: Retrieve approved PostgreSQL image
+      - name: Build managed PostgreSQL image
         if: steps.impact.outputs.scope == 'full'
         run: |
           set -euo pipefail
 
-          IMAGE=$(jq -er '
-            .candidates[] |
-            select(.id == "postgresql") |
-            .reference
-          ' config/security/remediation-candidates.json)
+          IMAGE=resilience-sim/postgresql:ci-security
 
-          docker pull --platform linux/arm64 "$IMAGE"
+          docker buildx build --no-cache --platform linux/arm64 --load \
+            -t "$IMAGE" \
+            infra/build/postgresql
 
           test "$(docker image inspect "$IMAGE" --format '{{.Architecture}}')" = "arm64"
-
-          docker tag "$IMAGE" resilience-sim/postgresql:ci-security
 
       - name: Build companion images
         if: steps.impact.outputs.scope == 'full'
@@ -392,6 +388,7 @@ jobs:
       - name: Execute CIAM integration regression
         if: steps.impact.outputs.scope == 'full'
         env:
+          POSTGRES_VALIDATION_IMAGE: resilience-sim/postgresql:ci-security
           CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
         run: |
           set -euo pipefail
@@ -401,6 +398,7 @@ jobs:
       - name: Execute gateway interoperability regression
         if: steps.impact.outputs.scope == 'full'
         env:
+          POSTGRES_VALIDATION_IMAGE: resilience-sim/postgresql:ci-security
           CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
           GATEWAY_VALIDATION_IMAGE: resilience-sim/api-gateway:ci-security
         run: |
@@ -431,6 +429,7 @@ jobs:
       - name: Execute DEV CA TLS boundary regression
         if: steps.impact.outputs.scope == 'full'
         env:
+          POSTGRES_VALIDATION_IMAGE: resilience-sim/postgresql:ci-security
           CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
           GATEWAY_VALIDATION_IMAGE: resilience-sim/api-gateway:ci-security
         run: |
@@ -554,7 +553,10 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'feat/sec-004-patch-remediation'
+      (
+        github.head_ref == 'feat/sec-004-patch-remediation' ||
+        github.head_ref == 'feat/managed-postgresql-foundation'
+      )
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
 

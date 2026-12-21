@@ -67,7 +67,8 @@ export async function executeApprovedPR({
         'config/security/base-images.json',
         'infra/build/python/Dockerfile',
         'infra/build/python-runtime/Dockerfile',
-        'infra/build/validation/Dockerfile'
+        'infra/build/validation/Dockerfile',
+        'infra/build/postgresql/Dockerfile'
       ];
 
   assert.ok(

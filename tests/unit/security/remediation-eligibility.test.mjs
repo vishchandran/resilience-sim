@@ -33,6 +33,14 @@ function evidence() {
         resolved: 0,
         introduced: 0,
         publicationGate: 'BLOCKED'
+      },
+      {
+        image: 'postgresql',
+        baseline: 0,
+        candidate: 0,
+        resolved: 0,
+        introduced: 0,
+        publicationGate: 'PASS'
       }
     ],
     runtimeValidation: 'PASS',
@@ -152,6 +160,67 @@ test('Invalid evidence schema blocks PR', () => {
 test('Unsupported decision blocks PR', () => {
   const input = evidence();
   input.decision = 'UNKNOWN';
+
+  assert.equal(evaluate(input).prAuthorized, false);
+});
+
+
+test('PostgreSQL-only improvement is PR eligible', () => {
+  const input = evidence();
+
+  input.results[0].candidate = input.results[0].baseline;
+  input.results[0].resolved = 0;
+
+  Object.assign(input.results[3], {
+    baseline: 1,
+    candidate: 0,
+    resolved: 1,
+    introduced: 0,
+    publicationGate: 'PASS'
+  });
+
+  assert.equal(evaluate(input).prAuthorized, true);
+});
+
+test('New PostgreSQL vulnerability blocks remediation', () => {
+  const input = evidence();
+
+  Object.assign(input.results[3], {
+    baseline: 0,
+    candidate: 1,
+    resolved: 0,
+    introduced: 1,
+    publicationGate: 'BLOCKED'
+  });
+
+  assert.equal(
+    evaluate(input).decision,
+    'HOLD_FOR_REVIEW'
+  );
+});
+
+test('Missing PostgreSQL assessment blocks remediation', () => {
+  const input = evidence();
+
+  input.results = input.results.filter(
+    item => item.image !== 'postgresql'
+  );
+
+  assert.equal(evaluate(input).prAuthorized, false);
+});
+
+test('Duplicate managed image cannot replace PostgreSQL', () => {
+  const input = evidence();
+
+  input.results[3] = { ...input.results[0] };
+
+  assert.equal(evaluate(input).prAuthorized, false);
+});
+
+test('Inconsistent PostgreSQL security gate blocks PR', () => {
+  const input = evidence();
+
+  input.results[3].publicationGate = 'BLOCKED';
 
   assert.equal(evaluate(input).prAuthorized, false);
 });

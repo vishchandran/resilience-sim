@@ -7,21 +7,33 @@
       "source": "base-image-inventory",
       "base_image_id": "python",
       "package_manager": "apk",
-      "affected_issues": [28, 29, 32, 33]
+      "affected_issues": [
+        28,
+        29,
+        32,
+        33
+      ]
     },
     {
       "id": "alpine",
       "source": "base-image-inventory",
       "base_image_id": "alpine",
       "package_manager": "apk",
-      "affected_issues": [28, 33]
+      "affected_issues": [
+        28,
+        33
+      ]
     },
     {
       "id": "postgresql",
-      "source": "external-image",
-      "reference": "postgres:17-alpine@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767",
+      "source": "base-image-inventory",
       "package_manager": "apk",
-      "affected_issues": [28, 30, 31]
+      "affected_issues": [
+        28,
+        30,
+        31
+      ],
+      "base_image_id": "postgresql"
     }
   ]
 }

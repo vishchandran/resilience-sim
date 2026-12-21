@@ -81,6 +81,33 @@ export function planExecution({
     });
   }
 
+  for (const action of association.actions) {
+    if (action.action !== 'REVIEW_CLOSED_ISSUE') {
+      continue;
+    }
+
+    assert.equal(action.writeAuthorized, false);
+    assert.equal(action.closureAuthorized, false);
+    assert.ok(Number.isInteger(action.issue));
+    assert.ok(action.issue > 0);
+    assert.ok(Array.isArray(action.findings));
+    assert.ok(action.findings.length > 0);
+
+    for (const finding of action.findings) {
+      assert.match(finding.fingerprint, /^[a-f0-9]{64}$/);
+
+      operations.push({
+        type: 'REVIEW_EXISTING_ASSOCIATION',
+        reason: 'CLOSED_ISSUE_RECURRENCE',
+        issue: action.issue,
+        fingerprint: finding.fingerprint,
+        vulnerability: finding.id,
+        package: finding.package,
+        authorized: false
+      });
+    }
+  }
+
   for (const finding of association.unmatched) {
     assert.match(
       finding.fingerprint,
