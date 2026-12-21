@@ -91,15 +91,53 @@ jobs:
             --load \
             "$CONTEXT"
 
+          mkdir -p security-reports
+
+          CACHE=$(mktemp -d "$RUNNER_TEMP/publication-db.XXXXXX")
+          trap 'rm -rf "$CACHE"' EXIT
+
+          bash scripts/engineering/security/prepare-scan-db.sh "$CACHE" \
+            2>&1 | tee security-reports/database-preparation.log
+
+          export SECURITY_SCAN_DB="$CACHE"
+
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
+
+          cp "$CACHE/snapshot.json" \
+            security-reports/security-database-snapshot.json
+
+          test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' \
+            "${IMAGE}:sha-${GITHUB_SHA}")" = "linux/arm64"
+
           bash scripts/engineering/security/release-gate.sh \
             "${IMAGE}:sha-${GITHUB_SHA}" \
-            "$RUNNER_TEMP/publication-image.json"
+            security-reports/publication-image.json \
+            2>&1 | tee security-reports/publication-gate.log
+
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
 
           docker push "${IMAGE}:sha-${GITHUB_SHA}"
 
           DIGEST=$(docker buildx imagetools inspect \
             "${IMAGE}:sha-${GITHUB_SHA}" \
             --format '{{json .Manifest.Digest}}' | jq -er '.')
+
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+
+          jq -n \
+            --arg service "$IMAGE_NAME" \
+            --arg image "${IMAGE}@${DIGEST}" \
+            --arg source "$GITHUB_SHA" \
+            --arg run "$GITHUB_RUN_ID" \
+            '{
+              service: $service,
+              image: $image,
+              architecture: "linux/arm64",
+              source_commit: $source,
+              build_workflow_run: $run,
+              security_gate: "PASS",
+              production_approved: false
+            }' > security-reports/publication-summary.json
 
           echo "Published image: ${IMAGE}@${DIGEST}"
           docker buildx imagetools inspect "${IMAGE}@${DIGEST}"
@@ -110,6 +148,15 @@ jobs:
             echo "- Architecture: linux/arm64"
             echo "- Image: ${IMAGE}@${DIGEST}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain publication security evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: publication-security-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/
+          retention-days: 90
+          if-no-files-found: warn
 
       - name: Registry logout
         if: always()
