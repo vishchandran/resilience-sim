@@ -156,7 +156,7 @@ jobs:
 
       - name: Install verified dependencies
         run: |
-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
           python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/reference-service/requirements.txt -r tests/dependencies/requirements.txt
           python -m pip check
 
@@ -171,7 +171,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/ciam-venv"
           PY="$RUNNER_TEMP/ciam-venv/bin/python"
 
-          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
 
           "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/ciam/requirements.txt -r tests/dependencies/requirements.txt
 
@@ -189,7 +189,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/gateway-venv"
           PY="$RUNNER_TEMP/gateway-venv/bin/python"
 
-          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
 
           "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/api-gateway/requirements.txt -r tests/dependencies/requirements.txt
 
@@ -216,7 +216,7 @@ jobs:
 
       - name: Install verified scanner dependencies
         run: |
-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
           python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.txt
           python -m pip check
 
@@ -238,7 +238,7 @@ jobs:
 
       - name: Install verified scanner dependencies
         run: |
-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
           python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.txt
           python -m pip check
 

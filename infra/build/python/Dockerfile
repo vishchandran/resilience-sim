@@ -10,7 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY --from=bootstrap bootstrap.lock /tmp/bootstrap.lock
+COPY --from=bootstrap requirements.txt /tmp/bootstrap.lock
 COPY requirements.txt .
 
 RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple \
