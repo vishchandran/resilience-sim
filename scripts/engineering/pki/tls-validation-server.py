@@ -58,14 +58,38 @@ context.load_verify_locations(
 )
 
 # Bind only to the validation service's internal network address.
-server = HTTPServer(
+class ValidationHTTPServer(HTTPServer):
+
+    def get_request(self):
+        connection, address = self.socket.accept()
+
+        try:
+            connection.settimeout(5)
+
+            secured = context.wrap_socket(
+                connection,
+                server_side=True,
+            )
+
+            return secured, address
+
+        except ssl.SSLError as exc:
+            print(
+                "TLS_HANDSHAKE_REJECTED "
+                f"reason={exc.reason}",
+                flush=True,
+            )
+            connection.close()
+            raise
+
+        except OSError:
+            connection.close()
+            raise
+
+
+server = ValidationHTTPServer(
     ("gmt-01.ca.dev.resilience.internal", 8080),
     Handler,
-)
-
-server.socket = context.wrap_socket(
-    server.socket,
-    server_side=True,
 )
 
 print("TLS validation endpoint ready", flush=True)
