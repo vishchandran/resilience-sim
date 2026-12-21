@@ -52,7 +52,7 @@ docker run --rm \
       --index-url https://pypi.org/simple \
       --require-hashes \
       --only-binary=:all: \
-      -r infra/build/python/dependencies/bootstrap.lock
+      -r infra/build/python/dependencies/requirements.txt
 
     /tmp/regression-env/bin/python -m pip \
       --isolated install \
