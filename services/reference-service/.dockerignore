@@ -1,4 +1,4 @@
 **
 !application/
 !application/main.py
-!requirements.lock
+!requirements.txt

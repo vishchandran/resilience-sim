@@ -57,7 +57,7 @@ def self_test():
             "scripts/engineering/ci/change-impact.py"
         ], "full"),
         ("Dependency change", [
-            "scripts/governance/dependencies/requirements.lock"
+            "scripts/governance/dependencies/requirements.txt"
         ], "full"),
         ("Unknown file", ["unknown.txt"], "full"),
         ("Empty change", [], "full"),

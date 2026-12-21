@@ -43,7 +43,7 @@ from importlib.metadata import version
 from pathlib import Path
 import re
 
-lock = Path(\"/app/requirements.lock\").read_text()
+lock = Path(\"/app/requirements.txt\").read_text()
 packages = re.findall(r\"(?m)^([A-Za-z0-9_.-]+)==([^\\s]+)\", lock)
 
 if not packages:
@@ -70,7 +70,7 @@ print(\"PASS: Package management tooling absent\")
     python -c "from application.main import app"
     echo "PASS: Application import"
 
-    test -f /app/requirements.lock
+    test -f /app/requirements.txt
     echo "PASS: Dependency lock present"
 
     test -f /app/application/main.py

@@ -157,7 +157,7 @@ jobs:
       - name: Install verified dependencies
         run: |
           python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/reference-service/requirements.lock -r tests/dependencies/requirements.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/reference-service/requirements.txt -r tests/dependencies/requirements.txt
           python -m pip check
 
       - name: Execute unit tests
@@ -173,7 +173,7 @@ jobs:
 
           "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
 
-          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/ciam/requirements.lock -r tests/dependencies/requirements.lock
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/ciam/requirements.txt -r tests/dependencies/requirements.txt
 
           "$PY" -m pip check
 
@@ -191,7 +191,7 @@ jobs:
 
           "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
 
-          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/api-gateway/requirements.lock -r tests/dependencies/requirements.lock
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/api-gateway/requirements.txt -r tests/dependencies/requirements.txt
 
           "$PY" -m pip check
 
@@ -217,7 +217,7 @@ jobs:
       - name: Install verified scanner dependencies
         run: |
           python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.txt
           python -m pip check
 
       - name: Enforce static security policy
@@ -239,7 +239,7 @@ jobs:
       - name: Install verified scanner dependencies
         run: |
           python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/bootstrap.lock
-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.lock
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.txt
           python -m pip check
 
       - name: Audit locked dependencies
@@ -248,7 +248,7 @@ jobs:
           while IFS= read -r -d '' lock; do
             echo "Auditing $lock"
             python -m pip_audit --require-hashes -r "$lock"
-          done < <(git ls-files -z '*.lock')
+          done < <(git ls-files -z '*.lock' '**/requirements.txt')
 
   container-security:
     name: Container Security

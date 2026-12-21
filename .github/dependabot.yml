@@ -7,15 +7,6 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 3
 
-  - package-ecosystem: "docker"
-    directories:
-      - "/infra/build/python"
-      - "/infra/build/python-runtime"
-      - "/infra/build/validation"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-
   - package-ecosystem: "pip"
     directories:
       - "/services/reference-service"
