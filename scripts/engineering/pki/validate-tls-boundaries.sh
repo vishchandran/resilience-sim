@@ -194,6 +194,28 @@ docker run --rm \
     --entrypoint python \
     "$IMAGE" /tmp/test.py
 
+echo "=== Verify server-side TLS rejection evidence ==="
+
+SERVER_LOG="$(docker logs "$SERVER" 2>&1)"
+
+printf '%s\n' "$SERVER_LOG"
+
+MISSING_CERT_COUNT="$(printf '%s\n' "$SERVER_LOG" |
+    grep -c '^TLS_HANDSHAKE_REJECTED reason=PEER_DID_NOT_RETURN_A_CERTIFICATE$' ||
+    true)"
+
+UNTRUSTED_CERT_COUNT="$(printf '%s\n' "$SERVER_LOG" |
+    grep -c '^TLS_HANDSHAKE_REJECTED reason=CERTIFICATE_VERIFY_FAILED$' ||
+    true)"
+
+test "$MISSING_CERT_COUNT" = "1"
+test "$UNTRUSTED_CERT_COUNT" = "1"
+
+echo "PASS MTLS-02: Missing client certificate rejected"
+echo "PASS MTLS-03: Untrusted client certificate rejected"
+echo "PASS: Server-side TLS rejection evidence verified"
+echo "PASS: All 12 TLS and mutual TLS boundary scenarios"
+
 echo "=== Runtime resource snapshot ==="
 
 docker stats --no-stream \
