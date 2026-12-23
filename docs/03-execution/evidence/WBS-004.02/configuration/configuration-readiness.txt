@@ -1,0 +1,559 @@
+
+=== EXISTING OBSERVABILITY CONFIGURATION ===
+total 16
+drwxr-xr-x  4 vishnuchandran  staff  128 Dec 23 16:00 .
+drwxr-xr-x  6 vishnuchandran  staff  192 Dec 23 16:00 ..
+-rw-r--r--  1 vishnuchandran  staff  101 Dec 23 16:00 collector-image.txt
+-rw-r--r--  1 vishnuchandran  staff  569 Dec 23 16:00 otel-collector.yaml
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 96
+    spike_limit_mib: 24
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  telemetry:
+    logs:
+      level: info
+
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [debug]
+
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [debug]
+
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [debug]
+
+=== EXISTING COMPOSE CONFIGURATION ===
+x-reference: &reference
+  image: resilience-sim/reference-service:wbs-00401-final
+  platform: linux/arm64
+  mem_limit: 96m
+  cpus: 0.5
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  environment:
+    OTEL_SDK_DISABLED: "false"
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    DEPLOYMENT_ENVIRONMENT: dev
+
+services:
+  reference-a:
+    <<: *reference
+    command:
+      - python
+      - -m
+      - uvicorn
+      - application.main:app
+      - --host
+      - 172.30.240.10
+      - --port
+      - "8080"
+    environment:
+      OTEL_SDK_DISABLED: "false"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      DEPLOYMENT_ENVIRONMENT: dev
+      SERVICE_REGION: ca
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://172.30.240.10:8080/health/live', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      app_a:
+        ipv4_address: 172.30.240.10
+      telemetry_a: {}
+
+  reference-b:
+    <<: *reference
+    command:
+      - python
+      - -m
+      - uvicorn
+      - application.main:app
+      - --host
+      - 172.30.241.10
+      - --port
+      - "8080"
+    environment:
+      OTEL_SDK_DISABLED: "false"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      DEPLOYMENT_ENVIRONMENT: dev
+      SERVICE_REGION: us
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://172.30.241.10:8080/health/live', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      app_b:
+        ipv4_address: 172.30.241.10
+      telemetry_b: {}
+
+  otel-collector:
+    image: ${COLLECTOR_IMAGE:?Collector image required}
+    platform: linux/arm64
+    command:
+      - --config=/etc/otelcol/config.yaml
+    mem_limit: 128m
+    cpus: 0.5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    environment:
+      GOMEMLIMIT: 80MiB
+    volumes:
+      - ../observability/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    networks:
+      - telemetry_a
+      - telemetry_b
+
+networks:
+  app_a:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.240.0/24
+
+  app_b:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.241.0/24
+
+  telemetry_a:
+    internal: true
+
+  telemetry_b:
+    internal: true
+
+=== APPROVED RESOURCE ALLOCATION ===
+observability,otel-collector,0,0,1,128
+observability,prometheus,0,0,1,256
+observability,loki,0,0,1,256
+observability,tempo,0,0,1,256
+observability,grafana,0,0,1,128
+
+=== EXTERNAL IMAGE VALIDATION ===
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+export function validateInventory(inventory, readFile) {
+  assert.equal(inventory.schema_version, 1);
+  assert.equal(inventory.platform, 'linux/arm64');
+  assert.ok(Array.isArray(inventory.images));
+  assert.ok(inventory.images.length > 0);
+
+  const ids = new Set();
+  const references = new Set();
+
+  for (const image of inventory.images) {
+    assert.match(image.id, /^[a-z0-9-]+$/);
+    assert.ok(!ids.has(image.id), 'Duplicate image ID');
+    ids.add(image.id);
+
+    assert.match(
+      image.reference,
+      /^[a-z0-9][a-z0-9./:_-]*@sha256:[a-f0-9]{64}$/
+    );
+
+    assert.ok(
+      !image.reference.startsWith(
+        'ghcr.io/vishchandran/resilience-sim/'
+      ),
+      'Managed image belongs in release inventory'
+    );
+
+    assert.ok(
+      !references.has(image.reference),
+      'Duplicate image reference'
+    );
+    references.add(image.reference);
+
+    assert.equal(image.monitoring, 'required');
+    assert.equal(
+      image.remediation,
+      'upstream-image-upgrade'
+    );
+
+    assert.match(
+      image.version,
+      /^[0-9]+\.[0-9]+\.[0-9]+$/
+    );
+
+    assert.match(
+      image.reference_file,
+      /^infra\/observability\/[a-z0-9-]+\.txt$/
+    );
+
+    assert.match(
+      image.compose_file,
+      /^infra\/compose\/[a-z0-9-]+\.yaml$/
+    );
+
+    assert.match(
+      image.compose_service,
+      /^[a-z0-9-]+$/
+    );
+
+    assert.equal(
+      readFile(image.reference_file).trim(),
+      image.reference,
+      `Runtime reference mismatch: ${image.id}`
+    );
+
+    assert.ok(
+      readFile(image.compose_file).includes(
+        `  ${image.compose_service}:`
+      ),
+      `Compose service missing: ${image.id}`
+    );
+  }
+
+  return inventory.images;
+}
+
+export function validateResolvedCompose(
+  inventory, image, compose
+) {
+  const service = compose.services?.[image.compose_service];
+
+  assert.ok(
+    service,
+    `Resolved Compose service missing: ${image.id}`
+  );
+
+  assert.equal(
+    service.image,
+    image.reference,
+    `Resolved image mismatch: ${image.id}`
+  );
+
+  assert.equal(
+    service.platform,
+    inventory.platform,
+    `Resolved platform mismatch: ${image.id}`
+  );
+
+  return true;
+}
+
+if (process.argv[1] &&
+    import.meta.url === new URL(
+      `file://${process.argv[1]}`
+    ).href) {
+  const inventory = JSON.parse(
+    fs.readFileSync(
+      'config/security/external-runtime-images.json',
+      'utf8'
+    )
+  );
+
+  const images = validateInventory(
+    inventory,
+    path => fs.readFileSync(path, 'utf8')
+  );
+
+  for (const image of images) {
+    console.log(`PASS: ${image.id} — ${image.reference}`);
+  }
+
+  console.log(
+    `PASS: ${images.length} external runtime images validated`
+  );
+}
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+import {
+  validateInventory,
+  validateResolvedCompose
+} from './external-runtime-images.mjs';
+
+const inventory = JSON.parse(
+  fs.readFileSync(
+    'config/security/external-runtime-images.json',
+    'utf8'
+  )
+);
+
+const images = validateInventory(
+  inventory,
+  path => fs.readFileSync(path, 'utf8')
+);
+
+const environment = { ...process.env };
+
+for (const image of images) {
+  const variable = image.id
+    .replaceAll('-', '_')
+    .toUpperCase() + '_IMAGE';
+
+  environment[variable] = image.reference;
+
+  if (image.id === 'otel-collector') {
+    environment.COLLECTOR_IMAGE = image.reference;
+  }
+}
+
+const configurations = new Map();
+
+for (const image of images) {
+  if (!configurations.has(image.compose_file)) {
+    const output = execFileSync(
+      'docker',
+      [
+        'compose',
+        '-f', image.compose_file,
+        'config',
+        '--format', 'json'
+      ],
+      {
+        encoding: 'utf8',
+        env: environment
+      }
+    );
+
+    configurations.set(
+      image.compose_file,
+      JSON.parse(output)
+    );
+  }
+
+  validateResolvedCompose(
+    inventory,
+    image,
+    configurations.get(image.compose_file)
+  );
+
+  console.log(
+    `PASS: Resolved runtime configuration — ${image.id}`
+  );
+}
+
+console.log(
+  `PASS: ${images.length} external runtime configurations validated`
+);
+
+=== VERSION-SPECIFIC CONFIGURATION DISCOVERY ===
+
+=== prometheus/prometheus v3.17.0 ===
+docs/getting_started.md
+documentation/examples/prometheus.yml
+
+=== grafana/loki v3.7.11 ===
+clients/cmd/docker-driver/docker-compose.yaml
+clients/cmd/fluentd/docker/docker-compose.yml
+cmd/logql-analyzer/docker-compose.yaml
+cmd/loki/loki-local-config.yaml
+debug/docker-compose.yaml
+docs/sources/configure/examples/yaml/1-Local-Configuration-Example.yaml
+docs/sources/get-started/monolithic-mode.png
+docs/sources/get-started/scalable-monolithic-mode.png
+docs/sources/operations/meta-monitoring/single-binary.md
+docs/sources/query/logcli/getting-started.md
+docs/sources/send-data/otel/otel-collector-getting-started.md
+docs/sources/setup/install/helm/install-monolithic/_index.md
+docs/sources/setup/migrate/ssd-to-ha-monolithic/_index.md
+examples/getting-started/README.md
+examples/getting-started/alloy-local-config.yaml
+examples/getting-started/docker-compose.yaml
+examples/getting-started/loki-config.yaml
+examples/ha-monolithic/README.md
+examples/ha-monolithic/config/loki.yaml
+examples/ha-monolithic/config/nginx.conf
+examples/ha-monolithic/config/overrides.yaml
+examples/ha-monolithic/docker-compose.yaml
+integration/loki_single_binary_test.go
+production/docker-compose.yaml
+production/docker/config/datasources.yaml
+production/docker/docker-compose.yaml
+production/helm/loki/ci/default-single-binary-filesystem-values.yaml
+production/helm/loki/ci/default-single-binary-values.yaml
+production/helm/loki/scenarios/default-single-binary-values.yaml
+production/helm/loki/single-binary-values.yaml
+production/helm/loki/templates/single-binary/_helpers-single-binary.tpl
+production/helm/loki/templates/single-binary/hpa.yaml
+production/helm/loki/templates/single-binary/pdb.yaml
+production/helm/loki/templates/single-binary/service-headless.yaml
+production/helm/loki/templates/single-binary/service.yaml
+production/helm/loki/templates/single-binary/statefulset-recreate-job.yaml
+production/helm/loki/templates/single-binary/statefulset.yaml
+production/helm/loki/test/integration/single-binary/default-single-binary-values.yaml
+production/helm/loki/test/integration/single-binary/log-generator.yaml
+production/helm/loki/test/integration/single-binary/test-plan.yaml
+tools/dev/k3d/environments/helm-cluster/values/enterprise-logs-ha-single-binary.yaml
+tools/dev/k3d/environments/helm-cluster/values/loki-ha-single-binary.yaml
+tools/dev/kafka/docker-compose.yaml
+tools/dev/kafka/loki-local-config.debug.yaml
+tools/dev/loki-tsdb-storage-s3/docker-compose.yml
+tools/kafka/plain/docker-compose.yml
+tools/kafka/sasl-plain/docker-compose.yml
+tools/kafka/sasl-scram/docker-compose.yml
+tools/kafka/sasl-ssl/docker-compose.yml
+tools/kafka/ssl/docker-compose.yml
+tools/stream-generator/docker-compose.yaml
+tools/stream-generator/loki-local-config.debug.yaml
+vendor/github.com/IBM/sarama/docker-compose.yml
+vendor/github.com/goccy/go-json/docker-compose.yml
+vendor/github.com/redis/go-redis/v9/docker-compose.yml
+
+=== grafana/tempo v3.1.2 ===
+cmd/tempo-cli/test-data/migrate-config/monolithic-basic-expected.yaml
+cmd/tempo-cli/test-data/migrate-config/monolithic-basic-input.yaml
+cmd/tempo-cli/test-data/migrate-config/scalable-single-binary-expected.yaml
+cmd/tempo-cli/test-data/migrate-config/scalable-single-binary-input.yaml
+docs/sources/tempo/set-up-for-tracing/setup-tempo/deploy/kubernetes/operator/monolithic.md
+docs/sources/tempo/set-up-for-tracing/setup-tempo/deploy/locally/docker-compose.md
+docs/sources/tempo/set-up-for-tracing/setup-tempo/test/test-monolithic-local.md
+example/docker-compose/debug/docker-compose.yaml
+example/docker-compose/debug/goland-remote-debug.png
+example/docker-compose/debug/grafana-datasources.yaml
+example/docker-compose/debug/prometheus.yaml
+example/docker-compose/debug/readme.md
+example/docker-compose/debug/tempo.yaml
+example/docker-compose/distributed/config.alloy
+example/docker-compose/distributed/docker-compose.yaml
+example/docker-compose/distributed/grafana-datasources.yaml
+example/docker-compose/distributed/prometheus.yaml
+example/docker-compose/distributed/redpanda-console.yaml
+example/docker-compose/distributed/tempo.yaml
+example/docker-compose/migrate-to-3/README.md
+example/docker-compose/migrate-to-3/config.alloy
+example/docker-compose/migrate-to-3/docker-compose.yaml
+example/docker-compose/migrate-to-3/grafana-datasources.yaml
+example/docker-compose/migrate-to-3/prometheus.yaml
+example/docker-compose/migrate-to-3/redpanda-console.yaml
+example/docker-compose/migrate-to-3/tempo-v2.yaml
+example/docker-compose/migrate-to-3/tempo-v3.yaml
+example/docker-compose/multitenant/docker-compose.yaml
+example/docker-compose/multitenant/grafana-datasources.yaml
+example/docker-compose/multitenant/otel-collector.yaml
+example/docker-compose/multitenant/prometheus.yaml
+example/docker-compose/multitenant/tempo.yaml
+example/docker-compose/readme.md
+example/docker-compose/single-binary/config.alloy
+example/docker-compose/single-binary/dashboards/service-graph.json
+example/docker-compose/single-binary/docker-compose.yaml
+example/docker-compose/single-binary/grafana-dashboards.yaml
+example/docker-compose/single-binary/grafana-datasources.yaml
+example/docker-compose/single-binary/prometheus.yaml
+example/docker-compose/single-binary/tempo.yaml
+example/helm/single-binary-extras.yaml
+example/helm/single-binary-grafana-values.yaml
+example/tk/tempo-single-binary/main.jsonnet
+example/tk/tempo-single-binary/spec.json
+integration/operations/config-single-binary-flush.yaml
+integration/operations/single_binary_flush_test.go
+integration/util/config-single-binary.yaml
+operations/jsonnet/single-binary/config.libsonnet
+operations/jsonnet/single-binary/configmap.libsonnet
+operations/jsonnet/single-binary/tempo.libsonnet
+tempodb/backend/local/config.go
+vendor/github.com/goccy/go-json/docker-compose.yml
+vendor/github.com/redis/go-redis/v9/docker-compose.yml
+
+=== grafana/grafana v13.4.1 ===
+devenv/create_docker_compose.sh
+devenv/datasources.yaml
+devenv/docker/blocks/alert_webhook_listener/docker-compose.yaml
+devenv/docker/blocks/auth/apache_proxy/docker-compose.yaml
+devenv/docker/blocks/auth/apache_proxy_mac/docker-compose.yaml
+devenv/docker/blocks/auth/authentik/docker-compose.yaml
+devenv/docker/blocks/auth/freeipa/docker-compose.yaml
+devenv/docker/blocks/auth/jwt_proxy/docker-compose.yaml
+devenv/docker/blocks/auth/nginx_proxy/docker-compose.yaml
+devenv/docker/blocks/auth/nginx_proxy_mac/docker-compose.yaml
+devenv/docker/blocks/auth/oauth/docker-compose.yaml
+devenv/docker/blocks/auth/openldap-multiple/docker-compose.yaml
+devenv/docker/blocks/auth/openldap/docker-compose.yaml
+devenv/docker/blocks/auth/prometheus_basic_auth_proxy/docker-compose.yaml
+devenv/docker/blocks/auth/prometheus_oauth2_proxy_azure/docker-compose.yaml
+devenv/docker/blocks/caddy_tls/docker-compose.yaml
+devenv/docker/blocks/clickhouse/docker-compose.yaml
+devenv/docker/blocks/collectd/docker-compose.yaml
+devenv/docker/blocks/elastic/docker-compose.yaml
+devenv/docker/blocks/elasticstack/docker-compose.yaml
+devenv/docker/blocks/etcd/docker-compose.yaml
+devenv/docker/blocks/grafana/docker-compose.yaml
+devenv/docker/blocks/graphite/docker-compose.yaml
+devenv/docker/blocks/graphite1/docker-compose.yaml
+devenv/docker/blocks/influxdb/docker-compose.yaml
+devenv/docker/blocks/influxdb1/docker-compose.yaml
+devenv/docker/blocks/jaeger/docker-compose.yaml
+devenv/docker/blocks/jaegeronly/docker-compose.yaml
+devenv/docker/blocks/loki-promtail/docker-compose.yaml
+devenv/docker/blocks/loki/docker-compose.yaml
+devenv/docker/blocks/maildev/docker-compose.yaml
+devenv/docker/blocks/mariadb/docker-compose.yaml
+devenv/docker/blocks/memcached/docker-compose.yaml
+devenv/docker/blocks/mimir_backend/docker-compose.yaml
+devenv/docker/blocks/mqtt/docker-compose.yaml
+devenv/docker/blocks/mssql/docker-compose.yaml
+devenv/docker/blocks/mssql_arm64/docker-compose.yaml
+devenv/docker/blocks/mssql_tests/docker-compose.yaml
+devenv/docker/blocks/mssql_tls/docker-compose.yaml
+devenv/docker/blocks/mysql/docker-compose.yaml
+devenv/docker/blocks/mysql_exporter/docker-compose.yaml
+devenv/docker/blocks/mysql_opendata/docker-compose.yaml
+devenv/docker/blocks/mysql_tests/docker-compose.yaml
+devenv/docker/blocks/opentsdb/docker-compose.yaml
+devenv/docker/blocks/pgvector/docker-compose.yaml
+devenv/docker/blocks/postgres/docker-compose.yaml
+devenv/docker/blocks/postgres_tests/docker-compose.yaml
+devenv/docker/blocks/prometheus/docker-compose.yaml
+devenv/docker/blocks/prometheus/prometheus.yml
+devenv/docker/blocks/prometheus_high_card/docker-compose.yaml
+devenv/docker/blocks/prometheus_utf8/docker-compose.yaml
+devenv/docker/blocks/pyroscope/docker-compose.yaml
+devenv/docker/blocks/redis/docker-compose.yaml
+devenv/docker/blocks/self-instrumentation/docker-compose.yaml
+devenv/docker/blocks/sensugo/docker-compose.yaml
+devenv/docker/blocks/slow_proxy/docker-compose.yaml
+devenv/docker/blocks/smtp/docker-compose.yaml
+devenv/docker/blocks/stateful_webhook/docker-compose.yaml
+devenv/docker/blocks/tempo/docker-compose.yaml
+devenv/docker/blocks/traefik/docker-compose.yml
+
+=== ACTIVE CONTAINERS ===
+NAMES                                     IMAGE                                              STATUS
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-final   Up 5 hours (healthy)
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-final   Up 5 hours (healthy)
+wbs00401-observability-otel-collector-1   5aa3a4501ec3                                       Up 5 hours
+
+=== WORKTREE STATUS ===
+?? docs/03-execution/evidence/WBS-004.02/
+?? docs/03-execution/rca/RCA-010-backend-image-qualification.md
+
+PASS: Configuration contract discovery complete

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "configuration-readiness.txt",
+    "original_sha256": "0be827aa0418926157defb1ace6b36cd958e421537aa1921bd827f8037c493a3",
+    "publication_sha256": "0be827aa0418926157defb1ace6b36cd958e421537aa1921bd827f8037c493a3",
+    "example_credential_redactions": 0,
+    "trailing_whitespace_normalized": true
+  },
+  {
+    "file": "upstream-config.txt",
+    "original_sha256": "341ac4c5fc7402df1af5386d16685abde6a3a46ac1317a0d9618ce99e9f51f45",
+    "publication_sha256": "f2b65d980eb84ca324a2abad201fd2cb8c6859081bc42decdca0d9dd4519d79f",
+    "example_credential_redactions": 1,
+    "trailing_whitespace_normalized": true
+  },
+  {
+    "file": "backend-config.txt",
+    "original_sha256": "e80afd3a82cb3722af489a6c38976c962844cacd88bf4ff3cc4c10f1e29b596f",
+    "publication_sha256": "e80afd3a82cb3722af489a6c38976c962844cacd88bf4ff3cc4c10f1e29b596f",
+    "example_credential_redactions": 0,
+    "trailing_whitespace_normalized": true
+  },
+  {
+    "file": "compose-integration.txt",
+    "original_sha256": "57528290dbe2f00abdad31683b351c25f85446db8fcad9c3f5571730c367ed2c",
+    "publication_sha256": "57528290dbe2f00abdad31683b351c25f85446db8fcad9c3f5571730c367ed2c",
+    "example_credential_redactions": 0,
+    "trailing_whitespace_normalized": true
+  },
+  {
+    "file": "collector-integration.txt",
+    "original_sha256": "1433631cd54dbb89fec0b2bf4a64ae2a523a917838c5ddc4008951b2e65fc507",
+    "publication_sha256": "1433631cd54dbb89fec0b2bf4a64ae2a523a917838c5ddc4008951b2e65fc507",
+    "example_credential_redactions": 0,
+    "trailing_whitespace_normalized": true
+  },
+  {
+    "file": "grafana-provisioning.txt",
+    "original_sha256": "ccd6b6d6cf3bb07ed0e5bea227e5cf4ea472fadff1148219543e84eb50c82822",
+    "publication_sha256": "ccd6b6d6cf3bb07ed0e5bea227e5cf4ea472fadff1148219543e84eb50c82822",
+    "example_credential_redactions": 0,
+    "trailing_whitespace_normalized": true
+  }
+]

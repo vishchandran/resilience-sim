@@ -1,0 +1,141 @@
+
+=== PRECHECK ===
+PASS: Existing configuration files present
+
+=== EXISTING COMPOSE CONFIGURATION ===
+# WBS-004.02 integration overlay.
+# Runtime deployment is blocked by ISS-018 until qualification.
+# Use with observability-test.yaml.
+
+x-backend: &backend
+  platform: linux/arm64
+  cpus: 0.5
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+  networks:
+    - observability_backend
+
+services:
+  otel-collector:
+    networks:
+      - telemetry_a
+      - telemetry_b
+      - observability_backend
+
+  prometheus:
+    <<: *backend
+    image: ${PROMETHEUS_IMAGE:?Qualified Prometheus image required}
+    mem_limit: 256m
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=24h
+      - --storage.tsdb.retention.size=512MB
+      - --web.enable-otlp-receiver
+    volumes:
+      - ../observability/backends/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+  loki:
+    <<: *backend
+    image: ${LOKI_IMAGE:?Qualified Loki image required}
+    mem_limit: 256m
+    command:
+      - -config.file=/etc/loki/config.yaml
+    volumes:
+      - ../observability/backends/loki.yaml:/etc/loki/config.yaml:ro
+      - loki_data:/loki
+
+  tempo:
+    <<: *backend
+    image: ${TEMPO_IMAGE:?Qualified Tempo image required}
+    mem_limit: 256m
+    command:
+      - -target=all
+      - -config.file=/etc/tempo.yaml
+    volumes:
+      - ../observability/backends/tempo.yaml:/etc/tempo.yaml:ro
+      - tempo_data:/var/tempo
+
+  grafana:
+    <<: *backend
+    image: ${GRAFANA_IMAGE:?Qualified Grafana image required}
+    mem_limit: 128m
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password required}
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - observability_backend
+      - grafana_access
+
+networks:
+  observability_backend:
+    internal: true
+
+  grafana_access:
+    internal: true
+
+volumes:
+  prometheus_data:
+  loki_data:
+  tempo_data:
+  grafana_data:
+
+=== STATIC COMPOSE RESOLUTION ===
+PASS: Compose configuration resolved
+
+=== VALIDATE DEPLOYMENT CONTROLS ===
+PASS: reference-a — ARM64, 96 MiB, hardened
+PASS: reference-b — ARM64, 96 MiB, hardened
+PASS: otel-collector — ARM64, 128 MiB, hardened
+PASS: prometheus — ARM64, 256 MiB, hardened
+PASS: loki — ARM64, 256 MiB, hardened
+PASS: tempo — ARM64, 256 MiB, hardened
+PASS: grafana — ARM64, 128 MiB, hardened
+PASS: Persistent storage and placeholder: prometheus
+PASS: Persistent storage and placeholder: loki
+PASS: Persistent storage and placeholder: tempo
+PASS: Persistent storage and placeholder: grafana
+PASS: Regional network separation configuration
+PASS: Internal backend network configuration
+PASS: Collector and Grafana IP forwarding disabled
+PASS: No backend host port exposure configured
+PASS: Grafana localhost-only binding configured
+PASS: Four dedicated persistent volumes configured
+PASS: Combined memory limit — 1216 MiB
+
+=== FOUNDATION INTEGRITY ===
+PASS: Existing foundation unchanged
+
+=== CONFIGURATION CHECKSUM ===
+07caa3d168ea9f59e247dc01fc7beedd64ae9e72f121e993d8e7a39046a05906  infra/compose/observability-backends.yaml
+
+=== ACTIVE CONTAINERS ===
+NAMES                                     STATUS
+wbs00401-observability-reference-a-1      Up 5 hours (healthy)
+wbs00401-observability-reference-b-1      Up 5 hours (healthy)
+wbs00401-observability-otel-collector-1   Up 5 hours
+
+=== WORKTREE STATUS ===
+?? docs/03-execution/evidence/WBS-004.02/
+?? docs/03-execution/rca/RCA-010-backend-image-qualification.md
+?? infra/compose/observability-backends.yaml
+?? infra/observability/backends/
+
+Resolved configuration: /tmp/wbs00402-compose.G2nwx1
+
+PASS: Static Compose integration complete
+NOTE: No images deployed or containers modified

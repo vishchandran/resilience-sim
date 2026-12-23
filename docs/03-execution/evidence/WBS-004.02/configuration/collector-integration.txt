@@ -1,0 +1,109 @@
+
+=== PRECHECK ===
+linux/arm64 10001:10001
+
+=== CREATE COLLECTOR INTEGRATION CONFIGURATION ===
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 96
+    spike_limit_mib: 24
+
+exporters:
+  otlp_http/prometheus:
+    metrics_endpoint: http://prometheus:9090/api/v1/otlp/v1/metrics
+    timeout: 5s
+    sending_queue:
+      enabled: true
+      queue_size: 128
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 5s
+      max_elapsed_time: 30s
+
+  otlp_http/loki:
+    logs_endpoint: http://loki:3100/otlp/v1/logs
+    timeout: 5s
+    sending_queue:
+      enabled: true
+      queue_size: 128
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 5s
+      max_elapsed_time: 30s
+
+  otlp_grpc/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+    timeout: 5s
+    sending_queue:
+      enabled: true
+      queue_size: 128
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 5s
+      max_elapsed_time: 30s
+
+service:
+  telemetry:
+    logs:
+      level: info
+
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [otlp_grpc/tempo]
+
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [otlp_http/prometheus]
+
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [otlp_http/loki]
+
+=== COLLECTOR NATIVE CONFIGURATION VALIDATION ===
+PASS: Collector native configuration validation
+
+=== CONNECT CONFIGURATION TO COMPOSE OVERLAY ===
+PASS: Collector configuration mount updated
+
+=== STATIC COMPOSE RESOLUTION ===
+PASS: Integration configuration mounted read-only
+PASS: Collector network boundaries preserved
+PASS: Collector resource limits preserved
+
+=== FOUNDATION INTEGRITY ===
+PASS: WBS-004.01 foundation unchanged
+
+=== CONFIGURATION CHECKSUMS ===
+be00442eb26503e5cabf299d7d7a21dd873ebf768a0439ddcac9bb58d7504c7a  infra/observability/backends/otel-collector.yaml
+25dc0f932aebf00ef0f21e8c504faba43d0aa523364d6760df26dea3a8117940  infra/compose/observability-backends.yaml
+
+=== ACTIVE CONTAINERS ===
+NAMES                                     STATUS
+wbs00401-observability-reference-a-1      Up 5 hours (healthy)
+wbs00401-observability-reference-b-1      Up 5 hours (healthy)
+wbs00401-observability-otel-collector-1   Up 5 hours
+
+=== WORKTREE STATUS ===
+?? docs/03-execution/evidence/WBS-004.02/
+?? docs/03-execution/rca/RCA-010-backend-image-qualification.md
+?? infra/compose/observability-backends.yaml
+?? infra/observability/backends/
+
+PASS: Collector integration configuration complete
+NOTE: Backend connectivity and ingestion not tested

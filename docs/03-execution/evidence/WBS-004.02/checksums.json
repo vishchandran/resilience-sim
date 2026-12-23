@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "wbs": "WBS-004.02",
+  "acceptance": "INTERIM",
+  "runtime_accepted": false,
+  "backend_publication_authorized": false,
+  "files": [
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/backend-config.txt",
+      "sha256": "e80afd3a82cb3722af489a6c38976c962844cacd88bf4ff3cc4c10f1e29b596f",
+      "bytes": 2238
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/collector-integration.txt",
+      "sha256": "1433631cd54dbb89fec0b2bf4a64ae2a523a917838c5ddc4008951b2e65fc507",
+      "bytes": 2750
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/compose-integration.txt",
+      "sha256": "57528290dbe2f00abdad31683b351c25f85446db8fcad9c3f5571730c367ed2c",
+      "bytes": 4111
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/configuration-readiness.txt",
+      "sha256": "0be827aa0418926157defb1ace6b36cd958e421537aa1921bd827f8037c493a3",
+      "bytes": 17490
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/grafana-provisioning.txt",
+      "sha256": "ccd6b6d6cf3bb07ed0e5bea227e5cf4ea472fadff1148219543e84eb50c82822",
+      "bytes": 2075
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/publication-transformations.json",
+      "sha256": "98d84971eec2dbfef956019032354a2d6ef7a148ab39be5380d43b436ff4eadc",
+      "bytes": 1897
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/configuration/upstream-config.txt",
+      "sha256": "f2b65d980eb84ca324a2abad201fd2cb8c6859081bc42decdca0d9dd4519d79f",
+      "bytes": 19932
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02/security/candidate-assessment-summary.json",
+      "sha256": "690b74191db8f210c8728fdfdc483fb9f26a6e3d56929e5eec03c00695fa8920",
+      "bytes": 55077
+    },
+    {
+      "path": "docs/03-execution/evidence/WBS-004.02-interim-acceptance.md",
+      "sha256": "9286d67a6a4954576cd9bb3850e2aafad3521daef8b63811bca1f3a09c028c45",
+      "bytes": 5138
+    },
+    {
+      "path": "docs/03-execution/rca/RCA-010-backend-image-qualification.md",
+      "sha256": "8792286107399097861f78ee8bab8641eaf2a66b5e8f6b84f253a5a7d830a8bf",
+      "bytes": 3028
+    },
+    {
+      "path": "infra/compose/observability-backends.yaml",
+      "sha256": "d8f5e336961b3f4d3730bdf823ed20aff99214b85dd2b82d54fd75810b346b9d",
+      "bytes": 2644
+    },
+    {
+      "path": "infra/observability/backends/grafana/dashboards/service-observability.json",
+      "sha256": "76adecb43ee07c4a88eae704d1051eaa5f59a9d19194b8e2b4b3159e18422706",
+      "bytes": 3620
+    },
+    {
+      "path": "infra/observability/backends/grafana/provisioning/dashboards/dashboards.yaml",
+      "sha256": "6a7abb8c779d3f7810e5e6b9cbd9e3dd09146653e7198b39b183192047729d9c",
+      "bytes": 265
+    },
+    {
+      "path": "infra/observability/backends/grafana/provisioning/datasources/datasources.yaml",
+      "sha256": "4539f269444a9fb7d1d7e308d69e2beab1f439bb438eb97cd7b3cc7f7c97b4be",
+      "bytes": 489
+    },
+    {
+      "path": "infra/observability/backends/loki.yaml",
+      "sha256": "5617c8055410a33f1d69befa0b3fb4c72a2782e2afd7237ee6555d3c3c0cac95",
+      "bytes": 582
+    },
+    {
+      "path": "infra/observability/backends/otel-collector.yaml",
+      "sha256": "be00442eb26503e5cabf299d7d7a21dd873ebf768a0439ddcac9bb58d7504c7a",
+      "bytes": 1399
+    },
+    {
+      "path": "infra/observability/backends/prometheus.yaml",
+      "sha256": "a7d8678bb946a7c53884e7567b4d60e7b5975964b103d7379ed2b45284c3e16c",
+      "bytes": 288
+    },
+    {
+      "path": "infra/observability/backends/tempo.yaml",
+      "sha256": "37db1fbcbbcd9c06fbf4221431f55d0f175efb5343168d62afbe562782e1e2ec",
+      "bytes": 311
+    }
+  ]
+}
