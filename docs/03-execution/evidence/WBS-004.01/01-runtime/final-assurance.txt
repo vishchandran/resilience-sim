@@ -1,0 +1,109 @@
+
+=== FINAL IMAGE VALIDATION ===
+PASS: Both final candidate instances healthy
+
+=== ENABLE DETAILED SIGNAL CAPTURE ===
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Collector listener reachable
+PASS: Collector listener reachable
+
+=== NORMAL OPERATION SIGNAL PROBES ===
+PROBE {"phase": "normal", "region": "ca", "trace_id": "8265a0637df8a90f06c437701402466b", "parent_id": "f88d80045099e65e", "before_ns": 1798046139451449262, "after_ns": 1798046139452209304}
+PROBE {"phase": "normal", "region": "us", "trace_id": "f6b2112d01e77c3c8413e2649861cee7", "parent_id": "a1e0f2ac5f45f1c1", "before_ns": 1798046139999437096, "after_ns": 1798046140000313179}
+
+=== INJECT COLLECTOR OUTAGE ===
+ Container wbs00401-observability-otel-collector-1 Stopping
+ Container wbs00401-observability-otel-collector-1 Stopped
+PASS: Collector stopped
+
+=== CONCURRENT REGIONAL OUTAGE LOAD ===
+PASS: Application and load generator ready
+{"region": "a", "successful_requests": 300, "p50_ms": 11.289, "p95_ms": 75.029, "p99_ms": 91.993, "max_ms": 94.044, "duration_seconds": 30.003}
+PASS: 300/300 outage requests
+PASS: Application and load generator ready
+{"region": "b", "successful_requests": 300, "p50_ms": 12.923, "p95_ms": 16.629, "p99_ms": 17.382, "max_ms": 18.25, "duration_seconds": 30.014}
+PASS: 300/300 outage requests
+
+=== APPLICATION CONTINUITY ===
+Health=healthy RestartCount=0 OOMKilled=false
+Health=healthy RestartCount=0 OOMKilled=false
+
+=== OUTAGE RESOURCE SNAPSHOT ===
+CONTAINER ID   NAME                                   CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O   PIDS
+43867f9cd762   wbs00401-observability-reference-a-1   10.05%    49.82MiB / 96MiB    51.90%    195kB / 203kB   0B / 0B     11
+d092707c6989   wbs00401-observability-reference-b-1   0.34%     48.36MiB / 96MiB    50.37%    194kB / 203kB   0B / 0B     14
+
+=== EXPORT FAILURE EVIDENCE ===
+reference-a-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+
+=== RESTORE COLLECTOR ===
+ Container wbs00401-observability-otel-collector-1 Starting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Collector listener reachable
+PASS: Collector listener reachable
+
+=== RECOVERY SIGNAL PROBES ===
+PROBE {"phase": "recovered", "region": "ca", "trace_id": "9e60e5c74e9d8d024e22c687dd575391", "parent_id": "1dcb667982eb5e22", "before_ns": 1798046189747957632, "after_ns": 1798046189748736341}
+PROBE {"phase": "recovered", "region": "us", "trace_id": "cf7e1b2787ac93a2fbda5adb5bcc1918", "parent_id": "d9e15ffc10bab028", "before_ns": 1798046190294003508, "after_ns": 1798046190294993174}
+
+=== SIGNAL AND LOG METADATA ASSERTIONS ===
+PASS: normal ca trace, parent, log span, event timestamp and INFO severity
+PASS: normal us trace, parent, log span, event timestamp and INFO severity
+PASS: normal metric and regional evidence
+PASS: recovered ca trace, parent, log span, event timestamp and INFO severity
+PASS: recovered us trace, parent, log span, event timestamp and INFO severity
+PASS: recovered metric and regional evidence
+PASS: Final exported log metadata and correlation
+
+=== RESTORE BASIC COLLECTOR CONFIGURATION ===
+
+=== RESTORE ORIGINAL ENVIRONMENT ===
+ Container wbs00401-observability-otel-collector-1 Running
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Original configuration restored
+PASS: Collector listener reachable
+PASS: Collector listener reachable
+
+=== FINAL RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   43 hours ago    Up Less than a second    4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-final                                                       "python -m uvicorn a…"   reference-a      2 minutes ago   Up 2 minutes (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-final                                                       "python -m uvicorn a…"   reference-b      2 minutes ago   Up 2 minutes (healthy)   8080/tcp
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O   PIDS
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.03%     25.59MiB / 128MiB   20.00%    2.46kB / 616B   0B / 0B     7
+43867f9cd762   wbs00401-observability-reference-a-1      16.77%    58.47MiB / 96MiB    60.90%    198kB / 227kB   0B / 0B     6
+d092707c6989   wbs00401-observability-reference-b-1      0.32%     48.07MiB / 96MiB    50.07%    197kB / 230kB   0B / 0B     5
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Final runtime assurance
+PASS: 600/600 measured outage requests
+PASS: Collector recovery and signal validation

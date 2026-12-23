@@ -1,0 +1,38 @@
+
+=== PROVIDER LIFECYCLE FAULT-INJECTION ===
+test_application_shutdown_survives_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_application_shutdown_survives_failure) ... Telemetry shutdown failed
+ok
+test_application_startup_survives_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_application_startup_survives_failure) ... Telemetry initialization failed
+ok
+test_log_exporter_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_log_exporter_failure) ... ok
+test_log_processor_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_log_processor_failure) ... ok
+test_logger_provider_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_logger_provider_failure) ... ok
+test_meter_provider_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_meter_provider_failure) ... Cannot call collect on a MetricReader until it is registered on a MeterProvider
+ok
+test_metric_exporter_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_metric_exporter_failure) ... ok
+test_metric_reader_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_metric_reader_failure) ... ok
+test_normal_lifecycle (test_telemetry_lifecycle.TelemetryLifecycleTests.test_normal_lifecycle) ... ok
+test_repeated_shutdown (test_telemetry_lifecycle.TelemetryLifecycleTests.test_repeated_shutdown) ... ok
+test_reverse_order_shutdown (test_telemetry_lifecycle.TelemetryLifecycleTests.test_reverse_order_shutdown) ... ok
+test_shutdown_failure_isolation (test_telemetry_lifecycle.TelemetryLifecycleTests.test_shutdown_failure_isolation) ... Telemetry shutdown failed: Mock
+ok
+test_trace_exporter_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_trace_exporter_failure) ... ok
+test_trace_processor_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_trace_processor_failure) ... ok
+test_trace_provider_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_trace_provider_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.109s
+
+OK
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Provider lifecycle fault-injection regression

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "category": "external-runtime",
+  "assessed_at": "2026-12-23T17:24:00.351Z",
+  "source_commit": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+  "images_assessed": 1,
+  "policy_passed": 1,
+  "policy_blocked": 0,
+  "infrastructure_errors": 0,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "automatic_remediation_authorized": false
+}

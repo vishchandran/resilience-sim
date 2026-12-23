@@ -1,0 +1,303 @@
+
+=== COLLECTOR ADDRESS ===
+172.21.0.2
+
+=== A: COLLECTOR AVAILABLE ===
+
+=== SCENARIO: UP_HOSTNAME ===
+Destination: otel-collector
+Client implementation: _OTLPHTTPClient
+
+=== SHARED OTLP CLIENT IMPLEMENTATION ===
+class _OTLPHTTPClient:
+    """Sends serialized OTLP payloads over HTTP with retry logic.
+
+    Compression, backoff, and connection-error recovery are handled internally.
+    Callers interact through the :meth:`export` and :meth:`close` methods.
+    """
+
+    def __init__(
+        self,
+        transport: BaseHTTPTransport,
+        endpoint: str,
+        kind: Literal["spans", "logs", "metrics"],
+        timeout: float = _DEFAULT_TIMEOUT,
+        compression: Compression = Compression.NONE,
+        headers: Mapping[str, str] | None = None,
+        jitter: float = _DEFAULT_JITTER,
+        logger: logging.Logger | None = None,
+    ) -> None:
+        self._transport = transport
+        self._endpoint = endpoint
+        self._timeout = timeout
+        self._compression = compression
+        self._headers = dict(headers) if headers is not None else {}
+        if self._compression is not Compression.NONE and not any(
+            key.lower() == "content-encoding" for key in self._headers
+        ):
+            self._headers["Content-Encoding"] = self._compression.value
+        self._kind = kind
+        self._jitter = min(max(jitter, 0.0), 1.0)
+        self._logger = logger if logger is not None else _logger
+        self._shutdown = False
+        self._shutdown_event = threading.Event()
+
+    def _compute_backoff(self, retry: int) -> float:
+        return 2**retry * random.uniform(1 - self._jitter, 1 + self._jitter)
+
+    def _compress(self, serialized_data: bytes) -> bytes:
+        if self._compression is Compression.GZIP:
+            buf = BytesIO()
+            with gzip.GzipFile(fileobj=buf, mode="w") as gz:
+                gz.write(serialized_data)
+            return buf.getvalue()
+        if self._compression is Compression.DEFLATE:
+            return zlib.compress(serialized_data)
+        return serialized_data
+
+    def _submit(self, data: bytes, timeout: float) -> BaseHTTPResult:
+        deadline = time.time() + timeout
+        result = self._transport.request(
+            "POST",
+            self._endpoint,
+            headers=self._headers,
+            data=data,
+            timeout=_transport_timeout(timeout),
+        )
+        if (
+            result.error is not None
+            and self._transport.is_connection_error(result.error)
+            and (remaining := deadline - time.time()) > 0
+        ):
+            # Immediately retry connection errors once without backoff. These
+            # usually indicate a stale pooled connection that the transport will
+            # reestablish on the next attempt.
+            result = self._transport.request(
+                "POST",
+                self._endpoint,
+                headers=self._headers,
+                data=data,
+                timeout=_transport_timeout(remaining),
+            )
+        return result
+
+    def export(self, data: bytes) -> _ExportResult:
+        """Export a serialized payload, retrying on transient failures.
+
+        :param data: Serialized bytes to send.
+        :returns: An :class:`ExportResult` indicating success or the reason for failure.
+        """
+        data = self._compress(data)
+        deadline = time.time() + self._timeout
+
+        for retry in range(_MAX_RETRIES):
+            backoff = self._compute_backoff(retry)
+            status_code: int | None = None
+            reason: str | None = None
+            export_error: Exception | None
+            retryable: bool
+
+            try:
+                result = self._submit(data, max(deadline - time.time(), 0.0))
+            # pylint: disable-next=broad-exception-caught
+            except Exception as error:
+                export_error = error
+                retryable = False
+            else:
+                status_code = result.status_code
+                reason = result.reason
+                if status_code is not None and 200 <= status_code < 400:
+                    return _ExportResult(True, status_code, reason, None)
+                export_error = result.error
+                retryable = (
+                    _is_retryable(status_code) if status_code else self._transport.is_connection_error(result.error)
+                )
+                if retryable and status_code is not None and (retry_after := _extract_retry_after(result)) is not None:
+                    backoff = retry_after
+
+            if not retryable:
+                self._logger.error(
+                    "Failed to export %s batch code: %s, reason: %s",
+                    self._kind,
+                    status_code,
+                    reason or export_error or "unknown",
+                )
+                return _ExportResult(False, status_code, reason, export_error)
+
+            if retry + 1 == _MAX_RETRIES or backoff > (deadline - time.time()) or self._shutdown_event.is_set():
+                self._logger.error(
+                    "Failed to export %s batch due to timeout, max retries or shutdown.",
+                    self._kind,
+                )
+                return _ExportResult(False, status_code, reason, export_error)
+
+            self._logger.warning(
+                "Transient error %s encountered while exporting %s batch, retrying in %.2fs.",
+                reason or export_error,
+                self._kind,
+                backoff,
+            )
+            shutdown = self._shutdown_event.wait(backoff)
+            if shutdown:
+                self._logger.warning("Shutdown in progress, aborting retry.")
+                break
+
+        return _ExportResult(False, None, None, None)
+
+    def shutdown(self) -> None:
+        """Shutdown the client."""
+        if self._shutdown:
+            self._logger.warning("OTLP client already shutdown, ignoring call")
+            return
+        self._shutdown = True
+        self._shutdown_event.set()
+        self._transport.close()
+
+
+=== TRANSPORT IMPLEMENTATION ===
+class RequestsHTTPTransport(BaseHTTPTransport):
+    def __init__(
+        self,
+        *,
+        verify: bool | str = True,
+        cert: str | tuple[str, str] | None = None,
+        session: requests.Session | None = None,
+        **kwargs: Any,
+    ) -> None:
+        # pylint: disable-next=import-outside-toplevel
+        import requests  # noqa: PLC0415
+
+        self._session = session if session is not None else requests.Session()
+        self._session.verify = verify
+        if cert is not None:
+            self._session.cert = cert
+
+    def request(
+        self,
+        method: str,
+        url: str,
+        *,
+        headers: dict[str, str] | None = None,
+        timeout: float | None = None,
+        data: bytes | None = None,
+    ) -> BaseHTTPResult:
+        try:
+            response = self._session.request(
+                method=method,
+                url=url,
+                headers=headers,
+                data=data,
+                timeout=timeout,
+                allow_redirects=False,
+            )
+        # pylint: disable-next=broad-exception-caught
+        except Exception as error:
+            # pylint: disable-next=unexpected-keyword-arg
+            return RequestsHTTPResult(error=error)
+
+        # pylint: disable-next=unexpected-keyword-arg
+        return RequestsHTTPResult(
+            status_code=response.status_code,
+            reason=response.reason,
+            response=response,
+        )
+
+    # pylint: disable-next=no-self-use
+    def is_connection_error(self, exception: Exception | None) -> bool:
+        return isinstance(exception, _get_connection_error_types())
+
+    def close(self) -> None:
+        self._session.close()
+
+
+=== EXPORT ATTEMPTS ===
+{"attempt": 1, "result": "SpanExportResult.SUCCESS", "total_export_ms": 51.0292}
+{"stage": "address_resolution", "duration_ms": 0.3257, "outcome": "completed"}
+{"stage": "tcp_connect", "duration_ms": 0.1178, "outcome": "completed"}
+{"stage": "http_send", "duration_ms": 1.3979, "outcome": "completed"}
+{"stage": "http_request", "duration_ms": 50.5048, "outcome": "completed"}
+{"attempt": 2, "result": "SpanExportResult.SUCCESS", "total_export_ms": 7.6589}
+{"stage": "http_send", "duration_ms": 2.1806, "outcome": "completed"}
+{"stage": "http_request", "duration_ms": 3.8231, "outcome": "completed"}
+{"attempt": 3, "result": "SpanExportResult.SUCCESS", "total_export_ms": 7.0392}
+{"stage": "http_send", "duration_ms": 1.7607, "outcome": "completed"}
+{"stage": "http_request", "duration_ms": 3.4208, "outcome": "completed"}
+
+PASS: UP_HOSTNAME diagnostic completed
+
+=== STOP COLLECTOR ===
+ Container wbs00401-observability-otel-collector-1 Stopping
+ Container wbs00401-observability-otel-collector-1 Stopped
+
+=== B: COLLECTOR DOWN — HOSTNAME ===
+
+=== SCENARIO: DOWN_HOSTNAME ===
+Destination: otel-collector
+Client implementation: _OTLPHTTPClient
+
+=== EXPORT ATTEMPTS ===
+{"attempt": 1, "result": "SpanExportResult.FAILURE", "total_export_ms": 5014.5587}
+{"stage": "address_resolution", "duration_ms": 5011.5537, "outcome": "gaierror"}
+{"stage": "http_send", "duration_ms": 5011.989, "outcome": "ConnectionError"}
+{"stage": "http_request", "duration_ms": 5013.724, "outcome": "ConnectionError"}
+Failed to export spans batch due to timeout, max retries or shutdown.
+Failed to export spans batch due to timeout, max retries or shutdown.
+{"attempt": 2, "result": "SpanExportResult.FAILURE", "total_export_ms": 5011.1523}
+{"stage": "address_resolution", "duration_ms": 5010.0413, "outcome": "gaierror"}
+{"stage": "http_send", "duration_ms": 5010.3255, "outcome": "ConnectionError"}
+{"stage": "http_request", "duration_ms": 5010.5735, "outcome": "ConnectionError"}
+Failed to export spans batch due to timeout, max retries or shutdown.
+{"attempt": 3, "result": "SpanExportResult.FAILURE", "total_export_ms": 5012.528}
+{"stage": "address_resolution", "duration_ms": 5011.1902, "outcome": "gaierror"}
+{"stage": "http_send", "duration_ms": 5011.4007, "outcome": "ConnectionError"}
+{"stage": "http_request", "duration_ms": 5011.6928, "outcome": "ConnectionError"}
+
+PASS: DOWN_HOSTNAME diagnostic completed
+
+=== C: COLLECTOR DOWN — NUMERIC IP ===
+
+=== SCENARIO: DOWN_IP ===
+Destination: 172.21.0.2
+Client implementation: _OTLPHTTPClient
+
+=== EXPORT ATTEMPTS ===
+Failed to export spans batch due to timeout, max retries or shutdown.
+{"attempt": 1, "result": "SpanExportResult.FAILURE", "total_export_ms": 2009.6593}
+{"stage": "address_resolution", "duration_ms": 0.0145, "outcome": "completed"}
+{"stage": "tcp_connect", "duration_ms": 2005.1438, "outcome": "TimeoutError"}
+{"stage": "http_send", "duration_ms": 2006.214, "outcome": "ConnectTimeout"}
+{"stage": "http_request", "duration_ms": 2008.1251, "outcome": "ConnectTimeout"}
+Failed to export spans batch due to timeout, max retries or shutdown.
+{"attempt": 2, "result": "SpanExportResult.FAILURE", "total_export_ms": 2014.8409}
+{"stage": "address_resolution", "duration_ms": 0.0423, "outcome": "completed"}
+{"stage": "tcp_connect", "duration_ms": 2007.2798, "outcome": "TimeoutError"}
+{"stage": "http_send", "duration_ms": 2009.0384, "outcome": "ConnectTimeout"}
+{"stage": "http_request", "duration_ms": 2010.6079, "outcome": "ConnectTimeout"}
+{"attempt": 3, "result": "SpanExportResult.FAILURE", "total_export_ms": 2015.6471}
+{"stage": "address_resolution", "duration_ms": 0.086, "outcome": "completed"}
+{"stage": "tcp_connect", "duration_ms": 2007.5832, "outcome": "TimeoutError"}
+{"stage": "http_send", "duration_ms": 2009.5298, "outcome": "ConnectTimeout"}
+{"stage": "http_request", "duration_ms": 2010.8551, "outcome": "ConnectTimeout"}
+Failed to export spans batch due to timeout, max retries or shutdown.
+
+PASS: DOWN_IP diagnostic completed
+
+=== RESTORE COLLECTOR ===
+ Container wbs00401-observability-otel-collector-1 Starting
+ Container wbs00401-observability-otel-collector-1 Started
+
+=== VERIFY RECOVERY ===
+
+=== SCENARIO: RECOVERED_HOSTNAME ===
+Destination: otel-collector
+Client implementation: _OTLPHTTPClient
+
+=== EXPORT ATTEMPTS ===
+{"attempt": 1, "result": "SpanExportResult.SUCCESS", "total_export_ms": 3.3353}
+{"stage": "address_resolution", "duration_ms": 0.2273, "outcome": "completed"}
+{"stage": "tcp_connect", "duration_ms": 0.0966, "outcome": "completed"}
+{"stage": "http_send", "duration_ms": 1.1168, "outcome": "completed"}
+{"stage": "http_request", "duration_ms": 2.7156, "outcome": "completed"}
+Traceback (most recent call last):
+  File "<stdin>", line 104, in <module>
+AssertionError

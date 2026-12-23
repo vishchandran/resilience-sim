@@ -1,0 +1,43 @@
+
+=== MIDDLEWARE FAULT-INJECTION REGRESSION ===
+test_application_and_telemetry_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_application_and_telemetry_failure) ... Telemetry operation failed: structured log
+Telemetry operation failed: span completion
+ok
+test_application_exception_preserved (test_telemetry_middleware.TelemetryMiddlewareTests.test_application_exception_preserved) ... ok
+test_context_attachment_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_context_attachment_failure) ... Telemetry operation failed: request trace initialization
+ok
+test_context_cleanup_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_context_cleanup_failure) ... Telemetry operation failed: context cleanup
+ok
+test_context_extraction_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_context_extraction_failure) ... Telemetry operation failed: request trace initialization
+ok
+test_counter_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_counter_failure) ... Telemetry operation failed: request counter
+ok
+test_health_endpoint_bypasses_telemetry (test_telemetry_middleware.TelemetryMiddlewareTests.test_health_endpoint_bypasses_telemetry) ... ok
+test_histogram_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_histogram_failure) ... Telemetry operation failed: request duration
+ok
+test_log_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_log_failure) ... Telemetry operation failed: structured log
+ok
+test_normal_request (test_telemetry_middleware.TelemetryMiddlewareTests.test_normal_request) ... ok
+test_span_attribute_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_span_attribute_failure) ... Telemetry operation failed: span attributes
+ok
+test_span_completion_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_span_completion_failure) ... Telemetry operation failed: span completion
+ok
+test_span_creation_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_span_creation_failure) ... Telemetry operation failed: request trace initialization
+ok
+test_telemetry_disabled (test_telemetry_middleware.TelemetryMiddlewareTests.test_telemetry_disabled) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.061s
+
+OK
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Middleware fault-injection regression

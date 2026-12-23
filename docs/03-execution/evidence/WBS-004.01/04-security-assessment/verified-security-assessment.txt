@@ -1,0 +1,119 @@
+
+=== ASSESSMENT TIMESTAMP ===
+2026-12-23T17:19:12Z
+
+=== IMAGE IDENTITY VALIDATION ===
+Reference service: sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e
+Collector: sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+PASS: Candidate image identities unchanged
+
+=== PREPARE FRESH VULNERABILITY DATABASE ===
+2026-12-23T17:19:12Z	INFO	[vulndb] Need to update DB
+2026-12-23T17:19:12Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-23T17:19:12Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+5.31 MiB / 147.69 MiB [-->___________________________________________________________] 3.60% ? p/s ?18.98 MiB / 147.69 MiB [------->____________________________________________________] 12.85% ? p/s ?30.80 MiB / 147.69 MiB [------------>_______________________________________________] 20.85% ? p/s ?42.33 MiB / 147.69 MiB [------------->_________________________________] 28.66% 61.69 MiB p/s ETA 1s55.76 MiB / 147.69 MiB [----------------->_____________________________] 37.76% 61.69 MiB p/s ETA 1s68.75 MiB / 147.69 MiB [--------------------->_________________________] 46.55% 61.69 MiB p/s ETA 1s80.25 MiB / 147.69 MiB [------------------------->_____________________] 54.33% 61.79 MiB p/s ETA 1s90.94 MiB / 147.69 MiB [---------------------------->__________________] 61.57% 61.79 MiB p/s ETA 0s101.44 MiB / 147.69 MiB [------------------------------->______________] 68.68% 61.79 MiB p/s ETA 0s112.40 MiB / 147.69 MiB [----------------------------------->__________] 76.11% 61.26 MiB p/s ETA 0s123.06 MiB / 147.69 MiB [-------------------------------------->_______] 83.32% 61.26 MiB p/s ETA 0s133.78 MiB / 147.69 MiB [----------------------------------------->____] 90.58% 61.26 MiB p/s ETA 0s144.40 MiB / 147.69 MiB [-------------------------------------------->_] 97.77% 60.75 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 60.75 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 60.75 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 57.18 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 57.18 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 57.18 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 53.49 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 53.49 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 53.49 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 50.04 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 50.04 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 50.04 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 46.81 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 46.81 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 46.81 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 43.79 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 43.79 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 43.79 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 40.97 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 40.97 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 40.97 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 38.32 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 38.32 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 38.32 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 35.85 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 35.85 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 35.85 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 33.54 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 33.54 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 33.54 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 31.37 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 31.37 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 31.37 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 29.35 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-----------------------------------------------] 100.00% 16.10 MiB p/s 9.4s2026-12-23T17:19:23Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+{
+  "schema_version": 1,
+  "databaseSha256": "c3bc8083e725762978768d10ad632162ddec673b77f76b210dc241a851835e57",
+  "metadata": {
+    "Version": 2,
+    "NextUpdate": "2026-12-24T13:12:32.083976449Z",
+    "UpdatedAt": "2026-12-23T13:12:32.083977117Z",
+    "DownloadedAt": "2026-12-23T17:19:23.027742546Z"
+  }
+}
+PASS: Vulnerability database snapshot prepared
+
+=== VERIFY DATABASE SNAPSHOT ===
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+
+=== REFERENCE SERVICE SECURITY GATE ===
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+2026-12-23T17:19:29Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-23T17:19:29Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-12-23T17:19:29Z	INFO	Detected OS	family="alpine" version="3.25.0"
+2026-12-23T17:19:29Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-23T17:19:29Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=38
+2026-12-23T17:19:29Z	INFO	Number of language-specific files	num=1
+2026-12-23T17:19:29Z	INFO	[python-pkg] Detecting vulnerabilities...
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+Stage: publication
+Findings: {"UNKNOWN":0,"LOW":0,"MEDIUM":0,"HIGH":0,"CRITICAL":0}
+PASS: Security evaluation completed
+SECURITY_GATE_RESULT=PASS
+Reference service gate exit: 0
+
+=== COLLECTOR SECURITY GATE ===
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+2026-12-23T17:19:33Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-23T17:19:33Z	INFO	Number of language-specific files	num=1
+2026-12-23T17:19:33Z	INFO	[gobinary] Detecting vulnerabilities...
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+Stage: publication
+Findings: {"UNKNOWN":0,"LOW":0,"MEDIUM":0,"HIGH":0,"CRITICAL":0}
+PASS: Security evaluation completed
+SECURITY_GATE_RESULT=PASS
+Collector gate exit: 0
+
+=== POST-ASSESSMENT DATABASE VERIFICATION ===
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+PASS: Both assessments used the verified snapshot
+
+=== VULNERABILITY FINDINGS ===
+
+--- reference-service-scan.json ---
+Total findings: 0
+CRITICAL: 0
+HIGH: 0
+MEDIUM: 0
+LOW: 0
+UNKNOWN: 0
+
+Detailed findings:
+
+--- otel-collector-scan.json ---
+Total findings: 0
+CRITICAL: 0
+HIGH: 0
+MEDIUM: 0
+LOW: 0
+UNKNOWN: 0
+
+Detailed findings:
+
+=== SECURITY EVIDENCE INVENTORY ===
+total 1160
+-rw-r--r--  1 vishnuchandran  wheel   309B Dec 23 12:19 database-snapshot.json
+-rw-r--r--  1 vishnuchandran  wheel   407K Dec 23 12:19 otel-collector-scan.json
+-rw-r--r--  1 vishnuchandran  wheel   124K Dec 23 12:19 reference-service-scan.json
+
+=== SECURITY EVIDENCE CHECKSUMS ===
+0d9ca812b722180d85d70f7eef10489234f70ba81e0d98a8d94bbcff62af12b4  /tmp/wbs-00401-security/database-snapshot.json
+2d5ade47c0114b723059c7112eff279c2902b41a98eeef2cd33039f44359b406  /tmp/wbs-00401-security/otel-collector-scan.json
+38aab2bbfdb8d41a080b1e1c1faf1e6145c01ec654cb33696b4342398bef6707  /tmp/wbs-00401-security/reference-service-scan.json
+
+=== SECURITY GATE SUMMARY ===
+Reference service: 0
+OpenTelemetry collector: 0
+Exit 0: Gate passed
+Exit 1: Policy blocked
+Exit 2: Scanner or evidence error
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Both security release gates passed

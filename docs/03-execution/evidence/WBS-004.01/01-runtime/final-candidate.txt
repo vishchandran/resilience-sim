@@ -1,0 +1,218 @@
+
+=== BUILD FINAL CANDIDATE ===
+PASS: infra/build/python/Dockerfile
+PASS: infra/build/python-runtime/Dockerfile
+PASS: infra/build/validation/Dockerfile
+PASS: infra/build/postgresql/Dockerfile
+PASS: Central base-image inventory validated
+Building: resilience-sim/reference-service:wbs-00401-final
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.35kB done
+#1 DONE 0.0s
+
+#2 [context bootstrap] load .dockerignore
+#2 transferring bootstrap: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 96B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.29kB done
+#5 DONE 0.0s
+
+#6 [stage-0 1/8] FROM docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+#6 resolve docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7 0.0s done
+#6 DONE 0.0s
+
+#7 [context bootstrap] load from client
+#7 transferring bootstrap: 38B done
+#7 DONE 0.0s
+
+#8 [stage-0 4/8] COPY --from=bootstrap requirements.txt /tmp/bootstrap.lock
+#8 CACHED
+
+#9 [stage-0 6/8] RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple     --require-hashes     --only-binary=:all:     -r /tmp/bootstrap.lock     && python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple     --require-hashes     --only-binary=:all:     -r requirements.txt     && python -m pip uninstall -y setuptools     && python -m pip check     && python -m pip uninstall -y pip     && rm /tmp/bootstrap.lock
+#9 CACHED
+
+#10 [stage-0 5/8] COPY requirements.txt .
+#10 CACHED
+
+#11 [stage-0 2/8] RUN apk upgrade --no-cache
+#11 CACHED
+
+#12 [stage-0 3/8] WORKDIR /app
+#12 CACHED
+
+#13 [stage-0 7/8] RUN addgroup -S -g 10001 appgroup     && adduser -S -D -H -u 10001        -G appgroup appuser
+#13 CACHED
+
+#14 [stage-0 8/8] COPY application/ ./application/
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:6a43afb6681f99738fdf665abf131dc588405c3d84c9170a0b4839b4d1fd0cd3 done
+#15 exporting config sha256:2ad7d6da47213cfa1d616fc44cd130f2476b6cbe49df0c2efac79417b79a93f3 done
+#15 exporting attestation manifest sha256:5a82f2dd514e9cc2281fd38287cd441e7c86302096ccbcd6357c34542d97d09a done
+#15 exporting manifest list sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e done
+#15 naming to docker.io/resilience-sim/reference-service:wbs-00401-final done
+#15 unpacking to docker.io/resilience-sim/reference-service:wbs-00401-final done
+#15 DONE 0.1s
+Image=sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e Architecture=arm64 OS=linux User=10001:10001
+PASS: Application image built
+
+=== FINAL IMAGE IDENTITY ===
+ID=sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e Architecture=arm64 User=10001:10001 Size=127182256
+
+=== PACKAGED IMAGE REGRESSION ===
+test_application_shutdown_survives_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_application_shutdown_survives_failure) ... Telemetry shutdown failed
+ok
+test_application_startup_survives_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_application_startup_survives_failure) ... Telemetry initialization failed
+ok
+test_log_exporter_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_log_exporter_failure) ... ok
+test_log_processor_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_log_processor_failure) ... ok
+test_logger_provider_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_logger_provider_failure) ... ok
+test_meter_provider_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_meter_provider_failure) ... Cannot call collect on a MetricReader until it is registered on a MeterProvider
+ok
+test_metric_exporter_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_metric_exporter_failure) ... ok
+test_metric_reader_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_metric_reader_failure) ... ok
+test_normal_lifecycle (test_telemetry_lifecycle.TelemetryLifecycleTests.test_normal_lifecycle) ... ok
+test_repeated_shutdown (test_telemetry_lifecycle.TelemetryLifecycleTests.test_repeated_shutdown) ... ok
+test_reverse_order_shutdown (test_telemetry_lifecycle.TelemetryLifecycleTests.test_reverse_order_shutdown) ... ok
+test_shutdown_failure_isolation (test_telemetry_lifecycle.TelemetryLifecycleTests.test_shutdown_failure_isolation) ... Telemetry shutdown failed: Mock
+ok
+test_trace_exporter_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_trace_exporter_failure) ... ok
+test_trace_processor_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_trace_processor_failure) ... ok
+test_trace_provider_failure (test_telemetry_lifecycle.TelemetryLifecycleTests.test_trace_provider_failure) ... ok
+test_client_error_severity (test_telemetry_log_metadata.TelemetryLogMetadataTests.test_client_error_severity) ... ok
+test_event_timestamp (test_telemetry_log_metadata.TelemetryLogMetadataTests.test_event_timestamp) ... ok
+test_server_error_severity (test_telemetry_log_metadata.TelemetryLogMetadataTests.test_server_error_severity) ... ok
+test_success_severity (test_telemetry_log_metadata.TelemetryLogMetadataTests.test_success_severity) ... ok
+test_application_and_telemetry_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_application_and_telemetry_failure) ... Telemetry operation failed: structured log
+Telemetry operation failed: span completion
+ok
+test_application_exception_preserved (test_telemetry_middleware.TelemetryMiddlewareTests.test_application_exception_preserved) ... ok
+test_context_attachment_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_context_attachment_failure) ... Telemetry operation failed: request trace initialization
+ok
+test_context_cleanup_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_context_cleanup_failure) ... Telemetry operation failed: context cleanup
+ok
+test_context_extraction_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_context_extraction_failure) ... Telemetry operation failed: request trace initialization
+ok
+test_counter_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_counter_failure) ... Telemetry operation failed: request counter
+ok
+test_health_endpoint_bypasses_telemetry (test_telemetry_middleware.TelemetryMiddlewareTests.test_health_endpoint_bypasses_telemetry) ... ok
+test_histogram_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_histogram_failure) ... Telemetry operation failed: request duration
+ok
+test_log_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_log_failure) ... Telemetry operation failed: structured log
+ok
+test_normal_request (test_telemetry_middleware.TelemetryMiddlewareTests.test_normal_request) ... ok
+test_span_attribute_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_span_attribute_failure) ... Telemetry operation failed: span attributes
+ok
+test_span_completion_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_span_completion_failure) ... Telemetry operation failed: span completion
+ok
+test_span_creation_failure (test_telemetry_middleware.TelemetryMiddlewareTests.test_span_creation_failure) ... Telemetry operation failed: request trace initialization
+ok
+test_telemetry_disabled (test_telemetry_middleware.TelemetryMiddlewareTests.test_telemetry_disabled) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.168s
+
+OK
+
+=== PRE-DEPLOYMENT VALIDATION ===
+Rollback image=sha256:040551dc126597cd7a30abd5a6c223bfe0003acecc1f3f245e1804e424412cf7
+
+=== CONFIGURE FINAL IMAGE ===
+PASS: Final candidate configured
+
+=== DEPLOY FINAL CANDIDATE ===
+ Container wbs00401-observability-reference-b-1 Recreate
+ Container wbs00401-observability-reference-a-1 Recreate
+ Container wbs00401-observability-reference-b-1 Recreated
+ Container wbs00401-observability-reference-a-1 Recreated
+ Container wbs00401-observability-reference-b-1 Starting
+ Container wbs00401-observability-reference-a-1 Starting
+ Container wbs00401-observability-reference-b-1 Started
+ Container wbs00401-observability-reference-a-1 Started
+ Container wbs00401-observability-reference-b-1 Waiting
+ Container wbs00401-observability-reference-a-1 Waiting
+ Container wbs00401-observability-reference-a-1 Healthy
+ Container wbs00401-observability-reference-b-1 Healthy
+
+=== COLLECTOR CONTINUITY ===
+PASS: Collector container unchanged
+
+=== APPLICATION VALIDATION ===
+
+--- Reference a ---
+PASS: GET / -> 200
+PASS: GET /health/live -> 200
+PASS: GET /health/ready -> 200
+PASS: GET /not-found -> 404
+PASS: POST / -> 405
+PASS: 5/5 application checks
+
+--- Reference b ---
+PASS: GET / -> 200
+PASS: GET /health/live -> 200
+PASS: GET /health/ready -> 200
+PASS: GET /not-found -> 404
+PASS: POST / -> 405
+PASS: 5/5 application checks
+
+=== RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   43 hours ago    Up 2 minutes             4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-final                                                       "python -m uvicorn a…"   reference-a      8 seconds ago   Up 7 seconds (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-final                                                       "python -m uvicorn a…"   reference-b      8 seconds ago   Up 7 seconds (healthy)   8080/tcp
+
+=== RESOURCE UTILIZATION ===
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.04%     30.18MiB / 128MiB   23.57%    81.8kB / 10.2kB   0B / 0B     7
+43867f9cd762   wbs00401-observability-reference-a-1      0.33%     46.91MiB / 96MiB    48.86%    2.9kB / 3.14kB    0B / 0B     5
+d092707c6989   wbs00401-observability-reference-b-1      2.44%     44.9MiB / 96MiB     46.77%    2.9kB / 3.14kB    0B / 0B     5
+
+=== APPLICATION STARTUP LOGS ===
+reference-b-1  | INFO:     Started server process [1]
+reference-b-1  | INFO:     Waiting for application startup.
+reference-b-1  | INFO:     Application startup complete.
+reference-b-1  | INFO:     Uvicorn running on http://172.30.241.10:8080 (Press CTRL+C to quit)
+reference-b-1  | INFO:     172.30.241.10:41158 - "GET /health/live HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:41174 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:41178 - "GET /health/live HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:41188 - "GET /health/ready HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:41196 - "GET /not-found HTTP/1.1" 404 Not Found
+reference-b-1  | INFO:     172.30.241.10:41206 - "POST / HTTP/1.1" 405 Method Not Allowed
+reference-a-1  | INFO:     Started server process [1]
+reference-a-1  | INFO:     Waiting for application startup.
+reference-a-1  | INFO:     Application startup complete.
+reference-a-1  | INFO:     Uvicorn running on http://172.30.240.10:8080 (Press CTRL+C to quit)
+reference-a-1  | INFO:     172.30.240.10:51118 - "GET /health/live HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:51128 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:51142 - "GET /health/live HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:51148 - "GET /health/ready HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:51164 - "GET /not-found HTTP/1.1" 404 Not Found
+reference-a-1  | INFO:     172.30.240.10:51180 - "POST / HTTP/1.1" 405 Method Not Allowed
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Final candidate image built
+PASS: Packaged telemetry regression
+PASS: 10/10 application functional checks
+PASS: Final candidate deployed in both regions

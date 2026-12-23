@@ -1,0 +1,89 @@
+
+=== SECURITY ASSESSMENT SCOPE ===
+Assessment UTC: 2026-12-23T17:17:27Z
+
+--- Reference service ---
+ID=sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e Architecture=arm64 User=10001:10001
+
+--- OpenTelemetry collector ---
+Pinned reference: otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+ID=sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83 Architecture=arm64 User=10001:10001
+
+=== EXISTING SECURITY POLICY ===
+{
+  "schema_version": 1,
+  "policy_id": "SEC-POL-001",
+  "scan_severities": [
+    "UNKNOWN",
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "engineering": {
+    "vulnerability_findings": "report",
+    "scanner_failure": "block"
+  },
+  "publication": {
+    "CRITICAL": "block",
+    "HIGH": "block",
+    "MEDIUM": "block_if_fix_identified_else_require_approval",
+    "LOW": "require_remediation_tracking",
+    "UNKNOWN": "require_assessment",
+    "scanner_failure": "block"
+  },
+  "deployment": {
+    "approved_digest_required": true,
+    "integrity_verification_required": true,
+    "current_security_assessment_required": true
+  },
+  "automatic_exclusions_allowed": false
+}
+
+=== REFERENCE SERVICE RELEASE GATE ===
+2026-12-23T17:17:28Z	INFO	[vulndb] Need to update DB
+2026-12-23T17:17:28Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-23T17:17:28Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+8.00 MiB / 147.69 MiB [--->__________________________________________________________] 5.42% ? p/s ?22.73 MiB / 147.69 MiB [--------->__________________________________________________] 15.39% ? p/s ?37.92 MiB / 147.69 MiB [--------------->____________________________________________] 25.68% ? p/s ?49.86 MiB / 147.69 MiB [--------------->_______________________________] 33.76% 69.75 MiB p/s ETA 1s65.83 MiB / 147.69 MiB [-------------------->__________________________] 44.57% 69.75 MiB p/s ETA 1s80.39 MiB / 147.69 MiB [------------------------->_____________________] 54.43% 69.75 MiB p/s ETA 0s94.05 MiB / 147.69 MiB [----------------------------->_________________] 63.68% 70.00 MiB p/s ETA 0s108.98 MiB / 147.69 MiB [--------------------------------->____________] 73.79% 70.00 MiB p/s ETA 0s122.89 MiB / 147.69 MiB [-------------------------------------->_______] 83.21% 70.00 MiB p/s ETA 0s137.76 MiB / 147.69 MiB [------------------------------------------>___] 93.28% 70.19 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 70.19 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-----------------------------------------------] 100.00% 71.43 MiB p/s 2.3s2026-12-23T17:17:31Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from mirror.gcr.io/aquasec/trivy-db:2: oci download error: download error: failed to download /tmp/trivy-3549659976/oci-download-3323585900/db.tar.gz: mkdir /.cache: permission denied
+ERROR: Scanner infrastructure or evidence validation failed
+Reference service gate exit code: 2
+
+=== COLLECTOR RELEASE GATE ===
+2026-12-23T17:17:32Z	INFO	[vulndb] Need to update DB
+2026-12-23T17:17:32Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-23T17:17:32Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+3.50 MiB / 147.69 MiB [->____________________________________________________________] 2.37% ? p/s ?16.50 MiB / 147.69 MiB [------>_____________________________________________________] 11.17% ? p/s ?28.54 MiB / 147.69 MiB [----------->________________________________________________] 19.33% ? p/s ?42.95 MiB / 147.69 MiB [------------->_________________________________] 29.08% 65.73 MiB p/s ETA 1s57.89 MiB / 147.69 MiB [------------------>____________________________] 39.19% 65.73 MiB p/s ETA 1s70.48 MiB / 147.69 MiB [---------------------->________________________] 47.72% 65.73 MiB p/s ETA 1s82.70 MiB / 147.69 MiB [-------------------------->____________________] 55.99% 65.77 MiB p/s ETA 0s96.98 MiB / 147.69 MiB [------------------------------>________________] 65.66% 65.77 MiB p/s ETA 0s111.23 MiB / 147.69 MiB [---------------------------------->___________] 75.31% 65.77 MiB p/s ETA 0s125.17 MiB / 147.69 MiB [-------------------------------------->_______] 84.75% 66.09 MiB p/s ETA 0s139.45 MiB / 147.69 MiB [------------------------------------------->__] 94.42% 66.09 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 66.09 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-----------------------------------------------] 100.00% 65.90 MiB p/s 2.4s2026-12-23T17:17:36Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from mirror.gcr.io/aquasec/trivy-db:2: oci download error: download error: failed to download /tmp/trivy-3619434213/oci-download-182202744/db.tar.gz: mkdir /.cache: permission denied
+ERROR: Scanner infrastructure or evidence validation failed
+Collector gate exit code: 2
+
+=== VULNERABILITY SUMMARY ===
+
+--- reference-service-scan.json ---
+ERROR: Scan evidence unavailable
+
+--- otel-collector-scan.json ---
+ERROR: Scan evidence unavailable
+
+=== EVIDENCE INVENTORY ===
+total 0
+
+=== SECURITY GATE SUMMARY ===
+Reference service: 2
+OpenTelemetry collector: 2
+Exit 0: Gate passed
+Exit 1: Policy blocked
+Exit 2: Scanner or evidence error
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+BLOCKED: Security clearance not established
+No image publication authorized

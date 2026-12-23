@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "wbs": "WBS-004.01",
+  "recorded_at": "2026-12-23T19:58:16.239540+00:00",
+  "source_commit": "d985b344231905950553d59a88db06f0b9eef479",
+  "original_manifest_sha256": "3f9c9c483ee6935733fd1fd5a6a0cf271be98a19449285a8a51b3f2e878b9ffc",
+  "whitespace_files": 19,
+  "whitespace_lines": 437,
+  "sanitized_metadata_values": 2,
+  "original_evidence_preserved": true,
+  "transformations": [
+    {
+      "file": "01-runtime/collector-resilience.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 4,
+      "original_sha256": "e878ff6b6a39a5a3d826dd3bd4dc9a8a1ca45154e2ad72e7af82eba054afd769",
+      "publication_sha256": "e92065c5ae42a0a251fbdd88a5c2da4fc28aba94485b9d2ee3c4082f2edbb819"
+    },
+    {
+      "file": "01-runtime/final-assurance/normal-signals.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 26,
+      "original_sha256": "18b239d397cd5df465cff6297261f2c0c20e5660b24f27dc5569dee49b39a8ec",
+      "publication_sha256": "5c765fa36480697c302d842d10b9fd2a54319cd6fd13142b857bbb10d3d1fb71"
+    },
+    {
+      "file": "01-runtime/final-assurance/recovered-signals.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 222,
+      "original_sha256": "9b6711beaaa989486182bc58a45313c72e804464d000f84362fd0f7c3994a4c5",
+      "publication_sha256": "b0b607e4ce5c9f34bc26a63876d41c5491e4190f2f586d49a21f8ec02439b5eb"
+    },
+    {
+      "file": "01-runtime/final-assurance.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 9,
+      "original_sha256": "ec72af4ee9978de6cbb7cc04d1f3afd6ba7746280d0be3f3f2c6aab8591e89bd",
+      "publication_sha256": "519edd5b5c80efc74eded5ef990af8aa3a1cc1c384c56c7db3ba786da10214f2"
+    },
+    {
+      "file": "01-runtime/final-candidate.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 12,
+      "original_sha256": "9d78a13cc1d06340ebdc8891dbc7ca10e793eac0442c324d7fe361e945a4b166",
+      "publication_sha256": "e6bb262706e0903f301dc80ae6cd22d5b25c04816e982be100fdd291778e66af"
+    },
+    {
+      "file": "01-runtime/observability-runtime.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 49,
+      "original_sha256": "8c34be80aea762a8817fb27c7806c8f2010ae776891751cd3c302727c15eaefd",
+      "publication_sha256": "163024abb014bf04088716af5b3a6cb4074e7177a5cfa16b79cf64a2c0695988"
+    },
+    {
+      "file": "01-runtime/telemetry-signals.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 4,
+      "original_sha256": "27fdd5c2a3253aab04a59bf6618e23c25d025c2ddcbc64a82b1f5346cd4887c3",
+      "publication_sha256": "620522df11bf237594cd257e315ff7c4ac2fb31e25fd5bd5c615d8e1063d8fee"
+    },
+    {
+      "file": "02-performance-investigation/controlled-latency.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 4,
+      "original_sha256": "07ca756d53d1e599b7931da98092be4e82aab620e713f91960d9509af3736f9a",
+      "publication_sha256": "7d21a0343e3d901d41e13b2811665d66a2c9ea9cdbeb561d6f5fb63cc4f8f7cb"
+    },
+    {
+      "file": "02-performance-investigation/execution-trace/server-disabled.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 20,
+      "original_sha256": "82e9a4f35483d5ff71ba5b31dbbf5520431aace7ee21edf93ef61bbae6b16e4b",
+      "publication_sha256": "1b3b78a11057314c5c811c423c60ad759e02faf29d7c08783c8cbe89e13a9f23"
+    },
+    {
+      "file": "02-performance-investigation/execution-trace/server-down.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 24,
+      "original_sha256": "58291d3e506c96232bb4c3fcc5b68f265e80b2878f6c3a92d23dbf8e635c591d",
+      "publication_sha256": "f915ff394cd16d54808880d53bc6a7ef98d60a7beaf230b5164314d1863fb674"
+    },
+    {
+      "file": "02-performance-investigation/execution-trace/server-up.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 13,
+      "original_sha256": "da608b321f115b33b275f0b1c7231b16a55e196d131ed984b09129208e823b95",
+      "publication_sha256": "3e1fb88d0eb5d286a0d2e2e75c226e06e5b7244cbc1fe8a2cac5cc19d8c6d4ff"
+    },
+    {
+      "file": "02-performance-investigation/exporter-timeout-diagnostic.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 4,
+      "original_sha256": "1307597621190564e6d2e13cdecd7d10568ff17a97796d1c54d2b3a08f141034",
+      "publication_sha256": "20e2a12b1c2538ec9f0e92101a4eb3c79abb378c4fed4d45c8e74fc6d604f634"
+    },
+    {
+      "file": "03-telemetry-hardening/hardened-build.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 1,
+      "original_sha256": "7805caf4db495fdaf1fa43acb7bd5d789708740350a1c561c1e47ddf8e54e5d8",
+      "publication_sha256": "e3f8f8987a76cea5caa822208cb96d7d78f35dc7c9fa1ed2b0c8eff188f8c062"
+    },
+    {
+      "file": "03-telemetry-hardening/hardened-correlation.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 4,
+      "original_sha256": "8c2ac6be4d2d464453843cc1a70854b4011f2c114bf37a87aaed32a7b26e6330",
+      "publication_sha256": "ef236f4e4057b5b72b2676bdb08310b3c0c4ec8bd1fc6d55a60e7bdd91288fdd"
+    },
+    {
+      "file": "03-telemetry-hardening/lifecycle-hardening.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 13,
+      "original_sha256": "6e2f753177f4d197e60665e92816f7f83c49e2d76a0884b0fb2b5f323a0e2e3e",
+      "publication_sha256": "aa016f25eab8ead5f497b2810bac1674a3166b41f013aa9a3978c31243b9d0fe"
+    },
+    {
+      "file": "03-telemetry-hardening/log-metadata-fix.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 1,
+      "original_sha256": "93a630273e7e4fe9cc9e26d5d8559ad8607116c294fb5301841377f8700f4d35",
+      "publication_sha256": "584dbc9ba70bada9e48984b8861403f5d7939695e147912a6063c284a9957320"
+    },
+    {
+      "file": "03-telemetry-hardening/middleware-hardening.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 21,
+      "original_sha256": "cf9e1f25b94d0d0686351e2e18b777524609fb5dcf1269ee7e14a5f12ab02616",
+      "publication_sha256": "7ee23e9bbe7fd0bc76487e2605d68db47260f006c525663a55022d05116d53a6"
+    },
+    {
+      "file": "05-continuous-monitoring/external-ci-enforcement.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 3,
+      "original_sha256": "513d7c379ff771b8cbebc03a625893510a9919ff07fc1fc1febd052956ed795c",
+      "publication_sha256": "c0b564ecbda722eb7212409a93fd72be52b198616609b0d6a57d2c10c545023a"
+    },
+    {
+      "file": "05-continuous-monitoring/monitoring-integration.txt",
+      "rca": "RCA-007",
+      "operation": "remove-trailing-whitespace",
+      "affected_lines": 3,
+      "original_sha256": "f928d147266cc0e4f780dbb2cd8c976afddd94154a20e715e6bfe28bacfb0eb1",
+      "publication_sha256": "dd39e4e6e0b7e86a807a3c91b09eaad7401e74f56bca0495582c97272a168b16"
+    },
+    {
+      "file": "04-security-assessment/security/reference-service-scan.json",
+      "rca": "RCA-009",
+      "operation": "sanitize-inherited-public-gpg-fingerprint",
+      "affected_values": 2,
+      "original_sha256": "38aab2bbfdb8d41a080b1e1c1faf1e6145c01ec654cb33696b4342398bef6707",
+      "publication_sha256": "f2f0795b84f089e40d9477637f0c4bf4e96b108e9ca5ed3bb54e9f16a16f4f5a",
+      "classification": "confirmed-false-positive",
+      "locations": [
+        "Metadata.ImageConfig.history.5.created_by",
+        "Metadata.ImageConfig.config.Env.2"
+      ],
+      "upstream_image": "python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7"
+    }
+  ]
+}

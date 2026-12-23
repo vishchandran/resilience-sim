@@ -1,0 +1,102 @@
+
+=== CREATE INVENTORY REGRESSION TESTS ===
+
+=== TEST SYNTAX VALIDATION ===
+
+=== EXECUTE INVENTORY REGRESSION ===
+✔ Accept valid external runtime inventory (1.541916ms)
+✔ Reject unsupported schema (0.920792ms)
+✔ Reject incorrect architecture (0.227875ms)
+✔ Reject empty inventory (6.939125ms)
+✔ Reject duplicate image ID (0.335333ms)
+✔ Reject duplicate image reference (0.154875ms)
+✔ Reject mutable image tag (0.453584ms)
+✔ Reject invalid digest (0.104041ms)
+✔ Reject internally managed image (0.093875ms)
+✔ Reject disabled monitoring (0.146375ms)
+✔ Reject unsupported remediation method (0.102459ms)
+✔ Reject runtime reference mismatch (0.115042ms)
+✔ Reject missing Compose service (0.136792ms)
+✔ Reject invalid reference file path (0.085375ms)
+✔ Reject invalid Compose file path (0.093875ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.469125
+
+=== EXISTING INVENTORY VALIDATION ===
+PASS: otel-collector — otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+PASS: 1 external runtime images validated
+PASS: infra/build/python/Dockerfile
+PASS: infra/build/python-runtime/Dockerfile
+PASS: infra/build/validation/Dockerfile
+PASS: infra/build/postgresql/Dockerfile
+PASS: Central base-image inventory validated
+
+=== IDENTIFY CI ENFORCEMENT POINTS ===
+79-      - name: Validate Node.js scripts
+80-        run: |
+81-          set -e
+82-          while IFS= read -r -d '' file; do
+83-            node --check "$file"
+84-          done < <(find scripts -type f -name '*.mjs' -print0)
+85-
+86-      - name: Validate approved base images
+87:        run: node scripts/engineering/validation/base-images.mjs
+88-
+89-      - name: Execute security automation unit tests
+90:        run: node --test tests/unit/security/*.test.mjs
+91-
+92-      - name: Execute certificate authority regression
+93-        run: |
+94-          set -euo pipefail
+95-          openssl version
+96-          bash tests/unit/pki/test-certificates.sh
+97-
+98-      - name: Validate Python scripts
+99-        run: python -m compileall -q scripts infra
+100-
+101-  compose-validation:
+102-    name: Compose Configuration
+--
+576-        run: |
+577-          set -euo pipefail
+578-          test "$(uname -m)" = "aarch64"
+579-          node --version
+580-          docker buildx version
+581-          gh --version
+582-
+583-      - name: Execute security regression
+584:        run: node --test tests/unit/security/*.test.mjs
+585-
+586-      - name: Execute source-bound remediation lifecycle
+587-        run: |
+588-          set -euo pipefail
+589-
+590-          mkdir -p security-reports
+591-
+592-          node scripts/engineering/security/evidence-integrity.mjs \
+593-            start > security-reports/execution-start.json
+594-
+595-          bash scripts/engineering/security/run-remediation.sh
+596-
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-runtime-images.test.mjs
+
+PASS: External inventory regression completed

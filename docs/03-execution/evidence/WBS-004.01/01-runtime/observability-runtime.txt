@@ -1,0 +1,88 @@
+
+=== CREATE TELEMETRY VALIDATION COMPOSE ===
+
+=== CHECK EXISTING DOCKER NETWORKS ===
+bridge 172.17.0.0/16
+host
+none
+partner-integration-platform_default 172.19.0.0/16
+payment-sim_default 172.18.0.0/16
+resilience-sim-dev_ca_data 10.240.2.0/24
+resilience-sim-dev_ca_gmt_data 10.240.6.0/24
+resilience-sim-dev_ca_ledger_data 10.240.8.0/24
+resilience-sim-dev_ca_private 10.240.1.0/24
+resilience-sim-dev_ca_wire_data 10.240.7.0/24
+resilience-sim-dev_customer_dmz 10.240.0.0/24
+resilience-sim-dev_integration_dmz 10.240.5.0/24
+resilience-sim-dev_us_data 10.240.4.0/24
+resilience-sim-dev_us_gmt_data 10.240.9.0/24
+resilience-sim-dev_us_ledger_data 10.240.11.0/24
+resilience-sim-dev_us_private 10.240.3.0/24
+resilience-sim-dev_us_wire_data 10.240.10.0/24
+resilience-sim-preprod_ca_gmt_data 10.240.70.0/24
+resilience-sim-preprod_ca_private 10.240.65.0/24
+resilience-sim-prod_ca_gmt_data 10.240.102.0/24
+resilience-sim-prod_ca_private 10.240.97.0/24
+resilience-sim-sit_ca_gmt_data 10.240.38.0/24
+resilience-sim-sit_ca_private 10.240.33.0/24
+
+=== VALIDATE COMPOSE CONFIGURATION ===
+
+=== START VALIDATION ENVIRONMENT ===
+ Network wbs00401-observability_telemetry_b Creating
+ Network wbs00401-observability_app_b Creating
+ Network wbs00401-observability_app_a Creating
+ Network wbs00401-observability_telemetry_a Creating
+ Network wbs00401-observability_telemetry_b Created
+ Network wbs00401-observability_telemetry_a Created
+ Container wbs00401-observability-otel-collector-1 Creating
+ Network wbs00401-observability_app_a Created
+ Container wbs00401-observability-reference-a-1 Creating
+ Network wbs00401-observability_app_b Created
+ Container wbs00401-observability-reference-b-1 Creating
+ Container wbs00401-observability-otel-collector-1 Created
+ Container wbs00401-observability-reference-a-1 Created
+ Container wbs00401-observability-reference-b-1 Created
+ Container wbs00401-observability-reference-b-1 Starting
+ Container wbs00401-observability-otel-collector-1 Starting
+ Container wbs00401-observability-reference-a-1 Starting
+ Container wbs00401-observability-reference-b-1 Started
+ Container wbs00401-observability-otel-collector-1 Started
+ Container wbs00401-observability-reference-a-1 Started
+ Container wbs00401-observability-reference-b-1 Waiting
+ Container wbs00401-observability-otel-collector-1 Waiting
+ Container wbs00401-observability-reference-a-1 Waiting
+ Container wbs00401-observability-otel-collector-1 Healthy
+ Container wbs00401-observability-reference-b-1 Healthy
+ Container wbs00401-observability-reference-a-1 Healthy
+
+=== CONTAINER STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   6 seconds ago   Up 5 seconds             4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      6 seconds ago   Up 5 seconds (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      6 seconds ago   Up 5 seconds (healthy)   8080/tcp
+
+=== COLLECTOR STARTUP LOGS ===
+otel-collector-1  | 2026-12-21T21:51:35.511Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled	{"resource": {"service.instance.id": "fd3f8850-f49e-4064-a0e8-08005cd4f097", "service.name": "otelcol", "service.version": "0.167.0"}}
+otel-collector-1  | 2026-12-21T21:51:35.512Z	info	memorylimiter@v0.167.0/memorylimiter.go:110	Memory limiter configured	{"resource": {"service.instance.id": "fd3f8850-f49e-4064-a0e8-08005cd4f097", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.kind": "processor", "limit_mib": 96, "spike_limit_mib": 24, "check_interval": 1}
+otel-collector-1  | 2026-12-21T21:51:35.513Z	info	service@v0.167.0/service.go:234	Starting otelcol...	{"resource": {"service.instance.id": "fd3f8850-f49e-4064-a0e8-08005cd4f097", "service.name": "otelcol", "service.version": "0.167.0"}, "Version": "0.167.0", "NumCPU": 8, "FIPS140": false}
+otel-collector-1  | 2026-12-21T21:51:35.513Z	info	extensions/extensions.go:43	Starting extensions...	{"resource": {"service.instance.id": "fd3f8850-f49e-4064-a0e8-08005cd4f097", "service.name": "otelcol", "service.version": "0.167.0"}}
+otel-collector-1  | 2026-12-21T21:51:35.514Z	info	otlpreceiver@v1.73.0/otlp.go:205	Starting HTTP server	{"resource": {"service.instance.id": "fd3f8850-f49e-4064-a0e8-08005cd4f097", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "otlp", "otelcol.component.kind": "receiver", "endpoint": "[::]:4318"}
+otel-collector-1  | 2026-12-21T21:51:35.514Z	info	service@v0.167.0/service.go:258	Everything is ready. Begin running and processing data.	{"resource": {"service.instance.id": "fd3f8850-f49e-4064-a0e8-08005cd4f097", "service.name": "otelcol", "service.version": "0.167.0"}}
+
+=== RESOURCE CONSUMPTION ===
+NAME                                      CPU %     MEM USAGE / LIMIT   MEM %
+wbs00401-observability-reference-b-1      0.42%     44.74MiB / 96MiB    46.61%
+wbs00401-observability-reference-a-1      0.54%     46.27MiB / 96MiB    48.20%
+wbs00401-observability-otel-collector-1   0.04%     25.39MiB / 128MiB   19.84%
+
+=== WORKSPACE STATUS ===
+## feat/wbs-00401-otel-foundation...origin/main
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+
+PASS: Observability validation environment started

@@ -1,0 +1,70 @@
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:4e6a5d8e111742d109ac5fa11a4b6d92669d5717c161b571e39858bc71df0353",
+         "platform": {
+            "architecture": "386",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:1f521278916286b9e59d77fcdee568f8b6496a2815cb91c59bebb3adea61d2f1",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:78b16f973dca101ae981cb7048ccad406bf48faa889244ab61fe2c4b2ad394b6",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:41f8efd20a0ceada6a04dc8c45aa3c8eaded0ccf693da080537f73383abbead3",
+         "platform": {
+            "architecture": "arm",
+            "os": "linux",
+            "variant": "v7"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:d86409e3b5d8604ab0e728e9811b1d3b3f6e3f615897009b5e3f08e66e020821",
+         "platform": {
+            "architecture": "ppc64le",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:311e3a8cab8b7a2a46b6d198a3e623269506c5d1bc0fdf2ada2cb66e48d6bc30",
+         "platform": {
+            "architecture": "riscv64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 946,
+         "digest": "sha256:46d42f9dcd2027ed1d5a93e5640ab52a0f058cee3304109f0a36dbb6d100b189",
+         "platform": {
+            "architecture": "s390x",
+            "os": "linux"
+         }
+      }
+   ]
+}

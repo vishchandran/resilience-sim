@@ -1,0 +1,148 @@
+
+=== ASSESSMENT TIMESTAMP ===
+2026-12-23T17:23:36Z
+
+=== PREPARE MONITORING ENVIRONMENT ===
+Evidence directory: /tmp/wbs-00401-monitor-evidence.X0kqvk
+
+=== PREPARE VERIFIED DATABASE ===
+2026-12-23T17:23:36Z	INFO	[vulndb] Need to update DB
+2026-12-23T17:23:36Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-23T17:23:36Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+7.18 MiB / 147.69 MiB [--->__________________________________________________________] 4.86% ? p/s ?22.75 MiB / 147.69 MiB [--------->__________________________________________________] 15.40% ? p/s ?37.84 MiB / 147.69 MiB [--------------->____________________________________________] 25.62% ? p/s ?52.03 MiB / 147.69 MiB [---------------->______________________________] 35.23% 75.11 MiB p/s ETA 1s66.53 MiB / 147.69 MiB [--------------------->_________________________] 45.04% 75.11 MiB p/s ETA 1s80.87 MiB / 147.69 MiB [------------------------->_____________________] 54.76% 75.11 MiB p/s ETA 0s94.50 MiB / 147.69 MiB [------------------------------>________________] 63.98% 74.83 MiB p/s ETA 0s104.15 MiB / 147.69 MiB [-------------------------------->_____________] 70.52% 74.83 MiB p/s ETA 0s112.84 MiB / 147.69 MiB [----------------------------------->__________] 76.40% 74.83 MiB p/s ETA 0s126.78 MiB / 147.69 MiB [--------------------------------------->______] 85.84% 73.48 MiB p/s ETA 0s132.78 MiB / 147.69 MiB [----------------------------------------->____] 89.90% 73.48 MiB p/s ETA 0s144.03 MiB / 147.69 MiB [-------------------------------------------->_] 97.52% 73.48 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 70.98 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 70.98 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 70.98 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 66.40 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 66.40 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 66.40 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 62.12 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 62.12 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 62.12 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 58.11 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 58.11 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 58.11 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 54.36 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 54.36 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 54.36 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 50.85 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 50.85 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 50.85 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 47.57 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 47.57 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 47.57 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 44.50 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 44.50 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 44.50 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 41.63 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 41.63 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 41.63 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 38.95 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 38.95 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 38.95 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 36.43 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 36.43 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-------------------------------------------->] 100.00% 36.43 MiB p/s ETA 0s147.69 MiB / 147.69 MiB [-----------------------------------------------] 100.00% 16.47 MiB p/s 9.2s2026-12-23T17:23:47Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+{
+  "schema_version": 1,
+  "databaseSha256": "c3bc8083e725762978768d10ad632162ddec673b77f76b210dc241a851835e57",
+  "metadata": {
+    "Version": 2,
+    "NextUpdate": "2026-12-24T13:12:32.083976449Z",
+    "UpdatedAt": "2026-12-23T13:12:32.083977117Z",
+    "DownloadedAt": "2026-12-23T17:23:47.39738371Z"
+  }
+}
+PASS: Vulnerability database snapshot prepared
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+
+=== EXECUTE EXTERNAL RUNTIME MONITORING ===
+PASS: otel-collector — otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+PASS: 1 external runtime images validated
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+Assessing external runtime image: otel-collector
+PASS: Registry digest and platform verified
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+2026-12-23T17:23:56Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-23T17:23:57Z	INFO	Number of language-specific files	num=1
+2026-12-23T17:23:57Z	INFO	[gobinary] Detecting vulnerabilities...
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+Stage: publication
+Findings: {"UNKNOWN":0,"LOW":0,"MEDIUM":0,"HIGH":0,"CRITICAL":0}
+PASS: Security evaluation completed
+SECURITY_GATE_RESULT=PASS
+otel-collector: POLICY_PASS
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+{
+  "schema_version": 1,
+  "category": "external-runtime",
+  "assessed_at": "2026-12-23T17:24:00.351Z",
+  "source_commit": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+  "images_assessed": 1,
+  "policy_passed": 1,
+  "policy_blocked": 0,
+  "infrastructure_errors": 0,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "automatic_remediation_authorized": false
+}
+PASS: External runtime security monitoring
+Monitoring exit code: 0
+
+=== VERIFY MONITORING EVIDENCE ===
+PASS: Evidence checksum — database-snapshot.json
+PASS: Evidence checksum — inventory.json
+PASS: Evidence checksum — inventory.tsv
+PASS: Evidence checksum — monitoring-summary.json
+PASS: Evidence checksum — otel-collector-evaluation.log
+PASS: Evidence checksum — otel-collector-identity.json
+PASS: Evidence checksum — otel-collector-pull.log
+PASS: Evidence checksum — otel-collector-scan.log
+PASS: Evidence checksum — otel-collector.json
+PASS: Evidence checksum — results.tsv
+PASS: Evidence checksum — source-commit.txt
+PASS: Monitoring summary and exit code consistent
+PASS: Authorization boundaries preserved
+{
+  "image": "otel-collector",
+  "registered_reference": "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "docker_image_id": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "scanner_image_id": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "direct_identity_match": false,
+  "repository_digests": [
+    "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83"
+  ],
+  "findings": 0
+}
+REVIEW: Manifest/configuration identity mapping required
+PASS: Monitoring evidence checks completed
+
+=== POST-SCAN DATABASE VERIFICATION ===
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+
+=== MONITORING RESULTS ===
+image_id	reference	status
+otel-collector	otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83	POLICY_PASS
+{
+  "schema_version": 1,
+  "category": "external-runtime",
+  "assessed_at": "2026-12-23T17:24:00.351Z",
+  "source_commit": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+  "images_assessed": 1,
+  "policy_passed": 1,
+  "policy_blocked": 0,
+  "infrastructure_errors": 0,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "automatic_remediation_authorized": false
+}
+
+=== RETAIN EVIDENCE LOCATION ===
+total 984
+-rw-r--r--  1 vishnuchandran  wheel   1.0K Dec 23 12:24 checksums.json
+-rw-r--r--  1 vishnuchandran  wheel   308B Dec 23 12:23 database-snapshot.json
+-rw-r--r--  1 vishnuchandran  wheel   518B Dec 23 12:23 inventory.json
+-rw-r--r--  1 vishnuchandran  wheel   116B Dec 23 12:23 inventory.tsv
+-rw-r--r--  1 vishnuchandran  wheel   381B Dec 23 12:24 monitoring-summary.json
+-rw-r--r--  1 vishnuchandran  wheel   120B Dec 23 12:23 otel-collector-evaluation.log
+-rw-r--r--  1 vishnuchandran  wheel   2.6K Dec 23 12:23 otel-collector-identity.json
+-rw-r--r--  1 vishnuchandran  wheel   478B Dec 23 12:23 otel-collector-pull.log
+-rw-r--r--  1 vishnuchandran  wheel   499B Dec 23 12:23 otel-collector-scan.log
+-rw-r--r--  1 vishnuchandran  wheel   407K Dec 23 12:23 otel-collector.json
+-rw-r--r--  1 vishnuchandran  wheel   154B Dec 23 12:23 results.tsv
+-rw-r--r--  1 vishnuchandran  wheel    41B Dec 23 12:23 source-commit.txt
+
+=== EXISTING SECURITY CONTRACT VALIDATION ===
+
+=== REPOSITORY VALIDATION ===
+ M .github/workflows/engineering-ci.yml
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/security/scan-external-runtime.sh
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? scripts/engineering/validation/validate-external-compose.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-runtime-images.test.mjs
+
+=== FINAL MONITORING STATUS ===
+PASS: External runtime monitoring execution

@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+        "RepoTags": [
+            "otel/opentelemetry-collector:latest",
+            "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83"
+        ],
+        "RepoDigests": [
+            "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-11T03:04:06.775838117Z",
+        "Config": {
+            "User": "10001:10001",
+            "ExposedPorts": {
+                "4317/tcp": {},
+                "4318/tcp": {},
+                "55679/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/otelcol"
+            ],
+            "Cmd": [
+                "--config",
+                "/etc/otelcol/config.yaml"
+            ],
+            "WorkingDir": "/",
+            "Labels": {
+                "org.opencontainers.image.created": "2026-12-11T03:00:27Z",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.name": "opentelemetry-collector-releases",
+                "org.opencontainers.image.revision": "6b458ff43ed600e20b4583b65b3f1743927299b0",
+                "org.opencontainers.image.source": "https://github.com/open-telemetry/opentelemetry-collector-releases",
+                "org.opencontainers.image.version": "0.167.0"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 202845060,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:4bfb4864fcfa437a5632670171f52cb7462c3e92a06bfa827df79a74d22e426d",
+                "sha256:6e034d1a5cc5e69f31d279f7312472b733525d56498271933817bcad82e96ef7",
+                "sha256:d911042b3bf937385d328a2f14c9e14ad1dac0700494a0c59ba05073b80b0964"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-23T17:23:53.93999788Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+            "digest": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+            "size": 2310
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/otel/opentelemetry-collector"
+                }
+            ]
+        }
+    }
+]

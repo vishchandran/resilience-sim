@@ -1,0 +1,172 @@
+
+=== ADD RESOLVED COMPOSE VALIDATOR ===
+PASS: Resolved Compose validator added
+
+=== CREATE AUTOMATED RUNTIME VALIDATION ===
+
+=== ADD RESOLVED CONFIGURATION TESTS ===
+PASS: Four resolved configuration tests added
+
+=== VALIDATE JAVASCRIPT SYNTAX ===
+
+=== EXECUTE COMPLETE INVENTORY REGRESSION ===
+✔ Accept valid external runtime inventory (1.148125ms)
+✔ Reject unsupported schema (0.698ms)
+✔ Reject incorrect architecture (0.226833ms)
+✔ Reject empty inventory (4.814666ms)
+✔ Reject duplicate image ID (0.302667ms)
+✔ Reject duplicate image reference (0.159833ms)
+✔ Reject mutable image tag (0.437833ms)
+✔ Reject invalid digest (0.085042ms)
+✔ Reject internally managed image (0.091667ms)
+✔ Reject disabled monitoring (0.146792ms)
+✔ Reject unsupported remediation method (0.106958ms)
+✔ Reject runtime reference mismatch (0.122583ms)
+✔ Reject missing Compose service (0.131584ms)
+✔ Reject invalid reference file path (0.089417ms)
+✔ Reject invalid Compose file path (0.09225ms)
+✔ Accept matching resolved Compose configuration (0.080542ms)
+✔ Reject resolved Compose image mismatch (0.203792ms)
+✔ Reject resolved Compose platform mismatch (0.086917ms)
+✔ Reject missing resolved Compose service (0.06525ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.472666
+
+=== EXECUTE ACTUAL COMPOSE VALIDATION ===
+PASS: Resolved runtime configuration — otel-collector
+PASS: 1 external runtime configurations validated
+
+=== INSPECT CI COMPOSE VALIDATION JOB ===
+  compose-validation:
+    name: Compose Configuration
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, sit, preprod, prod]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate IPAM network policy
+        if: matrix.environment == 'dev'
+        run: node scripts/engineering/validation/ipam.mjs
+
+      - name: Validate Compose configuration
+        env:
+          TARGET_ENV: ${{ matrix.environment }}
+        run: |
+          set -e
+
+          docker compose \
+            --env-file "config/environments/${TARGET_ENV}.env" \
+            -f compose.yaml config --quiet
+
+          for override in \
+            network-test \
+            service-isolation-test \
+            routing-test \
+            storage-test
+          do
+            docker compose \
+              --env-file "config/environments/${TARGET_ENV}.env" \
+              -f compose.yaml \
+              -f "infra/compose/${override}.yaml" \
+              config --quiet
+          done
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+
+      - name: Install verified dependencies
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
+          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/reference-service/requirements.txt -r tests/dependencies/requirements.txt
+          python -m pip check
+
+      - name: Execute unit tests
+        env:
+          PYTHONPATH: services/reference-service
+        run: python -m pytest tests/unit/reference-service -q -W error::DeprecationWarning
+
+      - name: Install isolated CIAM dependencies
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/ciam-venv"
+          PY="$RUNNER_TEMP/ciam-venv/bin/python"
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/ciam/requirements.txt -r tests/dependencies/requirements.txt
+
+          "$PY" -m pip check
+
+      - name: Execute isolated CIAM unit tests
+        env:
+          PYTHONPATH: services/ciam
+        run: |
+          "$RUNNER_TEMP/ciam-venv/bin/python" -m pytest tests/unit/ciam -q -W error::DeprecationWarning
+
+      - name: Install isolated gateway dependencies
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/gateway-venv"
+          PY="$RUNNER_TEMP/gateway-venv/bin/python"
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r infra/build/python/dependencies/requirements.txt
+
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r services/api-gateway/requirements.txt -r tests/dependencies/requirements.txt
+
+          "$PY" -m pip check
+
+      - name: Execute isolated gateway unit tests
+        env:
+          PYTHONPATH: services/api-gateway
+        run: |
+          "$RUNNER_TEMP/gateway-venv/bin/python" -m pytest tests/unit/api-gateway -q -W error::DeprecationWarning
+
+  source-security:
+    name: Source Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? scripts/engineering/validation/validate-external-compose.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-runtime-images.test.mjs
+
+PASS: Resolved Compose validation implemented

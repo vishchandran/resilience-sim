@@ -1,0 +1,107 @@
+
+=== ENFORCE INFRASTRUCTURE FAILURE CONTRACT ===
+PASS: Unexpected failures normalized to exit 2
+PASS: Explicit policy-blocked exit preserved
+
+=== SCANNER SYNTAX VALIDATION ===
+
+=== MISSING OUTPUT ARGUMENT ===
+scripts/engineering/security/scan-external-runtime.sh: line 11: 1: Evidence directory required
+ERROR: External runtime assessment incomplete
+Observed exit: 2
+PASS: Missing argument classified as infrastructure failure
+
+=== MISSING DATABASE ENVIRONMENT ===
+scripts/engineering/security/scan-external-runtime.sh: line 12: SECURITY_SCAN_DB: Verified database required
+ERROR: External runtime assessment incomplete
+Observed exit: 2
+PASS: Missing database classified as infrastructure failure
+
+=== INVALID DATABASE SNAPSHOT ===
+PASS: otel-collector — otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+PASS: 1 external runtime images validated
+node:fs:436
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/wbs00401-failure.nGLSoH/invalid-db/snapshot.json'
+    at Object.readFileSync (node:fs:436:20)
+    at file:///Users/[REDACTED]/resilience-sim-worktrees/wbs-00401/scripts/engineering/security/verify-scan-db.mjs:9:32
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:639:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/wbs00401-failure.nGLSoH/invalid-db/snapshot.json'
+}
+
+Node.js v25.9.0
+ERROR: External runtime assessment incomplete
+Observed exit: 2
+PASS: Invalid database classified as infrastructure failure
+
+=== INVENTORY AND IDENTITY REGRESSION ===
+✔ Accept verified manifest bytes (2.246333ms)
+✔ Reject altered manifest bytes (1.034917ms)
+✔ Resolve ARM64 from multi-platform index (0.100209ms)
+✔ Accept direct platform manifest (0.136958ms)
+✔ Reject missing ARM64 manifest (0.15ms)
+✔ Reject ambiguous ARM64 manifests (0.127916ms)
+✔ Accept matching scanner configuration identity (0.080917ms)
+✔ Reject incorrect scanner configuration identity (0.106042ms)
+✔ Reject incorrect architecture (0.124667ms)
+✔ Reject incorrect operating system (0.145459ms)
+✔ Reject missing registered repository digest (0.105042ms)
+✔ Reject incorrect scanner artifact type (0.088125ms)
+✔ Accept valid external runtime inventory (1.194125ms)
+✔ Reject unsupported schema (0.71775ms)
+✔ Reject incorrect architecture (0.245417ms)
+✔ Reject empty inventory (5.05425ms)
+✔ Reject duplicate image ID (0.367541ms)
+✔ Reject duplicate image reference (0.175917ms)
+✔ Reject mutable image tag (0.467834ms)
+✔ Reject invalid digest (0.104625ms)
+✔ Reject internally managed image (0.098292ms)
+✔ Reject disabled monitoring (0.158334ms)
+✔ Reject unsupported remediation method (0.1095ms)
+✔ Reject runtime reference mismatch (0.124083ms)
+✔ Reject missing Compose service (0.1395ms)
+✔ Reject invalid reference file path (0.090625ms)
+✔ Reject invalid Compose file path (0.094917ms)
+✔ Accept matching resolved Compose configuration (0.087125ms)
+✔ Reject resolved Compose image mismatch (0.225834ms)
+✔ Reject resolved Compose platform mismatch (0.089ms)
+✔ Reject missing resolved Compose service (0.067375ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.963875
+
+=== EXISTING SECURITY CONTRACTS ===
+
+=== REPOSITORY VALIDATION ===
+ M .github/workflows/engineering-ci.yml
+ M .github/workflows/vulnerability-monitoring.yml
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/security/scan-external-runtime.sh
+?? scripts/engineering/security/verify-external-image-identity.mjs
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? scripts/engineering/validation/validate-external-compose.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-image-identity.test.mjs
+?? tests/unit/security/external-runtime-images.test.mjs
+
+PASS: Scanner preflight failure handling validated

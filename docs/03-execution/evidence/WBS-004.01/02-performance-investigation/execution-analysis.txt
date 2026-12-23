@@ -1,0 +1,151 @@
+
+=== VERIFY EXISTING EVIDENCE ===
+total 1552
+-rw-r--r--  1 vishnuchandran  wheel    13K Dec 21 17:25 client-disabled.txt
+-rw-r--r--  1 vishnuchandran  wheel    12K Dec 21 17:25 client-down.txt
+-rw-r--r--  1 vishnuchandran  wheel    12K Dec 21 17:24 client-up.txt
+-rw-r--r--  1 vishnuchandran  wheel   119K Dec 21 17:25 server-disabled.txt
+-rw-r--r--  1 vishnuchandran  wheel   301K Dec 21 17:25 server-down.txt
+-rw-r--r--  1 vishnuchandran  wheel   302K Dec 21 17:24 server-up.txt
+
+=== UP ===
+
+--- CLIENT LATENCY ---
+All requests {"count": 100, "p50_ms": 17.7885, "p95_ms": 1789.1373, "p99_ms": 1795.4332, "max_ms": 1798.1571}
+First batch {"count": 10, "p50_ms": 1789.1373, "p95_ms": 1798.1571, "p99_ms": 1798.1571, "max_ms": 1798.1571}
+Remaining requests {"count": 90, "p50_ms": 17.2464, "p95_ms": 45.9677, "p99_ms": 47.6815, "max_ms": 47.6815}
+
+--- SERVER EXECUTION STAGES ---
+{"stage": "context.extract", "count": 100, "p50_ms": 0.0021, "p95_ms": 0.0079, "p99_ms": 0.0094, "max_ms": 0.011, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "endpoint.dispatch", "count": 100, "p50_ms": 6.9776, "p95_ms": 10.9402, "p99_ms": 42.5907, "max_ms": 43.1083, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "endpoint.worker", "count": 100, "p50_ms": 0.0093, "p95_ms": 0.0192, "p99_ms": 0.0266, "max_ms": 0.0291, "threads": ["AnyIO worker thread:18", "AnyIO worker thread:25", "AnyIO worker thread:26", "AnyIO worker thread:27", "AnyIO worker thread:28", "AnyIO worker thread:29"], "outcomes": {"completed": 100}}
+{"stage": "export.logs", "count": 9, "p50_ms": 12.1441, "p95_ms": 34.1119, "p99_ms": 34.1119, "max_ms": 34.1119, "threads": ["OtelBatchLogRecordProcessor:11"], "outcomes": {"SUCCESS": 9}}
+{"stage": "export.metrics", "count": 2, "p50_ms": 2.7308, "p95_ms": 9.1293, "p99_ms": 9.1293, "max_ms": 9.1293, "threads": ["OtelPeriodicExportingMetricReader:10"], "outcomes": {"SUCCESS": 2}}
+{"stage": "export.traces", "count": 9, "p50_ms": 15.4525, "p95_ms": 23.0407, "p99_ms": 23.0407, "max_ms": 23.0407, "threads": ["OtelBatchSpanRecordProcessor:9"], "outcomes": {"SUCCESS": 9}}
+{"stage": "log.emit", "count": 100, "p50_ms": 0.0842, "p95_ms": 0.1476, "p99_ms": 0.195, "max_ms": 0.2551, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "log.enqueue", "count": 100, "p50_ms": 0.0212, "p95_ms": 0.041, "p99_ms": 0.0663, "max_ms": 0.0721, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "metric.counter", "count": 100, "p50_ms": 0.0411, "p95_ms": 0.0824, "p99_ms": 0.1273, "max_ms": 0.3014, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "metric.histogram", "count": 100, "p50_ms": 0.0367, "p95_ms": 0.0594, "p99_ms": 0.0766, "max_ms": 0.2135, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "middleware.total", "count": 100, "p50_ms": 8.14, "p95_ms": 11.937, "p99_ms": 43.2444, "max_ms": 43.5833, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "response.http.response.body", "count": 100, "p50_ms": 0.0836, "p95_ms": 0.1776, "p99_ms": 0.2069, "max_ms": 0.8092, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "response.http.response.start", "count": 100, "p50_ms": 0.1552, "p95_ms": 0.3199, "p99_ms": 0.5755, "max_ms": 0.622, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "span.create", "count": 100, "p50_ms": 0.0419, "p95_ms": 0.143, "p99_ms": 0.2157, "max_ms": 0.3528, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "span.end", "count": 100, "p50_ms": 0.0356, "p95_ms": 0.1192, "p99_ms": 0.1973, "max_ms": 0.2095, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "span.enqueue", "count": 100, "p50_ms": 0.003, "p95_ms": 0.006, "p99_ms": 0.0293, "max_ms": 0.1036, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+
+--- FIRST BATCH DELAY LOCATION ---
+{"request_id": "UP-000", "client_total_ms": 1792.2203, "before_middleware_ms": 1783.1365, "middleware_to_response_ms": 8.9375, "response_to_client_ms": 0.1462, "middleware_total_ms": 9.3632}
+{"request_id": "UP-001", "client_total_ms": 1785.9248, "before_middleware_ms": 1780.0198, "middleware_to_response_ms": 5.5641, "response_to_client_ms": 0.3408, "middleware_total_ms": 6.6542}
+{"request_id": "UP-002", "client_total_ms": 1787.1063, "before_middleware_ms": 1780.4728, "middleware_to_response_ms": 6.5783, "response_to_client_ms": 0.0551, "middleware_total_ms": 7.2126}
+{"request_id": "UP-003", "client_total_ms": 1798.1571, "before_middleware_ms": 1789.004, "middleware_to_response_ms": 9.0396, "response_to_client_ms": 0.1136, "middleware_total_ms": 9.5205}
+{"request_id": "UP-004", "client_total_ms": 1795.3083, "before_middleware_ms": 1788.9281, "middleware_to_response_ms": 6.2553, "response_to_client_ms": 0.1249, "middleware_total_ms": 6.8065}
+{"request_id": "UP-005", "client_total_ms": 1795.4332, "before_middleware_ms": 1788.324, "middleware_to_response_ms": 6.999, "response_to_client_ms": 0.1102, "middleware_total_ms": 7.3514}
+{"request_id": "UP-006", "client_total_ms": 1795.0438, "before_middleware_ms": 1787.5883, "middleware_to_response_ms": 7.3657, "response_to_client_ms": 0.0898, "middleware_total_ms": 7.6977}
+{"request_id": "UP-007", "client_total_ms": 1788.9188, "before_middleware_ms": 1779.6387, "middleware_to_response_ms": 9.2126, "response_to_client_ms": 0.0675, "middleware_total_ms": 9.806}
+{"request_id": "UP-008", "client_total_ms": 1789.1373, "before_middleware_ms": 1779.5288, "middleware_to_response_ms": 9.4749, "response_to_client_ms": 0.1336, "middleware_total_ms": 9.8343}
+{"request_id": "UP-009", "client_total_ms": 1728.7302, "before_middleware_ms": 1719.9118, "middleware_to_response_ms": 8.7265, "response_to_client_ms": 0.092, "middleware_total_ms": 9.0164}
+
+--- SLOWEST REQUEST TIMELINE ---
+CLIENT: {"request_id": "UP-003", "started_ns": 1797891876159519709, "ended_ns": 1797891877957676835, "duration_ms": 1798.1571}
+{"stage": "middleware.total", "offset_ms": 1789.004, "duration_ms": 9.5205, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "context.extract", "offset_ms": 1789.0123, "duration_ms": 0.0033, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "span.create", "offset_ms": 1789.0744, "duration_ms": 0.0588, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "endpoint.dispatch", "offset_ms": 1789.2811, "duration_ms": 8.3937, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "endpoint.worker", "offset_ms": 1794.0215, "duration_ms": 0.0112, "thread": "AnyIO worker thread", "native_id": 26, "result": "completed"}
+{"stage": "response.http.response.start", "offset_ms": 1797.798, "duration_ms": 0.1248, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "response.http.response.body", "offset_ms": 1797.9585, "duration_ms": 0.085, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "metric.counter", "offset_ms": 1798.1625, "duration_ms": 0.0384, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "metric.histogram", "offset_ms": 1798.2705, "duration_ms": 0.036, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "log.emit", "offset_ms": 1798.3394, "duration_ms": 0.07, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "log.enqueue", "offset_ms": 1798.3642, "duration_ms": 0.019, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "span.end", "offset_ms": 1798.4283, "duration_ms": 0.0738, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "span.enqueue", "offset_ms": 1798.4369, "duration_ms": 0.0029, "thread": "MainThread", "native_id": 1, "result": "completed"}
+
+=== DOWN ===
+
+--- CLIENT LATENCY ---
+All requests {"count": 100, "p50_ms": 18.4047, "p95_ms": 1693.2413, "p99_ms": 1698.5769, "max_ms": 1700.9218}
+First batch {"count": 10, "p50_ms": 1693.2413, "p95_ms": 1700.9218, "p99_ms": 1700.9218, "max_ms": 1700.9218}
+Remaining requests {"count": 90, "p50_ms": 17.6307, "p95_ms": 60.4353, "p99_ms": 62.1555, "max_ms": 62.1555}
+
+--- SERVER EXECUTION STAGES ---
+{"stage": "context.extract", "count": 100, "p50_ms": 0.0019, "p95_ms": 0.0066, "p99_ms": 0.0088, "max_ms": 0.0118, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "endpoint.dispatch", "count": 100, "p50_ms": 6.3262, "p95_ms": 10.5833, "p99_ms": 11.8927, "max_ms": 52.6321, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "endpoint.worker", "count": 100, "p50_ms": 0.0086, "p95_ms": 0.0273, "p99_ms": 0.0372, "max_ms": 0.0709, "threads": ["AnyIO worker thread:25", "AnyIO worker thread:53", "AnyIO worker thread:54", "AnyIO worker thread:55", "AnyIO worker thread:56", "AnyIO worker thread:63", "AnyIO worker thread:64"], "outcomes": {"completed": 100}}
+{"stage": "export.logs", "count": 3, "p50_ms": 5050.4996, "p95_ms": 5070.0323, "p99_ms": 5070.0323, "max_ms": 5070.0323, "threads": ["OtelBatchLogRecordProcessor:11"], "outcomes": {"FAILURE": 3}}
+{"stage": "export.metrics", "count": 1, "p50_ms": 5023.0719, "p95_ms": 5023.0719, "p99_ms": 5023.0719, "max_ms": 5023.0719, "threads": ["OtelPeriodicExportingMetricReader:10"], "outcomes": {"FAILURE": 1}}
+{"stage": "export.traces", "count": 3, "p50_ms": 5030.8112, "p95_ms": 5041.0043, "p99_ms": 5041.0043, "max_ms": 5041.0043, "threads": ["OtelBatchSpanRecordProcessor:9"], "outcomes": {"FAILURE": 3}}
+{"stage": "log.emit", "count": 100, "p50_ms": 0.076, "p95_ms": 0.1388, "p99_ms": 0.2295, "max_ms": 0.2338, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "log.enqueue", "count": 100, "p50_ms": 0.0218, "p95_ms": 0.0419, "p99_ms": 0.0815, "max_ms": 0.083, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "metric.counter", "count": 100, "p50_ms": 0.0391, "p95_ms": 0.0838, "p99_ms": 0.1055, "max_ms": 0.151, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "metric.histogram", "count": 100, "p50_ms": 0.0344, "p95_ms": 0.0627, "p99_ms": 0.0938, "max_ms": 0.1278, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "middleware.total", "count": 100, "p50_ms": 7.2499, "p95_ms": 11.9662, "p99_ms": 13.7865, "max_ms": 53.5416, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "response.http.response.body", "count": 100, "p50_ms": 0.0806, "p95_ms": 0.2053, "p99_ms": 0.2522, "max_ms": 0.3803, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "response.http.response.start", "count": 100, "p50_ms": 0.1506, "p95_ms": 0.4115, "p99_ms": 0.7442, "max_ms": 1.1416, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "span.create", "count": 100, "p50_ms": 0.0404, "p95_ms": 0.1444, "p99_ms": 0.2052, "max_ms": 0.6621, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "span.end", "count": 100, "p50_ms": 0.032, "p95_ms": 0.1121, "p99_ms": 0.1435, "max_ms": 0.1904, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+{"stage": "span.enqueue", "count": 100, "p50_ms": 0.0028, "p95_ms": 0.0053, "p99_ms": 0.0073, "max_ms": 0.0119, "threads": ["MainThread:1"], "outcomes": {"completed": 100}}
+
+--- FIRST BATCH DELAY LOCATION ---
+{"request_id": "DOWN-000", "client_total_ms": 1693.2413, "before_middleware_ms": 1686.8551, "middleware_to_response_ms": 6.0773, "response_to_client_ms": 0.3088, "middleware_total_ms": 6.5299}
+{"request_id": "DOWN-001", "client_total_ms": 1698.5769, "before_middleware_ms": 1689.4733, "middleware_to_response_ms": 9.0102, "response_to_client_ms": 0.0934, "middleware_total_ms": 9.3057}
+{"request_id": "DOWN-002", "client_total_ms": 1694.9514, "before_middleware_ms": 1685.7504, "middleware_to_response_ms": 8.949, "response_to_client_ms": 0.252, "middleware_total_ms": 9.4669}
+{"request_id": "DOWN-003", "client_total_ms": 1689.98, "before_middleware_ms": 1684.5289, "middleware_to_response_ms": 5.2981, "response_to_client_ms": 0.153, "middleware_total_ms": 5.7162}
+{"request_id": "DOWN-004", "client_total_ms": 1695.2163, "before_middleware_ms": 1686.4309, "middleware_to_response_ms": 8.683, "response_to_client_ms": 0.1023, "middleware_total_ms": 9.0805}
+{"request_id": "DOWN-005", "client_total_ms": 1700.9218, "before_middleware_ms": 1692.5913, "middleware_to_response_ms": 8.2317, "response_to_client_ms": 0.0989, "middleware_total_ms": 8.5006}
+{"request_id": "DOWN-006", "client_total_ms": 1695.1638, "before_middleware_ms": 1686.552, "middleware_to_response_ms": 8.5621, "response_to_client_ms": 0.0497, "middleware_total_ms": 8.9646}
+{"request_id": "DOWN-007", "client_total_ms": 1647.3712, "before_middleware_ms": 1636.9042, "middleware_to_response_ms": 10.3663, "response_to_client_ms": 0.1007, "middleware_total_ms": 10.636}
+{"request_id": "DOWN-008", "client_total_ms": 1647.0364, "before_middleware_ms": 1637.734, "middleware_to_response_ms": 9.2036, "response_to_client_ms": 0.0988, "middleware_total_ms": 9.452}
+{"request_id": "DOWN-009", "client_total_ms": 1643.5701, "before_middleware_ms": 1634.4814, "middleware_to_response_ms": 8.9706, "response_to_client_ms": 0.1181, "middleware_total_ms": 9.4372}
+
+--- SLOWEST REQUEST TIMELINE ---
+CLIENT: {"request_id": "DOWN-005", "started_ns": 1797891900251561137, "ended_ns": 1797891901952482971, "duration_ms": 1700.9218}
+{"stage": "middleware.total", "offset_ms": 1692.5913, "duration_ms": 8.5006, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "context.extract", "offset_ms": 1692.5953, "duration_ms": 0.0016, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "span.create", "offset_ms": 1692.6453, "duration_ms": 0.0297, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "endpoint.dispatch", "offset_ms": 1692.9697, "duration_ms": 7.5964, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "endpoint.worker", "offset_ms": 1698.3893, "duration_ms": 0.0257, "thread": "AnyIO worker thread", "native_id": 55, "result": "completed"}
+{"stage": "response.http.response.start", "offset_ms": 1700.6364, "duration_ms": 0.1008, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "response.http.response.body", "offset_ms": 1700.7636, "duration_ms": 0.0593, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "metric.counter", "offset_ms": 1700.8904, "duration_ms": 0.0309, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "metric.histogram", "offset_ms": 1700.9495, "duration_ms": 0.0266, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "log.emit", "offset_ms": 1700.9892, "duration_ms": 0.0549, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "log.enqueue", "offset_ms": 1701.0073, "duration_ms": 0.0149, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "span.end", "offset_ms": 1701.0577, "duration_ms": 0.0208, "thread": "MainThread", "native_id": 1, "result": "completed"}
+{"stage": "span.enqueue", "offset_ms": 1701.0649, "duration_ms": 0.0021, "thread": "MainThread", "native_id": 1, "result": "completed"}
+
+=== DISABLED ===
+
+--- CLIENT LATENCY ---
+All requests {"count": 100, "p50_ms": 14.5582, "p95_ms": 1823.043, "p99_ms": 1826.4191, "max_ms": 1872.7266}
+First batch {"count": 10, "p50_ms": 1823.043, "p95_ms": 1872.7266, "p99_ms": 1872.7266, "max_ms": 1872.7266}
+Remaining requests {"count": 90, "p50_ms": 14.3178, "p95_ms": 18.6055, "p99_ms": 61.2689, "max_ms": 61.2689}
+
+--- SERVER EXECUTION STAGES ---
+{"stage": "endpoint.dispatch", "count": 100, "p50_ms": 6.5489, "p95_ms": 10.8093, "p99_ms": 11.6973, "max_ms": 12.7587, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "endpoint.worker", "count": 100, "p50_ms": 0.0095, "p95_ms": 0.0225, "p99_ms": 0.045, "max_ms": 0.0471, "threads": ["AnyIO worker thread:14", "AnyIO worker thread:21", "AnyIO worker thread:22", "AnyIO worker thread:23", "AnyIO worker thread:24", "AnyIO worker thread:25", "AnyIO worker thread:26", "AnyIO worker thread:27", "AnyIO worker thread:34", "AnyIO worker thread:35"], "outcomes": {"completed": 100}}
+{"stage": "middleware.total", "count": 100, "p50_ms": 7.49, "p95_ms": 11.9388, "p99_ms": 13.7651, "max_ms": 14.9022, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "response.http.response.body", "count": 100, "p50_ms": 0.0934, "p95_ms": 0.2116, "p99_ms": 0.6358, "max_ms": 0.7808, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+{"stage": "response.http.response.start", "count": 100, "p50_ms": 0.1535, "p95_ms": 0.5269, "p99_ms": 0.7512, "max_ms": 0.8238, "threads": ["MainThread:1"], "outcomes": {"None": 100}}
+
+--- FIRST BATCH DELAY LOCATION ---
+{"request_id": "DISABLED-000", "client_total_ms": 1872.7266, "before_middleware_ms": 1864.149, "middleware_to_response_ms": 8.4104, "response_to_client_ms": 0.1672, "middleware_total_ms": 8.498}
+{"request_id": "DISABLED-001", "client_total_ms": 1825.3159, "before_middleware_ms": 1814.9751, "middleware_to_response_ms": 10.222, "response_to_client_ms": 0.1188, "middleware_total_ms": 10.277}
+{"request_id": "DISABLED-002", "client_total_ms": 1826.4191, "before_middleware_ms": 1818.2718, "middleware_to_response_ms": 8.0763, "response_to_client_ms": 0.0709, "middleware_total_ms": 8.1263}
+{"request_id": "DISABLED-003", "client_total_ms": 1823.5148, "before_middleware_ms": 1812.4695, "middleware_to_response_ms": 11.0122, "response_to_client_ms": 0.033, "middleware_total_ms": 11.0648}
+{"request_id": "DISABLED-004", "client_total_ms": 1820.6258, "before_middleware_ms": 1811.8238, "middleware_to_response_ms": 8.6211, "response_to_client_ms": 0.181, "middleware_total_ms": 8.7271}
+{"request_id": "DISABLED-005", "client_total_ms": 1825.0613, "before_middleware_ms": 1816.0721, "middleware_to_response_ms": 8.9058, "response_to_client_ms": 0.0833, "middleware_total_ms": 8.9515}
+{"request_id": "DISABLED-006", "client_total_ms": 1819.9506, "before_middleware_ms": 1810.8586, "middleware_to_response_ms": 9.0005, "response_to_client_ms": 0.0916, "middleware_total_ms": 9.065}
+{"request_id": "DISABLED-007", "client_total_ms": 1817.5192, "before_middleware_ms": 1808.2705, "middleware_to_response_ms": 9.164, "response_to_client_ms": 0.0848, "middleware_total_ms": 9.2293}
+{"request_id": "DISABLED-008", "client_total_ms": 1822.075, "before_middleware_ms": 1811.3456, "middleware_to_response_ms": 10.5721, "response_to_client_ms": 0.1573, "middleware_total_ms": 10.6085}
+{"request_id": "DISABLED-009", "client_total_ms": 1823.043, "before_middleware_ms": 1817.8076, "middleware_to_response_ms": 5.1207, "response_to_client_ms": 0.1147, "middleware_total_ms": 5.1659}
+
+--- SLOWEST REQUEST TIMELINE ---
+CLIENT: {"request_id": "DISABLED-000", "started_ns": 1797891935627876334, "ended_ns": 1797891937500602960, "duration_ms": 1872.7266}
+{"stage": "middleware.total", "offset_ms": 1864.149, "duration_ms": 8.498, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "endpoint.dispatch", "offset_ms": 1864.4251, "duration_ms": 7.6711, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "endpoint.worker", "offset_ms": 1867.584, "duration_ms": 0.018, "thread": "AnyIO worker thread", "native_id": 21, "result": "completed"}
+{"stage": "response.http.response.start", "offset_ms": 1872.2175, "duration_ms": 0.1949, "thread": "MainThread", "native_id": 1, "result": null}
+{"stage": "response.http.response.body", "offset_ms": 1872.4608, "duration_ms": 0.0987, "thread": "MainThread", "native_id": 1, "result": null}
+
+PASS: All three diagnostic scenarios analyzed

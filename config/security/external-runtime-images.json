@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "platform": "linux/arm64",
+  "images": [
+    {
+      "id": "otel-collector",
+      "reference": "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+      "version": "0.167.0",
+      "reference_file": "infra/observability/collector-image.txt",
+      "compose_file": "infra/compose/observability-test.yaml",
+      "compose_service": "otel-collector",
+      "monitoring": "required",
+      "remediation": "upstream-image-upgrade"
+    }
+  ]
+}

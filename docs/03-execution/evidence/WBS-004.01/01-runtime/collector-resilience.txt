@@ -1,0 +1,118 @@
+
+=== CAPTURE INITIAL APPLICATION STATE ===
+
+=== PHASE 1: NORMAL OPERATION ===
+{"phase": "baseline", "application": "172.30.240.10", "requests": 100, "success": 100, "failed": 0, "p95_ms": 1982.69, "max_ms": 1986.64, "duration_seconds": 5.01}
+PASS: baseline /health/live UP
+PASS: baseline /health/ready READY
+{"phase": "baseline", "application": "172.30.241.10", "requests": 100, "success": 100, "failed": 0, "p95_ms": 1853.72, "max_ms": 1857.48, "duration_seconds": 5.0}
+PASS: baseline /health/live UP
+PASS: baseline /health/ready READY
+
+=== PHASE 2: STOP COLLECTOR ===
+ Container wbs00401-observability-otel-collector-1 Stopping
+ Container wbs00401-observability-otel-collector-1 Stopped
+PASS: Collector confirmed unavailable
+
+=== APPLICATION LOAD DURING OUTAGE ===
+{"phase": "outage", "application": "172.30.240.10", "requests": 300, "success": 300, "failed": 0, "p95_ms": 75.24, "max_ms": 1684.21, "duration_seconds": 30.0}
+PASS: outage /health/live UP
+PASS: outage /health/ready READY
+{"phase": "outage", "application": "172.30.241.10", "requests": 300, "success": 300, "failed": 0, "p95_ms": 80.77, "max_ms": 2220.48, "duration_seconds": 30.01}
+PASS: outage /health/live UP
+PASS: outage /health/ready READY
+
+=== RESOURCE USAGE DURING OUTAGE ===
+NAME                                   CPU %     MEM USAGE / LIMIT   MEM %
+wbs00401-observability-reference-a-1   24.03%    49.64MiB / 96MiB    51.71%
+wbs00401-observability-reference-b-1   25.61%    49.65MiB / 96MiB    51.72%
+
+=== EXPORT FAILURE EVIDENCE ===
+reference-b-1  | INFO:     172.30.241.10:36994 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:36996 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37024 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37006 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37012 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37042 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37026 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37054 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37068 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37082 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37098 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:37062 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43030 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43028 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43040 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43050 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43056 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43064 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43084 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43076 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43106 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43094 - "GET / HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43116 - "GET /health/live HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43120 - "GET /health/ready HTTP/1.1" 200 OK
+reference-b-1  | INFO:     172.30.241.10:43128 - "GET /health/live HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57922 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57928 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57960 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57948 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57944 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57980 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57976 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:58012 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57998 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:57992 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:58018 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32930 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32928 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32924 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32912 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32934 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32946 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32960 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32948 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32962 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32976 - "GET / HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32988 - "GET /health/live HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:32998 - "GET /health/ready HTTP/1.1" 200 OK
+reference-a-1  | INFO:     172.30.240.10:33008 - "GET /health/live HTTP/1.1" 200 OK
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+
+=== PHASE 3: RESTORE COLLECTOR ===
+ Container wbs00401-observability-otel-collector-1 Starting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Collector connectivity restored
+{"phase": "recovery", "application": "172.30.240.10", "requests": 100, "success": 100, "failed": 0, "p95_ms": 1917.86, "max_ms": 1922.93, "duration_seconds": 5.0}
+PASS: recovery /health/live UP
+PASS: recovery /health/ready READY
+{"phase": "recovery", "application": "172.30.241.10", "requests": 100, "success": 100, "failed": 0, "p95_ms": 1902.22, "max_ms": 1970.53, "duration_seconds": 5.01}
+PASS: recovery /health/live UP
+PASS: recovery /health/ready READY
+
+=== VERIFY TELEMETRY EXPORT RESUMED ===
+PASS: traces received after recovery
+PASS: metrics received after recovery
+PASS: logs received after recovery
+
+=== VERIFY APPLICATION CONTINUITY ===
+PASS: /wbs00401-observability-reference-a-1 remained operational
+PASS: No application restart
+PASS: No recorded OOM termination
+PASS: /wbs00401-observability-reference-b-1 remained operational
+PASS: No application restart
+PASS: No recorded OOM termination
+
+=== FINAL RESOURCE SNAPSHOT ===
+NAME                                      CPU %     MEM USAGE / LIMIT   MEM %
+wbs00401-observability-reference-b-1      0.29%     48.94MiB / 96MiB    50.98%
+wbs00401-observability-reference-a-1      0.29%     48.92MiB / 96MiB    50.96%
+wbs00401-observability-otel-collector-1   0.06%     27.63MiB / 128MiB   21.59%
+
+=== FINAL CONTAINER STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   5 minutes ago   Up 28 seconds            4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      5 minutes ago   Up 5 minutes (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      5 minutes ago   Up 5 minutes (healthy)   8080/tcp
+
+PASS: Collector outage and recovery validation

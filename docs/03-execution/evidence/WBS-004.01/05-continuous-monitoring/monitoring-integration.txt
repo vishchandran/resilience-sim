@@ -1,0 +1,429 @@
+
+=== CREATE IDENTITY REGRESSION TESTS ===
+
+=== EXECUTE IDENTITY REGRESSION ===
+✔ Accept verified manifest bytes (1.622042ms)
+✔ Reject altered manifest bytes (1.24525ms)
+✔ Resolve ARM64 from multi-platform index (0.093084ms)
+✔ Accept direct platform manifest (0.076459ms)
+✔ Reject missing ARM64 manifest (0.156875ms)
+✔ Reject ambiguous ARM64 manifests (0.107167ms)
+✔ Accept matching scanner configuration identity (0.073542ms)
+✔ Reject incorrect scanner configuration identity (0.097458ms)
+✔ Reject incorrect architecture (0.109584ms)
+✔ Reject incorrect operating system (0.132125ms)
+✔ Reject missing registered repository digest (0.096916ms)
+✔ Reject incorrect scanner artifact type (0.082ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.531166
+
+=== INTEGRATE SCHEDULED MONITORING ===
+PASS: External runtime monitoring integrated
+PASS: Existing database lifecycle retained
+PASS: Existing managed-image summary retained
+PASS: Existing artifact retention retained
+
+=== REVIEW WORKFLOW CHANGES ===
+diff --git a/.github/workflows/vulnerability-monitoring.yml b/.github/workflows/vulnerability-monitoring.yml
+index 2b97e57..fbacc57 100644
+--- a/.github/workflows/vulnerability-monitoring.yml
++++ b/.github/workflows/vulnerability-monitoring.yml
+@@ -130,6 +130,30 @@ jobs:
+
+           cat security-reports/monitoring-summary.json
+
++          echo "### External runtime images" >> "$GITHUB_STEP_SUMMARY"
++
++          EXTERNAL_EXIT=0
++
++          bash scripts/engineering/security/scan-external-runtime.sh \
++            security-reports/external-runtime \
++            || EXTERNAL_EXIT=$?
++
++          case "$EXTERNAL_EXIT" in
++            0)
++              echo "External runtime: POLICY_PASS" >> "$GITHUB_STEP_SUMMARY"
++              ;;
++            1)
++              echo "External runtime: POLICY_BLOCKED" >> "$GITHUB_STEP_SUMMARY"
++              FAILED=1
++              ;;
++            *)
++              echo "External runtime: SCANNER_OR_EVIDENCE_FAILURE" >> "$GITHUB_STEP_SUMMARY"
++              FAILED=1
++              ;;
++          esac
++
++          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
++
+           exit "$FAILED"
+
+       - name: Retain security evidence
+
+=== VALIDATE WORKFLOW SHELL SYNTAX ===
+PASS: Monitoring workflow shell syntax
+
+=== COMPLETE SECURITY REGRESSION ===
+✔ Related packages map to one existing issue (10.818666ms)
+✔ Individual vulnerability identities preserved (0.166375ms)
+✔ Unchanged family exposure requires no update (0.17175ms)
+✔ Unknown package remains unmatched (0.144042ms)
+✔ Missing existing issue blocks association (0.842167ms)
+✔ Closed issue without findings preserves closure (0.076875ms)
+✔ Closed issue recurrence requires engineering review (0.114875ms)
+✔ Historical exposure marker cannot suppress recurrence (0.134625ms)
+✔ Invalid issue state remains rejected (0.148083ms)
+✔ Duplicate package association rejected (0.157917ms)
+✔ Wrong repository rejected (0.272708ms)
+✔ Association does not authorize GitHub writes (0.106ms)
+✔ Association does not authorize issue closure (0.14125ms)
+✔ Existing issue update authorized (3.604292ms)
+✔ Dry run never authorizes writes (0.3435ms)
+✔ Disabled issue writes remain disabled (0.220042ms)
+✔ New issue requires registration capability (0.2505ms)
+✔ New issue with registration enabled (0.253292ms)
+✔ PR requires write capability and verified patch (1.176209ms)
+✔ Verified eligible PR may be created (0.140041ms)
+✔ Ineligible PR rejected (12.201833ms)
+✔ Changed main commit rejected (0.35ms)
+✔ Feature branch execution rejected (0.202583ms)
+✔ Unverified source rejected (0.116333ms)
+✔ Historical evidence rejected (0.096125ms)
+✔ Duplicate operations rejected (0.13225ms)
+✔ Preauthorized operation rejected (0.092667ms)
+✔ Unknown operation rejected (0.078ms)
+✔ Empty manifest requires no writes (0.061291ms)
+✔ Review operation never authorizes writes (0.046125ms)
+✔ Publication, deployment and closure prohibited (0.058416ms)
+✔ Failed runtimeValidation blocks execution (0.1025ms)
+✔ Failed functionalRegression blocks execution (0.287292ms)
+✔ Failed databaseValidation blocks execution (0.110542ms)
+✔ Failed publishedImageComparison blocks execution (0.088625ms)
+✔ Failed configurationValidation blocks execution (0.072333ms)
+✔ Failed executionCleanup blocks execution (0.064125ms)
+✔ Unchanged exposure continues monitoring (5.1885ms)
+✔ Existing configuration provides rebuild benefit (0.196542ms)
+✔ Candidate configuration provides additional benefit (0.150167ms)
+✔ Rebuild and candidate both provide improvement (3.51625ms)
+✔ New baseline vulnerability requires review (0.141417ms)
+✔ New candidate vulnerability requires review (1.15725ms)
+✔ Equal counts cannot conceal replacement vulnerabilities (1.827708ms)
+✔ Net improvement cannot conceal new vulnerabilities (0.160042ms)
+✔ Clean candidate does not authorize publication (0.112417ms)
+✔ Rebuild recommendation does not authorize execution (0.13575ms)
+✔ Remediation recommendation does not authorize PR (0.088708ms)
+✔ Improvement does not authorize issue closure (0.084834ms)
+✔ Incomplete image coverage rejected (0.873834ms)
+✔ Duplicate image coverage rejected (0.926875ms)
+✔ Inconsistent comparison rejected (0.142125ms)
+✔ Empty comparison rejected (9.677792ms)
+✔ No additional security benefit (2.04025ms)
+✔ Partial remediation (0.283875ms)
+✔ Complete remediation (0.185834ms)
+✔ New vulnerability introduced (0.243209ms)
+✔ Improvement with new vulnerability (0.126666ms)
+✔ Invalid scanner report rejected (0.817917ms)
+✔ Empty comparison rejected (9.972833ms)
+✔ Duplicate findings counted correctly (0.0945ms)
+✔ Inconsistent counts rejected (0.169916ms)
+✔ Clean baseline and candidate (0.114791ms)
+✔ New issue created and verified (1.739666ms)
+✔ Repeated execution recovers existing issue (0.213167ms)
+✔ Interrupted registration is recoverable (0.329125ms)
+✔ Unauthorized operation rejected (0.899542ms)
+✔ Dry-run cannot create issue (0.30875ms)
+✔ Duplicate existing fingerprints rejected (1.143ms)
+✔ Closed matching issue requires review (0.527958ms)
+✔ Legacy vulnerability issue prevents duplicate (0.386208ms)
+✔ Changed execution context prevents writes (1.040667ms)
+✔ Incorrect created issue reference rejected (1.212959ms)
+✔ Issue includes durable fingerprint (0.13275ms)
+✔ Issue content escapes injected HTML and mentions (0.079792ms)
+✔ Issue creation does not authorize closure (0.106208ms)
+✔ Fingerprint mismatch prevents issue creation (0.149ms)
+✔ Unchanged evidence accepted (1.83875ms)
+✔ Modified evidence rejected (1.508625ms)
+✔ Missing evidence rejected (0.153459ms)
+✔ Unexpected evidence rejected (0.1505ms)
+✔ Unchanged source accepted (0.088417ms)
+✔ Different source commit rejected (0.116708ms)
+✔ Changed release inventory rejected (0.152959ms)
+✔ Changed security configuration rejected (0.113709ms)
+✔ Recent evidence accepted (1.538958ms)
+✔ Expired evidence rejected (0.195625ms)
+✔ Future evidence rejected (5.062667ms)
+✔ Invalid evidence timestamp rejected (0.24975ms)
+✔ Authorized registration PR execution (1.975625ms)
+✔ Existing PR recovered without duplicate creation (0.153792ms)
+✔ Registration authorization required (0.835334ms)
+✔ Protected file modification rejected (10.163459ms)
+✔ Main branch write rejected (0.590166ms)
+✔ Unauthorized merge rejected (0.165459ms)
+✔ Source commit mismatch rejected (0.186541ms)
+✔ Remediation PR uses separate authorization (0.387ms)
+✔ Changed main prevents branch creation (0.173042ms)
+✔ Failed candidate verification prevents PR creation (0.184708ms)
+✔ Trusted main execution context accepted (2.518833ms)
+✔ Feature branch execution rejected (2.931833ms)
+✔ PR-triggered execution rejected (6.634166ms)
+✔ Untrusted repository rejected (0.152167ms)
+✔ Untrusted workflow rejected (0.342125ms)
+✔ Child process receives only permitted environment (0.35875ms)
+✔ Evidence verified before authentication (2.293833ms)
+✔ Invalid evidence prevents authentication (0.590625ms)
+✔ Token revoked after execution failure (0.344458ms)
+✔ Revocation failure prevents successful completion (0.43ms)
+✔ Unsupported execution mode rejected (0.747459ms)
+✔ Incorrect installation repository rejected and revoked (0.42675ms)
+✔ Registration feature flag disabled by default (0.195459ms)
+✔ Explicit registration feature flag forwarded (0.372667ms)
+✔ Invalid registration feature flag not forwarded (0.149333ms)
+✔ Authorized new finding creates one issue (1.972583ms)
+✔ Repeated execution recovers without duplicate creation (0.356083ms)
+✔ Unauthorized finding does not create an issue (0.106333ms)
+✔ Duplicate authorized operation rejected before writes (2.241166ms)
+✔ Missing authorized finding rejected (0.850958ms)
+✔ Ambiguous finding rejected (0.187083ms)
+✔ Invalid trusted context prevents creation (0.132833ms)
+✔ Publication authorization rejected (0.132459ms)
+✔ Missing global write authorization rejected (0.126166ms)
+✔ Interrupted registration recovered on subsequent run (0.397833ms)
+✔ Duplicate existing fingerprints prevent execution (0.30225ms)
+✔ Registered issue is recognized as completed registration (0.243375ms)
+✔ Closed unregistered issue requires review (0.233583ms)
+✔ Accept verified manifest bytes (5.126666ms)
+✔ Reject altered manifest bytes (2.606125ms)
+✔ Resolve ARM64 from multi-platform index (0.259333ms)
+✔ Accept direct platform manifest (0.223708ms)
+✔ Reject missing ARM64 manifest (0.396625ms)
+✔ Reject ambiguous ARM64 manifests (0.350125ms)
+✔ Accept matching scanner configuration identity (0.220583ms)
+✔ Reject incorrect scanner configuration identity (0.294042ms)
+✔ Reject incorrect architecture (0.313916ms)
+✔ Reject incorrect operating system (0.428208ms)
+✔ Reject missing registered repository digest (0.28925ms)
+✔ Reject incorrect scanner artifact type (0.269625ms)
+✔ Accept valid external runtime inventory (1.592792ms)
+✔ Reject unsupported schema (0.796417ms)
+✔ Reject incorrect architecture (0.248208ms)
+✔ Reject empty inventory (7.202458ms)
+✔ Reject duplicate image ID (0.362875ms)
+✔ Reject duplicate image reference (0.1755ms)
+✔ Reject mutable image tag (0.466459ms)
+✔ Reject invalid digest (0.094917ms)
+✔ Reject internally managed image (0.098333ms)
+✔ Reject disabled monitoring (0.161292ms)
+✔ Reject unsupported remediation method (0.111667ms)
+✔ Reject runtime reference mismatch (0.126ms)
+✔ Reject missing Compose service (1.16725ms)
+✔ Reject invalid reference file path (0.455208ms)
+✔ Reject invalid Compose file path (0.271ms)
+✔ Accept matching resolved Compose configuration (0.221667ms)
+✔ Reject resolved Compose image mismatch (0.635542ms)
+✔ Reject resolved Compose platform mismatch (0.259041ms)
+✔ Reject missing resolved Compose service (0.22125ms)
+✔ JWT has valid RSA signature (2.991292ms)
+✔ JWT lifetime is restricted (0.794ms)
+✔ Invalid App ID rejected (2.59825ms)
+✔ Invalid private key rejected (1.247292ms)
+✔ Expected permissions accepted (0.280417ms)
+✔ Administration permission rejected (0.395625ms)
+✔ Deployment permission rejected (0.383083ms)
+✔ Workflow permission rejected (0.302541ms)
+✔ Insufficient contents permission rejected (0.882584ms)
+✔ Missing issue permission rejected (0.660542ms)
+✔ Issue listing excludes pull requests (1.045583ms)
+✔ Issue retrieval uses restricted repository (0.998208ms)
+✔ Invalid issue number rejected (7.980875ms)
+✔ Issue creation disabled by default (0.496084ms)
+✔ Enabled creation verifies context before POST (0.254958ms)
+✔ Missing fingerprint rejected before POST (0.221375ms)
+✔ Duplicate fingerprint rejected before POST (0.144792ms)
+✔ Missing registration marker rejected (0.203542ms)
+✔ Invalid context prevents POST (0.12225ms)
+✔ Unexpected repository response rejected (0.467125ms)
+✔ Closed issue creation response rejected (0.139791ms)
+✔ Registration result retained in journal (0.1785ms)
+✔ Unauthorized closure evidence rejected (0.125875ms)
+GitHub issue API read: HTTP 503; retry 1/2
+✔ Successful read uses one request (247.910375ms)
+GitHub issue API read: HTTP 503; retry 1/2
+✔ HTTP 503 read recovers on retry (2228.499ms)
+GitHub issue API read: HTTP 503; retry 2/2
+✔ Persistent HTTP 503 stops after three attempts (6361.86575ms)
+✔ HTTP 401 is not retried (124.66475ms)
+✔ HTTP 403 is not retried (124.663625ms)
+✔ Malformed JSON is rejected without retry (123.067708ms)
+✔ Issue creation failure is never automatically retried (124.36425ms)
+✔ Raw API error details are not exposed (125.26ms)
+✔ Original engineering description preserved (2.962292ms)
+✔ Managed assessment is replaced rather than duplicated (0.408709ms)
+✔ Manual content after managed section preserved (0.232084ms)
+✔ Malformed managed section rejected (1.684667ms)
+✔ Duplicate managed sections rejected (6.922333ms)
+✔ CVE and image exposure retained (0.236208ms)
+✔ Existing issue update generated (0.4015ms)
+✔ Unchanged exposure produces no update (0.175041ms)
+✔ Closed issue cannot be updated (0.623ms)
+✔ Duplicate issue updates rejected (0.853625ms)
+✔ Dry-run never authorizes repository writes (0.113667ms)
+✔ Issue updates never authorize publication or closure (0.074209ms)
+✔ Overlapping PR detected (0.966042ms)
+✔ Unrelated PR does not block proposal (0.798625ms)
+✔ Own automation branch excluded (0.081417ms)
+✔ Branch creation disabled by default (0.899084ms)
+✔ PR creation disabled by default (0.170708ms)
+✔ Direct main branch write rejected (0.608ms)
+✔ Publication authorization rejected (0.194833ms)
+✔ Changed main prevents execution (0.098208ms)
+✔ No existing PR returns null (0.132292ms)
+✔ Duplicate automation PRs rejected (1.452542ms)
+✔ Overlapping PR prevents branch creation (1.13925ms)
+✔ Existing branch with different tree rejected (0.733834ms)
+✔ Existing issue update planned (3.076083ms)
+✔ Original and proposed content hashes retained (0.446542ms)
+✔ Duplicate issue operations rejected (5.20375ms)
+✔ Unassociated issue update rejected (0.467125ms)
+✔ New vulnerability requires issue review (0.130584ms)
+✔ Eligible remediation requires PR review (0.099583ms)
+✔ Inconsistent PR eligibility rejected (0.263833ms)
+✔ Rebuild remains separate from remediation PR (0.106375ms)
+✔ Failed validation requires engineering review (0.114167ms)
+✔ Historical evidence cannot authorize writes (0.148042ms)
+✔ Unsupported execution mode rejected (0.201292ms)
+✔ Publication and closure remain prohibited (0.06825ms)
+✔ Wrong repository rejected (0.111292ms)
+✔ Closed issue recurrence is review-only (0.088583ms)
+✔ Closed issue recurrence cannot authorize a body update (0.090833ms)
+✔ Next engineering issue ID allocated (1.802625ms)
+✔ Highest severity determines priority (0.330459ms)
+✔ Duplicate fingerprint rejected (0.540666ms)
+✔ Duplicate register ID rejected (6.458042ms)
+✔ Existing issue cannot be registered as new (0.599166ms)
+✔ Invalid target rejected (0.482125ms)
+✔ Unknown severity value rejected (0.110709ms)
+✔ Empty exposure rejected (0.345584ms)
+✔ Registration does not authorize writes (0.098167ms)
+✔ Verified issue reference bound to register (0.184541ms)
+✔ Incorrect fingerprint rejected (0.126916ms)
+✔ Closed issue rejected (0.138208ms)
+✔ Incorrect repository rejected (0.126459ms)
+✔ No new findings produces no registrations (0.051458ms)
+✔ Exact immutable reference replacement (1.042792ms)
+✔ Mutable image reference rejected (2.229125ms)
+✔ Image tag modification rejected (0.772792ms)
+✔ Missing original reference rejected (0.547ms)
+✔ Ambiguous original reference rejected (0.260042ms)
+✔ Actual Git patch prepared successfully (310.495125ms)
+✔ Unexpected Dockerfile instruction rejected (199.974333ms)
+✔ Incorrect source commit rejected (123.172208ms)
+✔ Tampered patch rejected (122.793625ms)
+✔ Repeated preparation produces identical identity (394.983458ms)
+✔ Preparation leaves original worktree unchanged (287.617625ms)
+✔ Preparation does not authorize repository writes (273.416292ms)
+✔ New vulnerability proposes issue (2.13375ms)
+✔ Same vulnerability across images is grouped (8.1845ms)
+✔ Repeated findings do not duplicate exposure (0.166375ms)
+✔ Unchanged issue requires no update (0.179ms)
+✔ Changed exposure proposes existing issue update (0.122833ms)
+✔ Duplicate issues require review (0.090833ms)
+✔ Closed issue requires review (0.082792ms)
+✔ Legacy CVE issue is not duplicated automatically (0.112292ms)
+✔ Different packages retain separate identities (0.107167ms)
+✔ Different ecosystems retain separate identities (0.124ms)
+✔ Missing vulnerability identity is rejected (5.715542ms)
+✔ No findings do not authorize issue closure (0.106333ms)
+✔ Issue reconciliation never authorizes writes (0.071417ms)
+✔ Unregistered issue recovered (1.13575ms)
+✔ Registered issue is not registered again (0.14975ms)
+✔ Closed unregistered issue requires review (0.077334ms)
+✔ Duplicate fingerprints rejected (0.47275ms)
+✔ Duplicate register references rejected (6.157166ms)
+✔ Missing registration marker requires review (0.100917ms)
+✔ Unmanaged issue ignored (0.07575ms)
+✔ Pull requests ignored (0.067042ms)
+✔ Incorrect repository reference rejected (0.592875ms)
+✔ Multiple fingerprint markers rejected (0.263458ms)
+✔ Reconciliation cannot authorize writes (0.07925ms)
+✔ Empty inventory produces no operations (0.055333ms)
+✔ Validated improvement is PR eligible (1.074625ms)
+✔ PR eligibility does not authorize publication (0.079333ms)
+✔ PR eligibility does not authorize issue closure (0.068541ms)
+✔ Human approval remains mandatory (0.072542ms)
+✔ No additional benefit continues monitoring (0.077291ms)
+✔ Failed execution blocks PR (0.054917ms)
+✔ New vulnerability blocks PR (0.066167ms)
+✔ Incomplete image coverage blocks PR (0.065042ms)
+✔ Invalid vulnerability counts block PR (0.810375ms)
+✔ Invalid publication gate blocks PR (0.1495ms)
+✔ Missing runtimeValidation blocks PR (0.079458ms)
+✔ Missing functionalRegression blocks PR (0.043584ms)
+✔ Missing databaseValidation blocks PR (0.046292ms)
+✔ Missing publishedImageComparison blocks PR (0.032667ms)
+✔ Missing configurationValidation blocks PR (0.034833ms)
+✔ Missing executionCleanup blocks PR (0.029958ms)
+✔ Outstanding functional regression blocks PR (0.055958ms)
+✔ Invalid evidence schema blocks PR (0.050084ms)
+✔ Unsupported decision blocks PR (0.063833ms)
+✔ PostgreSQL-only improvement is PR eligible (0.06175ms)
+✔ New PostgreSQL vulnerability blocks remediation (0.045667ms)
+✔ Missing PostgreSQL assessment blocks remediation (0.051416ms)
+✔ Duplicate managed image cannot replace PostgreSQL (0.044667ms)
+✔ Inconsistent PostgreSQL security gate blocks PR (0.04475ms)
+✔ Verified patch scope accepted (3.335458ms)
+✔ Modified patch rejected (0.970375ms)
+✔ Empty patch rejected (5.231334ms)
+✔ Unrelated file rejected (0.174042ms)
+✔ Release inventory modification rejected (0.197958ms)
+✔ Workflow modification rejected (0.15675ms)
+✔ Governance modification rejected (0.120209ms)
+✔ Missing proposed change rejected (0.81425ms)
+✔ Duplicate changed file rejected (0.292875ms)
+✔ Unauthorized proposal rejected (0.196833ms)
+✔ Human approval cannot be removed (0.130208ms)
+✔ Prohibited patch operation: GIT binary patch (0.766625ms)
+✔ Prohibited patch operation: new file mode 100644 (0.392083ms)
+✔ Prohibited patch operation: deleted file mode 100644 (0.191792ms)
+✔ Prohibited patch operation: old mode 100644 (0.189667ms)
+✔ Prohibited patch operation: rename from old-file (0.222916ms)
+✔ Prohibited patch operation: copy from old-file (0.161ms)
+✔ Patch validation cannot authorize publication or merging (0.069875ms)
+✔ Missing proposals rejected (0.128833ms)
+ℹ tests 322
+ℹ suites 0
+ℹ pass 322
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9771.822292
+
+=== EXISTING SECURITY CONTRACTS ===
+
+=== REPOSITORY VALIDATION ===
+ M .github/workflows/engineering-ci.yml
+ M .github/workflows/vulnerability-monitoring.yml
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/security/scan-external-runtime.sh
+?? scripts/engineering/security/verify-external-image-identity.mjs
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? scripts/engineering/validation/validate-external-compose.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-image-identity.test.mjs
+?? tests/unit/security/external-runtime-images.test.mjs
+
+PASS: Scheduled external monitoring configured

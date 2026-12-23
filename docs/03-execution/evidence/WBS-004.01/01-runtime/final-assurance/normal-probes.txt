@@ -1,0 +1,2 @@
+PROBE {"phase": "normal", "region": "ca", "trace_id": "8265a0637df8a90f06c437701402466b", "parent_id": "f88d80045099e65e", "before_ns": 1798046139451449262, "after_ns": 1798046139452209304}
+PROBE {"phase": "normal", "region": "us", "trace_id": "f6b2112d01e77c3c8413e2649861cee7", "parent_id": "a1e0f2ac5f45f1c1", "before_ns": 1798046139999437096, "after_ns": 1798046140000313179}

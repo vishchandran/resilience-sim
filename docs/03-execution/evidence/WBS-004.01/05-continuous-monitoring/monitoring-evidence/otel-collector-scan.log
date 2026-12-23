@@ -1,0 +1,11 @@
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+2026-12-23T17:23:56Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-23T17:23:57Z	INFO	Number of language-specific files	num=1
+2026-12-23T17:23:57Z	INFO	[gobinary] Detecting vulnerabilities...
+PASS: Database freshness verified
+PASS: Database snapshot integrity verified
+Stage: publication
+Findings: {"UNKNOWN":0,"LOW":0,"MEDIUM":0,"HIGH":0,"CRITICAL":0}
+PASS: Security evaluation completed
+SECURITY_GATE_RESULT=PASS

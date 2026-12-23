@@ -1,0 +1,271 @@
+
+=== DATABASE PREPARATION SCRIPT ===
+#!/usr/bin/env bash
+set -euo pipefail
+
+CACHE="${1:?Database directory required}"
+
+mkdir -p "$CACHE"
+CACHE="$(cd "$CACHE" && pwd)"
+
+SCANNER="aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
+
+if [[ -e "$CACHE/db/trivy.db" ]]; then
+  echo "ERROR: Database directory must be fresh"
+  exit 1
+fi
+
+docker run --user "$(id -u):$(id -g)" --rm \
+  -v "$CACHE:/cache" \
+  "$SCANNER" image \
+  --cache-dir /cache \
+  --download-db-only
+
+test -s "$CACHE/db/trivy.db"
+test -s "$CACHE/db/metadata.json"
+
+node --input-type=module - "$CACHE" <<'JS'
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+
+const directory = process.argv[2];
+
+const metadata = JSON.parse(fs.readFileSync(
+  `${directory}/db/metadata.json`, 'utf8'
+));
+
+assert.ok(metadata.UpdatedAt);
+assert.ok(Number.isFinite(Date.parse(metadata.UpdatedAt)));
+
+const hash = crypto.createHash('sha256')
+  .update(fs.readFileSync(`${directory}/db/trivy.db`))
+  .digest('hex');
+
+const snapshot = {
+  schema_version: 1,
+  databaseSha256: hash,
+  metadata
+};
+
+fs.writeFileSync(
+  `${directory}/snapshot.json`,
+  JSON.stringify(snapshot, null, 2) + '\n'
+);
+
+console.log(JSON.stringify(snapshot, null, 2));
+console.log('PASS: Vulnerability database snapshot prepared');
+JS
+
+=== DATABASE VERIFICATION SCRIPT ===
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+
+const directory = process.argv[2];
+
+assert.ok(directory);
+
+const snapshot = JSON.parse(fs.readFileSync(
+  `${directory}/snapshot.json`, 'utf8'
+));
+
+assert.equal(snapshot.schema_version, 1);
+
+const hash = crypto.createHash('sha256')
+  .update(fs.readFileSync(`${directory}/db/trivy.db`))
+  .digest('hex');
+
+assert.equal(hash, snapshot.databaseSha256);
+
+const metadata = JSON.parse(fs.readFileSync(
+  `${directory}/db/metadata.json`, 'utf8'
+));
+
+assert.deepEqual(metadata, snapshot.metadata);
+
+const now = Date.now();
+const updatedAt = Date.parse(metadata.UpdatedAt);
+const downloadedAt = Date.parse(metadata.DownloadedAt);
+const nextUpdate = Date.parse(metadata.NextUpdate);
+
+assert.ok(Number.isFinite(updatedAt));
+assert.ok(Number.isFinite(downloadedAt));
+assert.ok(Number.isFinite(nextUpdate));
+
+const maxAge = 24 * 60 * 60 * 1000;
+const clockTolerance = 5 * 60 * 1000;
+
+assert.ok(
+  updatedAt <= now + clockTolerance,
+  'Database update timestamp is in the future'
+);
+
+assert.ok(
+  downloadedAt <= now + clockTolerance,
+  'Database download timestamp is in the future'
+);
+
+assert.ok(
+  now - updatedAt <= maxAge,
+  'Vulnerability database is stale'
+);
+
+assert.ok(
+  now - downloadedAt <= maxAge,
+  'Database snapshot is stale'
+);
+
+assert.ok(
+  now <= nextUpdate,
+  'Database update deadline exceeded'
+);
+
+console.log('PASS: Database freshness verified');
+
+
+console.log('PASS: Database snapshot integrity verified');
+
+=== EXISTING CI IMPLEMENTATION ===
+          fi
+
+          if docker volume ls --format '{{.Name}}' | grep '^resilience-ciam-validation-'; then
+            echo "FAIL: Validation volumes remain"
+            exit 1
+          fi
+
+          echo "PASS: Gateway interoperability cleanup"
+
+      - name: Execute DEV CA TLS boundary regression
+        if: steps.impact.outputs.scope == 'full'
+        env:
+          POSTGRES_VALIDATION_IMAGE: resilience-sim/postgresql:ci-security
+          CIAM_VALIDATION_IMAGE: resilience-sim/ciam:ci-security
+          GATEWAY_VALIDATION_IMAGE: resilience-sim/api-gateway:ci-security
+        run: |
+          set -euo pipefail
+
+          bash scripts/engineering/pki/validate-hosted-tls.sh \
+            2>&1 | tee "$RUNNER_TEMP/tls-boundaries.txt"
+
+          grep -F "PASS: TLS validation mode — dev-ca" "$RUNNER_TEMP/tls-boundaries.txt"
+          grep -F "PASS: All 12 gateway interoperability scenarios" "$RUNNER_TEMP/tls-boundaries.txt"
+          grep -F "PASS: All 12 TLS and mutual TLS boundary scenarios" "$RUNNER_TEMP/tls-boundaries.txt"
+          grep -F "PASS: Hosted TLS validation" "$RUNNER_TEMP/tls-boundaries.txt"
+
+          test ! -e secrets/dev/pki
+
+          echo "PASS: Disposable hosted PKI removed"
+
+      - name: Enforce container vulnerability policy
+        if: steps.impact.outputs.scope == 'full'
+        run: |
+          set -euo pipefail
+          FAILED=0
+
+          CACHE=$(mktemp -d "$RUNNER_TEMP/security-db.XXXXXX")
+          trap 'rm -rf "$CACHE"' EXIT
+
+          bash scripts/engineering/security/prepare-scan-db.sh "$CACHE"
+
+          export SECURITY_SCAN_DB="$CACHE"
+
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
+
+          cp "$CACHE/snapshot.json" "$RUNNER_TEMP/security-database-snapshot.json"
+
+          for image in reference-service python-runtime validation-probe ciam postgresql api-gateway
+          do
+            echo "Scanning $image"
+
+            GATE_EXIT=0
+
+            bash scripts/engineering/security/release-gate.sh \
+              "resilience-sim/$image:ci-security" \
+              "$RUNNER_TEMP/$image.json" || GATE_EXIT=$?
+
+            case "$GATE_EXIT" in
+              0)
+                echo "$image: Publication policy PASS" >> "$GITHUB_STEP_SUMMARY"
+                ;;
+
+=== IMAGE PUBLICATION IMPLEMENTATION ===
+              ;;
+            *)
+              echo "Unsupported image: $IMAGE_NAME"
+              exit 1
+              ;;
+          esac
+
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/${IMAGE_NAME}"
+
+          docker buildx build --no-cache \
+            --platform linux/arm64 \
+            --file "$DOCKERFILE" \
+            "${EXTRA_ARGS[@]}" \
+            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --tag "${IMAGE}:sha-${GITHUB_SHA}" \
+            --load \
+            "$CONTEXT"
+
+          mkdir -p security-reports
+
+          CACHE=$(mktemp -d "$RUNNER_TEMP/publication-db.XXXXXX")
+          trap 'rm -rf "$CACHE"' EXIT
+
+          bash scripts/engineering/security/prepare-scan-db.sh "$CACHE" \
+            2>&1 | tee security-reports/database-preparation.log
+
+          export SECURITY_SCAN_DB="$CACHE"
+
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
+
+          cp "$CACHE/snapshot.json" \
+            security-reports/security-database-snapshot.json
+
+          test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' \
+            "${IMAGE}:sha-${GITHUB_SHA}")" = "linux/arm64"
+
+          bash scripts/engineering/security/release-gate.sh \
+            "${IMAGE}:sha-${GITHUB_SHA}" \
+            security-reports/publication-image.json \
+            2>&1 | tee security-reports/publication-gate.log
+
+          node scripts/engineering/security/verify-scan-db.mjs "$CACHE"
+
+          docker push "${IMAGE}:sha-${GITHUB_SHA}"
+
+
+=== HOST EXECUTION IDENTITY ===
+uid=501(vishnuchandran) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),98(_lpadmin),701(com.apple.sharepoint.group.1),33(_appstore),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae)
+
+=== DATABASE ENVIRONMENT ===
+SECURITY_SCAN_DB=unset
+
+=== SCANNER RUNTIME PERMISSIONS ===
+uid=501 gid=20(dialout) groups=20(dialout)
+
+HOME=/
+XDG_CACHE_HOME=unset
+drwxr-xr-x    1 root     root          4096 Dec 23 17:18 /
+/ not writable
+drwxrwxrwt    2 root     root          4096 Oct 21 21:55 /tmp
+/tmp writable
+/.cache does not exist
+/.cache not writable
+
+PASS: Temporary cache directory writable
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Database preparation mechanism inspected

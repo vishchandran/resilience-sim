@@ -1,0 +1,287 @@
+
+=== PYTHON SYNTAX VALIDATION ===
+PASS: Telemetry lifecycle syntax
+
+=== APPLICATION LIFECYCLE ===
+import logging
+import os
+import platform
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from .infrastructure.middleware import TelemetryMiddleware
+from .infrastructure.telemetry import Telemetry
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.telemetry = None
+
+    if os.environ.get("OTEL_SDK_DISABLED", "true").lower() != "true":
+        try:
+            app.state.telemetry = Telemetry(
+                "reference-service", "0.1.0"
+            )
+        except Exception:
+            logger.warning("Telemetry initialization failed")
+
+    try:
+        yield
+    finally:
+        if app.state.telemetry is not None:
+            try:
+                app.state.telemetry.shutdown()
+            except Exception:
+                logger.warning("Telemetry shutdown failed")
+
+
+app = FastAPI(
+    title="Resilience Simulation Reference Service",
+    version="0.1.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(TelemetryMiddleware)
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "reference-service",
+        "version": "0.1.0",
+        "architecture": platform.machine(),
+    }
+
+
+@app.get("/health/live")
+def liveness():
+    return {"status": "UP"}
+
+
+@app.get("/health/ready")
+def readiness():
+    return {"status": "READY"}
+
+=== IMPLEMENTATION DIFF ===
+--- /tmp/wbs-00401-telemetry-before-hardening.py	2026-12-22 12:52:29
++++ services/reference-service/application/infrastructure/telemetry.py	2026-12-22 12:52:29
+@@ -1,5 +1,6 @@
+ """Bounded, asynchronous OpenTelemetry infrastructure."""
+
++import logging
+ import os
+
+ from opentelemetry.sdk.resources import Resource
+@@ -22,11 +23,37 @@
+     OTLPLogExporter,
+ )
+
++logger = logging.getLogger(__name__)
+
++
+ class Telemetry:
+     """Own the telemetry provider lifecycle for one service."""
+
+     def __init__(self, service_name, service_version):
++        self._resources = []
++
++        try:
++            self._initialize(service_name, service_version)
++        except Exception:
++            self.shutdown()
++            raise
++
++    def _register(self, resource):
++        """Register a resource immediately after construction."""
++        self._resources.append(resource)
++        return resource
++
++    def _transfer(self, owner, *children):
++        """Transfer cleanup responsibility to an owning resource."""
++        for child in children:
++            self._resources = [
++                item for item in self._resources
++                if item is not child
++            ]
++
++        return owner
++
++    def _initialize(self, service_name, service_version):
+         endpoint = os.environ.get(
+             "OTEL_EXPORTER_OTLP_ENDPOINT",
+             "http://otel-collector:4318",
+@@ -43,17 +70,25 @@
+             ),
+         })
+
+-        self.trace_provider = TracerProvider(
+-            resource=resource,
+-            shutdown_on_exit=False,
++        # Trace lifecycle
++
++        self.trace_provider = self._register(
++            TracerProvider(
++                resource=resource,
++                shutdown_on_exit=False,
++            )
+         )
+
+-        self.trace_provider.add_span_processor(
++        trace_exporter = self._register(
++            OTLPSpanExporter(
++                endpoint=f"{endpoint}/v1/traces",
++                timeout=2,
++            )
++        )
++
++        trace_processor = self._register(
+             BatchSpanProcessor(
+-                OTLPSpanExporter(
+-                    endpoint=f"{endpoint}/v1/traces",
+-                    timeout=2,
+-                ),
++                trace_exporter,
+                 max_queue_size=256,
+                 max_export_batch_size=64,
+                 schedule_delay_millis=1000,
+@@ -61,32 +96,65 @@
+             )
+         )
+
+-        reader = PeriodicExportingMetricReader(
++        self._transfer(trace_processor, trace_exporter)
++
++        self.trace_provider.add_span_processor(
++            trace_processor
++        )
++
++        self._transfer(
++            self.trace_provider,
++            trace_processor,
++        )
++
++        # Metric lifecycle
++
++        metric_exporter = self._register(
+             OTLPMetricExporter(
+                 endpoint=f"{endpoint}/v1/metrics",
+                 timeout=2,
+-            ),
+-            export_interval_millis=10000,
+-            export_timeout_millis=2000,
++            )
+         )
+
+-        self.meter_provider = MeterProvider(
+-            resource=resource,
+-            metric_readers=[reader],
+-            shutdown_on_exit=False,
++        reader = self._register(
++            PeriodicExportingMetricReader(
++                metric_exporter,
++                export_interval_millis=10000,
++                export_timeout_millis=2000,
++            )
+         )
+
+-        self.logger_provider = LoggerProvider(
+-            resource=resource,
+-            shutdown_on_exit=False,
++        self._transfer(reader, metric_exporter)
++
++        self.meter_provider = self._register(
++            MeterProvider(
++                resource=resource,
++                metric_readers=[reader],
++                shutdown_on_exit=False,
++            )
+         )
+
+-        self.logger_provider.add_log_record_processor(
++        self._transfer(self.meter_provider, reader)
++
++        # Log lifecycle
++
++        self.logger_provider = self._register(
++            LoggerProvider(
++                resource=resource,
++                shutdown_on_exit=False,
++            )
++        )
++
++        log_exporter = self._register(
++            OTLPLogExporter(
++                endpoint=f"{endpoint}/v1/logs",
++                timeout=2,
++            )
++        )
++
++        log_processor = self._register(
+             BatchLogRecordProcessor(
+-                OTLPLogExporter(
+-                    endpoint=f"{endpoint}/v1/logs",
+-                    timeout=2,
+-                ),
++                log_exporter,
+                 max_queue_size=256,
+                 max_export_batch_size=64,
+                 schedule_delay_millis=1000,
+@@ -94,6 +162,17 @@
+             )
+         )
+
++        self._transfer(log_processor, log_exporter)
++
++        self.logger_provider.add_log_record_processor(
++            log_processor
++        )
++
++        self._transfer(
++            self.logger_provider,
++            log_processor,
++        )
++
+         self.tracer = self.trace_provider.get_tracer(
+             service_name
+         )
+@@ -119,10 +198,18 @@
+         )
+
+     def shutdown(self):
+-        """Release provider resources during service shutdown."""
+-        for provider in (
+-            self.logger_provider,
+-            self.meter_provider,
+-            self.trace_provider,
+-        ):
+-            provider.shutdown()
++        """Independently release owned resources in reverse order."""
++
++        while self._resources:
++            resource = self._resources.pop()
++
++            try:
++                resource.shutdown()
++            except Exception:
++                try:
++                    logger.warning(
++                        "Telemetry shutdown failed: %s",
++                        type(resource).__name__,
++                    )
++                except Exception:
++                    pass
+
+=== GIT WHITESPACE VALIDATION ===
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+
+PASS: Provider lifecycle hardening implemented

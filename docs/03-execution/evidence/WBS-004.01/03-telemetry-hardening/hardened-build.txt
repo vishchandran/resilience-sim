@@ -1,0 +1,216 @@
+
+=== BUILD HARDENED REFERENCE SERVICE ===
+PASS: infra/build/python/Dockerfile
+PASS: infra/build/python-runtime/Dockerfile
+PASS: infra/build/validation/Dockerfile
+PASS: infra/build/postgresql/Dockerfile
+PASS: Central base-image inventory validated
+Building: resilience-sim/reference-service:wbs-00401-hardened
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.35kB done
+#1 DONE 0.0s
+
+#2 [context bootstrap] load .dockerignore
+#2 transferring bootstrap: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 96B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 11.85kB done
+#5 DONE 0.0s
+
+#6 [stage-0 1/8] FROM docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+#6 resolve docker.io/library/python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7 0.0s done
+#6 CACHED
+
+#7 [context bootstrap] load from client
+#7 transferring bootstrap: 38B done
+#7 DONE 0.0s
+
+#8 [stage-0 2/8] RUN apk upgrade --no-cache
+#8 0.624 Preupgrading:
+#8 0.624 (1/2) Upgrading libapk (3.0.11-r0 -> 3.0.15-r0)
+#8 0.645 (2/2) Upgrading apk-tools (3.0.11-r0 -> 3.0.15-r0)
+#8 0.663 Executing busybox-1.38.0-r9.trigger
+#8 0.682 Continuing with the main upgrade transaction:
+#8 1.015 (1/7) Upgrading libffi (3.8.2-r1 -> 3.8.3-r0)
+#8 1.031 (2/7) Upgrading krb5-libs (1.22.3-r0 -> 1.22.5-r0)
+#8 1.067 (3/7) Upgrading sqlite-libs (3.54.1-r0 -> 3.54.1-r1)
+#8 1.097 (4/7) Upgrading busybox (1.38.0-r9 -> 1.38.0-r13)
+#8 1.126   Executing busybox-1.38.0-r13.post-upgrade
+#8 1.136 (5/7) Upgrading ssl_client (1.38.0-r9 -> 1.38.0-r13)
+#8 1.152 (6/7) Upgrading busybox-binsh (1.38.0-r9 -> 1.38.0-r13)
+#8 1.166 (7/7) Upgrading alpine-release (3.25.0-r0 -> 3.25.1-r0)
+#8 1.183 Executing busybox-1.38.0-r13.trigger
+#8 1.185 OK: 14.9 MiB in 38 packages
+#8 DONE 1.2s
+
+#9 [stage-0 3/8] WORKDIR /app
+#9 DONE 0.0s
+
+#10 [stage-0 4/8] COPY --from=bootstrap requirements.txt /tmp/bootstrap.lock
+#10 DONE 0.0s
+
+#11 [stage-0 5/8] COPY requirements.txt .
+#11 DONE 0.0s
+
+#12 [stage-0 6/8] RUN python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple     --require-hashes     --only-binary=:all:     -r /tmp/bootstrap.lock     && python -m pip --isolated install --no-cache-dir --index-url https://pypi.org/simple     --require-hashes     --only-binary=:all:     -r requirements.txt     && python -m pip uninstall -y setuptools     && python -m pip check     && python -m pip uninstall -y pip     && rm /tmp/bootstrap.lock
+#12 1.123 Collecting pip==26.3.1 (from -r /tmp/bootstrap.lock (line 2))
+#12 1.180   Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+#12 1.237      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 45.9 MB/s eta 0:00:00
+#12 1.253 Installing collected packages: pip
+#12 1.253   Attempting uninstall: pip
+#12 1.254     Found existing installation: pip 25.0.1
+#12 1.274     Uninstalling pip-25.0.1:
+#12 1.331       Successfully uninstalled pip-25.0.1
+#12 1.986 Successfully installed pip-26.3.1
+#12 1.986 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 2.799 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 7))
+#12 2.845   Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#12 2.859 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 11))
+#12 2.867   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#12 2.886 Collecting anyio==4.16.0 (from -r requirements.txt (line 15))
+#12 2.893   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#12 2.925 Collecting certifi==2026.11.20 (from -r requirements.txt (line 21))
+#12 2.932   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#12 3.041 Collecting charset-normalizer==3.5.3 (from -r requirements.txt (line 25))
+#12 3.052   Downloading charset_normalizer-3.5.3-cp312-cp312-musllinux_1_2_aarch64.whl (241 kB)
+#12 3.071 Collecting click==8.5.1 (from -r requirements.txt (line 199))
+#12 3.080   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#12 3.119 Collecting fastapi==0.168.1 (from -r requirements.txt (line 203))
+#12 3.131   Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+#12 3.156 Collecting googleapis-common-protos==1.76.0 (from -r requirements.txt (line 207))
+#12 3.163   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#12 3.178 Collecting h11==0.16.0 (from -r requirements.txt (line 211))
+#12 3.188   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#12 3.201 Collecting idna==3.22 (from -r requirements.txt (line 215))
+#12 3.209   Downloading idna-3.22-py3-none-any.whl (70 kB)
+#12 3.227 Collecting opentelemetry-api==1.46.1 (from -r requirements.txt (line 221))
+#12 3.236   Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#12 3.247 Collecting opentelemetry-exporter-http-transport==0.67b1 (from -r requirements.txt (line 230))
+#12 3.256   Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl (14 kB)
+#12 3.267 Collecting opentelemetry-exporter-otlp-common==0.67b1 (from -r requirements.txt (line 234))
+#12 3.276   Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl (12 kB)
+#12 3.291 Collecting opentelemetry-exporter-otlp-proto-common==1.46.1 (from -r requirements.txt (line 238))
+#12 3.302   Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl (15 kB)
+#12 3.317 Collecting opentelemetry-exporter-otlp-proto-http==1.46.1 (from -r requirements.txt (line 242))
+#12 3.326   Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl (22 kB)
+#12 3.346 Collecting opentelemetry-proto==1.46.1 (from -r requirements.txt (line 246))
+#12 3.354   Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
+#12 3.377 Collecting opentelemetry-sdk==1.46.1 (from -r requirements.txt (line 252))
+#12 3.387   Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl (143 kB)
+#12 3.404 Collecting opentelemetry-semantic-conventions==0.67b1 (from -r requirements.txt (line 259))
+#12 3.413   Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl (223 kB)
+#12 3.517 Collecting protobuf==7.37.1 (from -r requirements.txt (line 263))
+#12 3.527   Downloading protobuf-7.37.1-py3-none-any.whl (181 kB)
+#12 3.631 Collecting pydantic==2.14.4 (from -r requirements.txt (line 275))
+#12 3.639   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#12 4.133 Collecting pydantic-core==2.50.5 (from -r requirements.txt (line 279))
+#12 4.151   Downloading pydantic_core-2.50.5-cp312-cp312-musllinux_1_1_aarch64.whl (2.3 MB)
+#12 4.201      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 45.6 MB/s  0:00:00
+#12 4.222 Collecting requests==2.34.2 (from -r requirements.txt (line 421))
+#12 4.229   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#12 4.250 Collecting starlette==1.10.0 (from -r requirements.txt (line 427))
+#12 4.257   Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#12 4.274 Collecting typing-extensions==4.16.0 (from -r requirements.txt (line 431))
+#12 4.281   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 4.294 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 445))
+#12 4.303   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#12 4.320 Collecting urllib3==2.8.1 (from -r requirements.txt (line 451))
+#12 4.329   Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#12 4.363 Collecting uvicorn==0.57.0 (from -r requirements.txt (line 455))
+#12 4.376   Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+#12 4.456 Installing collected packages: urllib3, typing-extensions, protobuf, idna, h11, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, pydantic-core, opentelemetry-proto, opentelemetry-api, googleapis-common-protos, anyio, starlette, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, opentelemetry-sdk, fastapi, opentelemetry-exporter-otlp-common, opentelemetry-exporter-otlp-proto-http
+#12 5.675
+#12 5.677 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 fastapi-0.168.1 googleapis-common-protos-1.76.0 h11-0.16.0 idna-3.22 opentelemetry-api-1.46.1 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 protobuf-7.37.1 pydantic-2.14.4 pydantic-core-2.50.5 requests-2.34.2 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uvicorn-0.57.0
+#12 5.677 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 6.287 WARNING: Skipping setuptools as it is not installed.
+#12 6.287 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 6.770 No broken requirements found.
+#12 7.323 Found existing installation: pip 26.3.1
+#12 7.342 Uninstalling pip-26.3.1:
+#12 7.347   Successfully uninstalled pip-26.3.1
+#12 7.357 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 7.4s
+
+#13 [stage-0 7/8] RUN addgroup -S -g 10001 appgroup     && adduser -S -D -H -u 10001        -G appgroup appuser
+#13 DONE 0.1s
+
+#14 [stage-0 8/8] COPY application/ ./application/
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.6s done
+#15 exporting manifest sha256:794455f3cd96cfeda8342bccc50d28ee872a9f2f16f0d4cd505be4871bc32841 done
+#15 exporting config sha256:7233e744ab66f96db373e2229b0ad5321ad16f4332dc2b9f3d0a3b48b817333b done
+#15 exporting attestation manifest sha256:a44327685f59071a66b957685c155b570129e85549fd2333be25b38957551e62 done
+#15 exporting manifest list sha256:040551dc126597cd7a30abd5a6c223bfe0003acecc1f3f245e1804e424412cf7 done
+#15 naming to docker.io/resilience-sim/reference-service:wbs-00401-hardened done
+#15 unpacking to docker.io/resilience-sim/reference-service:wbs-00401-hardened
+#15 unpacking to docker.io/resilience-sim/reference-service:wbs-00401-hardened 0.3s done
+#15 DONE 0.9s
+Image=sha256:040551dc126597cd7a30abd5a6c223bfe0003acecc1f3f245e1804e424412cf7 Architecture=arm64 OS=linux User=10001:10001
+PASS: Application image built
+
+=== IMAGE VALIDATION ===
+ID=sha256:040551dc126597cd7a30abd5a6c223bfe0003acecc1f3f245e1804e424412cf7 OS=linux Architecture=arm64 User=10001:10001 Size=127182198
+
+=== SDK LIFECYCLE VALIDATION ===
+PASS: ARM64 non-root runtime
+
+Baseline threads: {281473163918632: 'MainThread'}
+
+=== LIFECYCLE CYCLE 1 ===
+Initialization duration: 108.667 ms
+Registered resources: ['TracerProvider', 'MeterProvider', 'LoggerProvider']
+New background threads: {281473097112104: 'OtelBatchSpanRecordProcessor', 281473096051240: 'OtelPeriodicExportingMetricReader', 281473093147176: 'OtelBatchLogRecordProcessor'}
+Shutdown duration: 0.302 ms
+Remaining background threads: {}
+PASS: Lifecycle cycle 1
+
+=== LIFECYCLE CYCLE 2 ===
+Initialization duration: 0.87 ms
+Registered resources: ['TracerProvider', 'MeterProvider', 'LoggerProvider']
+New background threads: {281473097112104: 'OtelBatchSpanRecordProcessor', 281473096051240: 'OtelPeriodicExportingMetricReader', 281473093147176: 'OtelBatchLogRecordProcessor'}
+Shutdown duration: 0.296 ms
+Remaining background threads: {}
+PASS: Lifecycle cycle 2
+
+=== LIFECYCLE CYCLE 3 ===
+Initialization duration: 0.87 ms
+Registered resources: ['TracerProvider', 'MeterProvider', 'LoggerProvider']
+New background threads: {281473097112104: 'OtelBatchSpanRecordProcessor', 281473096051240: 'OtelPeriodicExportingMetricReader', 281473093147176: 'OtelBatchLogRecordProcessor'}
+Shutdown duration: 0.259 ms
+Remaining background threads: {}
+PASS: Lifecycle cycle 3
+
+PASS: Application import
+PASS: 3/3 provider initialization cycles
+PASS: 3/3 provider shutdown cycles
+PASS: 3/3 repeated shutdown checks
+PASS: No residual background threads detected
+
+=== EXISTING RUNTIME STATUS ===
+NAMES                                     STATUS                  IMAGE
+wbs00401-observability-reference-a-1      Up 43 hours (healthy)   resilience-sim/reference-service:wbs-00401-instrumented
+wbs00401-observability-reference-b-1      Up 43 hours (healthy)   resilience-sim/reference-service:wbs-00401-instrumented
+wbs00401-observability-otel-collector-1   Up 23 hours             5aa3a4501ec3
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+
+PASS: Hardened image and lifecycle validation

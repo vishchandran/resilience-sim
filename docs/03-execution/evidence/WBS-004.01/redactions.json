@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "original_evidence_preserved": true,
+  "changes": [
+    {
+      "file": "05-continuous-monitoring/scanner-failure-contract.txt",
+      "reason": "Local home directory privacy",
+      "replacement_count": 1,
+      "original_sha256": "43f27bd6d92b3a49c55a142eca26fab3e0d14b15b17a6e35aed5198d7272ecf2",
+      "publication_sha256": "1316d2905e573dd875d8623ab9fc19cdcc3f8deb81e2b5d246271e90a07b0089"
+    }
+  ]
+}
