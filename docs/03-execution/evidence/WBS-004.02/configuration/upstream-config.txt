@@ -1,0 +1,536 @@
+
+=== prometheus/prometheus | documentation/examples/prometheus.yml ===
+# my global config
+global:
+  scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: "prometheus"
+
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+
+    static_configs:
+      - targets: ["localhost:9090"]
+       # The label name is added as a label `label_name=<label_value>` to any timeseries scraped from this config.
+        labels:
+          app: "prometheus"
+    scrape_native_histograms: true
+
+=== grafana/loki | cmd/loki/loki-local-config.yaml ===
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+  grpc_listen_port: 9096
+  log_level: debug
+  grpc_server_max_concurrent_streams: 1000
+
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: /tmp/loki
+  storage:
+    filesystem:
+      chunks_directory: /tmp/loki/chunks
+      rules_directory: /tmp/loki/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+
+query_range:
+  results_cache:
+    cache:
+      embedded_cache:
+        enabled: true
+        max_size_mb: 100
+
+limits_config:
+  metric_aggregation_enabled: true
+  enable_multi_variant_queries: true
+
+schema_config:
+  configs:
+    - from: 2020-10-24
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+pattern_ingester:
+  enabled: true
+  metric_aggregation:
+    loki_address: localhost:3100
+
+ruler:
+  alertmanager_url: http://localhost:9093
+
+frontend:
+  encoding: protobuf
+
+
+# By default, Loki will send anonymous, but uniquely-identifiable usage and configuration
+# analytics to Grafana Labs. These statistics are sent to https://stats.grafana.org/
+#
+# Statistics help us better understand how Loki is used, and they show us performance
+# levels for most users. This helps us prioritize features and documentation.
+# For more information on what's sent, look at
+# https://github.com/grafana/loki/blob/main/pkg/analytics/stats.go
+# Refer to the buildReport method to see what goes into a report.
+#
+# If you would like to disable reporting, uncomment the following lines:
+#analytics:
+#  reporting_enabled: false
+
+=== grafana/loki | examples/getting-started/loki-config.yaml ===
+---
+server:
+  http_listen_address: 0.0.0.0
+  http_listen_port: 3100
+
+memberlist:
+  join_members: ["read", "write", "backend"]
+  dead_node_reclaim_time: 30s
+  gossip_to_dead_nodes_time: 15s
+  left_ingesters_timeout: 30s
+  bind_addr: ['0.0.0.0']
+  bind_port: 7946
+  gossip_interval: 2s
+
+schema_config:
+  configs:
+    - from: 2023-01-01
+      store: tsdb
+      object_store: s3
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+common:
+  path_prefix: /loki
+  replication_factor: 1
+  compactor_address: http://backend:3100
+  storage:
+    s3:
+      endpoint: minio:9000
+      insecure: true
+      bucketnames: loki-data
+      access_key_id: loki
+      secret_access_key: [REDACTED-EXAMPLE]
+      s3forcepathstyle: true
+  ring:
+    kvstore:
+      store: memberlist
+ruler:
+  storage:
+    s3:
+      bucketnames: loki-ruler
+
+compactor:
+  working_directory: /tmp/compactor
+=== grafana/tempo | example/docker-compose/single-binary/tempo.yaml ===
+stream_over_http_enabled: true
+
+server:
+  http_listen_port: 3200
+  log_level: info
+
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "tempo:4317"
+        http:
+          endpoint: "tempo:4318"
+  #log_received_spans:
+  #    enabled: true
+  #  log_discarded_spans:
+  #    enabled: true
+
+metrics_generator:
+  registry:
+    external_labels:
+      source: tempo
+      cluster: docker-compose
+  storage:
+    path: /var/tempo/generator/wal
+    remote_write:
+      - url: http://prometheus:9090/api/v1/write
+        send_exemplars: true
+
+query_frontend:
+  mcp_server:
+    enabled: true
+
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /var/tempo/wal # where to store the wal locally
+    local:
+      path: /var/tempo/blocks
+
+overrides:
+  defaults:
+    metrics_generator:
+      processors: ["span-metrics", "service-graphs"]
+      generate_native_histograms: both
+
+
+usage_report:
+  reporting_enabled: false
+
+=== grafana/tempo | example/docker-compose/single-binary/docker-compose.yaml ===
+services:
+  tempo:
+    image: "grafana/tempo:${TEMPO_IMAGE_TAG:-3.0.0}"
+    command: "-target=all -config.file=/etc/tempo.yaml"
+    restart: always
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml
+      - tempo-data:/var/tempo
+    ports:
+      - "3200:3200" # tempo
+      - "4317:4317" # Tempo OTLP GRPC
+      - "4318:4318" # Tempo OTLP HTTP
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://alloy:4318
+
+  # ingest pipeline
+  k6-tracing:
+    image: ghcr.io/grafana/xk6-client-tracing:v0.0.9
+    environment:
+      - ENDPOINT=alloy:4317
+    restart: always
+    depends_on:
+      - tempo
+      - alloy
+
+  alloy:
+    image: grafana/alloy:v1.18.1@sha256:0f4434c92b3e6cdac38bb129b344e1790c246f7b6e2eaffcc16a5fa363240e33
+    volumes:
+      - ./config.alloy:/etc/alloy/config.alloy
+    command:
+      - run
+      - /etc/alloy/config.alloy
+      - --storage.path=/var/lib/alloy/data
+      - --server.http.listen-addr=0.0.0.0:12345
+    environment:
+      - ALLOY_OTLP_UPSTREAM=tempo:4317
+    ports:
+      - "12345:12345"
+      - "4319:4317"
+    depends_on:
+      - tempo
+
+  # supporting services - metrics, visualization and testing
+  prometheus:
+    image: prom/prometheus:latest
+    command:
+      - --config.file=/etc/prometheus.yaml
+      - --web.enable-remote-write-receiver
+      - --enable-feature=exemplar-storage
+      - --enable-feature=native-histograms
+    volumes:
+      - ./prometheus.yaml:/etc/prometheus.yaml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.1.3@sha256:ab5cb380e3ff3172d6c8bd2e7cfd31cce977d2881b260e1f5bc089bf0b759b43
+    volumes:
+      - ./grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml
+      - ./grafana-dashboards.yaml:/etc/grafana/provisioning/dashboards/dashboards.yaml
+      - ./dashboards:/var/lib/grafana/dashboards
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_DISABLE_LOGIN_FORM=true
+      - GF_FEATURE_TOGGLES_ENABLE=traceqlEditor metricsSummary
+    ports:
+      - "3000:3000"
+
+  vulture:
+    image: "grafana/tempo-vulture:${TEMPO_IMAGE_TAG:-3.0.0}"
+    restart: always
+    command:
+      [
+        "-prometheus-listen-address=:8080",
+        "-tempo-query-url=http://tempo:3200",
+        "-tempo-push-url=http://tempo:4317",
+      ]
+    depends_on:
+      - tempo
+
+volumes:
+  tempo-data:
+
+=== grafana/tempo | example/docker-compose/single-binary/grafana-datasources.yaml ===
+apiVersion: 1
+
+datasources:
+- name: Prometheus
+  type: prometheus
+  uid: prometheus
+  access: proxy
+  orgId: 1
+  url: http://prometheus:9090
+  basicAuth: false
+  isDefault: false
+  version: 1
+  editable: false
+  jsonData:
+    httpMethod: GET
+- name: Tempo (yes streaming)
+  type: tempo
+  access: proxy
+  orgId: 1
+  url: http://tempo:3200
+  basicAuth: false
+  isDefault: true
+  version: 1
+  editable: false
+  apiVersion: 1
+  uid: tempo-streaming-enabled
+  jsonData:
+    httpMethod: GET
+    serviceMap:
+      datasourceUid: prometheus
+    streamingEnabled:
+      search: true
+      metrics: true
+- name: Tempo (no streaming)
+  type: tempo
+  access: proxy
+  orgId: 1
+  url: http://tempo:3200
+  basicAuth: false
+  isDefault: false
+  version: 1
+  editable: false
+  apiVersion: 1
+  uid: tempo-streaming-disabled
+  jsonData:
+    httpMethod: GET
+    serviceMap:
+      datasourceUid: prometheus
+
+
+=== grafana/tempo | docs/sources/tempo/set-up-for-tracing/setup-tempo/test/test-monolithic-local.md ===
+---
+title: Validate your local Tempo deployment
+menuTitle: Validate your local deployment
+description: Validate your local Grafana Tempo deployment by sending traces and verifying they are stored and queryable.
+weight: 500
+---
+
+# Validate your local Tempo deployment
+
+After you've set up Grafana Tempo, the next step is to verify that traces are ingested, stored, and queryable.
+
+This page covers two levels of validation:
+
+- **Quick validation** uses `telemetrygen` and the Tempo HTTP API to confirm traces flow end-to-end from the command line, with no additional services required.
+- **Grafana validation** connects Grafana to your local Tempo instance so you can explore traces visually.
+
+## Before you begin
+
+To follow this procedure, you need:
+
+- A locally installed and running Tempo service (refer to [Deploy on Linux](/docs/tempo/<TEMPO_VERSION>/set-up-for-tracing/setup-tempo/deploy/locally/linux/))
+- [OpenTelemetry `telemetrygen`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/telemetrygen) installed for generating test traces
+- A running Grafana instance (refer to [the installation instructions](/docs/grafana/<GRAFANA_VERSION>/setup-grafana/installation/)), only required for the [Grafana validation](#verify-traces-in-grafana) section
+
+## Verify Tempo is running
+
+1. Check the service status:
+
+   ```bash
+   systemctl is-active tempo
+   ```
+
+   You should see the status `active` returned. If you don't, check that the configuration file is correct, and then restart the service.
+   You can also use `journalctl -u tempo` to view the logs for Tempo to determine if there are any obvious reasons for failure to start.
+
+1. Verify that Tempo created the storage subdirectories:
+
+   ```bash
+   ls /data/tempo/
+   ```
+
+   You should see `wal` and `blocks` directories.
+
+   If you configured Tempo with an S3-compatible backend instead of local storage, refer to [Verify data in your S3-compatible store](/docs/tempo/<TEMPO_VERSION>/configuration/hosted-storage/s3/#verify-data-in-your-s3-compatible-store) for storage verification steps.
+
+## Send test traces
+
+Use [OpenTelemetry `telemetrygen`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/telemetrygen) to send traces to Tempo. The following command sends 100 traces (20 per second for 5 seconds) over OTLP gRPC:
+
+```bash
+telemetrygen traces --otlp-insecure --rate 20 --duration 5s --otlp-endpoint localhost:4317
+```
+
+## Verify traces using the Tempo API
+
+After sending traces, you can verify them directly using the Tempo HTTP API. No additional services are required.
+
+1. Search for recent traces:
+
+   ```bash
+   curl -s http://localhost:3200/api/search | jq .
+   ```
+
+   You should see a `traces` array containing your test traces. Each entry includes a `traceID`, `rootServiceName`, and `rootTraceName`. For example:
+
+   ```json
+   {
+     "traces": [
+       {
+         "traceID": "abc123...",
+         "rootServiceName": "telemetrygen",
+         "rootTraceName": "lets-go",
+         "startTimeUnixNano": "1776912138880042305"
+       }
+     ]
+   }
+   ```
+
+   {{< admonition type="note" >}}
+   Trace data appears in search results after the live store flushes completed blocks to disk, which can take 15–30 seconds. If the `traces` array is empty, wait and retry.
+   {{< /admonition >}}
+
+1. Retrieve a specific trace by ID using a `traceID` value from the search results:
+
+   ```bash
+   curl -s http://localhost:3200/api/v2/traces/<TRACE_ID> | jq .
+   ```
+
+   Replace `<TRACE_ID>` with an actual trace ID from the previous step.
+
+If both commands return trace data, your Tempo installation is ingesting, storing, and serving traces correctly.
+
+Refer to the [Tempo HTTP API documentation](/docs/tempo/<TEMPO_VERSION>/api_docs/) for the full API reference and [Push spans](/docs/tempo/<TEMPO_VERSION>/api_docs/pushing-spans-with-http/) for alternative approaches using `curl` (HTTP) or `telemetrygen` (gRPC) to send traces.
+
+## Verify traces in Grafana
+
+If you have a Grafana instance running, you can verify that traces are visible in the Grafana Explore view. If Grafana is not already installed, refer to [the installation instructions](/docs/grafana/<GRAFANA_VERSION>/setup-grafana/installation/). For the full Tempo data source configuration reference, refer to [Configure the Tempo data source](/docs/grafana/<GRAFANA_VERSION>/datasources/tempo/configure-tempo-data-source/).
+
+1. In Grafana, navigate to **Connections** > **Data sources** and select **Add data source**.
+
+1. Select **Tempo** and set the URL to `http://localhost:3200`.
+
+1. Select **Save & Test**. You should see a message that says `Data source is working`.
+
+1. Navigate to the **Explore** page, select the **Tempo** data source, and choose the **Search** query type.
+
+1. Select **Run query** to list the recent traces stored in Tempo. You should see traces from `telemetrygen` in the results. Select a trace to view its spans:
+
+   {{< figure align="center" src="/media/docs/grafana/data-sources/tempo/query-editor/tempo-ds-builder-span-details-v11.png" alt="Use the query builder to explore tracing data in Grafana" >}}
+
+###  Optional: Metrics-generator
+
+If you are using the metrics-generator, you can enable it to generate metrics from the traces.
+
+1. Edit the configuration at `/etc/tempo/config.yml` and add or update the `metrics_generator` section. Set the `remote_write` URL to the address of your Prometheus-compatible storage instance. The configuration section should look like this:
+
+   ```yaml
+   metrics_generator:
+     storage:
+       path: /tmp/tempo/generator/wal
+       remote_write:
+         - url: http://localhost:9090/api/v1/write
+           send_exemplars: true
+   ```
+
+   Save the file and exit the editor.
+
+1. Restart the Tempo service:
+
+   ```bash
+   sudo systemctl restart tempo
+   ```
+
+1. After a couple of minutes, select the **Service graph** tab for the Tempo data source in the **Explore** page. Select **Run query** to view a service graph, generated by the Tempo metrics-generator.
+   {{< figure align="center" src="/media/docs/grafana/data-sources/tempo/query-editor/tempo-ds-query-service-graph.png" alt="Service graph sample" >}}
+
+## Next steps
+
+After you validate your local Tempo deployment, consider exploring these topics:
+
+- [Instrument for distributed tracing](/docs/tempo/<TEMPO_VERSION>/set-up-for-tracing/instrument-send/) to send traces from your own applications instead of a test generator
+- [Configure Tempo](/docs/tempo/<TEMPO_VERSION>/configuration/) to customize settings for your environment
+- [Set up monitoring for Tempo](/docs/tempo/<TEMPO_VERSION>/operations/monitor/set-up-monitoring/) to observe your Tempo instance with dashboards and alerts
+- [Use tracing data in Grafana](/docs/tempo/<TEMPO_VERSION>/configuration/use-trace-data/) to learn more about querying and visualizing traces
+
+=== TEMPO INFRASTRUCTURE DEPENDENCIES ===
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:25:  storage:
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:26:    path: /var/tempo/generator/wal
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:35:storage:
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:37:    backend: local
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:38:    wal:
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:39:      path: /var/tempo/wal # where to store the wal locally
+/tmp/wbs00402-config.AgJGqa/tempo-example.yaml:40:    local:
+/tmp/wbs00402-config.AgJGqa/tempo-compose-example.yaml:4:    command: "-target=all -config.file=/etc/tempo.yaml"
+/tmp/wbs00402-config.AgJGqa/tempo-compose-example.yaml:16:  # ingest pipeline
+/tmp/wbs00402-config.AgJGqa/tempo-compose-example.yaml:33:      - --storage.path=/var/lib/alloy/data
+/tmp/wbs00402-config.AgJGqa/tempo-compose-example.yaml:49:      - --enable-feature=exemplar-storage
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:2:title: Validate your local Tempo deployment
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:3:menuTitle: Validate your local deployment
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:4:description: Validate your local Grafana Tempo deployment by sending traces and verifying they are stored and queryable.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:8:# Validate your local Tempo deployment
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:10:After you've set up Grafana Tempo, the next step is to verify that traces are ingested, stored, and queryable.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:15:- **Grafana validation** connects Grafana to your local Tempo instance so you can explore traces visually.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:21:- A locally installed and running Tempo service (refer to [Deploy on Linux](/docs/tempo/<TEMPO_VERSION>/set-up-for-tracing/setup-tempo/deploy/locally/linux/))
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:36:1. Verify that Tempo created the storage subdirectories:
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:42:   You should see `wal` and `blocks` directories.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:44:   If you configured Tempo with an S3-compatible backend instead of local storage, refer to [Verify data in your S3-compatible store](/docs/tempo/<TEMPO_VERSION>/configuration/hosted-storage/s3/#verify-data-in-your-s3-compatible-store) for storage verification steps.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:51:telemetrygen traces --otlp-insecure --rate 20 --duration 5s --otlp-endpoint localhost:4317
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:61:   curl -s http://localhost:3200/api/search | jq .
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:86:   curl -s http://localhost:3200/api/v2/traces/<TRACE_ID> | jq .
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:91:If both commands return trace data, your Tempo installation is ingesting, storing, and serving traces correctly.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:101:1. Select **Tempo** and set the URL to `http://localhost:3200`.
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:115:1. Edit the configuration at `/etc/tempo/config.yml` and add or update the `metrics_generator` section. Set the `remote_write` URL to the address of your Prometheus-compatible storage instance. The configuration section should look like this:
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:119:     storage:
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:120:       path: /tmp/tempo/generator/wal
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:122:         - url: http://localhost:9090/api/v1/write
+/tmp/wbs00402-config.AgJGqa/tempo-monolithic-guide.md:139:After you validate your local Tempo deployment, consider exploring these topics:
+
+=== EXISTING ARCHITECTURE REFERENCES ===
+
+=== AVAILABLE CONFIGURATION EVIDENCE ===
+total 64
+-rw-r--r--  1 vishnuchandran  wheel   887B Dec 23 16:49 grafana-datasources-example.yaml
+-rw-r--r--  1 vishnuchandran  wheel   1.5K Dec 23 16:49 loki-example.yaml
+-rw-r--r--  1 vishnuchandran  wheel   879B Dec 23 16:49 loki-getting-started.yaml
+-rw-r--r--  1 vishnuchandran  wheel   1.1K Dec 23 16:49 prometheus-example.yaml
+-rw-r--r--  1 vishnuchandran  wheel   2.3K Dec 23 16:49 tempo-compose-example.yaml
+-rw-r--r--  1 vishnuchandran  wheel   946B Dec 23 16:49 tempo-example.yaml
+-rw-r--r--  1 vishnuchandran  wheel   6.7K Dec 23 16:49 tempo-monolithic-guide.md
+
+=== WORKTREE STATUS ===
+?? docs/03-execution/evidence/WBS-004.02/
+?? docs/03-execution/rca/RCA-010-backend-image-qualification.md
+
+Evidence directory: /tmp/wbs00402-config.AgJGqa
+
+PASS: Upstream configuration retrieval complete

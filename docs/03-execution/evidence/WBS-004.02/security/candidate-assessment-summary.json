@@ -1,0 +1,1812 @@
+{
+  "schema_version": 1,
+  "wbs": "WBS-004.02",
+  "rca": "RCA-010",
+  "issue": "ISS-018",
+  "issue_url": "https://github.com/vishchandran/resilience-sim/issues/67",
+  "approval_date": "2026-12-23",
+  "database": {
+    "schema_version": 1,
+    "databaseSha256": "10a7ba4d87e33963b0210180cd787124f41294c980922a39081a66c39619b432",
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-12-24T19:14:37.767191151Z",
+      "UpdatedAt": "2026-12-23T19:14:37.767191551Z",
+      "DownloadedAt": "2026-12-23T21:31:07.593986215Z"
+    }
+  },
+  "same_database_content": true,
+  "candidates_assessed": 5,
+  "candidates_approved": 0,
+  "risk_accepted": false,
+  "publication_authorized": false,
+  "assessments": [
+    {
+      "component": "prometheus",
+      "version": "3.17.0",
+      "reference": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+      "status": "POLICY_BLOCKED",
+      "total_findings": 16,
+      "severity_counts": {
+        "HIGH": 12,
+        "MEDIUM": 4
+      },
+      "original_report_sha256": "38bbe307a1d6279cfe3f490fb84d7d12f98e8d047e6940b7e4a3d9e11e602f1d",
+      "targets": [
+        {
+          "target": "bin/prometheus",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 2
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            }
+          ]
+        },
+        {
+          "target": "bin/promtool",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 2
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "loki",
+      "version": "3.7.11",
+      "reference": "grafana/loki@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+      "status": "POLICY_BLOCKED",
+      "total_findings": 8,
+      "severity_counts": {
+        "HIGH": 5,
+        "MEDIUM": 3
+      },
+      "original_report_sha256": "b18516f49febfa58d465294a709e0920404f72beb2a4699e5990e3a406503c06",
+      "targets": [
+        {
+          "target": "usr/bin/loki",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 5,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.26.10",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "tempo",
+      "version": "3.1.2",
+      "reference": "grafana/tempo@sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731",
+      "status": "POLICY_BLOCKED",
+      "total_findings": 13,
+      "severity_counts": {
+        "HIGH": 8,
+        "MEDIUM": 2,
+        "UNKNOWN": 3
+      },
+      "original_report_sha256": "8a8f3aac700f5d55db9fe9a92c57dcbf81577fcb3822d890114c4f23c89cee42",
+      "targets": [
+        {
+          "target": "/scan/image.tar (debian 12.15)",
+          "type": "debian",
+          "class": "os-pkgs",
+          "findings": {
+            "UNKNOWN": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "DLA-4792-1",
+              "package": "tzdata",
+              "severity": "UNKNOWN",
+              "installed": "2026b-0+deb12u1",
+              "fixed": "2026c-0+deb12u1"
+            },
+            {
+              "id": "DLA-4854-1",
+              "package": "tzdata",
+              "severity": "UNKNOWN",
+              "installed": "2026b-0+deb12u1",
+              "fixed": "2026e-0+deb12u1"
+            },
+            {
+              "id": "DLA-4867-1",
+              "package": "tzdata",
+              "severity": "UNKNOWN",
+              "installed": "2026b-0+deb12u1",
+              "fixed": "2026f-0+deb12u1"
+            }
+          ]
+        },
+        {
+          "target": "tempo",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 8,
+            "MEDIUM": 2
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-vf52-ppm4-c35w",
+              "package": "go.opentelemetry.io/collector/config/configgrpc",
+              "severity": "HIGH",
+              "installed": "v0.153.0",
+              "fixed": "1.71.0"
+            },
+            {
+              "id": "GHSA-vf52-ppm4-c35w",
+              "package": "go.opentelemetry.io/collector/config/confighttp",
+              "severity": "HIGH",
+              "installed": "v0.153.0",
+              "fixed": "1.71.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "grafana",
+      "version": "13.4.1",
+      "reference": "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+      "status": "POLICY_BLOCKED",
+      "total_findings": 169,
+      "severity_counts": {
+        "HIGH": 98,
+        "LOW": 13,
+        "MEDIUM": 58
+      },
+      "original_report_sha256": "e0958e8535aa0c0900fbb02d93ecbc9ee458bf730cb5535a769b1f7b3954473e",
+      "targets": [
+        {
+          "target": "/scan/image.tar (alpine 3.24.4)",
+          "type": "alpine",
+          "class": "os-pkgs",
+          "findings": {
+            "HIGH": 13,
+            "LOW": 13,
+            "MEDIUM": 17
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-124747",
+              "package": "busybox",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2026-140044",
+              "package": "busybox",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r32"
+            },
+            {
+              "id": "CVE-2026-38754",
+              "package": "busybox",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r33"
+            },
+            {
+              "id": "CVE-2026-38753",
+              "package": "busybox",
+              "severity": "MEDIUM",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r34"
+            },
+            {
+              "id": "CVE-2026-38755",
+              "package": "busybox",
+              "severity": "MEDIUM",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2025-60876",
+              "package": "busybox",
+              "severity": "LOW",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2026-124747",
+              "package": "busybox-binsh",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2026-140044",
+              "package": "busybox-binsh",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r32"
+            },
+            {
+              "id": "CVE-2026-38754",
+              "package": "busybox-binsh",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r33"
+            },
+            {
+              "id": "CVE-2026-38753",
+              "package": "busybox-binsh",
+              "severity": "MEDIUM",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r34"
+            },
+            {
+              "id": "CVE-2026-38755",
+              "package": "busybox-binsh",
+              "severity": "MEDIUM",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2025-60876",
+              "package": "busybox-binsh",
+              "severity": "LOW",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2026-107494",
+              "package": "libcrypto3",
+              "severity": "HIGH",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-124709",
+              "package": "libcrypto3",
+              "severity": "HIGH",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r2"
+            },
+            {
+              "id": "CVE-2026-107496",
+              "package": "libcrypto3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-121482",
+              "package": "libcrypto3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-84786",
+              "package": "libcrypto3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-95691",
+              "package": "libcrypto3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-95692",
+              "package": "libcrypto3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-107493",
+              "package": "libcrypto3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r2"
+            },
+            {
+              "id": "CVE-2026-120666",
+              "package": "libcrypto3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-84785",
+              "package": "libcrypto3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-88822",
+              "package": "libcrypto3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-88823",
+              "package": "libcrypto3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-107494",
+              "package": "libssl3",
+              "severity": "HIGH",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-124709",
+              "package": "libssl3",
+              "severity": "HIGH",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r2"
+            },
+            {
+              "id": "CVE-2026-107496",
+              "package": "libssl3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-121482",
+              "package": "libssl3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-84786",
+              "package": "libssl3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-95691",
+              "package": "libssl3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-95692",
+              "package": "libssl3",
+              "severity": "MEDIUM",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-107493",
+              "package": "libssl3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r2"
+            },
+            {
+              "id": "CVE-2026-120666",
+              "package": "libssl3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-84785",
+              "package": "libssl3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.10-r0"
+            },
+            {
+              "id": "CVE-2026-88822",
+              "package": "libssl3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-88823",
+              "package": "libssl3",
+              "severity": "LOW",
+              "installed": "3.5.9-r0",
+              "fixed": "3.5.9-r1"
+            },
+            {
+              "id": "CVE-2026-124747",
+              "package": "ssl_client",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2026-140044",
+              "package": "ssl_client",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r32"
+            },
+            {
+              "id": "CVE-2026-38754",
+              "package": "ssl_client",
+              "severity": "HIGH",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r33"
+            },
+            {
+              "id": "CVE-2026-38753",
+              "package": "ssl_client",
+              "severity": "MEDIUM",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r34"
+            },
+            {
+              "id": "CVE-2026-38755",
+              "package": "ssl_client",
+              "severity": "MEDIUM",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2025-60876",
+              "package": "ssl_client",
+              "severity": "LOW",
+              "installed": "1.37.0-r31",
+              "fixed": "1.37.0-r35"
+            },
+            {
+              "id": "CVE-2026-4738",
+              "package": "zlib",
+              "severity": "MEDIUM",
+              "installed": "1.3.2-r1",
+              "fixed": "1.4-r0"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 5,
+            "MEDIUM": 1
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 2
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.4",
+              "fixed": "1.26.12, 1.27.5"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 5
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-128085",
+              "package": "go.opentelemetry.io/otel/sdk",
+              "severity": "MEDIUM",
+              "installed": "v1.45.0",
+              "fixed": "1.47.0"
+            },
+            {
+              "id": "CVE-2026-128085",
+              "package": "go.opentelemetry.io/otel/trace",
+              "severity": "MEDIUM",
+              "installed": "v1.45.0",
+              "fixed": "1.47.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.63.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 8,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-21728",
+              "package": "github.com/grafana/tempo",
+              "severity": "HIGH",
+              "installed": "v1.5.1-0.20260910130453-bcfe9f230c1d",
+              "fixed": "2.8.4, 2.9.2, 2.10.2"
+            },
+            {
+              "id": "CVE-2026-28377",
+              "package": "github.com/grafana/tempo",
+              "severity": "HIGH",
+              "installed": "v1.5.1-0.20260910130453-bcfe9f230c1d",
+              "fixed": "2.10.3"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        },
+        {
+          "target": "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_arm64",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 6,
+            "MEDIUM": 3
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "golang.org/x/net",
+              "severity": "HIGH",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "golang.org/x/net",
+              "severity": "MEDIUM",
+              "installed": "v0.62.0",
+              "fixed": "0.64.0"
+            },
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97050",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.27.3",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "loki",
+      "version": "3.6.24",
+      "reference": "grafana/loki@sha256:d17f748c4d41d613de015ffff0c1625f135dd1a0c21a2df88541c7448c4b043c",
+      "status": "POLICY_BLOCKED",
+      "total_findings": 6,
+      "severity_counts": {
+        "HIGH": 4,
+        "MEDIUM": 2
+      },
+      "original_report_sha256": "5e68fd43b3fb3351409596cc6ad4d103628ae1857a6bd7c6b36b176e06cf15b6",
+      "targets": [
+        {
+          "target": "usr/bin/loki",
+          "type": "gobinary",
+          "class": "lang-pkgs",
+          "findings": {
+            "HIGH": 4,
+            "MEDIUM": 2
+          },
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-97044",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97048",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97049",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97053",
+              "package": "stdlib",
+              "severity": "HIGH",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97047",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.26.10",
+              "fixed": "1.26.12, 1.27.5"
+            },
+            {
+              "id": "CVE-2026-97054",
+              "package": "stdlib",
+              "severity": "MEDIUM",
+              "installed": "v1.26.10",
+              "fixed": "1.26.11, 1.27.4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

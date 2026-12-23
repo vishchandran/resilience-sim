@@ -1,0 +1,100 @@
+
+=== CONFIGURATION PRECHECK ===
+
+=== PROMETHEUS CONFIGURATION ===
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+otlp:
+  promote_resource_attributes:
+    - service.name
+    - service.version
+    - deployment.environment.name
+    - cloud.region
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+=== LOKI CONFIGURATION ===
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+  grpc_listen_port: 9096
+  log_level: info
+
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: /loki
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+
+schema_config:
+  configs:
+    - from: 2026-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+limits_config:
+  allow_structured_metadata: true
+
+analytics:
+  reporting_enabled: false
+
+=== TEMPO CONFIGURATION ===
+server:
+  http_listen_port: 3200
+  log_level: info
+
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:4317"
+
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /var/tempo/wal
+    local:
+      path: /var/tempo/blocks
+
+usage_report:
+  reporting_enabled: false
+
+=== CONFIGURATION FILE VALIDATION ===
+PASS: Required configuration content: prometheus.yaml
+PASS: Required configuration content: loki.yaml
+PASS: Required configuration content: tempo.yaml
+PASS: Three backend configuration files created
+NOTE: Backend-native configuration validation pending
+
+=== PRESERVE WBS-004.01 FOUNDATION ===
+PASS: Existing foundation unchanged
+
+=== CONFIGURATION CHECKSUMS ===
+5617c8055410a33f1d69befa0b3fb4c72a2782e2afd7237ee6555d3c3c0cac95  infra/observability/backends/loki.yaml
+a7d8678bb946a7c53884e7567b4d60e7b5975964b103d7379ed2b45284c3e16c  infra/observability/backends/prometheus.yaml
+37db1fbcbbcd9c06fbf4221431f55d0f175efb5343168d62afbe562782e1e2ec  infra/observability/backends/tempo.yaml
+
+=== WORKTREE STATUS ===
+?? docs/03-execution/evidence/WBS-004.02/
+?? docs/03-execution/rca/RCA-010-backend-image-qualification.md
+?? infra/observability/backends/
+
+PASS: Backend configuration drafting complete
