@@ -45,6 +45,10 @@ def refresh(gov):
         refs.add(row["Ref"])
         if row["Status"].strip().lower() in CLOSED:
             continue
+        # Approved continuous engineering maintenance does not
+        # create a fabricated WBS delivery deadline.
+        if row["Target"] == "Parallel maintenance":
+            continue
         match = re.fullmatch(r"(.+) — .+ \[([^\]]+)\]", row["Target"])
         if not match or match[2] not in wbs:
             raise ValueError("Invalid WBS reference: " + row["ID"])
