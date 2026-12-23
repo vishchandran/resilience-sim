@@ -1,0 +1,163 @@
+
+=== ENABLE DETAILED VALIDATION OUTPUT ===
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+
+=== GENERATE SYNTHETIC APPLICATION TRAFFIC ===
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET /health/live -> 200
+PASS: GET /health/ready -> 200
+PASS: GET /unknown -> 404
+PASS: POST /health/live -> 405
+PASS: Application contract checks for 172.30.240.10
+Expected trace ID: 11111111111111111111111111111111
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET / -> 200
+PASS: GET /health/live -> 200
+PASS: GET /health/ready -> 200
+PASS: GET /unknown -> 404
+PASS: POST /health/live -> 405
+PASS: Application contract checks for 172.30.241.10
+Expected trace ID: 22222222222222222222222222222222
+
+=== WAIT FOR ASYNCHRONOUS EXPORT ===
+
+=== CAPTURE COLLECTOR EVIDENCE ===
+
+=== VALIDATE RECEIVED SIGNALS ===
+PASS: CA propagated trace ID
+PASS: US propagated trace ID
+PASS: Request counter
+PASS: Request duration histogram
+PASS: Structured request log
+PASS: Structured event name
+PASS: Service resource attribute
+PASS: Service identity
+PASS: Environment resource attribute
+PASS: Region resource attribute
+PASS: HTTP route attribute
+PASS: HTTP status attribute
+
+Signal checks: 12/12
+
+=== TELEMETRY EVIDENCE SAMPLE ===
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | Trace ID: 22222222222222222222222222222222
+otel-collector-1  | Span ID: 287cc11f498691c6
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Body: Str(HTTP request completed)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | Trace ID: 22222222222222222222222222222222
+otel-collector-1  | Span ID: fdd4c67a89d93aac
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Body: Str(HTTP request completed)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | Trace ID: 22222222222222222222222222222222
+otel-collector-1  | Span ID: a39605601a0eee94
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Body: Str(HTTP request completed)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | Trace ID: 22222222222222222222222222222222
+otel-collector-1  | Span ID: b51bc085cc9167f2
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Body: Str(HTTP request completed)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | Trace ID: 22222222222222222222222222222222
+otel-collector-1  | Span ID: 8e2106374e85853e
+otel-collector-1  | 	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
+otel-collector-1  | 2026-12-21T21:52:47.020Z	info	Metrics	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 4}
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> Trace ID: 22222222222222222222222222222222
+otel-collector-1  |      -> Span ID: b51bc085cc9167f2
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  |      -> Trace ID: 22222222222222222222222222222222
+otel-collector-1  |      -> Span ID: 8e2106374e85853e
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> Trace ID: 22222222222222222222222222222222
+otel-collector-1  |      -> Span ID: b51bc085cc9167f2
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  |      -> Trace ID: 22222222222222222222222222222222
+otel-collector-1  |      -> Span ID: 8e2106374e85853e
+otel-collector-1  | 	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+otel-collector-1  | 2026-12-21T21:52:47.301Z	info	Metrics	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 4}
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> Trace ID: 11111111111111111111111111111111
+otel-collector-1  |      -> Span ID: d626a20c79aa24f6
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  |      -> Trace ID: 11111111111111111111111111111111
+otel-collector-1  |      -> Span ID: cc31f5a2c649bad5
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> Trace ID: 11111111111111111111111111111111
+otel-collector-1  |      -> Span ID: ee5269e622b5a003
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  |      -> Trace ID: 11111111111111111111111111111111
+otel-collector-1  |      -> Span ID: cc31f5a2c649bad5
+otel-collector-1  | 	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+otel-collector-1  | 2026-12-21T21:52:57.035Z	info	Metrics	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 4}
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | 	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+otel-collector-1  | 2026-12-21T21:52:57.312Z	info	Metrics	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 4}
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | 	{"resource": {"service.instance.id": "15a0e769-ee27-4adc-932d-dd039d1cf99b", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+
+=== RESOURCE CONSUMPTION ===
+NAME                                      CPU %     MEM USAGE / LIMIT   MEM %
+wbs00401-observability-reference-b-1      0.28%     44.91MiB / 96MiB    46.79%
+wbs00401-observability-reference-a-1      0.38%     46.89MiB / 96MiB    48.84%
+wbs00401-observability-otel-collector-1   0.06%     27.4MiB / 128MiB    21.41%
+
+=== RESTORE BASIC DEBUG CONFIGURATION ===
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+    verbosity: basic
+
+PASS: End-to-end telemetry smoke test completed

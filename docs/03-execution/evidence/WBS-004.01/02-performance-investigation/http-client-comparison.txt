@@ -1,0 +1,457 @@
+
+=== SCENARIO: standard ===
+Proxy environment variable names: []
+
+=== INITIAL CPU COUNTERS ===
+usage_usec 311446
+user_usec 252739
+system_usec 58707
+nice_usec 0
+nr_periods 6
+nr_throttled 5
+throttled_usec 248749
+nr_bursts 0
+burst_usec 0
+
+
+=== FIRST ===
+{"request": "FIRST-00", "total_ms": 1690.9521}
+{"request": "FIRST-01", "total_ms": 1698.6272}
+{"request": "FIRST-02", "total_ms": 1690.8763}
+{"request": "FIRST-03", "total_ms": 1696.2209}
+{"request": "FIRST-04", "total_ms": 1695.4802}
+{"request": "FIRST-05", "total_ms": 1695.5994}
+{"request": "FIRST-06", "total_ms": 1693.4817}
+{"request": "FIRST-07", "total_ms": 1692.0209}
+{"request": "FIRST-08", "total_ms": 1691.8861}
+{"request": "FIRST-09", "total_ms": 1632.5434}
+{"count": 10, "median_ms": 1692.7513, "min_ms": 1632.5434, "max_ms": 1698.6272}
+
+=== SUBSEQUENT ===
+{"request": "SUBSEQUENT-00", "total_ms": 19.5894}
+{"request": "SUBSEQUENT-01", "total_ms": 10.7436}
+{"request": "SUBSEQUENT-02", "total_ms": 14.7078}
+{"request": "SUBSEQUENT-03", "total_ms": 12.7432}
+{"request": "SUBSEQUENT-04", "total_ms": 14.3224}
+{"request": "SUBSEQUENT-05", "total_ms": 15.2818}
+{"request": "SUBSEQUENT-06", "total_ms": 14.2938}
+{"request": "SUBSEQUENT-07", "total_ms": 16.3625}
+{"request": "SUBSEQUENT-08", "total_ms": 15.3265}
+{"request": "SUBSEQUENT-09", "total_ms": 16.3672}
+{"count": 10, "median_ms": 14.994800000000001, "min_ms": 10.7436, "max_ms": 19.5894}
+
+=== CLIENT STAGE SUMMARY ===
+{"group": "FIRST", "stage": "address_resolution", "count": 10, "median_ms": 57.98805, "max_ms": 217.3777}
+{"group": "FIRST", "stage": "http_request", "count": 10, "median_ms": 59.9835, "max_ms": 220.1448}
+{"group": "FIRST", "stage": "http_response", "count": 10, "median_ms": 9.413250000000001, "max_ms": 11.327}
+{"group": "FIRST", "stage": "opener_initialization", "count": 10, "median_ms": 1594.8584, "max_ms": 1680.1493}
+{"group": "FIRST", "stage": "proxy_discovery", "count": 10, "median_ms": 0.009999999999999998, "max_ms": 0.0165}
+{"group": "FIRST", "stage": "tcp_connect", "count": 10, "median_ms": 0.7052499999999999, "max_ms": 2.6671}
+{"group": "SUBSEQUENT", "stage": "address_resolution", "count": 10, "median_ms": 0.0581, "max_ms": 0.1474}
+{"group": "SUBSEQUENT", "stage": "http_request", "count": 10, "median_ms": 1.92405, "max_ms": 4.3362}
+{"group": "SUBSEQUENT", "stage": "http_response", "count": 10, "median_ms": 12.994150000000001, "max_ms": 15.4977}
+{"group": "SUBSEQUENT", "stage": "tcp_connect", "count": 10, "median_ms": 0.51985, "max_ms": 1.3365}
+
+=== FIRST BATCH STAGE DETAILS ===
+{"request": "FIRST-00", "stage": "proxy_discovery", "duration_ms": 0.0139}
+{"request": "FIRST-01", "stage": "proxy_discovery", "duration_ms": 0.011}
+{"request": "FIRST-02", "stage": "proxy_discovery", "duration_ms": 0.0083}
+{"request": "FIRST-03", "stage": "proxy_discovery", "duration_ms": 0.008}
+{"request": "FIRST-04", "stage": "proxy_discovery", "duration_ms": 0.0065}
+{"request": "FIRST-05", "stage": "proxy_discovery", "duration_ms": 0.009}
+{"request": "FIRST-06", "stage": "proxy_discovery", "duration_ms": 0.0115}
+{"request": "FIRST-07", "stage": "proxy_discovery", "duration_ms": 0.012}
+{"request": "FIRST-08", "stage": "proxy_discovery", "duration_ms": 0.0071}
+{"request": "FIRST-09", "stage": "proxy_discovery", "duration_ms": 0.0165}
+{"request": "FIRST-00", "stage": "opener_initialization", "duration_ms": 1465.5546}
+{"request": "FIRST-07", "stage": "opener_initialization", "duration_ms": 1567.992}
+{"request": "FIRST-06", "stage": "opener_initialization", "duration_ms": 1569.1765}
+{"request": "FIRST-02", "stage": "opener_initialization", "duration_ms": 1572.1407}
+{"request": "FIRST-03", "stage": "opener_initialization", "duration_ms": 1572.385}
+{"request": "FIRST-09", "stage": "opener_initialization", "duration_ms": 1617.3318}
+{"request": "FIRST-08", "stage": "opener_initialization", "duration_ms": 1675.9022}
+{"request": "FIRST-01", "stage": "opener_initialization", "duration_ms": 1680.1493}
+{"request": "FIRST-04", "stage": "opener_initialization", "duration_ms": 1679.506}
+{"request": "FIRST-05", "stage": "opener_initialization", "duration_ms": 1678.987}
+{"request": "FIRST-00", "stage": "address_resolution", "duration_ms": 217.3777}
+{"request": "FIRST-07", "stage": "address_resolution", "duration_ms": 112.3268}
+{"request": "FIRST-06", "stage": "address_resolution", "duration_ms": 111.6634}
+{"request": "FIRST-02", "stage": "address_resolution", "duration_ms": 111.3108}
+{"request": "FIRST-03", "stage": "address_resolution", "duration_ms": 110.9683}
+{"request": "FIRST-09", "stage": "address_resolution", "duration_ms": 4.8212}
+{"request": "FIRST-00", "stage": "tcp_connect", "duration_ms": 0.3939}
+{"request": "FIRST-08", "stage": "address_resolution", "duration_ms": 4.8022}
+{"request": "FIRST-01", "stage": "address_resolution", "duration_ms": 4.4688}
+{"request": "FIRST-02", "stage": "tcp_connect", "duration_ms": 0.9455}
+{"request": "FIRST-09", "stage": "tcp_connect", "duration_ms": 0.4725}
+{"request": "FIRST-09", "stage": "http_request", "duration_ms": 5.7953}
+{"request": "FIRST-00", "stage": "http_request", "duration_ms": 220.1448}
+{"request": "FIRST-02", "stage": "http_request", "duration_ms": 112.9777}
+{"request": "FIRST-04", "stage": "address_resolution", "duration_ms": 5.0078}
+{"request": "FIRST-08", "stage": "tcp_connect", "duration_ms": 0.6658}
+{"request": "FIRST-05", "stage": "address_resolution", "duration_ms": 4.9227}
+{"request": "FIRST-08", "stage": "http_request", "duration_ms": 6.2473}
+{"request": "FIRST-04", "stage": "tcp_connect", "duration_ms": 0.5201}
+{"request": "FIRST-04", "stage": "http_request", "duration_ms": 5.789}
+{"request": "FIRST-07", "stage": "tcp_connect", "duration_ms": 1.7334}
+{"request": "FIRST-03", "stage": "tcp_connect", "duration_ms": 1.3708}
+{"request": "FIRST-05", "stage": "tcp_connect", "duration_ms": 0.7447}
+{"request": "FIRST-06", "stage": "tcp_connect", "duration_ms": 2.6671}
+{"request": "FIRST-07", "stage": "http_request", "duration_ms": 115.5119}
+{"request": "FIRST-05", "stage": "http_request", "duration_ms": 5.9052}
+{"request": "FIRST-01", "stage": "tcp_connect", "duration_ms": 0.3595}
+{"request": "FIRST-06", "stage": "http_request", "duration_ms": 115.0939}
+{"request": "FIRST-03", "stage": "http_request", "duration_ms": 113.9162}
+{"request": "FIRST-01", "stage": "http_request", "duration_ms": 6.9893}
+{"request": "FIRST-00", "stage": "http_response", "duration_ms": 4.8793}
+{"request": "FIRST-02", "stage": "http_response", "duration_ms": 5.5621}
+{"request": "FIRST-09", "stage": "http_response", "duration_ms": 9.2108}
+{"request": "FIRST-07", "stage": "http_response", "duration_ms": 8.2579}
+{"request": "FIRST-08", "stage": "http_response", "duration_ms": 9.6157}
+{"request": "FIRST-06", "stage": "http_response", "duration_ms": 9.0177}
+{"request": "FIRST-04", "stage": "http_response", "duration_ms": 10.0352}
+{"request": "FIRST-03", "stage": "http_response", "duration_ms": 9.8046}
+{"request": "FIRST-05", "stage": "http_response", "duration_ms": 10.4892}
+{"request": "FIRST-01", "stage": "http_response", "duration_ms": 11.327}
+
+=== FINAL CPU COUNTERS ===
+usage_usec 1186331
+user_usec 697963
+system_usec 488368
+nice_usec 0
+nr_periods 25
+nr_throttled 22
+throttled_usec 11393617
+nr_bursts 0
+burst_usec 0
+
+
+PASS: standard — 20/20 HTTP requests
+
+=== SCENARIO: preinitialized ===
+Proxy environment variable names: []
+
+=== INITIAL CPU COUNTERS ===
+usage_usec 313106
+user_usec 242214
+system_usec 70892
+nice_usec 0
+nr_periods 6
+nr_throttled 5
+throttled_usec 216184
+nr_bursts 0
+burst_usec 0
+
+
+=== FIRST ===
+{"request": "FIRST-00", "total_ms": 14.1963}
+{"request": "FIRST-01", "total_ms": 14.411}
+{"request": "FIRST-02", "total_ms": 12.3908}
+{"request": "FIRST-03", "total_ms": 14.109}
+{"request": "FIRST-04", "total_ms": 7.9087}
+{"request": "FIRST-05", "total_ms": 8.1191}
+{"request": "FIRST-06", "total_ms": 8.1403}
+{"request": "FIRST-07", "total_ms": 5.1175}
+{"request": "FIRST-08", "total_ms": 4.6562}
+{"request": "FIRST-09", "total_ms": 5.0191}
+{"count": 10, "median_ms": 8.1297, "min_ms": 4.6562, "max_ms": 14.411}
+
+=== SUBSEQUENT ===
+{"request": "SUBSEQUENT-00", "total_ms": 15.8244}
+{"request": "SUBSEQUENT-01", "total_ms": 10.529}
+{"request": "SUBSEQUENT-02", "total_ms": 13.9561}
+{"request": "SUBSEQUENT-03", "total_ms": 12.8612}
+{"request": "SUBSEQUENT-04", "total_ms": 11.6666}
+{"request": "SUBSEQUENT-05", "total_ms": 15.9329}
+{"request": "SUBSEQUENT-06", "total_ms": 14.832}
+{"request": "SUBSEQUENT-07", "total_ms": 13.4874}
+{"request": "SUBSEQUENT-08", "total_ms": 15.4647}
+{"request": "SUBSEQUENT-09", "total_ms": 15.6051}
+{"count": 10, "median_ms": 14.39405, "min_ms": 10.529, "max_ms": 15.9329}
+
+=== CLIENT STAGE SUMMARY ===
+{"group": "setup", "stage": "opener_initialization", "count": 1, "median_ms": 53.9198, "max_ms": 53.9198}
+{"group": "setup", "stage": "proxy_discovery", "count": 1, "median_ms": 0.0149, "max_ms": 0.0149}
+{"group": "FIRST", "stage": "address_resolution", "count": 10, "median_ms": 3.0109000000000004, "max_ms": 11.07}
+{"group": "FIRST", "stage": "http_request", "count": 10, "median_ms": 3.6737, "max_ms": 12.1433}
+{"group": "FIRST", "stage": "http_response", "count": 10, "median_ms": 3.6197999999999997, "max_ms": 4.6965}
+{"group": "FIRST", "stage": "tcp_connect", "count": 10, "median_ms": 0.36624999999999996, "max_ms": 0.8754}
+{"group": "SUBSEQUENT", "stage": "address_resolution", "count": 10, "median_ms": 0.0557, "max_ms": 0.1683}
+{"group": "SUBSEQUENT", "stage": "http_request", "count": 10, "median_ms": 1.5644, "max_ms": 5.094}
+{"group": "SUBSEQUENT", "stage": "http_response", "count": 10, "median_ms": 11.41215, "max_ms": 14.9992}
+{"group": "SUBSEQUENT", "stage": "tcp_connect", "count": 10, "median_ms": 0.5497, "max_ms": 1.8949}
+
+=== FIRST BATCH STAGE DETAILS ===
+{"request": "FIRST-00", "stage": "address_resolution", "duration_ms": 11.0567}
+{"request": "FIRST-07", "stage": "address_resolution", "duration_ms": 0.842}
+{"request": "FIRST-02", "stage": "address_resolution", "duration_ms": 8.6759}
+{"request": "FIRST-01", "stage": "address_resolution", "duration_ms": 11.07}
+{"request": "FIRST-03", "stage": "address_resolution", "duration_ms": 8.616}
+{"request": "FIRST-01", "stage": "tcp_connect", "duration_ms": 0.2117}
+{"request": "FIRST-00", "stage": "tcp_connect", "duration_ms": 0.5206}
+{"request": "FIRST-08", "stage": "address_resolution", "duration_ms": 0.0165}
+{"request": "FIRST-02", "stage": "tcp_connect", "duration_ms": 0.516}
+{"request": "FIRST-01", "stage": "http_request", "duration_ms": 11.7607}
+{"request": "FIRST-03", "stage": "tcp_connect", "duration_ms": 0.2333}
+{"request": "FIRST-00", "stage": "http_request", "duration_ms": 12.1433}
+{"request": "FIRST-07", "stage": "tcp_connect", "duration_ms": 0.8754}
+{"request": "FIRST-02", "stage": "http_request", "duration_ms": 9.6632}
+{"request": "FIRST-04", "stage": "address_resolution", "duration_ms": 2.9405}
+{"request": "FIRST-07", "stage": "http_request", "duration_ms": 1.9659}
+{"request": "FIRST-09", "stage": "address_resolution", "duration_ms": 0.0192}
+{"request": "FIRST-08", "stage": "tcp_connect", "duration_ms": 0.58}
+{"request": "FIRST-05", "stage": "address_resolution", "duration_ms": 3.0426}
+{"request": "FIRST-08", "stage": "http_request", "duration_ms": 0.9214}
+{"request": "FIRST-09", "stage": "tcp_connect", "duration_ms": 0.3149}
+{"request": "FIRST-06", "stage": "address_resolution", "duration_ms": 2.9792}
+{"request": "FIRST-04", "stage": "tcp_connect", "duration_ms": 0.3639}
+{"request": "FIRST-05", "stage": "tcp_connect", "duration_ms": 0.3686}
+{"request": "FIRST-04", "stage": "http_request", "duration_ms": 3.7454}
+{"request": "FIRST-09", "stage": "http_request", "duration_ms": 0.651}
+{"request": "FIRST-05", "stage": "http_request", "duration_ms": 3.602}
+{"request": "FIRST-06", "stage": "tcp_connect", "duration_ms": 0.3166}
+{"request": "FIRST-06", "stage": "http_request", "duration_ms": 3.3732}
+{"request": "FIRST-03", "stage": "http_request", "duration_ms": 10.44}
+{"request": "FIRST-00", "stage": "http_response", "duration_ms": 1.7523}
+{"request": "FIRST-01", "stage": "http_response", "duration_ms": 2.5467}
+{"request": "FIRST-02", "stage": "http_response", "duration_ms": 2.6519}
+{"request": "FIRST-07", "stage": "http_response", "duration_ms": 3.0907}
+{"request": "FIRST-08", "stage": "http_response", "duration_ms": 3.633}
+{"request": "FIRST-03", "stage": "http_response", "duration_ms": 3.6066}
+{"request": "FIRST-04", "stage": "http_response", "duration_ms": 4.0907}
+{"request": "FIRST-09", "stage": "http_response", "duration_ms": 4.3018}
+{"request": "FIRST-05", "stage": "http_response", "duration_ms": 4.449}
+{"request": "FIRST-06", "stage": "http_response", "duration_ms": 4.6965}
+
+=== FINAL CPU COUNTERS ===
+usage_usec 353576
+user_usec 271674
+system_usec 81901
+nice_usec 0
+nr_periods 9
+nr_throttled 6
+throttled_usec 262843
+nr_bursts 0
+burst_usec 0
+
+
+PASS: preinitialized — 20/20 HTTP requests
+
+=== SCENARIO: no-proxy ===
+Proxy environment variable names: []
+
+=== INITIAL CPU COUNTERS ===
+usage_usec 294448
+user_usec 231566
+system_usec 62882
+nice_usec 0
+nr_periods 5
+nr_throttled 5
+throttled_usec 219940
+nr_bursts 0
+burst_usec 0
+
+
+=== FIRST ===
+{"request": "FIRST-00", "total_ms": 65.4961}
+{"request": "FIRST-01", "total_ms": 66.9972}
+{"request": "FIRST-02", "total_ms": 62.4225}
+{"request": "FIRST-03", "total_ms": 55.4892}
+{"request": "FIRST-04", "total_ms": 59.1385}
+{"request": "FIRST-05", "total_ms": 58.561}
+{"request": "FIRST-06", "total_ms": 58.0993}
+{"request": "FIRST-07", "total_ms": 15.5287}
+{"request": "FIRST-08", "total_ms": 15.7149}
+{"request": "FIRST-09", "total_ms": 15.1028}
+{"count": 10, "median_ms": 58.33015, "min_ms": 15.1028, "max_ms": 66.9972}
+
+=== SUBSEQUENT ===
+{"request": "SUBSEQUENT-00", "total_ms": 13.7126}
+{"request": "SUBSEQUENT-01", "total_ms": 11.0933}
+{"request": "SUBSEQUENT-02", "total_ms": 11.3238}
+{"request": "SUBSEQUENT-03", "total_ms": 11.3737}
+{"request": "SUBSEQUENT-04", "total_ms": 14.4266}
+{"request": "SUBSEQUENT-05", "total_ms": 13.1214}
+{"request": "SUBSEQUENT-06", "total_ms": 14.8189}
+{"request": "SUBSEQUENT-07", "total_ms": 13.5789}
+{"request": "SUBSEQUENT-08", "total_ms": 14.1637}
+{"request": "SUBSEQUENT-09", "total_ms": 14.5779}
+{"count": 10, "median_ms": 13.64575, "min_ms": 11.0933, "max_ms": 14.8189}
+
+=== CLIENT STAGE SUMMARY ===
+{"group": "setup", "stage": "opener_initialization", "count": 1, "median_ms": 6.032, "max_ms": 6.032}
+{"group": "FIRST", "stage": "address_resolution", "count": 10, "median_ms": 53.1071, "max_ms": 60.8961}
+{"group": "FIRST", "stage": "http_request", "count": 10, "median_ms": 53.9581, "max_ms": 61.6523}
+{"group": "FIRST", "stage": "http_response", "count": 10, "median_ms": 4.6028, "max_ms": 5.7724}
+{"group": "FIRST", "stage": "tcp_connect", "count": 10, "median_ms": 0.38384999999999997, "max_ms": 1.1451}
+{"group": "SUBSEQUENT", "stage": "address_resolution", "count": 10, "median_ms": 0.0499, "max_ms": 0.151}
+{"group": "SUBSEQUENT", "stage": "http_request", "count": 10, "median_ms": 1.6932, "max_ms": 3.2539}
+{"group": "SUBSEQUENT", "stage": "http_response", "count": 10, "median_ms": 11.2934, "max_ms": 14.0922}
+{"group": "SUBSEQUENT", "stage": "tcp_connect", "count": 10, "median_ms": 0.8604, "max_ms": 2.1032}
+
+=== FIRST BATCH STAGE DETAILS ===
+{"request": "FIRST-02", "stage": "address_resolution", "duration_ms": 58.6594}
+{"request": "FIRST-03", "stage": "address_resolution", "duration_ms": 53.1347}
+{"request": "FIRST-00", "stage": "address_resolution", "duration_ms": 60.6538}
+{"request": "FIRST-04", "stage": "address_resolution", "duration_ms": 53.122}
+{"request": "FIRST-03", "stage": "tcp_connect", "duration_ms": 0.135}
+{"request": "FIRST-03", "stage": "http_request", "duration_ms": 53.3516}
+{"request": "FIRST-05", "stage": "address_resolution", "duration_ms": 53.0922}
+{"request": "FIRST-06", "stage": "address_resolution", "duration_ms": 53.0294}
+{"request": "FIRST-01", "stage": "address_resolution", "duration_ms": 60.8961}
+{"request": "FIRST-02", "stage": "tcp_connect", "duration_ms": 0.5791}
+{"request": "FIRST-08", "stage": "address_resolution", "duration_ms": 8.939}
+{"request": "FIRST-09", "stage": "address_resolution", "duration_ms": 8.718}
+{"request": "FIRST-07", "stage": "address_resolution", "duration_ms": 9.4198}
+{"request": "FIRST-00", "stage": "tcp_connect", "duration_ms": 0.755}
+{"request": "FIRST-01", "stage": "tcp_connect", "duration_ms": 0.1055}
+{"request": "FIRST-02", "stage": "http_request", "duration_ms": 59.6825}
+{"request": "FIRST-04", "stage": "tcp_connect", "duration_ms": 0.7179}
+{"request": "FIRST-00", "stage": "http_request", "duration_ms": 61.6523}
+{"request": "FIRST-04", "stage": "http_request", "duration_ms": 54.0706}
+{"request": "FIRST-01", "stage": "http_request", "duration_ms": 61.5381}
+{"request": "FIRST-06", "stage": "tcp_connect", "duration_ms": 0.7381}
+{"request": "FIRST-06", "stage": "http_request", "duration_ms": 53.8456}
+{"request": "FIRST-09", "stage": "tcp_connect", "duration_ms": 0.0718}
+{"request": "FIRST-07", "stage": "tcp_connect", "duration_ms": 0.1886}
+{"request": "FIRST-09", "stage": "http_request", "duration_ms": 9.3509}
+{"request": "FIRST-07", "stage": "http_request", "duration_ms": 10.071}
+{"request": "FIRST-05", "stage": "tcp_connect", "duration_ms": 1.1451}
+{"request": "FIRST-08", "stage": "tcp_connect", "duration_ms": 0.1035}
+{"request": "FIRST-05", "stage": "http_request", "duration_ms": 54.3254}
+{"request": "FIRST-08", "stage": "http_request", "duration_ms": 9.8603}
+{"request": "FIRST-03", "stage": "http_response", "duration_ms": 2.0561}
+{"request": "FIRST-02", "stage": "http_response", "duration_ms": 2.6611}
+{"request": "FIRST-00", "stage": "http_response", "duration_ms": 3.6315}
+{"request": "FIRST-06", "stage": "http_response", "duration_ms": 4.1968}
+{"request": "FIRST-05", "stage": "http_response", "duration_ms": 4.1718}
+{"request": "FIRST-04", "stage": "http_response", "duration_ms": 5.0088}
+{"request": "FIRST-01", "stage": "http_response", "duration_ms": 5.3756}
+{"request": "FIRST-07", "stage": "http_response", "duration_ms": 5.364}
+{"request": "FIRST-09", "stage": "http_response", "duration_ms": 5.6891}
+{"request": "FIRST-08", "stage": "http_response", "duration_ms": 5.7724}
+
+=== FINAL CPU COUNTERS ===
+usage_usec 331580
+user_usec 261826
+system_usec 69753
+nice_usec 0
+nr_periods 8
+nr_throttled 6
+throttled_usec 321452
+nr_bursts 0
+burst_usec 0
+
+
+PASS: no-proxy — 20/20 HTTP requests
+
+=== SCENARIO: raw ===
+Proxy environment variable names: []
+
+=== INITIAL CPU COUNTERS ===
+usage_usec 307151
+user_usec 223382
+system_usec 83768
+nice_usec 0
+nr_periods 6
+nr_throttled 5
+throttled_usec 218536
+nr_bursts 0
+burst_usec 0
+
+
+=== FIRST ===
+{"request": "FIRST-00", "total_ms": 64.1344}
+{"request": "FIRST-01", "total_ms": 63.8665}
+{"request": "FIRST-02", "total_ms": 63.6511}
+{"request": "FIRST-03", "total_ms": 4.6164}
+{"request": "FIRST-04", "total_ms": 5.76}
+{"request": "FIRST-05", "total_ms": 5.51}
+{"request": "FIRST-06", "total_ms": 6.1508}
+{"request": "FIRST-07", "total_ms": 6.0642}
+{"request": "FIRST-08", "total_ms": 6.4638}
+{"request": "FIRST-09", "total_ms": 6.3491}
+{"count": 10, "median_ms": 6.24995, "min_ms": 4.6164, "max_ms": 64.1344}
+
+=== SUBSEQUENT ===
+{"request": "SUBSEQUENT-00", "total_ms": 14.2616}
+{"request": "SUBSEQUENT-01", "total_ms": 16.132}
+{"request": "SUBSEQUENT-02", "total_ms": 13.4859}
+{"request": "SUBSEQUENT-03", "total_ms": 15.4228}
+{"request": "SUBSEQUENT-04", "total_ms": 17.7795}
+{"request": "SUBSEQUENT-05", "total_ms": 16.8553}
+{"request": "SUBSEQUENT-06", "total_ms": 16.8187}
+{"request": "SUBSEQUENT-07", "total_ms": 18.2933}
+{"request": "SUBSEQUENT-08", "total_ms": 18.2776}
+{"request": "SUBSEQUENT-09", "total_ms": 17.869}
+{"count": 10, "median_ms": 16.837, "min_ms": 13.4859, "max_ms": 18.2933}
+
+=== CLIENT STAGE SUMMARY ===
+{"group": "FIRST", "stage": "address_resolution", "count": 10, "median_ms": 0.0458, "max_ms": 60.2572}
+{"group": "FIRST", "stage": "first_byte_wait", "count": 10, "median_ms": 4.3817, "max_ms": 5.7302}
+{"group": "FIRST", "stage": "tcp_connect", "count": 10, "median_ms": 0.2089, "max_ms": 0.4633}
+{"group": "SUBSEQUENT", "stage": "address_resolution", "count": 10, "median_ms": 0.07769999999999999, "max_ms": 0.2146}
+{"group": "SUBSEQUENT", "stage": "first_byte_wait", "count": 10, "median_ms": 14.39455, "max_ms": 16.7707}
+{"group": "SUBSEQUENT", "stage": "tcp_connect", "count": 10, "median_ms": 0.48165, "max_ms": 2.0027}
+
+=== FIRST BATCH STAGE DETAILS ===
+{"request": "FIRST-00", "stage": "address_resolution", "duration_ms": 60.2572}
+{"request": "FIRST-01", "stage": "address_resolution", "duration_ms": 60.1114}
+{"request": "FIRST-02", "stage": "address_resolution", "duration_ms": 58.6406}
+{"request": "FIRST-03", "stage": "address_resolution", "duration_ms": 0.0438}
+{"request": "FIRST-00", "stage": "tcp_connect", "duration_ms": 0.1555}
+{"request": "FIRST-03", "stage": "tcp_connect", "duration_ms": 0.1582}
+{"request": "FIRST-02", "stage": "tcp_connect", "duration_ms": 0.1164}
+{"request": "FIRST-01", "stage": "tcp_connect", "duration_ms": 0.4633}
+{"request": "FIRST-04", "stage": "address_resolution", "duration_ms": 0.0183}
+{"request": "FIRST-05", "stage": "address_resolution", "duration_ms": 0.0235}
+{"request": "FIRST-04", "stage": "tcp_connect", "duration_ms": 0.2506}
+{"request": "FIRST-05", "stage": "tcp_connect", "duration_ms": 0.2483}
+{"request": "FIRST-06", "stage": "address_resolution", "duration_ms": 0.0213}
+{"request": "FIRST-07", "stage": "address_resolution", "duration_ms": 0.1177}
+{"request": "FIRST-06", "stage": "tcp_connect", "duration_ms": 0.2629}
+{"request": "FIRST-08", "stage": "address_resolution", "duration_ms": 0.0478}
+{"request": "FIRST-09", "stage": "address_resolution", "duration_ms": 0.0192}
+{"request": "FIRST-07", "stage": "tcp_connect", "duration_ms": 0.42}
+{"request": "FIRST-09", "stage": "tcp_connect", "duration_ms": 0.1413}
+{"request": "FIRST-08", "stage": "tcp_connect", "duration_ms": 0.1695}
+{"request": "FIRST-01", "stage": "first_byte_wait", "duration_ms": 1.8293}
+{"request": "FIRST-00", "stage": "first_byte_wait", "duration_ms": 2.8048}
+{"request": "FIRST-03", "stage": "first_byte_wait", "duration_ms": 3.0043}
+{"request": "FIRST-02", "stage": "first_byte_wait", "duration_ms": 3.9731}
+{"request": "FIRST-05", "stage": "first_byte_wait", "duration_ms": 3.9209}
+{"request": "FIRST-04", "stage": "first_byte_wait", "duration_ms": 4.7943}
+{"request": "FIRST-06", "stage": "first_byte_wait", "duration_ms": 4.7903}
+{"request": "FIRST-07", "stage": "first_byte_wait", "duration_ms": 4.9917}
+{"request": "FIRST-08", "stage": "first_byte_wait", "duration_ms": 5.4305}
+{"request": "FIRST-09", "stage": "first_byte_wait", "duration_ms": 5.7302}
+
+=== FINAL CPU COUNTERS ===
+usage_usec 332770
+user_usec 240557
+system_usec 92213
+nice_usec 0
+nr_periods 9
+nr_throttled 6
+throttled_usec 271126
+nr_bursts 0
+burst_usec 0
+
+
+PASS: raw — 20/20 HTTP requests
+
+=== RUNTIME STATUS ===
+NAMES                                     STATUS
+wbs00401-observability-reference-a-1      Up 19 hours (healthy)
+wbs00401-observability-reference-b-1      Up 20 hours (healthy)
+wbs00401-observability-otel-collector-1   Up 19 hours
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+
+PASS: All four client scenarios completed

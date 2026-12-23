@@ -1,0 +1,98 @@
+
+=== ENABLE DETAILED COLLECTOR OUTPUT ===
+PASS: Detailed output configured
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+
+=== COLLECTOR READINESS ===
+PASS: OTLP listener reachable
+
+=== APPLICATION AND CLIENT READINESS ===
+PASS: Application and HTTP client ready
+PASS: Application and HTTP client ready
+
+=== GENERATE CORRELATED REQUESTS ===
+CORRELATION {"region": "ca", "attempt": 1, "trace_id": "648e0212e5ca7ba190377035082e0db9", "parent_span_id": "b2e5e198d84cc1a6", "status": 200}
+CORRELATION {"region": "ca", "attempt": 2, "trace_id": "5975b9300366604b3a53183dc4ec1238", "parent_span_id": "3299300ff9561bd2", "status": 200}
+CORRELATION {"region": "ca", "attempt": 3, "trace_id": "9a2323457a8b8b6bebd88fe9a612dad2", "parent_span_id": "e69319da92f14c7f", "status": 200}
+PASS: ca correlated requests
+CORRELATION {"region": "us", "attempt": 1, "trace_id": "1cbd6471255ba567c85534ee174b56a5", "parent_span_id": "8dbe683be3688409", "status": 200}
+CORRELATION {"region": "us", "attempt": 2, "trace_id": "98095cb30aa0f2fe795590f4483062e0", "parent_span_id": "676bb488617487fc", "status": 200}
+CORRELATION {"region": "us", "attempt": 3, "trace_id": "ea59d5aee3d89bceb706cb9cb1432756", "parent_span_id": "3f318ccd19c05f44", "status": 200}
+PASS: us correlated requests
+
+=== WAIT FOR ASYNCHRONOUS EXPORT ===
+
+=== CAPTURE COLLECTOR EVIDENCE ===
+     636 /tmp/wbs-00401-hardened-collector-signals.txt
+
+=== TELEMETRY SIGNAL SUMMARY ===
+otel-collector-1  | 2026-12-23T17:12:02.192Z	info	ResourceSpans #0
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  |     Trace ID       : 648e0212e5ca7ba190377035082e0db9
+otel-collector-1  |     Trace ID       : 5975b9300366604b3a53183dc4ec1238
+otel-collector-1  |     Trace ID       : 9a2323457a8b8b6bebd88fe9a612dad2
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Trace ID: 648e0212e5ca7ba190377035082e0db9
+otel-collector-1  | Span ID: bc1dbccba6bb2989
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Trace ID: 5975b9300366604b3a53183dc4ec1238
+otel-collector-1  | Span ID: d77dd8161429116a
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Trace ID: 9a2323457a8b8b6bebd88fe9a612dad2
+otel-collector-1  | Span ID: 52f8b531608fe655
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Trace ID: 1cbd6471255ba567c85534ee174b56a5
+otel-collector-1  | Span ID: 3790fd90aea48cdb
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Trace ID: 98095cb30aa0f2fe795590f4483062e0
+otel-collector-1  | Span ID: 06adcd42c6e58ad4
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Trace ID: ea59d5aee3d89bceb706cb9cb1432756
+otel-collector-1  | Span ID: 80a9b3eb2e69802e
+otel-collector-1  | 2026-12-23T17:12:03.350Z	info	ResourceSpans #0
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  |     Trace ID       : 1cbd6471255ba567c85534ee174b56a5
+otel-collector-1  |     Trace ID       : 98095cb30aa0f2fe795590f4483062e0
+otel-collector-1  |     Trace ID       : ea59d5aee3d89bceb706cb9cb1432756
+otel-collector-1  | 2026-12-23T17:12:08.165Z	info	ResourceMetrics #0
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> Trace ID: 648e0212e5ca7ba190377035082e0db9
+otel-collector-1  |      -> Span ID: bc1dbccba6bb2989
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> Trace ID: 9a2323457a8b8b6bebd88fe9a612dad2
+otel-collector-1  |      -> Span ID: 52f8b531608fe655
+otel-collector-1  | 2026-12-23T17:12:08.219Z	info	ResourceMetrics #0
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> Trace ID: ea59d5aee3d89bceb706cb9cb1432756
+otel-collector-1  |      -> Span ID: 80a9b3eb2e69802e
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> Trace ID: ea59d5aee3d89bceb706cb9cb1432756
+otel-collector-1  |      -> Span ID: 80a9b3eb2e69802e
+
+PASS: Detailed telemetry evidence captured
+
+=== RESTORE COLLECTOR CONFIGURATION ===
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Original configuration restored
+
+=== RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED              STATUS                        PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   43 hours ago         Up Less than a second         4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-hardened                                                    "python -m uvicorn a…"   reference-a      About a minute ago   Up About a minute (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-hardened                                                    "python -m uvicorn a…"   reference-b      About a minute ago   Up About a minute (healthy)   8080/tcp
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_middleware.py

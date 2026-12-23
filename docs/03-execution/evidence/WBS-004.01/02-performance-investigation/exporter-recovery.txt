@@ -1,0 +1,32 @@
+
+=== EXPORTER RECOVERY VALIDATION ===
+{"attempt": 1, "result": "SpanExportResult.SUCCESS", "duration_ms": 52.6192}
+{"attempt": 2, "result": "SpanExportResult.SUCCESS", "duration_ms": 1.3306}
+{"attempt": 3, "result": "SpanExportResult.SUCCESS", "duration_ms": 1.1964}
+PASS: 3/3 recovery exports
+/health/live 200 {"status":"UP"}
+/health/ready 200 {"status":"READY"}
+/ 200 {"service":"reference-service","version":"0.1.0","architecture":"aarch64"}
+PASS: Application health and functionality
+
+=== RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED        STATUS                  PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   20 hours ago   Up About a minute       4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      19 hours ago   Up 19 hours (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      20 hours ago   Up 20 hours (healthy)   8080/tcp
+
+=== RESOURCE UTILIZATION ===
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O    PIDS
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.04%     28.01MiB / 128MiB   21.88%    44.6kB / 8.48kB   0B / 0B      7
+3ab2b9c0c3d9   wbs00401-observability-reference-a-1      2.30%     47.7MiB / 96MiB     49.68%    276kB / 1.25MB    0B / 0B      5
+601c19d7e0bd   wbs00401-observability-reference-b-1      0.26%     48.86MiB / 96MiB    50.90%    271kB / 2.07MB    180kB / 0B   5
+
+=== REPOSITORY STATUS ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+
+PASS: Recovery validation completed

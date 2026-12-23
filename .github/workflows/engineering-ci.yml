@@ -86,6 +86,9 @@ jobs:
       - name: Validate approved base images
         run: node scripts/engineering/validation/base-images.mjs
 
+      - name: Validate external runtime image inventory
+        run: node scripts/engineering/validation/external-runtime-images.mjs
+
       - name: Execute security automation unit tests
         run: node --test tests/unit/security/*.test.mjs
 
@@ -117,6 +120,10 @@ jobs:
       - name: Validate IPAM network policy
         if: matrix.environment == 'dev'
         run: node scripts/engineering/validation/ipam.mjs
+
+      - name: Validate external runtime Compose configuration
+        if: matrix.environment == 'dev'
+        run: node scripts/engineering/validation/validate-external-compose.mjs
 
       - name: Validate Compose configuration
         env:

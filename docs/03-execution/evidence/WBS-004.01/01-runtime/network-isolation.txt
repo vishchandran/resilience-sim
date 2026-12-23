@@ -1,0 +1,40 @@
+
+=== VALIDATE NETWORK MEMBERSHIP ===
+/wbs00401-observability-reference-a-1 {"wbs00401-observability_app_a":{"IPAMConfig":{"IPv4Address":"172.30.240.10"},"Links":null,"Aliases":["wbs00401-observability-reference-a-1","reference-a"],"DriverOpts":null,"GwPriority":0,"NetworkID":"cd66491ebbde9c5a46f77d195683fefc4d36a4b5cba998868b1ea1d28c6454bb","EndpointID":"31eb3ff1dfb1b77b6a265ddff89bc46eb17341896c9be6f4dbb4fe59d2fea84d","Gateway":"","IPAddress":"172.30.240.10","MacAddress":"be:2a:da:13:c5:74","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["wbs00401-observability-reference-a-1","reference-a","750ecaad7b67"]},"wbs00401-observability_telemetry_a":{"IPAMConfig":{},"Links":null,"Aliases":["wbs00401-observability-reference-a-1","reference-a"],"DriverOpts":null,"GwPriority":0,"NetworkID":"97405c3a25ccb33c3791f3a20393723605d1a0950690bc152436f9cc24b9221c","EndpointID":"57752b36f3e04450f58e44dd840a6165e6ec1f485f41b6316a11e73e4feb0317","Gateway":"","IPAddress":"172.21.0.3","MacAddress":"32:6b:7b:f5:96:38","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["wbs00401-observability-reference-a-1","reference-a","750ecaad7b67"]}}
+/wbs00401-observability-reference-b-1 {"wbs00401-observability_app_b":{"IPAMConfig":{"IPv4Address":"172.30.241.10"},"Links":null,"Aliases":["wbs00401-observability-reference-b-1","reference-b"],"DriverOpts":null,"GwPriority":0,"NetworkID":"6a5a8fedc7f37f2484c869e58647c2323985a20570fdf650c0b390a64b9ab3ff","EndpointID":"52deeff4c759301cdddadd7b8dfc69b068147d55d643e9177dc32f57cb552cce","Gateway":"","IPAddress":"172.30.241.10","MacAddress":"56:72:97:fa:70:6f","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["wbs00401-observability-reference-b-1","reference-b","601c19d7e0bd"]},"wbs00401-observability_telemetry_b":{"IPAMConfig":{},"Links":null,"Aliases":["wbs00401-observability-reference-b-1","reference-b"],"DriverOpts":null,"GwPriority":0,"NetworkID":"8a7b67b778465acfdab2cd89501eb15aff001430acdadc775ee2807a519195b6","EndpointID":"627042e98583a2e3a24dadbf7a58dcdb0aac67bf95254d8f187c5f91a16e05e5","Gateway":"","IPAddress":"172.20.0.2","MacAddress":"2a:02:61:41:73:95","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["wbs00401-observability-reference-b-1","reference-b","601c19d7e0bd"]}}
+/wbs00401-observability-otel-collector-1 {"wbs00401-observability_telemetry_a":{"IPAMConfig":null,"Links":null,"Aliases":["wbs00401-observability-otel-collector-1","otel-collector"],"DriverOpts":null,"GwPriority":0,"NetworkID":"97405c3a25ccb33c3791f3a20393723605d1a0950690bc152436f9cc24b9221c","EndpointID":"73ac523f7562bf52f0d79b1bee27d50fb431a3acf12fa46981efa1afe134aa29","Gateway":"","IPAddress":"172.21.0.2","MacAddress":"ca:9e:2b:65:fa:d9","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["wbs00401-observability-otel-collector-1","otel-collector","4a76ba879d91"]},"wbs00401-observability_telemetry_b":{"IPAMConfig":null,"Links":null,"Aliases":["wbs00401-observability-otel-collector-1","otel-collector"],"DriverOpts":null,"GwPriority":0,"NetworkID":"8a7b67b778465acfdab2cd89501eb15aff001430acdadc775ee2807a519195b6","EndpointID":"d5cd7b01957b705a3a14f79f513931de2a3d7445b61eb09d9ffa5fdfc1fd0e64","Gateway":"","IPAddress":"172.20.0.3","MacAddress":"22:d2:04:38:e0:72","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["wbs00401-observability-otel-collector-1","otel-collector","4a76ba879d91"]}}
+
+=== VALIDATE NETWORK ISOLATION ===
+PASS: No shared service networks
+PASS: Dedicated telemetry paths
+PASS: Collector IPv4 forwarding configured off
+PASS: No published host ports
+PASS: Linux capabilities dropped
+
+=== SERVICE A CONNECTIVITY ===
+PASS: 172.30.240.10:8080 allowed
+PASS: otel-collector:4318 allowed
+PASS: 172.30.241.10:8080 denied
+PASS: 172.20.0.2:8080 denied
+
+=== SERVICE B CONNECTIVITY ===
+PASS: 172.30.241.10:8080 allowed
+PASS: otel-collector:4318 allowed
+PASS: 172.30.240.10:8080 denied
+PASS: 172.21.0.3:8080 denied
+
+=== COLLECTOR NETWORK NAMESPACE TEST ===
+PASS: Runtime IPv4 forwarding disabled
+PASS: Collector listener operational
+PASS: Collector -> 172.30.240.10:8080 denied
+PASS: Collector -> 172.30.241.10:8080 denied
+PASS: Collector -> 172.21.0.3:8080 denied
+PASS: Collector -> 172.20.0.2:8080 denied
+
+=== FINAL CONTAINER STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   39 seconds ago   Up 39 seconds             4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      39 seconds ago   Up 39 seconds (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      39 seconds ago   Up 39 seconds (healthy)   8080/tcp
+
+PASS: Telemetry network isolation validated

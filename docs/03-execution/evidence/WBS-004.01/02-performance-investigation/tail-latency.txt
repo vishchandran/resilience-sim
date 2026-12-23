@@ -1,0 +1,79 @@
+
+=== VERIFY COLLECTOR AVAILABILITY ===
+PASS: Collector reachable
+
+=== LATENCY RESULTS ===
+SUMMARY {"run": 1, "requests": 300, "success": 300, "p50_ms": 12.512, "p95_ms": 17.139, "p99_ms": 48.157, "max_ms": 49.066, "over_30ms": 10, "over_50ms": 0, "duration_seconds": 30.0}
+SUMMARY {"run": 2, "requests": 300, "success": 300, "p50_ms": 13.957, "p95_ms": 22.907, "p99_ms": 38.075, "max_ms": 38.751, "over_30ms": 10, "over_50ms": 0, "duration_seconds": 30.01}
+SUMMARY {"run": 3, "requests": 300, "success": 300, "p50_ms": 12.839, "p95_ms": 17.206, "p99_ms": 26.99, "max_ms": 28.158, "over_30ms": 0, "over_50ms": 0, "duration_seconds": 30.0}
+SUMMARY {"run": 4, "requests": 300, "success": 300, "p50_ms": 12.629, "p95_ms": 15.803, "p99_ms": 16.8, "max_ms": 17.241, "over_30ms": 0, "over_50ms": 0, "duration_seconds": 30.0}
+SUMMARY {"run": 5, "requests": 300, "success": 300, "p50_ms": 12.982, "p95_ms": 43.345, "p99_ms": 45.069, "max_ms": 45.887, "over_30ms": 30, "over_50ms": 0, "duration_seconds": 30.01}
+
+P99 variability:
+Minimum: 16.8 ms
+Maximum: 48.157 ms
+Spread: 31.357 ms
+
+PASS: 1500/1500 measured requests successful
+
+=== SLOWEST 20 REQUESTS ===
+{"run": 1, "batch": 4, "request_id": 36, "started_epoch_ns": 1797891498176769007, "completed_epoch_ns": 1797891498225834507, "latency_ms": 49.066, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 33, "started_epoch_ns": 1797891498176344340, "completed_epoch_ns": 1797891498225060382, "latency_ms": 48.717, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 37, "started_epoch_ns": 1797891498177049507, "completed_epoch_ns": 1797891498225563882, "latency_ms": 48.515, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 38, "started_epoch_ns": 1797891498177160548, "completed_epoch_ns": 1797891498225316882, "latency_ms": 48.157, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 35, "started_epoch_ns": 1797891498176566465, "completed_epoch_ns": 1797891498224430007, "latency_ms": 47.864, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 34, "started_epoch_ns": 1797891498176453382, "completed_epoch_ns": 1797891498223992590, "latency_ms": 47.54, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 39, "started_epoch_ns": 1797891498177249048, "completed_epoch_ns": 1797891498224786548, "latency_ms": 47.538, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 30, "started_epoch_ns": 1797891498175901257, "completed_epoch_ns": 1797891498222700173, "latency_ms": 46.8, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 32, "started_epoch_ns": 1797891498176117423, "completed_epoch_ns": 1797891498222448007, "latency_ms": 46.331, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 27, "started_epoch_ns": 1797891645281344588, "completed_epoch_ns": 1797891645327231422, "latency_ms": 45.887, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 26, "started_epoch_ns": 1797891645281122297, "completed_epoch_ns": 1797891645326980839, "latency_ms": 45.859, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 25, "started_epoch_ns": 1797891645280954338, "completed_epoch_ns": 1797891645326457047, "latency_ms": 45.503, "success": true, "error": null}
+{"run": 1, "batch": 4, "request_id": 31, "started_epoch_ns": 1797891498176008048, "completed_epoch_ns": 1797891498221257215, "latency_ms": 45.25, "success": true, "error": null}
+{"run": 5, "batch": 25, "request_id": 243, "started_epoch_ns": 1797891667280915293, "completed_epoch_ns": 1797891667325983960, "latency_ms": 45.069, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 23, "started_epoch_ns": 1797891645280790963, "completed_epoch_ns": 1797891645325818172, "latency_ms": 45.028, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 21, "started_epoch_ns": 1797891645280445088, "completed_epoch_ns": 1797891645325470380, "latency_ms": 45.026, "success": true, "error": null}
+{"run": 5, "batch": 25, "request_id": 240, "started_epoch_ns": 1797891667280509668, "completed_epoch_ns": 1797891667325486751, "latency_ms": 44.978, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 29, "started_epoch_ns": 1797891645281492422, "completed_epoch_ns": 1797891645326205005, "latency_ms": 44.713, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 28, "started_epoch_ns": 1797891645281446630, "completed_epoch_ns": 1797891645325988880, "latency_ms": 44.543, "success": true, "error": null}
+{"run": 5, "batch": 3, "request_id": 22, "started_epoch_ns": 1797891645280533463, "completed_epoch_ns": 1797891645324934880, "latency_ms": 44.402, "success": true, "error": null}
+
+=== APPLICATION CPU DELTAS ===
+usage_usec: 14121835
+nr_periods: 1238
+nr_throttled: 141
+throttled_usec: 6725741
+
+=== COLLECTOR ACTIVITY ===
+otel-collector-1  | 2026-12-21T22:21:04.372140583Z 2026-12-21T22:21:04.371Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:04.372189083Z 2026-12-21T22:21:04.371Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:05.398648125Z 2026-12-21T22:21:05.398Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:05.398668792Z 2026-12-21T22:21:05.398Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:06.419045126Z 2026-12-21T22:21:06.418Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:06.420281251Z 2026-12-21T22:21:06.420Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:07.423502960Z 2026-12-21T22:21:07.423Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:07.426729918Z 2026-12-21T22:21:07.426Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:08.448682877Z 2026-12-21T22:21:08.448Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:08.448710585Z 2026-12-21T22:21:08.448Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:09.470654502Z 2026-12-21T22:21:09.470Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:09.470666669Z 2026-12-21T22:21:09.470Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:10.493953170Z 2026-12-21T22:21:10.493Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:10.493987211Z 2026-12-21T22:21:10.493Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:11.513831420Z 2026-12-21T22:21:11.513Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:11.513851545Z 2026-12-21T22:21:11.513Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+otel-collector-1  | 2026-12-21T22:21:12.108539462Z 2026-12-21T22:21:12.108Z	info	Metrics	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 4}
+otel-collector-1  | 2026-12-21T22:21:12.287422920Z 2026-12-21T22:21:12.287Z	info	Metrics	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 4}
+otel-collector-1  | 2026-12-21T22:21:12.532202879Z 2026-12-21T22:21:12.532Z	info	Logs	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 10}
+otel-collector-1  | 2026-12-21T22:21:12.533570754Z 2026-12-21T22:21:12.533Z	info	Traces	{"resource": {"service.instance.id": "702c4a77-a0c7-4455-bb1b-ffdac79aca93", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 10}
+
+=== FINAL RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   29 minutes ago   Up 7 minutes              4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      29 minutes ago   Up 29 minutes (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      29 minutes ago   Up 29 minutes (healthy)   8080/tcp
+
+=== EVIDENCE FILES ===
+-rw-r--r--  1 vishnuchandran  wheel   116K Dec 21 17:21 /tmp/wbs-00401-collector-timeline.txt
+-rw-r--r--  1 vishnuchandran  wheel   287K Dec 21 17:21 /tmp/wbs-00401-request-timeline.txt
+
+PASS: Reproducibility test completed

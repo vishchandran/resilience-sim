@@ -1,0 +1,114 @@
+x-reference: &reference
+  image: resilience-sim/reference-service:wbs-00401-final
+  platform: linux/arm64
+  mem_limit: 96m
+  cpus: 0.5
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  environment:
+    OTEL_SDK_DISABLED: "false"
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    DEPLOYMENT_ENVIRONMENT: dev
+
+services:
+  reference-a:
+    <<: *reference
+    command:
+      - python
+      - -m
+      - uvicorn
+      - application.main:app
+      - --host
+      - 172.30.240.10
+      - --port
+      - "8080"
+    environment:
+      OTEL_SDK_DISABLED: "false"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      DEPLOYMENT_ENVIRONMENT: dev
+      SERVICE_REGION: ca
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://172.30.240.10:8080/health/live', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      app_a:
+        ipv4_address: 172.30.240.10
+      telemetry_a: {}
+
+  reference-b:
+    <<: *reference
+    command:
+      - python
+      - -m
+      - uvicorn
+      - application.main:app
+      - --host
+      - 172.30.241.10
+      - --port
+      - "8080"
+    environment:
+      OTEL_SDK_DISABLED: "false"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      DEPLOYMENT_ENVIRONMENT: dev
+      SERVICE_REGION: us
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://172.30.241.10:8080/health/live', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      app_b:
+        ipv4_address: 172.30.241.10
+      telemetry_b: {}
+
+  otel-collector:
+    image: ${COLLECTOR_IMAGE:?Collector image required}
+    platform: linux/arm64
+    command:
+      - --config=/etc/otelcol/config.yaml
+    mem_limit: 128m
+    cpus: 0.5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    environment:
+      GOMEMLIMIT: 80MiB
+    volumes:
+      - ../observability/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    networks:
+      - telemetry_a
+      - telemetry_b
+
+networks:
+  app_a:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.240.0/24
+
+  app_b:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.241.0/24
+
+  telemetry_a:
+    internal: true
+
+  telemetry_b:
+    internal: true

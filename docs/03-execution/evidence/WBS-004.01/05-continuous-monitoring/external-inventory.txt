@@ -1,0 +1,68 @@
+
+=== ESTABLISH EXTERNAL RUNTIME INVENTORY ===
+{
+  "schema_version": 1,
+  "platform": "linux/arm64",
+  "images": [
+    {
+      "id": "otel-collector",
+      "reference": "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+      "version": "0.167.0",
+      "reference_file": "infra/observability/collector-image.txt",
+      "compose_file": "infra/compose/observability-test.yaml",
+      "compose_service": "otel-collector",
+      "monitoring": "required",
+      "remediation": "upstream-image-upgrade"
+    }
+  ]
+}
+
+PASS: External runtime inventory created
+
+=== CREATE INVENTORY VALIDATOR ===
+
+=== VALIDATE INVENTORY ===
+PASS: otel-collector — otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+PASS: 1 external runtime images validated
+
+=== VERIFY RESOLVED COMPOSE IMAGE ===
+PASS: Resolved runtime image matches inventory
+PASS: Resolved runtime platform matches inventory
+
+=== EXISTING BASE IMAGE CONTROL ===
+PASS: infra/build/python/Dockerfile
+PASS: infra/build/python-runtime/Dockerfile
+PASS: infra/build/validation/Dockerfile
+PASS: infra/build/postgresql/Dockerfile
+PASS: Central base-image inventory validated
+
+=== CHANGE IMPACT VALIDATION ===
+PASS: Governance document
+PASS: Governance script
+PASS: Governance SVG
+PASS: Governance register
+PASS: Mixed change
+PASS: Workflow change
+PASS: Classifier change
+PASS: Dependency change
+PASS: Unknown file
+PASS: Empty change
+PASS: Path traversal
+PASS: Unapproved executable
+PASS: Renamed engineering file
+PASS: 13/13 classifier tests
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: External runtime inventory established

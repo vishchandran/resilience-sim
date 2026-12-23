@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "source_wbs": "WBS-004.01",
+  "recorded_at": "2026-12-23T17:32:59.727592+00:00",
+  "issues": [
+    {
+      "id": "ISS-014",
+      "title": "Scanner online fallback cache permissions",
+      "priority": "High",
+      "owner": "DevSecOps",
+      "disposition": "Parallel maintenance",
+      "label": "bug",
+      "description": "The release gate online fallback executes Trivy as a non-root user without an explicit writable cache directory. Local assessment failed while attempting to create /.cache.",
+      "mitigation": "Use the existing verified vulnerability database preparation workflow.",
+      "acceptance": [
+        "Configure an explicit writable scanner cache.",
+        "Preserve non-root scanner execution.",
+        "Preserve database integrity and freshness checks.",
+        "Validate successful and failed assessment paths.",
+        "Retain existing publication security gates."
+      ],
+      "evidence": [
+        "docs/03-execution/rca/RCA-006-scanner-cache-permissions.md"
+      ],
+      "github_number": 62,
+      "github_url": "https://github.com/vishchandran/resilience-sim/issues/62",
+      "status": "Open",
+      "approval_date": "2026-12-23"
+    },
+    {
+      "id": "ISS-015",
+      "title": "External vulnerability reconciliation automation",
+      "priority": "Medium",
+      "owner": "DevSecOps",
+      "disposition": "Parallel maintenance",
+      "label": "enhancement",
+      "description": "External runtime images are included in continuous vulnerability monitoring. Automated issue reconciliation across managed and external image inventories remains outstanding.",
+      "mitigation": "Use human-controlled reconciliation across both inventories under SEC-POL-001.",
+      "acceptance": [
+        "Reuse the existing reconciliation framework.",
+        "Combine managed and external image exposures.",
+        "Preserve vulnerability fingerprint deduplication.",
+        "Prevent incomplete assessments from clearing exposure.",
+        "Validate new, recurring and remediated findings.",
+        "Preserve human-controlled issue closure and merge approval."
+      ],
+      "evidence": [
+        "docs/03-execution/evidence/WBS-004.01-operational-handover.md",
+        "docs/03-execution/evidence/ENG-00401-02-image-identity-investigation.md"
+      ],
+      "github_number": 63,
+      "github_url": "https://github.com/vishchandran/resilience-sim/issues/63",
+      "status": "Open",
+      "approval_date": "2026-12-23"
+    },
+    {
+      "id": "ISS-016",
+      "title": "OpenTelemetry exporter DNS timeout boundary",
+      "priority": "Medium",
+      "owner": "Observability Engineering",
+      "disposition": "WBS-004.03",
+      "label": "bug",
+      "description": "Collector hostname resolution during an outage consumed approximately five seconds despite a configured two-second exporter timeout. Blocking DNS resolution occurred outside the effective transport connection timeout.",
+      "mitigation": "Background export, bounded trace and log queues, application failure isolation and verified collector recovery.",
+      "acceptance": [
+        "Assess DNS and transport timeout boundaries.",
+        "Evaluate background worker and queue behaviour.",
+        "Assess telemetry loss during collector unavailability.",
+        "Retain hostname-based service discovery.",
+        "Verify application continuity and telemetry recovery.",
+        "Document residual limitations with supporting evidence."
+      ],
+      "evidence": [
+        "docs/03-execution/rca/RCA-004-exporter-dns-timeout.md"
+      ],
+      "github_number": 64,
+      "github_url": "https://github.com/vishchandran/resilience-sim/issues/64",
+      "status": "Open",
+      "approval_date": "2026-12-23"
+    },
+    {
+      "id": "ISS-017",
+      "title": "Regional latency and memory variation",
+      "priority": "Medium",
+      "owner": "Infrastructure / SRE",
+      "disposition": "WBS-005",
+      "label": "bug",
+      "description": "Final collector outage testing recorded CA P95 latency of 75.029 ms versus US P95 of 16.629 ms. Post-recovery memory was 58.47 MiB in CA and 48.07 MiB in US. The cause of the regional variation has not been established.",
+      "mitigation": "Both regions completed 300 of 300 measured outage requests without observed restart or OOM.",
+      "acceptance": [
+        "Establish repeatable idle and peak resource baselines.",
+        "Investigate regional latency differences.",
+        "Assess CPU contention and throttling.",
+        "Assess memory behaviour across outage and recovery.",
+        "Separate load-generator and application overhead.",
+        "Document confirmed causes or unresolved hypotheses.",
+        "Retain original performance acceptance criteria."
+      ],
+      "evidence": [
+        "docs/03-execution/evidence/WBS-004.01-acceptance.md",
+        "docs/03-execution/rca/RCA-003-http-client-initialization.md"
+      ],
+      "github_number": 65,
+      "github_url": "https://github.com/vishchandran/resilience-sim/issues/65",
+      "status": "Open",
+      "approval_date": "2026-12-23"
+    }
+  ]
+}

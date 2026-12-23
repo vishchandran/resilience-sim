@@ -1,0 +1,10 @@
+{
+  "registered_reference": "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "registry_digest": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "arm64_manifest_digest": "sha256:78b16f973dca101ae981cb7048ccad406bf48faa889244ab61fe2c4b2ad394b6",
+  "configuration_digest": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "docker_image_id": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "scanner_image_id": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "platform": "linux/arm64",
+  "configuration_matches_scanner": true
+}

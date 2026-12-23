@@ -1,0 +1,67 @@
+
+=== CREATE IMAGE IDENTITY VERIFIER ===
+
+=== VALIDATE VERIFIER SYNTAX ===
+
+=== VERIFY EXISTING SCAN EVIDENCE ===
+{
+  "registered_reference": "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "registry_digest": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "arm64_manifest_digest": "sha256:78b16f973dca101ae981cb7048ccad406bf48faa889244ab61fe2c4b2ad394b6",
+  "configuration_digest": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "docker_image_id": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "scanner_image_id": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "platform": "linux/arm64",
+  "verified": true
+}
+PASS: Verified image identity — otel-collector
+
+=== INTEGRATE SCANNER IDENTITY ENFORCEMENT ===
+PASS: Identity verification enforced before policy classification
+
+=== SCANNER SYNTAX VALIDATION ===
+
+=== VERIFY INTEGRATION ===
+98-    case "$GATE_EXIT" in
+99-      0|1)
+100-        if node scripts/engineering/security/evaluate-scan.mjs \
+101-          engineering "$OUTPUT/$NAME.json" \
+102-          > "$OUTPUT/$NAME-evaluation.log" &&
+103:          node scripts/engineering/security/verify-external-image-identity.mjs \
+104-            "$IMAGE" "$NAME" "$OUTPUT" \
+105-            > "$OUTPUT/$NAME-identity-verification.log" 2>&1
+106-        then
+107-          if [[ "$GATE_EXIT" -eq 0 ]]; then
+108-            STATUS=POLICY_PASS
+109-          else
+110-            STATUS=POLICY_BLOCKED
+111-          fi
+112-        fi
+113-        ;;
+114-    esac
+115-  fi
+116-
+117-  case "$STATUS" in
+
+=== EVIDENCE LOCATION ===
+/tmp/wbs-00401-identity-control.JZN0wM
+
+=== REPOSITORY VALIDATION ===
+ M .github/workflows/engineering-ci.yml
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/security/scan-external-runtime.sh
+?? scripts/engineering/security/verify-external-image-identity.mjs
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? scripts/engineering/validation/validate-external-compose.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-runtime-images.test.mjs
+
+PASS: Automated external image identity assurance configured

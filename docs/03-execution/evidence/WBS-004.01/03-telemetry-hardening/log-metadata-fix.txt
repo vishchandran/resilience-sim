@@ -1,0 +1,47 @@
+
+=== VERIFY SDK SEVERITY INTERFACE ===
+<string>:2: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+PASS: INFO severity = 9
+PASS: ERROR severity = 17
+
+=== CORRECT STRUCTURED LOG METADATA ===
+PASS: Explicit event timestamp
+PASS: Explicit numeric severity
+PASS: Python syntax
+
+=== IMPLEMENTATION DIFF ===
+--- /tmp/wbs-00401-middleware-before-log-fix.py	2026-12-23 12:13:43
++++ services/reference-service/application/infrastructure/middleware.py	2026-12-23 12:13:43
+@@ -5,6 +5,7 @@
+
+ from opentelemetry import context as otel_context
+ from opentelemetry import trace
++from opentelemetry._logs import SeverityNumber
+ from opentelemetry.trace import SpanKind, Status, StatusCode
+ from opentelemetry.trace.propagation.tracecontext import (
+     TraceContextTextMapPropagator,
+@@ -169,6 +170,12 @@
+                 _safe(
+                     "structured log",
+                     lambda: telemetry.logger.emit(
++                        timestamp=time.time_ns(),
++                        severity_number=(
++                            SeverityNumber.ERROR
++                            if status_code >= 500
++                            else SeverityNumber.INFO
++                        ),
+                         body="HTTP request completed",
+                         severity_text=(
+                             "ERROR"
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Structured log metadata correction implemented

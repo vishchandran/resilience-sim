@@ -1,0 +1,13 @@
+{
+  "database-snapshot.json": "467ae3dc686df9e53dd3b6a9d7d014f8305f8652da79ac53d92e0f794a1633b6",
+  "inventory.json": "2f08131867304c1a82723bcc6195ccb677d604ad449cb93ed58e539272d4233f",
+  "inventory.tsv": "bf4af96cd6a322813f44f1fd21d5742bd9eb45fbf8a555f472cd0bcc6c2587c5",
+  "monitoring-summary.json": "ba65f53a0d1d58cdf3641e257ef7526833e63cf197fa1d76eed101be3d7dd97b",
+  "otel-collector-evaluation.log": "64384c626b6abaa26396ef43bab75c84b0053c4ef15ef41032f3c3778e62bdfa",
+  "otel-collector-identity.json": "1cdfa6987e51f5de06cb637e4ccfde536cc5920b80ee63cbad71a83002d171e9",
+  "otel-collector-pull.log": "f12d9066378cea4e1bf8a76747f7db7038d1e5ec9e0a27b65e38d3a1e53c5a37",
+  "otel-collector-scan.log": "dc1463d283551d39643c4491cd3d70c25ab111198f7c72cbf07234478c2c0c36",
+  "otel-collector.json": "5847ffe46c7c45c0d2e45c6fb32496e0cc76abd61ebdc1817edc47797fd0b100",
+  "results.tsv": "0f57b6668c5e639758848a2f26d2fd62fa73aeb21c278999dfa1545eeb284219",
+  "source-commit.txt": "924917929763971711a2197c70c7dfae9cd462c14224c40ae7ebe0ff9835551e"
+}

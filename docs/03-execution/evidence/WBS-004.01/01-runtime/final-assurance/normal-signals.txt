@@ -1,0 +1,874 @@
+otel-collector-1  | 2026-12-23T17:15:40.000Z	info	Logs	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 1}
+otel-collector-1  | 2026-12-23T17:15:40.001Z	info	ResourceLog #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(e8c46cff-4400-41ce-8f01-bcfe0cbcb38a)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  | ScopeLogs #0
+otel-collector-1  | ScopeLogs SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | LogRecord #0
+otel-collector-1  | ObservedTimestamp: 2026-12-23 17:15:39.452187137 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:39.452180179 +0000 UTC
+otel-collector-1  | SeverityText: INFO
+otel-collector-1  | SeverityNumber: Info(9)
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Body: Str(HTTP request completed)
+otel-collector-1  | Attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | Trace ID: 8265a0637df8a90f06c437701402466b
+otel-collector-1  | Span ID: 76cd0f1cde39e048
+otel-collector-1  | Flags: 1
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
+otel-collector-1  | 2026-12-23T17:15:40.008Z	info	Traces	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 1}
+otel-collector-1  | 2026-12-23T17:15:40.008Z	info	ResourceSpans #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(e8c46cff-4400-41ce-8f01-bcfe0cbcb38a)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  | ScopeSpans #0
+otel-collector-1  | ScopeSpans SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | Span #0
+otel-collector-1  |     Trace ID       : 8265a0637df8a90f06c437701402466b
+otel-collector-1  |     Parent ID      : f88d80045099e65e
+otel-collector-1  |     ID             : 76cd0f1cde39e048
+otel-collector-1  |     Name           : GET /
+otel-collector-1  |     Kind           : Server
+otel-collector-1  |     Start time     : 2026-12-23 17:15:39.451776345 +0000 UTC
+otel-collector-1  |     End time       : 2026-12-23 17:15:39.452212554 +0000 UTC
+otel-collector-1  |     Status code    : Unset
+otel-collector-1  |     Status message :
+otel-collector-1  |     DroppedAttributesCount: 0
+otel-collector-1  |     DroppedEventsCount: 0
+otel-collector-1  |     DroppedLinksCount: 0
+otel-collector-1  | Attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces"}
+otel-collector-1  | 2026-12-23T17:15:40.105Z	info	Logs	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 1}
+otel-collector-1  | 2026-12-23T17:15:40.105Z	info	ResourceLog #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(345b538f-ea01-42a6-90aa-e494a87b3465)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  | ScopeLogs #0
+otel-collector-1  | ScopeLogs SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | LogRecord #0
+otel-collector-1  | ObservedTimestamp: 2026-12-23 17:15:40.000279846 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:40.000271387 +0000 UTC
+otel-collector-1  | SeverityText: INFO
+otel-collector-1  | SeverityNumber: Info(9)
+otel-collector-1  | EventName: http.request.completed
+otel-collector-1  | Body: Str(HTTP request completed)
+otel-collector-1  | Attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | Trace ID: f6b2112d01e77c3c8413e2649861cee7
+otel-collector-1  | Span ID: ffe716006fac368b
+otel-collector-1  | Flags: 1
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
+otel-collector-1  | 2026-12-23T17:15:40.113Z	info	Traces	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 1}
+otel-collector-1  | 2026-12-23T17:15:40.113Z	info	ResourceSpans #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(345b538f-ea01-42a6-90aa-e494a87b3465)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  | ScopeSpans #0
+otel-collector-1  | ScopeSpans SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | Span #0
+otel-collector-1  |     Trace ID       : f6b2112d01e77c3c8413e2649861cee7
+otel-collector-1  |     Parent ID      : a1e0f2ac5f45f1c1
+otel-collector-1  |     ID             : ffe716006fac368b
+otel-collector-1  |     Name           : GET /
+otel-collector-1  |     Kind           : Server
+otel-collector-1  |     Start time     : 2026-12-23 17:15:39.999804179 +0000 UTC
+otel-collector-1  |     End time       : 2026-12-23 17:15:40.000308929 +0000 UTC
+otel-collector-1  |     Status code    : Unset
+otel-collector-1  |     Status message :
+otel-collector-1  |     DroppedAttributesCount: 0
+otel-collector-1  |     DroppedEventsCount: 0
+otel-collector-1  |     DroppedLinksCount: 0
+otel-collector-1  | Attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "traces"}
+otel-collector-1  | 2026-12-23T17:15:43.904Z	info	Metrics	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 6}
+otel-collector-1  | 2026-12-23T17:15:43.905Z	info	ResourceMetrics #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(e8c46cff-4400-41ce-8f01-bcfe0cbcb38a)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  | ScopeMetrics #0
+otel-collector-1  | ScopeMetrics SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | Metric #0
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> Description: Completed HTTP requests
+otel-collector-1  |      -> Unit: {request}
+otel-collector-1  |      -> DataType: Sum
+otel-collector-1  |      -> IsMonotonic: true
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | NumberDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.549880178 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.893739667 +0000 UTC
+otel-collector-1  | Value: 2
+otel-collector-1  | Exemplars:
+otel-collector-1  | Exemplar #0
+otel-collector-1  |      -> Trace ID: 8265a0637df8a90f06c437701402466b
+otel-collector-1  |      -> Span ID: 76cd0f1cde39e048
+otel-collector-1  |      -> Timestamp: 2026-12-23 17:15:39.452134304 +0000 UTC
+otel-collector-1  |      -> Value: 1
+otel-collector-1  | NumberDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.551964678 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.893739667 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | NumberDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.552590553 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.893739667 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | Metric #1
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> Description: HTTP request duration
+otel-collector-1  |      -> Unit: s
+otel-collector-1  |      -> DataType: Histogram
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | HistogramDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.549951845 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.893739667 +0000 UTC
+otel-collector-1  | Count: 2
+otel-collector-1  | Sum: 0.001161
+otel-collector-1  | Min: 0.000413
+otel-collector-1  | Max: 0.000748
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 2
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | Exemplars:
+otel-collector-1  | Exemplar #0
+otel-collector-1  |      -> Trace ID: 8265a0637df8a90f06c437701402466b
+otel-collector-1  |      -> Span ID: 76cd0f1cde39e048
+otel-collector-1  |      -> Timestamp: 2026-12-23 17:15:39.452162804 +0000 UTC
+otel-collector-1  |      -> Value: 0.000413
+otel-collector-1  | HistogramDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.55198872 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.893739667 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000239
+otel-collector-1  | Min: 0.000239
+otel-collector-1  | Max: 0.000239
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | HistogramDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.55261272 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.893739667 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000230
+otel-collector-1  | Min: 0.000230
+otel-collector-1  | Max: 0.000230
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+otel-collector-1  | 2026-12-23T17:15:43.919Z	info	Metrics	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 6}
+otel-collector-1  | 2026-12-23T17:15:43.919Z	info	ResourceMetrics #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(345b538f-ea01-42a6-90aa-e494a87b3465)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  | ScopeMetrics #0
+otel-collector-1  | ScopeMetrics SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | Metric #0
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> Description: Completed HTTP requests
+otel-collector-1  |      -> Unit: {request}
+otel-collector-1  |      -> DataType: Sum
+otel-collector-1  |      -> IsMonotonic: true
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | NumberDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.284667637 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.912652542 +0000 UTC
+otel-collector-1  | Value: 2
+otel-collector-1  | Exemplars:
+otel-collector-1  | Exemplar #0
+otel-collector-1  |      -> Trace ID: f6b2112d01e77c3c8413e2649861cee7
+otel-collector-1  |      -> Span ID: ffe716006fac368b
+otel-collector-1  |      -> Timestamp: 2026-12-23 17:15:40.000218762 +0000 UTC
+otel-collector-1  |      -> Value: 1
+otel-collector-1  | NumberDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.287565345 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.912652542 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | NumberDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.288379387 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.912652542 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | Metric #1
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> Description: HTTP request duration
+otel-collector-1  |      -> Unit: s
+otel-collector-1  |      -> DataType: Histogram
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | HistogramDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.284760137 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.912652542 +0000 UTC
+otel-collector-1  | Count: 2
+otel-collector-1  | Sum: 0.001552
+otel-collector-1  | Min: 0.000467
+otel-collector-1  | Max: 0.001085
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 2
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | Exemplars:
+otel-collector-1  | Exemplar #0
+otel-collector-1  |      -> Trace ID: f6b2112d01e77c3c8413e2649861cee7
+otel-collector-1  |      -> Span ID: ffe716006fac368b
+otel-collector-1  |      -> Timestamp: 2026-12-23 17:15:40.000251387 +0000 UTC
+otel-collector-1  |      -> Value: 0.000467
+otel-collector-1  | HistogramDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.287595429 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.912652542 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000282
+otel-collector-1  | Min: 0.000282
+otel-collector-1  | Max: 0.000282
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | HistogramDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.288405845 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:43.912652542 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000265
+otel-collector-1  | Min: 0.000265
+otel-collector-1  | Max: 0.000265
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+otel-collector-1  | 2026-12-23T17:15:53.908Z	info	Metrics	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 6}
+otel-collector-1  | 2026-12-23T17:15:53.908Z	info	ResourceMetrics #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(e8c46cff-4400-41ce-8f01-bcfe0cbcb38a)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(ca)
+otel-collector-1  | ScopeMetrics #0
+otel-collector-1  | ScopeMetrics SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | Metric #0
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> Description: Completed HTTP requests
+otel-collector-1  |      -> Unit: {request}
+otel-collector-1  |      -> DataType: Sum
+otel-collector-1  |      -> IsMonotonic: true
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | NumberDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.549880178 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.90613788 +0000 UTC
+otel-collector-1  | Value: 2
+otel-collector-1  | NumberDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.551964678 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.90613788 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | NumberDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.552590553 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.90613788 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | Metric #1
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> Description: HTTP request duration
+otel-collector-1  |      -> Unit: s
+otel-collector-1  |      -> DataType: Histogram
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | HistogramDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.549951845 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.90613788 +0000 UTC
+otel-collector-1  | Count: 2
+otel-collector-1  | Sum: 0.001161
+otel-collector-1  | Min: 0.000413
+otel-collector-1  | Max: 0.000748
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 2
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | HistogramDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.55198872 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.90613788 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000239
+otel-collector-1  | Min: 0.000239
+otel-collector-1  | Max: 0.000239
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | HistogramDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:38.55261272 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.90613788 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000230
+otel-collector-1  | Min: 0.000230
+otel-collector-1  | Max: 0.000230
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}
+otel-collector-1  | 2026-12-23T17:15:53.923Z	info	Metrics	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics", "resource metrics": 1, "metrics": 2, "data points": 6}
+otel-collector-1  | 2026-12-23T17:15:53.923Z	info	ResourceMetrics #0
+otel-collector-1  | Resource SchemaURL:
+otel-collector-1  | Resource attributes:
+otel-collector-1  |      -> telemetry.sdk.language: Str(python)
+otel-collector-1  |      -> telemetry.sdk.name: Str(opentelemetry)
+otel-collector-1  |      -> telemetry.sdk.version: Str(1.46.1)
+otel-collector-1  |      -> service.instance.id: Str(345b538f-ea01-42a6-90aa-e494a87b3465)
+otel-collector-1  |      -> service.name: Str(reference-service)
+otel-collector-1  |      -> service.version: Str(0.1.0)
+otel-collector-1  |      -> deployment.environment.name: Str(dev)
+otel-collector-1  |      -> cloud.region: Str(us)
+otel-collector-1  | ScopeMetrics #0
+otel-collector-1  | ScopeMetrics SchemaURL:
+otel-collector-1  | InstrumentationScope reference-service
+otel-collector-1  | Metric #0
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.count
+otel-collector-1  |      -> Description: Completed HTTP requests
+otel-collector-1  |      -> Unit: {request}
+otel-collector-1  |      -> DataType: Sum
+otel-collector-1  |      -> IsMonotonic: true
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | NumberDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.284667637 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.92103563 +0000 UTC
+otel-collector-1  | Value: 2
+otel-collector-1  | NumberDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.287565345 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.92103563 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | NumberDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.288379387 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.92103563 +0000 UTC
+otel-collector-1  | Value: 1
+otel-collector-1  | Metric #1
+otel-collector-1  | Descriptor:
+otel-collector-1  |      -> Name: http.server.request.duration
+otel-collector-1  |      -> Description: HTTP request duration
+otel-collector-1  |      -> Unit: s
+otel-collector-1  |      -> DataType: Histogram
+otel-collector-1  |      -> AggregationTemporality: Cumulative
+otel-collector-1  | HistogramDataPoints #0
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(200)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.284760137 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.92103563 +0000 UTC
+otel-collector-1  | Count: 2
+otel-collector-1  | Sum: 0.001552
+otel-collector-1  | Min: 0.000467
+otel-collector-1  | Max: 0.001085
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 2
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | HistogramDataPoints #1
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(GET)
+otel-collector-1  |      -> http.route: Str(unmatched)
+otel-collector-1  |      -> http.response.status_code: Int(404)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.287595429 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.92103563 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000282
+otel-collector-1  | Min: 0.000282
+otel-collector-1  | Max: 0.000282
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | HistogramDataPoints #2
+otel-collector-1  | Data point attributes:
+otel-collector-1  |      -> http.request.method: Str(POST)
+otel-collector-1  |      -> http.route: Str(/)
+otel-collector-1  |      -> http.response.status_code: Int(405)
+otel-collector-1  | StartTimestamp: 2026-12-23 17:14:39.288405845 +0000 UTC
+otel-collector-1  | Timestamp: 2026-12-23 17:15:53.92103563 +0000 UTC
+otel-collector-1  | Count: 1
+otel-collector-1  | Sum: 0.000265
+otel-collector-1  | Min: 0.000265
+otel-collector-1  | Max: 0.000265
+otel-collector-1  | ExplicitBounds #0: 0.000000
+otel-collector-1  | ExplicitBounds #1: 5.000000
+otel-collector-1  | ExplicitBounds #2: 10.000000
+otel-collector-1  | ExplicitBounds #3: 25.000000
+otel-collector-1  | ExplicitBounds #4: 50.000000
+otel-collector-1  | ExplicitBounds #5: 75.000000
+otel-collector-1  | ExplicitBounds #6: 100.000000
+otel-collector-1  | ExplicitBounds #7: 250.000000
+otel-collector-1  | ExplicitBounds #8: 500.000000
+otel-collector-1  | ExplicitBounds #9: 750.000000
+otel-collector-1  | ExplicitBounds #10: 1000.000000
+otel-collector-1  | ExplicitBounds #11: 2500.000000
+otel-collector-1  | ExplicitBounds #12: 5000.000000
+otel-collector-1  | ExplicitBounds #13: 7500.000000
+otel-collector-1  | ExplicitBounds #14: 10000.000000
+otel-collector-1  | Buckets #0, Count: 0
+otel-collector-1  | Buckets #1, Count: 1
+otel-collector-1  | Buckets #2, Count: 0
+otel-collector-1  | Buckets #3, Count: 0
+otel-collector-1  | Buckets #4, Count: 0
+otel-collector-1  | Buckets #5, Count: 0
+otel-collector-1  | Buckets #6, Count: 0
+otel-collector-1  | Buckets #7, Count: 0
+otel-collector-1  | Buckets #8, Count: 0
+otel-collector-1  | Buckets #9, Count: 0
+otel-collector-1  | Buckets #10, Count: 0
+otel-collector-1  | Buckets #11, Count: 0
+otel-collector-1  | Buckets #12, Count: 0
+otel-collector-1  | Buckets #13, Count: 0
+otel-collector-1  | Buckets #14, Count: 0
+otel-collector-1  | Buckets #15, Count: 0
+otel-collector-1  | 	{"resource": {"service.instance.id": "c21e1a46-8994-4ded-b4ce-3395147a3f4e", "service.name": "otelcol", "service.version": "0.167.0"}, "otelcol.component.id": "debug", "otelcol.component.kind": "exporter", "otelcol.signal": "metrics"}

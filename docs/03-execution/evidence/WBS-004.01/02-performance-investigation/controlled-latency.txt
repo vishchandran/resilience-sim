@@ -1,0 +1,102 @@
+
+=== INITIAL RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   21 minutes ago   Up 16 minutes             4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      21 minutes ago   Up 21 minutes (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      21 minutes ago   Up 21 minutes (healthy)   8080/tcp
+
+=== SCENARIO 1: COLLECTOR AVAILABLE ===
+PASS: Collector reachable
+
+=== COLLECTOR_UP ===
+{
+  "phase": "COLLECTOR_UP",
+  "requests": 300,
+  "success": 300,
+  "failed": 0,
+  "p50_ms": 12.65,
+  "p95_ms": 56.16,
+  "p99_ms": 60.36,
+  "max_ms": 61.11,
+  "duration_seconds": 30.01
+}
+
+Application CPU deltas:
+usage_usec: 2527932
+nr_periods: 218
+nr_throttled: 24
+throttled_usec: 1252314
+Throttled periods: 11.01%
+
+=== SCENARIO 2: COLLECTOR OUTAGE ===
+ Container wbs00401-observability-otel-collector-1 Stopping
+ Container wbs00401-observability-otel-collector-1 Stopped
+PASS: Collector confirmed stopped
+
+=== COLLECTOR_DOWN ===
+{
+  "phase": "COLLECTOR_DOWN",
+  "requests": 300,
+  "success": 300,
+  "failed": 0,
+  "p50_ms": 13.55,
+  "p95_ms": 46.19,
+  "p99_ms": 50.67,
+  "max_ms": 52.31,
+  "duration_seconds": 30.0
+}
+
+Application CPU deltas:
+usage_usec: 2382527
+nr_periods: 205
+nr_throttled: 25
+throttled_usec: 1167433
+Throttled periods: 12.20%
+
+=== SCENARIO 3: COLLECTOR RECOVERY ===
+ Container wbs00401-observability-otel-collector-1 Starting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Collector reachable
+
+=== COLLECTOR_RECOVERED ===
+{
+  "phase": "COLLECTOR_RECOVERED",
+  "requests": 300,
+  "success": 300,
+  "failed": 0,
+  "p50_ms": 12.61,
+  "p95_ms": 16.55,
+  "p99_ms": 17.8,
+  "max_ms": 18.65,
+  "duration_seconds": 30.01
+}
+
+Application CPU deltas:
+usage_usec: 2677844
+nr_periods: 212
+nr_throttled: 27
+throttled_usec: 1232779
+Throttled periods: 12.74%
+
+=== FINAL RESOURCE SNAPSHOT ===
+NAME                                      CPU %     MEM USAGE / LIMIT
+wbs00401-observability-reference-b-1      0.22%     47.66MiB / 96MiB
+wbs00401-observability-reference-a-1      0.32%     49.68MiB / 96MiB
+wbs00401-observability-otel-collector-1   0.06%     28.92MiB / 128MiB
+
+=== FINAL RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   23 minutes ago   Up 48 seconds             4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-a      23 minutes ago   Up 23 minutes (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-instrumented                                                "python -m uvicorn a…"   reference-b      23 minutes ago   Up 23 minutes (healthy)   8080/tcp
+
+=== WORKSPACE STATUS ===
+## feat/wbs-00401-otel-foundation...origin/main
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+
+PASS: Controlled latency comparison completed

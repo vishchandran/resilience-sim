@@ -1,0 +1,51 @@
+Diagnostic evidence: /tmp/wbs-00401-image-identity.xcnX32
+
+=== REGISTERED IMAGE REFERENCE ===
+otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83
+
+=== RETRIEVE IMMUTABLE REGISTRY MANIFEST ===
+
+=== RESOLVE ARM64 MANIFEST ===
+Media type: application/vnd.docker.distribution.manifest.list.v2+json
+Registry object: Image index
+ARM64 manifest digest: sha256:78b16f973dca101ae981cb7048ccad406bf48faa889244ab61fe2c4b2ad394b6
+
+=== RETRIEVE ARM64 IMAGE MANIFEST ===
+
+=== VERIFY SCANNER IDENTITY MAPPING ===
+{
+  "registered_reference": "otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "registry_digest": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "arm64_manifest_digest": "sha256:78b16f973dca101ae981cb7048ccad406bf48faa889244ab61fe2c4b2ad394b6",
+  "configuration_digest": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "docker_image_id": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "scanner_image_id": "sha256:75a18587b08005c4984134ef5fdb38718a9fc7877272be1ec650c7aa59bd92f6",
+  "platform": "linux/arm64",
+  "configuration_matches_scanner": true
+}
+PASS: Registry-to-scanner identity mapping
+
+=== EVIDENCE CHECKSUMS ===
+78b16f973dca101ae981cb7048ccad406bf48faa889244ab61fe2c4b2ad394b6  /tmp/wbs-00401-image-identity.xcnX32/arm64-manifest.json
+5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83  /tmp/wbs-00401-image-identity.xcnX32/registry-manifest.json
+fbefe74b85490cd1d2b7720bbd01ed7b01d2c842d078b7728b8bf074458f2ee4  /tmp/wbs-00401-image-identity.xcnX32/identity-mapping.json
+260049634ce113c90acb97fdd05adb25001a299f3b78a0d62d45b3eeba307bcb  /tmp/wbs-00401-image-identity.xcnX32/arm64-digest.txt
+
+=== REPOSITORY VALIDATION ===
+ M .github/workflows/engineering-ci.yml
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? config/security/external-runtime-images.json
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? scripts/engineering/security/scan-external-runtime.sh
+?? scripts/engineering/validation/external-runtime-images.mjs
+?? scripts/engineering/validation/validate-external-compose.mjs
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+?? tests/unit/security/external-runtime-images.test.mjs
+
+PASS: External image identity mapping verified
