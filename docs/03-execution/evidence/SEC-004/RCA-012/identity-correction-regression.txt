@@ -1,0 +1,81 @@
+
+=== CORRECT WRAPPER IDENTITY ASSERTION ===
+PASS: Wrapper identity assertion corrected
+
+=== CONTROLLED EVIDENCE REPLAY ===
+PASS: prometheus — retained evidence accepted
+PASS: prometheus — configuration-based Docker ID
+PASS: prometheus — ARM64 manifest-based Docker ID
+PASS: prometheus — unrelated Docker ID rejected
+PASS: prometheus — incorrect scanner ID rejected
+PASS: prometheus — incorrect registry digest rejected
+PASS: prometheus — incorrect ARM64 manifest rejected
+PASS: prometheus — incorrect configuration digest rejected
+PASS: prometheus — incorrect platform rejected
+PASS: prometheus — unverified identity rejected
+PASS: loki — retained evidence accepted
+PASS: loki — configuration-based Docker ID
+PASS: loki — ARM64 manifest-based Docker ID
+PASS: loki — unrelated Docker ID rejected
+PASS: loki — incorrect scanner ID rejected
+PASS: loki — incorrect registry digest rejected
+PASS: loki — incorrect ARM64 manifest rejected
+PASS: loki — incorrect configuration digest rejected
+PASS: loki — incorrect platform rejected
+PASS: loki — unverified identity rejected
+PASS: tempo — retained evidence accepted
+PASS: tempo — configuration-based Docker ID
+PASS: tempo — ARM64 manifest-based Docker ID
+PASS: tempo — unrelated Docker ID rejected
+PASS: tempo — incorrect scanner ID rejected
+PASS: tempo — incorrect registry digest rejected
+PASS: tempo — incorrect ARM64 manifest rejected
+PASS: tempo — incorrect configuration digest rejected
+PASS: tempo — incorrect platform rejected
+PASS: tempo — unverified identity rejected
+PASS: grafana — retained evidence accepted
+PASS: grafana — configuration-based Docker ID
+PASS: grafana — ARM64 manifest-based Docker ID
+PASS: grafana — unrelated Docker ID rejected
+PASS: grafana — incorrect scanner ID rejected
+PASS: grafana — incorrect registry digest rejected
+PASS: grafana — incorrect ARM64 manifest rejected
+PASS: grafana — incorrect configuration digest rejected
+PASS: grafana — incorrect platform rejected
+PASS: grafana — unverified identity rejected
+
+PASS: 40/40 controlled regression scenarios
+PASS: 43 original evidence checksums preserved
+
+=== EXISTING IDENTITY REGRESSION ===
+✔ Accept verified manifest bytes (1.987916ms)
+✔ Reject altered manifest bytes (0.958792ms)
+✔ Resolve ARM64 from multi-platform index (0.087625ms)
+✔ Accept direct platform manifest (0.07825ms)
+✔ Reject missing ARM64 manifest (0.141875ms)
+✔ Reject ambiguous ARM64 manifests (0.116292ms)
+✔ Accept matching scanner configuration identity (0.073041ms)
+✔ Reject incorrect scanner configuration identity (0.099916ms)
+✔ Reject incorrect architecture (0.111125ms)
+✔ Reject incorrect operating system (0.133416ms)
+✔ Reject missing registered repository digest (0.098791ms)
+✔ Reject incorrect scanner artifact type (0.084292ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.786
+
+=== EXISTING SECURITY CONTROLS UNCHANGED ===
+
+=== WORKTREE STATUS ===
+?? config/security/external-qualification-candidates.json
+?? scripts/engineering/security/assess-external-candidates.sh
+?? scripts/engineering/security/discover-external-candidates.mjs
+
+PASS: Controlled correction and regression complete
+NOTE: Original failed assessment retained
+NOTE: No images qualified or deployed

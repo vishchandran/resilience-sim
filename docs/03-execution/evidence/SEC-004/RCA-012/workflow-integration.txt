@@ -1,0 +1,93 @@
+
+=== INTEGRATE EXTERNAL QUALIFICATION JOB ===
+PASS: Independent external qualification job added
+
+=== VERIFY EXISTING WORKFLOW PRESERVATION ===
+PASS: Existing workflow preserved exactly
+PASS: No dependency on managed remediation
+PASS: No protected credentials or write permissions
+
+=== STATIC WORKFLOW VALIDATION ===
+PASS: YAML parsed and job dependencies validated
+
+=== TARGETED REGRESSION ===
+✔ Accept Docker registry index identity (81.253583ms)
+✔ Accept Docker ARM64 manifest identity (75.088209ms)
+✔ Accept Docker configuration identity (76.304792ms)
+✔ Reject incorrect docker_image_id (76.8545ms)
+✔ Reject incorrect scanner_image_id (77.001333ms)
+✔ Reject incorrect registry_digest (75.466958ms)
+✔ Reject incorrect arm64_manifest_digest (74.646708ms)
+✔ Reject incorrect configuration_digest (74.73ms)
+✔ Reject incorrect platform (75.380584ms)
+✔ Reject unverified identity (76.478792ms)
+✔ Accept consistent blocked gate (75.901083ms)
+✔ Reject successful gate with findings (76.608084ms)
+✔ Accept successful gate without findings (75.751833ms)
+✔ Reject blocked gate without findings (75.218125ms)
+✔ Reject incorrect artifact type (76.936167ms)
+✔ Reject empty scan results (80.262125ms)
+✔ Accept complete discovery (85.09775ms)
+✔ Isolate prometheus discovery failure (83.338084ms)
+✔ Isolate loki discovery failure (83.849333ms)
+✔ Isolate tempo discovery failure (85.700167ms)
+✔ Isolate grafana discovery failure (84.813166ms)
+✔ Retain all failed discovery outcomes (83.804375ms)
+✔ Reject missing candidate (84.390167ms)
+✔ Reject duplicate candidate (82.9915ms)
+✔ Reject unauthorized publication (84.34025ms)
+✔ Reject incorrect source commit (83.60475ms)
+✔ Reject unexpected discovery status (84.166958ms)
+✔ Reject mismatched immutable reference (83.5835ms)
+✔ Reject malformed discovery failure (83.974958ms)
+✔ Reject prerelease version (0.134209ms)
+✔ Compare stable versions numerically (0.172084ms)
+✔ Respect release family and stable release policy (0.249084ms)
+✔ Detect replacement digest (0.06225ms)
+✔ Reassess unchanged immutable reference (0.529792ms)
+✔ Accept verified manifest bytes (2.665625ms)
+✔ Reject altered manifest bytes (1.162417ms)
+✔ Resolve ARM64 from multi-platform index (0.101625ms)
+✔ Accept direct platform manifest (0.085916ms)
+✔ Reject missing ARM64 manifest (0.152667ms)
+✔ Reject ambiguous ARM64 manifests (0.125333ms)
+✔ Accept matching scanner configuration identity (0.083666ms)
+✔ Reject incorrect scanner configuration identity (0.107083ms)
+✔ Reject incorrect architecture (0.117583ms)
+✔ Reject incorrect operating system (0.143542ms)
+✔ Reject missing registered repository digest (0.103041ms)
+✔ Reject incorrect scanner artifact type (0.08575ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1335.38725
+
+=== APPROVED SECURITY CONFIGURATION PROTECTION ===
+
+=== WORKFLOW DIFF CHECK ===
+ .github/workflows/patch-remediation.yml | 276 ++++++++++++++++++++++++++++++++
+ 1 file changed, 276 insertions(+)
+
+=== GOVERNANCE PROTECTION ===
+ M docs/00-program-governance/engineering-issues-register.csv
+ M docs/00-program-governance/engineering-issues-register.md
+ M docs/00-program-governance/registers/daily-tasks.csv
+ M docs/00-program-governance/registers/program.json
+ M docs/00-program-governance/registers/wbs.csv
+
+=== WORKTREE STATUS ===
+ M .github/workflows/patch-remediation.yml
+?? config/security/external-qualification-candidates.json
+?? scripts/engineering/security/assess-external-candidates.sh
+?? scripts/engineering/security/discover-external-candidates.mjs
+?? tests/unit/security/external-candidate-assessment.test.mjs
+?? tests/unit/security/external-candidate-discovery.test.mjs
+
+PASS: External qualification workflow integrated locally
+NOTE: Hosted workflow execution pending
+NOTE: No additional vulnerability scans executed
+NOTE: No commit or publication performed

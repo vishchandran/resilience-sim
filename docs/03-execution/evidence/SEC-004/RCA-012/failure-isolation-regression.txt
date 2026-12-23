@@ -1,0 +1,81 @@
+
+=== IMPLEMENT FAILURE ISOLATION ===
+PASS: Candidate-level failure isolation implemented
+
+=== CREATE FAILURE ISOLATION REGRESSION ===
+
+=== TARGETED REGRESSION ===
+✔ Accept Docker registry index identity (84.565459ms)
+✔ Accept Docker ARM64 manifest identity (76.600625ms)
+✔ Accept Docker configuration identity (76.240834ms)
+✔ Reject incorrect docker_image_id (78.416ms)
+✔ Reject incorrect scanner_image_id (76.820208ms)
+✔ Reject incorrect registry_digest (75.702291ms)
+✔ Reject incorrect arm64_manifest_digest (75.169208ms)
+✔ Reject incorrect configuration_digest (75.920917ms)
+✔ Reject incorrect platform (74.54175ms)
+✔ Reject unverified identity (75.504459ms)
+✔ Accept consistent blocked gate (76.2155ms)
+✔ Reject successful gate with findings (77.302541ms)
+✔ Accept successful gate without findings (76.404833ms)
+✔ Reject blocked gate without findings (76.9515ms)
+✔ Reject incorrect artifact type (75.248709ms)
+✔ Reject empty scan results (78.535166ms)
+✔ Accept complete discovery (88.563291ms)
+✔ Isolate prometheus discovery failure (84.149667ms)
+✔ Isolate loki discovery failure (86.603125ms)
+✔ Isolate tempo discovery failure (84.756084ms)
+✔ Isolate grafana discovery failure (85.986292ms)
+✔ Retain all failed discovery outcomes (83.806916ms)
+✔ Reject missing candidate (82.220333ms)
+✔ Reject duplicate candidate (82.825083ms)
+✔ Reject unauthorized publication (84.904459ms)
+✔ Reject incorrect source commit (84.531167ms)
+✔ Reject unexpected discovery status (84.424083ms)
+✔ Reject mismatched immutable reference (85.7535ms)
+✔ Reject malformed discovery failure (83.851833ms)
+✔ Reject prerelease version (0.132209ms)
+✔ Compare stable versions numerically (0.173167ms)
+✔ Respect release family and stable release policy (0.249791ms)
+✔ Detect replacement digest (0.060208ms)
+✔ Reassess unchanged immutable reference (0.503083ms)
+✔ Accept verified manifest bytes (1.901833ms)
+✔ Reject altered manifest bytes (1.0905ms)
+✔ Resolve ARM64 from multi-platform index (0.0995ms)
+✔ Accept direct platform manifest (0.086958ms)
+✔ Reject missing ARM64 manifest (0.155458ms)
+✔ Reject ambiguous ARM64 manifests (0.125917ms)
+✔ Accept matching scanner configuration identity (0.080458ms)
+✔ Reject incorrect scanner configuration identity (0.105667ms)
+✔ Reject incorrect architecture (0.116208ms)
+✔ Reject incorrect operating system (0.136875ms)
+✔ Reject missing registered repository digest (0.105ms)
+✔ Reject incorrect scanner artifact type (0.090708ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1335.876084
+
+=== EXISTING SECURITY CONTROL PROTECTION ===
+
+=== GOVERNANCE PROTECTION ===
+ M docs/00-program-governance/engineering-issues-register.csv
+ M docs/00-program-governance/engineering-issues-register.md
+ M docs/00-program-governance/registers/daily-tasks.csv
+ M docs/00-program-governance/registers/program.json
+ M docs/00-program-governance/registers/wbs.csv
+
+=== WORKTREE STATUS ===
+?? config/security/external-qualification-candidates.json
+?? scripts/engineering/security/assess-external-candidates.sh
+?? scripts/engineering/security/discover-external-candidates.mjs
+?? tests/unit/security/external-candidate-assessment.test.mjs
+?? tests/unit/security/external-candidate-discovery.test.mjs
+
+PASS: Failure isolation implementation validated
+NOTE: No additional vulnerability scans executed
+NOTE: Existing managed remediation unchanged

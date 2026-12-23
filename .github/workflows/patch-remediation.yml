@@ -266,3 +266,279 @@ jobs:
           path: security-reports/runs/*/github/
           retention-days: 90
           if-no-files-found: warn
+
+  external-qualification:
+    name: Assess External Qualification Candidates
+    if: >-
+      github.repository == 'vishchandran/resilience-sim' &&
+      (
+        (
+          github.ref == 'refs/heads/main' &&
+          (
+            github.event_name == 'schedule' ||
+            github.event_name == 'workflow_dispatch' ||
+            (
+              github.event_name == 'workflow_run' &&
+              github.event.workflow_run.head_branch == 'main' &&
+              github.event.workflow_run.head_repository.full_name == github.repository &&
+              github.event.workflow_run.conclusion == 'failure'
+            )
+          )
+        ) ||
+        (
+          github.event_name == 'workflow_dispatch' &&
+          github.ref == 'refs/heads/feat/sec004-external-discovery'
+        )
+      )
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout qualification source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate execution environment
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "aarch64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          node --version
+          docker buildx version
+          gh --version
+
+      - name: Execute external qualification regression
+        run: |
+          node --test \
+            tests/unit/security/external-candidate-discovery.test.mjs \
+            tests/unit/security/external-candidate-assessment.test.mjs \
+            tests/unit/security/external-image-identity.test.mjs
+
+      - name: Discover upstream qualification candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          OUTPUT="$RUNNER_TEMP/external-qualification"
+          mkdir -p "$OUTPUT"
+
+          DISCOVERY_EXIT=0
+
+          node scripts/engineering/security/discover-external-candidates.mjs \
+            "$OUTPUT/discovery.json" || DISCOVERY_EXIT=$?
+
+          test -s "$OUTPUT/discovery.json"
+
+          case "$DISCOVERY_EXIT" in
+            0|2) ;;
+            *) exit "$DISCOVERY_EXIT" ;;
+          esac
+
+          echo "EXTERNAL_DISCOVERY_EXIT=$DISCOVERY_EXIT" >> "$GITHUB_ENV"
+
+      - name: Reassess external qualification candidates
+        run: |
+          set -euo pipefail
+
+          OUTPUT="$RUNNER_TEMP/external-qualification"
+          CACHE=$(mktemp -d "$RUNNER_TEMP/qualification-db.XXXXXX")
+
+          trap 'rm -rf "$CACHE"' EXIT
+
+          bash scripts/engineering/security/prepare-scan-db.sh "$CACHE"
+
+          export SECURITY_SCAN_DB="$CACHE"
+
+          ASSESSMENT_EXIT=0
+
+          bash scripts/engineering/security/assess-external-candidates.sh \
+            "$OUTPUT/discovery.json" \
+            "$OUTPUT/assessment" || ASSESSMENT_EXIT=$?
+
+          echo "EXTERNAL_ASSESSMENT_EXIT=$ASSESSMENT_EXIT" >> "$GITHUB_ENV"
+
+          test -s "$OUTPUT/assessment/qualification-summary.json"
+          test -s "$OUTPUT/assessment/checksums.json"
+
+          case "$ASSESSMENT_EXIT" in
+            0|2) ;;
+            *) exit "$ASSESSMENT_EXIT" ;;
+          esac
+
+      - name: Verify qualification evidence and execution outcome
+        run: |
+          set -euo pipefail
+
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+
+          const root = path.join(
+            process.env.RUNNER_TEMP,
+            'external-qualification'
+          );
+
+          const directory = path.join(root, 'assessment');
+
+          const read = name => JSON.parse(
+            fs.readFileSync(path.join(directory, name), 'utf8')
+          );
+
+          const summary = read('qualification-summary.json');
+          const discovery = read('discovery.json');
+          const inventory = read('inventory.json');
+          const checksums = read('checksums.json');
+
+          assert.equal(
+            summary.source_commit,
+            process.env.GITHUB_SHA
+          );
+
+          assert.equal(
+            discovery.source_commit,
+            process.env.GITHUB_SHA
+          );
+
+          assert.equal(summary.platform, 'linux/arm64');
+
+          assert.deepEqual(
+            inventory,
+            JSON.parse(fs.readFileSync(
+              'config/security/external-qualification-candidates.json',
+              'utf8'
+            ))
+          );
+
+          assert.deepEqual(
+            discovery,
+            JSON.parse(fs.readFileSync(
+              path.join(root, 'discovery.json'), 'utf8'
+            ))
+          );
+
+          const files = fs.readdirSync(directory)
+            .filter(name => name !== 'checksums.json')
+            .sort();
+
+          assert.deepEqual(
+            files,
+            Object.keys(checksums).sort()
+          );
+
+          for (const name of files) {
+            const file = path.join(directory, name);
+
+            assert.ok(fs.lstatSync(file).isFile());
+
+            const actual = crypto.createHash('sha256')
+              .update(fs.readFileSync(file))
+              .digest('hex');
+
+            assert.equal(actual, checksums[name], name);
+          }
+
+          for (const field of [
+            'runtime_qualification_completed',
+            'publication_authorized',
+            'deployment_authorized',
+            'automatic_remediation_authorized',
+            'issue_closure_authorized'
+          ]) {
+            assert.equal(summary[field], false);
+          }
+
+          for (const field of [
+            'candidates_registered',
+            'images_assessed',
+            'discovery_errors',
+            'policy_passed',
+            'policy_blocked',
+            'infrastructure_errors'
+          ]) {
+            assert.ok(Number.isSafeInteger(summary[field]));
+            assert.ok(summary[field] >= 0);
+          }
+
+          assert.equal(
+            summary.candidates_registered,
+            inventory.candidates.length
+          );
+
+          assert.equal(
+            summary.images_assessed + summary.discovery_errors,
+            summary.candidates_registered
+          );
+
+          assert.equal(
+            summary.policy_passed +
+            summary.policy_blocked +
+            summary.infrastructure_errors,
+            summary.images_assessed
+          );
+
+          const discoveryFailures = discovery.candidates.filter(
+            item => item.status === 'DISCOVERY_FAILED'
+          ).length;
+
+          assert.equal(
+            summary.discovery_errors,
+            discoveryFailures
+          );
+
+          const incomplete =
+            summary.discovery_errors > 0 ||
+            summary.infrastructure_errors > 0;
+
+          assert.equal(
+            Number(process.env.EXTERNAL_DISCOVERY_EXIT),
+            discoveryFailures ? 2 : 0
+          );
+
+          assert.equal(
+            Number(process.env.EXTERNAL_ASSESSMENT_EXIT),
+            incomplete ? 2 : 0
+          );
+
+          const lines = [
+            '## External Image Qualification',
+            '',
+            `- Source commit: ${summary.source_commit}`,
+            `- Execution: ${incomplete ? 'INCOMPLETE' : 'PASS'}`,
+            `- Registered candidates: ${summary.candidates_registered}`,
+            `- Assessment attempts: ${summary.images_assessed}`,
+            `- Security policy passed: ${summary.policy_passed}`,
+            `- Security policy blocked: ${summary.policy_blocked}`,
+            `- Discovery failures: ${summary.discovery_errors}`,
+            `- Infrastructure failures: ${summary.infrastructure_errors}`,
+            '- Runtime qualification: Not completed',
+            '- Publication and deployment: Not authorized',
+            '- Automatic remediation and issue closure: Not authorized',
+            '',
+            'Policy-passed candidates require separate runtime qualification.'
+          ];
+
+          fs.appendFileSync(
+            process.env.GITHUB_STEP_SUMMARY,
+            lines.join('\n') + '\n'
+          );
+
+          console.log(lines.join('\n'));
+
+          if (incomplete) process.exitCode = 2;
+          JS
+
+      - name: Retain external qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: external-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/external-qualification/
+          retention-days: 90
+          if-no-files-found: warn
