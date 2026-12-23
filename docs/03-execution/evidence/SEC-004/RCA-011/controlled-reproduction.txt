@@ -1,0 +1,101 @@
+
+=== VERIFY HISTORICAL SOURCE ===
+
+=== EXTRACT HISTORICAL IMPLEMENTATION ===
+
+=== PREPARE REPLAY INPUTS ===
+historical: 12 register records
+published: 12 register records
+reconciled: 13 register records
+dec22: 13 historical issues
+dec23: 13 historical issues
+PASS: Replay inputs prepared
+NOTE: Canonical issue URLs reconstructed for replay
+
+=== EXECUTE CONTROLLED REPRODUCTION ===
+{
+  "day": "dec22",
+  "register": "historical",
+  "pending": 0,
+  "completed": 0,
+  "review": [
+    {
+      "issue": 46,
+      "title": "CVE-2026-155441: krb5-libs",
+      "disposition": "REVIEW_CLOSED_UNREGISTERED_ISSUE"
+    }
+  ],
+  "writeAuthorized": false
+}
+{
+  "day": "dec22",
+  "register": "published",
+  "pending": 0,
+  "completed": 0,
+  "review": [
+    {
+      "issue": 46,
+      "title": "CVE-2026-155441: krb5-libs",
+      "disposition": "REVIEW_CLOSED_UNREGISTERED_ISSUE"
+    }
+  ],
+  "writeAuthorized": false
+}
+{
+  "day": "dec22",
+  "register": "reconciled",
+  "pending": 0,
+  "completed": 1,
+  "review": [],
+  "writeAuthorized": false
+}
+{
+  "day": "dec23",
+  "register": "historical",
+  "pending": 0,
+  "completed": 0,
+  "review": [
+    {
+      "issue": 46,
+      "title": "CVE-2026-155441: krb5-libs",
+      "disposition": "REVIEW_CLOSED_UNREGISTERED_ISSUE"
+    }
+  ],
+  "writeAuthorized": false
+}
+{
+  "day": "dec23",
+  "register": "published",
+  "pending": 0,
+  "completed": 0,
+  "review": [
+    {
+      "issue": 46,
+      "title": "CVE-2026-155441: krb5-libs",
+      "disposition": "REVIEW_CLOSED_UNREGISTERED_ISSUE"
+    }
+  ],
+  "writeAuthorized": false
+}
+{
+  "day": "dec23",
+  "register": "reconciled",
+  "pending": 0,
+  "completed": 1,
+  "review": [],
+  "writeAuthorized": false
+}
+PASS: All six replay scenarios validated
+
+=== WORKTREE INTEGRITY ===
+ M docs/00-program-governance/engineering-issues-register.csv
+ M docs/00-program-governance/engineering-issues-register.md
+ M docs/00-program-governance/registers/daily-tasks.csv
+ M docs/00-program-governance/registers/program.json
+ M docs/00-program-governance/registers/wbs.csv
+
+PASS: Controlled reproduction complete
+Replay evidence: /tmp/sec004-replay.x7Jirp
+NOTE: No repository files modified
+NOTE: No GitHub writes performed
+NOTE: No security safeguards modified
