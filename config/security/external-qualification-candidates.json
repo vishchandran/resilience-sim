@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "platform": "linux/arm64",
+  "purpose": "external-image-qualification",
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "automatic_remediation_authorized": false,
+  "issue_closure_authorized": false,
+  "candidates": [
+    {
+      "id": "prometheus",
+      "upstream_repository": "prometheus/prometheus",
+      "image_repository": "prom/prometheus",
+      "baseline_version": "3.17.0",
+      "baseline_reference": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+      "release_family": "3",
+      "stable_releases_only": true,
+      "qualification_status": "PENDING",
+      "engineering_issue": "ISS-018",
+      "github_issue": 67,
+      "source_wbs": "WBS-004.02"
+    },
+    {
+      "id": "loki",
+      "upstream_repository": "grafana/loki",
+      "image_repository": "grafana/loki",
+      "baseline_version": "3.7.11",
+      "baseline_reference": "grafana/loki@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+      "release_family": "3.7",
+      "stable_releases_only": true,
+      "qualification_status": "PENDING",
+      "engineering_issue": "ISS-018",
+      "github_issue": 67,
+      "source_wbs": "WBS-004.02"
+    },
+    {
+      "id": "tempo",
+      "upstream_repository": "grafana/tempo",
+      "image_repository": "grafana/tempo",
+      "baseline_version": "3.1.2",
+      "baseline_reference": "grafana/tempo@sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731",
+      "release_family": "3.1",
+      "stable_releases_only": true,
+      "qualification_status": "PENDING",
+      "engineering_issue": "ISS-018",
+      "github_issue": 67,
+      "source_wbs": "WBS-004.02"
+    },
+    {
+      "id": "grafana",
+      "upstream_repository": "grafana/grafana",
+      "image_repository": "grafana/grafana",
+      "baseline_version": "13.4.1",
+      "baseline_reference": "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+      "release_family": "13",
+      "stable_releases_only": true,
+      "qualification_status": "PENDING",
+      "engineering_issue": "ISS-018",
+      "github_issue": 67,
+      "source_wbs": "WBS-004.02"
+    }
+  ]
+}
