@@ -1,0 +1,68 @@
+[
+  {
+    "phase": "baseline",
+    "region": "ca",
+    "requests": 20,
+    "http_success": 20,
+    "http_failure": 0,
+    "p95_ms": 193.295,
+    "max_ms": 193.954,
+    "trace_ids_observed": 0,
+    "trace_ids_not_observed": 20
+  },
+  {
+    "phase": "baseline",
+    "region": "us",
+    "requests": 20,
+    "http_success": 20,
+    "http_failure": 0,
+    "p95_ms": 268.703,
+    "max_ms": 268.753,
+    "trace_ids_observed": 0,
+    "trace_ids_not_observed": 20
+  },
+  {
+    "phase": "outage",
+    "region": "ca",
+    "requests": 320,
+    "http_success": 320,
+    "http_failure": 0,
+    "p95_ms": 75.386,
+    "max_ms": 176.26,
+    "trace_ids_observed": 0,
+    "trace_ids_not_observed": 320
+  },
+  {
+    "phase": "outage",
+    "region": "us",
+    "requests": 320,
+    "http_success": 320,
+    "http_failure": 0,
+    "p95_ms": 72.714,
+    "max_ms": 209.516,
+    "trace_ids_observed": 0,
+    "trace_ids_not_observed": 320
+  },
+  {
+    "phase": "recovery",
+    "region": "ca",
+    "requests": 20,
+    "http_success": 20,
+    "http_failure": 0,
+    "p95_ms": 212.117,
+    "max_ms": 212.779,
+    "trace_ids_observed": 0,
+    "trace_ids_not_observed": 20
+  },
+  {
+    "phase": "recovery",
+    "region": "us",
+    "requests": 20,
+    "http_success": 20,
+    "http_failure": 0,
+    "p95_ms": 265.31,
+    "max_ms": 266.173,
+    "trace_ids_observed": 0,
+    "trace_ids_not_observed": 20
+  }
+]

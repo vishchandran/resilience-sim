@@ -1,0 +1,248 @@
+{
+  "method": "aggregate collector debug output",
+  "individual_identity_verified": false,
+  "exact_telemetry_loss_verified": false,
+  "phase_classification": "collector lifecycle and observed batch sizes",
+  "collector_unavailable_seconds": 14.005,
+  "results": [
+    {
+      "phase": "baseline",
+      "expected_requests": 40,
+      "spans": 40,
+      "log_records": 40,
+      "metric_batches": 4,
+      "apparent_span_deficit": 0,
+      "apparent_log_deficit": 0
+    },
+    {
+      "phase": "outage_backlog",
+      "expected_requests": 640,
+      "spans": 384,
+      "log_records": 384,
+      "metric_batches": 2,
+      "apparent_span_deficit": 256,
+      "apparent_log_deficit": 256
+    },
+    {
+      "phase": "recovery",
+      "expected_requests": 40,
+      "spans": 40,
+      "log_records": 40,
+      "metric_batches": 4,
+      "apparent_span_deficit": 0,
+      "apparent_log_deficit": 0
+    }
+  ],
+  "events": [
+    {
+      "timestamp": "2026-12-23T23:52:46.321Z",
+      "phase": "baseline",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:52:46.322Z",
+      "phase": "baseline",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:52:49.865Z",
+      "phase": "baseline",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 20
+    },
+    {
+      "timestamp": "2026-12-23T23:52:50.370Z",
+      "phase": "baseline",
+      "signal": "traces",
+      "spans": 20,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:52:50.387Z",
+      "phase": "baseline",
+      "signal": "traces",
+      "spans": 20,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:52:50.541Z",
+      "phase": "baseline",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 20
+    },
+    {
+      "timestamp": "2026-12-23T23:52:56.334Z",
+      "phase": "baseline",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:52:56.336Z",
+      "phase": "baseline",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.060Z",
+      "phase": "outage_backlog",
+      "signal": "traces",
+      "spans": 64,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.074Z",
+      "phase": "outage_backlog",
+      "signal": "traces",
+      "spans": 64,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.086Z",
+      "phase": "outage_backlog",
+      "signal": "traces",
+      "spans": 64,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.163Z",
+      "phase": "outage_backlog",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 64
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.174Z",
+      "phase": "outage_backlog",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 64
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.199Z",
+      "phase": "outage_backlog",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 64
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.723Z",
+      "phase": "outage_backlog",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 64
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.755Z",
+      "phase": "outage_backlog",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 64
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.755Z",
+      "phase": "outage_backlog",
+      "signal": "traces",
+      "spans": 64,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.842Z",
+      "phase": "outage_backlog",
+      "signal": "traces",
+      "spans": 64,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.926Z",
+      "phase": "outage_backlog",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 64
+    },
+    {
+      "timestamp": "2026-12-23T23:53:19.934Z",
+      "phase": "outage_backlog",
+      "signal": "traces",
+      "spans": 64,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:21.365Z",
+      "phase": "outage_backlog",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:21.367Z",
+      "phase": "outage_backlog",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:30.145Z",
+      "phase": "recovery",
+      "signal": "traces",
+      "spans": 20,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:30.239Z",
+      "phase": "recovery",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 20
+    },
+    {
+      "timestamp": "2026-12-23T23:53:30.981Z",
+      "phase": "recovery",
+      "signal": "logs",
+      "spans": 0,
+      "log_records": 20
+    },
+    {
+      "timestamp": "2026-12-23T23:53:31.037Z",
+      "phase": "recovery",
+      "signal": "traces",
+      "spans": 20,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:31.375Z",
+      "phase": "recovery",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:31.378Z",
+      "phase": "recovery",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:41.395Z",
+      "phase": "recovery",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    },
+    {
+      "timestamp": "2026-12-23T23:53:41.395Z",
+      "phase": "recovery",
+      "signal": "metrics",
+      "spans": 0,
+      "log_records": 0
+    }
+  ]
+}

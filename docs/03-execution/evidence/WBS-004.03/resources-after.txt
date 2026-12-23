@@ -1,0 +1,4 @@
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O          BLOCK I/O     PIDS
+43867f9cd762   wbs00401-observability-reference-a-1      0.47%     49.19MiB / 96MiB    51.24%    625kB / 4.46MB   1.34MB / 0B   5
+d092707c6989   wbs00401-observability-reference-b-1      0.45%     49.8MiB / 96MiB     51.88%    625kB / 4.47MB   1.39MB / 0B   5
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.21%     25.38MiB / 128MiB   19.83%    186kB / 8.37kB   0B / 0B       7
