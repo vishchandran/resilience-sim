@@ -16,14 +16,14 @@ WBS-002.02,WS02,Complete,Build ARM64 images and pin dependencies,2026-12-15,2026
 WBS-002.03,WS02,Complete,Publish immutable image manifests,2026-12-16,2026-12-16,2026-12-14,2026-12-14,2,1,5.5,WBS-002.02
 WBS-002.04,WS02,Complete,Configure unit and security CI checks,2026-12-16,2026-12-16,2026-12-14,2026-12-15,3,7,6.5,WBS-002.03
 WBS-002.05,WS02,Complete,Verify clean build and promotion,2026-12-16,2026-12-17,2026-12-15,2026-12-15,2,1,2.5,WBS-002.04
-WBS-003,WS05,In Progress,Identity and certificate foundation,2026-12-17,2026-12-18,2026-12-17,,12,3.4,,
-WBS-003.01,WS05,In Progress,Implement CIAM customer and workforce token flows,2026-12-17,2026-12-17,2026-12-17,,4,3.4,3.5,WBS-001.05;WBS-002.05
-WBS-003.02,WS05,Planned,Configure dev CA and instance certificate issuance,2026-12-17,2026-12-17,,,3,,,WBS-003.01
-WBS-003.03,WS05,Planned,Configure gateway JWT and JWKS validation,2026-12-18,2026-12-18,,,3,,,WBS-003.02
-WBS-003.04,WS05,Planned,Validate TLS and identity boundaries,2026-12-18,2026-12-18,,,2,,,WBS-003.03
-WBS-004,WS06,Planned,Telemetry foundation,2026-12-18,2026-12-21,,,9,,,
-WBS-004.01,WS06,Planned,Configure OTel SDK and collector,2026-12-18,2026-12-18,,,3,,,WBS-001.05;WBS-003.04
-WBS-004.02,WS06,Planned,Configure Prometheus Loki Tempo and Grafana,2026-12-21,2026-12-21,,,4,,,WBS-004.01
+WBS-003,WS05,Complete,Identity and certificate foundation,2026-12-17,2026-12-18,2026-12-17,2026-12-20,12,7.65,,
+WBS-003.01,WS05,Complete,Implement CIAM customer and workforce token flows,2026-12-17,2026-12-17,2026-12-17,2026-12-18,4,4.4,3.5,WBS-001.05;WBS-002.05
+WBS-003.02,WS05,Complete,Configure dev CA and instance certificate issuance,2026-12-17,2026-12-17,2026-12-18,2026-12-18,3,1.5,3.1,WBS-003.01
+WBS-003.03,WS05,Complete,Configure gateway JWT and JWKS validation,2026-12-18,2026-12-18,2026-12-20,2026-12-20,3,1,4.6,WBS-003.02
+WBS-003.04,WS05,Complete,Validate TLS and identity boundaries,2026-12-18,2026-12-18,2026-12-20,2026-12-20,2,0.75,6.6,WBS-003.03
+WBS-004,WS06,Blocked,Telemetry foundation,2026-12-18,2026-12-21,2026-12-21,,9,5.5,,
+WBS-004.01,WS06,Complete,Configure OTel SDK and collector,2026-12-18,2026-12-18,2026-12-21,2026-12-23,3,4,7.85,WBS-001.05;WBS-003.04
+WBS-004.02,WS06,Blocked,Configure Prometheus Loki Tempo and Grafana,2026-12-21,2026-12-21,2026-12-23,,4,1.5,6.85,WBS-004.01
 WBS-004.03,WS06,Planned,Verify telemetry correlation and resource limits,2026-12-21,2026-12-21,,,2,,,WBS-004.02
 WBS-005,WS10,Planned,ARM64 and resource feasibility benchmarks,2026-12-21,2026-12-22,,,9,,,
 WBS-005.01,WS10,Planned,Measure idle and peak container memory,2026-12-21,2026-12-22,,,3,,,WBS-001.05;WBS-002.05;WBS-004.03

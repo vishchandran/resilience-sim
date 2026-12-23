@@ -11,5 +11,16 @@ TASK-20261214-009,WBS-002.04,2026-12-14,"Unit testing, security assessment and i
 TASK-20261215-001,WBS-002.04,2026-12-15,Complete CI and security enforcement,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/12
 TASK-20261215-002,WBS-002.05,2026-12-15,Clean build and artifact promotion,2,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/14
 TASK-20261216-001,,2026-12-16,Security remediation and governance enhancements,0,5,0,Complete,,Program Owner retrospective effort estimate
-TASK-20261217-001,,2026-12-17,SEC-004 patch remediation management,13,3,10,In Progress,,https://github.com/vishchandran/resilience-sim/issues/27
-TASK-20261217-002,WBS-003.01,2026-12-17,CIAM implementation - retrospective effort estimate,4,3.4,0.6,In Progress,Security acceptance outstanding,Program Owner progress confirmation
+TASK-20261217-001,,2026-12-17,SEC-004 patch remediation management,13,3,0,Complete,,https://github.com/vishchandran/resilience-sim/issues/27
+TASK-20261217-002,WBS-003.01,2026-12-17,CIAM implementation - retrospective effort estimate,4,3.4,0,Complete,,Program Owner progress confirmation
+TASK-20261218-001,,2026-12-18,SEC-004 implementation,0,6,0,Complete,,https://github.com/vishchandran/resilience-sim/issues/27#issuecomment-7924368458
+TASK-20261218-002,WBS-003.01,2026-12-18,Complete CIAM customer and workforce token flows,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/44
+TASK-20261218-003,WBS-003.02,2026-12-18,Configure development CA and certificate issuance,3,1.5,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/45
+TASK-20261220-001,WBS-003.03,2026-12-20,Gateway JWT and JWKS validation,3,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/48
+TASK-20261220-002,WBS-003.04,2026-12-20,Validate TLS and identity boundaries,2,0.75,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/50
+TASK-20261220-003,,2026-12-20,Unplanned security stabilization,0,3,0,Complete,,https://github.com/vishchandran/resilience-sim/issues/27#issuecomment-7924368458
+TASK-20261221-001,,2026-12-21,Unplanned security stabilization,0,2,0,Complete,,https://github.com/vishchandran/resilience-sim/issues/27#issuecomment-7924368458
+TASK-20261221-00401,WBS-004.01,2026-12-21,OpenTelemetry SDK and collector foundation,3,3,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/66
+TASK-20261223-00401,WBS-004.01,2026-12-23,OpenTelemetry runtime assurance and acceptance,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/66
+TASK-20261223-00402,WBS-004.02,2026-12-23,Observability backend configuration and interim acceptance,4,1.5,1.5,Blocked,ISS-018: upstream image security compliance,https://github.com/vishchandran/resilience-sim/pull/68
+TASK-20261223-SEC004,,2026-12-23,SEC-004 registration and external qualification corrective engineering,0,1.5,0,Complete,,GitHub PRs 69 and 70; RCA-011 and RCA-012

@@ -13,3 +13,14 @@ COST-TASK-20261215-002,2026-12-15,WBS-002.05,401.0327022375215,Hypothetical effo
 COST-TASK-20261216-001,2026-12-16,,2005.1635111876076,Hypothetical effort-based budget allocation,Program Owner retrospective effort estimate
 COST-TASK-20261217-001,2026-12-17,,1203.0981067125645,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/issues/27
 COST-TASK-20261217-002,2026-12-17,WBS-003.01,1363.511187607573,Hypothetical effort-based budget allocation,Program Owner progress confirmation
+COST-TASK-20261218-001,2026-12-18,,2406.196213425129,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/issues/27#issuecomment-7924368458
+COST-TASK-20261218-002,2026-12-18,WBS-003.01,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/44
+COST-TASK-20261218-003,2026-12-18,WBS-003.02,601.5490533562822,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/45
+COST-TASK-20261220-001,2026-12-20,WBS-003.03,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/48
+COST-TASK-20261220-002,2026-12-20,WBS-003.04,300.7745266781411,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/50
+COST-TASK-20261220-003,2026-12-20,,1203.0981067125645,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/issues/27#issuecomment-7924368458
+COST-TASK-20261221-001,2026-12-21,,802.065404475043,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/issues/27#issuecomment-7924368458
+COST-TASK-20261221-00401,2026-12-21,WBS-004.01,1203.0981067125645,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/66
+COST-TASK-20261223-00401,2026-12-23,WBS-004.01,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/66
+COST-TASK-20261223-00402,2026-12-23,WBS-004.02,601.5490533562822,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/68
+COST-TASK-20261223-SEC004,2026-12-23,,601.5490533562822,Hypothetical effort-based budget allocation,GitHub PRs 69 and 70; RCA-011 and RCA-012

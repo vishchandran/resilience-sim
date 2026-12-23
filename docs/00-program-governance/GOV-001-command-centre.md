@@ -1,6 +1,6 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Executive Command Centre V2
-**Reporting snapshot:** 2026-12-17
+**Reporting snapshot:** 2026-12-23
 **Generated view — do not edit manually.**
 
 ## 01 — Executive Summary
@@ -51,7 +51,7 @@
 | AR-017 | CI/CD identity compromise | DevOps / Security | Monitor available alerts; independently verify releases and emergency suspension | Not assigned |
 
 ### Priority issues
-**Engineering issues:** 10 open; 7 Critical/High. [Engineering issues register](engineering-issues-register.md).
+**Engineering issues:** 8 open; 4 Critical/High. [Engineering issues register](engineering-issues-register.md).
 
 | ID | Issue | Owner | Resolution / action | Due |
 | --- | --- | --- | --- | --- |
@@ -69,25 +69,29 @@
 ![Seven-day outlook](assets/exec-outlook.svg)
 | ID | Activity | Forecast finish | Remaining h |
 | --- | --- | --- | --- |
-| WBS-003.03 | Configure gateway JWT and JWKS validation | 2026-12-18 | 3 |
-| WBS-003.04 | Validate TLS and identity boundaries | 2026-12-18 | 2 |
-| WBS-004.01 | Configure OTel SDK and collector | 2026-12-18 | 3 |
-| WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2026-12-21 | 4 |
-| WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | 2 |
-| WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | 3 |
-| WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | 3 |
-| WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | 3 |
-| WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | 4 |
-| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | 4 |
 | WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 4 |
 | WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 4 |
 | WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 3 |
+| WBS-007.01 | Define banking API contracts and errors | 2026-12-25 | 3 |
+| WBS-007.02 | Implement balance and history APIs | 2026-12-25 | 3 |
+| WBS-007.03 | Build customer login and account UI | 2026-12-28 | 4 |
+| WBS-007.04 | Build GMT and Wire submission and status UI | 2026-12-28 | 4 |
+| WBS-007.05 | Validate customer journeys | 2026-12-29 | 3 |
+| WBS-008.01 | Implement mandatory AML and enhanced screening | 2026-12-29 | 4 |
+| WBS-008.02 | Implement shared fraud profile and stale handling | 2026-12-30 | 4 |
+| WBS-008.03 | Implement FX quotes expiry and reconfirmation | 2026-12-30 | 4 |
+| WBS-008.04 | Test screening bypass rules and cross-product flags | 2026-12-31 | 3 |
 
 ### Blocked or overdue
 | ID | Activity | Forecast finish | Status |
 | --- | --- | --- | --- |
-| WBS-003.01 | Implement CIAM customer and workforce token flows | 2026-12-17 | In Progress |
-| WBS-003.02 | Configure dev CA and instance certificate issuance | 2026-12-17 | Planned |
+| WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2026-12-21 | Blocked |
+| WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | Planned |
+| WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | Planned |
+| WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | Planned |
+| WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | Planned |
+| WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | Planned |
+| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | Planned |
 
 ## 06 — Lifecycle & Governance Assurance
 ![Governance assurance](assets/exec-assurance.svg)
@@ -120,41 +124,27 @@ Expand the relevant section for supporting governance information. Executive met
 
 | Date | Task | WBS | Status |
 | --- | --- | --- | --- |
-| 2026-12-17 | SEC-004 patch remediation management | Pending | In Progress |
-| 2026-12-17 | CIAM implementation - retrospective effort estimate | WBS-003.01 | In Progress |
-| 2026-12-16 | Security remediation and governance enhancements | Pending | Complete |
-| 2026-12-15 | Complete CI and security enforcement | WBS-002.04 | Complete |
-| 2026-12-15 | Clean build and artifact promotion | WBS-002.05 | Complete |
-| 2026-12-14 | Define Compose environment and service inventory | WBS-001.01 | Complete |
-| 2026-12-14 | Configure DMZ private and data networks | WBS-001.02 | Complete |
-| 2026-12-14 | Configure regional routing and health probes | WBS-001.03 | Complete |
-| 2026-12-14 | Create isolated environment volumes and secrets | WBS-001.04 | Complete |
-| 2026-12-14 | Verify network boundaries and reproducible startup | WBS-001.05 | Complete |
+| 2026-12-23 | OpenTelemetry runtime assurance and acceptance | WBS-004.01 | Complete |
+| 2026-12-23 | Observability backend configuration and interim acceptance | WBS-004.02 | Blocked |
+| 2026-12-23 | SEC-004 registration and external qualification corrective engineering | Pending | Complete |
+| 2026-12-21 | Unplanned security stabilization | Pending | Complete |
+| 2026-12-21 | OpenTelemetry SDK and collector foundation | WBS-004.01 | Complete |
+| 2026-12-20 | Gateway JWT and JWKS validation | WBS-003.03 | Complete |
+| 2026-12-20 | Validate TLS and identity boundaries | WBS-003.04 | Complete |
+| 2026-12-20 | Unplanned security stabilization | Pending | Complete |
+| 2026-12-18 | SEC-004 implementation | Pending | Complete |
+| 2026-12-18 | Complete CIAM customer and workforce token flows | WBS-003.01 | Complete |
 
 ### Recently completed activities
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
-| PLAN-1 | Requirements and architecture approved | 2026-12-14 | 0 | Complete |
-| PLAN-2 | Integrated plan and traceability review | 2026-12-14 | 0 | Complete |
-| PLAN-3 | Governance exception closure and G2 readiness | 2026-12-14 | 0 | Complete |
-| LIFE-G2 | G2 — Planning baseline approval | 2026-12-14 | 0 | Complete |
-| WBS-001.01 | Define Compose environment and service inventory | 2026-12-14 | 0 | Complete |
-| WBS-001.02 | Configure DMZ private and data networks | 2026-12-14 | 0 | Complete |
-| WBS-001.03 | Configure regional routing and health probes | 2026-12-14 | 0 | Complete |
-| WBS-001.04 | Create isolated environment volumes and secrets | 2026-12-15 | 0 | Complete |
-| WBS-001.05 | Verify network boundaries and reproducible startup | 2026-12-15 | 0 | Complete |
-| WBS-002.01 | Configure repository checks and PR workflow | 2026-12-15 | 0 | Complete |
-| WBS-002.02 | Build ARM64 images and pin dependencies | 2026-12-16 | 0 | Complete |
-| WBS-002.03 | Publish immutable image manifests | 2026-12-16 | 0 | Complete |
-| WBS-002.04 | Configure unit and security CI checks | 2026-12-16 | 0 | Complete |
-| WBS-002.05 | Verify clean build and promotion | 2026-12-17 | 0 | Complete |
+| WBS-004.01 | Configure OTel SDK and collector | 2026-12-18 | 0 | Complete |
 
 ### Technical sequencing sensitivity
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-004.01 | Configure OTel SDK and collector | 3.0 |
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 3.0 |
 | WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
 | WBS-005.01 | Measure idle and peak container memory | 0.0 |
@@ -169,6 +159,7 @@ Expand the relevant section for supporting governance information. Executive met
 | WBS-007.02 | Implement balance and history APIs | 0.0 |
 | WBS-007.03 | Build customer login and account UI | 0.0 |
 | WBS-007.04 | Build GMT and Wire submission and status UI | 0.0 |
+| WBS-007.05 | Validate customer journeys | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
@@ -185,11 +176,11 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ### Effort-buffer calculations
 
-**Completed WBS activity savings (WBS-only):** 3.5 hours.
+**Completed WBS activity savings (WBS-only):** 6.85 hours.
 
 **Projected open activity overrun:** 0 hours.
 
-**Projected WBS-only available buffer:** 3.5 hours.
+**Projected WBS-only available buffer:** 6.85 hours.
 
 **Projected unabsorbed overrun:** 0 hours.
 
