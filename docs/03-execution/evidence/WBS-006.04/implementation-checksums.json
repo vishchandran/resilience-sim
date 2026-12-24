@@ -1,0 +1,14 @@
+[
+  {
+    "path": "services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql",
+    "sha256": "23b8ee4e807ad408f921706906075c3f2f3763317731fe36c103c4eaf31583bc"
+  },
+  {
+    "path": "services/ledger/infrastructure/permissions.sql",
+    "sha256": "cf8d92cd6c9c605286fe77a39b8e5f9998a113dc38a34238151b48c319d4e10d"
+  },
+  {
+    "path": "scripts/engineering/postgresql/validate-ledger-commitments.py",
+    "sha256": "70ef629649cf9d31d91b669111fd6f490ce6288275695f36f24114a6df394a02"
+  }
+]

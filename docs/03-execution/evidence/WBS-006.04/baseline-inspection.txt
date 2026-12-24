@@ -1,0 +1,818 @@
+=== PREDECESSOR COMPLETION ===
+{"mergeCommit":{"oid":"2c049f8f8fed77eb85aae13c7bc07faed2d25823"},"mergedAt":"2026-12-24T03:13:22Z","number":76,"state":"MERGED"}
+From https://github.com/vishchandran/resilience-sim
+ * branch            main       -> FETCH_HEAD
+PASS: WBS-006.03 predecessor verified
+=== BRANCH PREPARATION ===
+Switched to a new branch 'feat/wbs-00604-ledger-debit-commitment'
+branch 'feat/wbs-00604-ledger-debit-commitment' set up to track 'origin/main'.
+2c049f8f8fed77eb85aae13c7bc07faed2d25823 feat(ledger): implement atomic funds reservation and release (#76)
+=== LEDGER MIGRATION INVENTORY ===
+total 48
+-rw-r--r--  1 vishnuchandran  staff   3.6K Dec 23 19:58 V001__initial_schema.sql
+-rw-r--r--  1 vishnuchandran  staff   8.4K Dec 23 21:40 V002__ledger_posting_functions.sql
+-rw-r--r--  1 vishnuchandran  staff   6.2K Dec 23 21:58 V003__ledger_reservations.sql
+=== V001 FINANCIAL SCHEMA ===
+-- WBS-006.01: service-owned initial schema
+-- Service: ledger
+-- Applied by transactional migration runner.
+
+CREATE TABLE accounts (
+    account_id UUID PRIMARY KEY,
+    customer_id UUID,
+    account_type TEXT NOT NULL CHECK (
+        account_type IN (
+            'CUSTOMER', 'CLEARING', 'SETTLEMENT',
+            'FEE', 'FX_POSITION'
+        )
+    ),
+    product TEXT CHECK (product IN ('GMT', 'WIRE')),
+    currency VARCHAR(3) NOT NULL
+        CHECK (currency ~ '^[A-Z]{3}$'),
+    status TEXT NOT NULL DEFAULT 'ACTIVE'
+        CHECK (status IN ('ACTIVE', 'BLOCKED', 'CLOSED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (account_id, currency),
+    CHECK (
+        account_type <> 'CUSTOMER'
+        OR customer_id IS NOT NULL
+    )
+);
+
+CREATE TABLE account_balances (
+    account_id UUID PRIMARY KEY,
+    currency VARCHAR(3) NOT NULL,
+    posted_balance NUMERIC(20,4) NOT NULL DEFAULT 0,
+    reserved_balance NUMERIC(20,4) NOT NULL DEFAULT 0
+        CHECK (reserved_balance >= 0),
+    version BIGINT NOT NULL DEFAULT 0 CHECK (version >= 0),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    FOREIGN KEY (account_id, currency)
+        REFERENCES accounts(account_id, currency)
+);
+
+CREATE TABLE reservations (
+    reservation_id UUID PRIMARY KEY,
+    operation_id UUID NOT NULL UNIQUE,
+    transaction_id UUID NOT NULL,
+    product TEXT NOT NULL CHECK (product IN ('GMT', 'WIRE')),
+    account_id UUID NOT NULL,
+    currency VARCHAR(3) NOT NULL,
+    amount NUMERIC(20,4) NOT NULL CHECK (amount > 0),
+    status TEXT NOT NULL DEFAULT 'ACTIVE'
+        CHECK (status IN ('ACTIVE', 'RELEASED', 'CONSUMED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    resolved_at TIMESTAMPTZ,
+    UNIQUE (product, transaction_id),
+    FOREIGN KEY (account_id, currency)
+        REFERENCES accounts(account_id, currency),
+    CHECK (
+        (status = 'ACTIVE' AND resolved_at IS NULL)
+        OR
+        (status <> 'ACTIVE' AND resolved_at IS NOT NULL)
+    )
+);
+
+CREATE TABLE journals (
+    journal_id UUID PRIMARY KEY,
+    operation_id UUID NOT NULL UNIQUE,
+    transaction_id UUID NOT NULL,
+    product TEXT NOT NULL CHECK (product IN ('GMT', 'WIRE')),
+    posting_type TEXT NOT NULL CHECK (
+        posting_type IN (
+            'OPENING', 'DEBIT_COMMITMENT',
+            'SETTLEMENT', 'COMPENSATION', 'FEE', 'FX'
+        )
+    ),
+    original_journal_id UUID REFERENCES journals(journal_id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CHECK (
+        posting_type <> 'COMPENSATION'
+        OR original_journal_id IS NOT NULL
+    )
+);
+
+CREATE TABLE journal_lines (
+    journal_id UUID NOT NULL REFERENCES journals(journal_id),
+    line_number INTEGER NOT NULL CHECK (line_number > 0),
+    account_id UUID NOT NULL,
+    currency VARCHAR(3) NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('DEBIT', 'CREDIT')),
+    amount NUMERIC(20,4) NOT NULL CHECK (amount > 0),
+    PRIMARY KEY (journal_id, line_number),
+    FOREIGN KEY (account_id, currency)
+        REFERENCES accounts(account_id, currency)
+);
+
+CREATE INDEX idx_ledger_reservation_account
+    ON reservations(account_id, status);
+
+CREATE INDEX idx_ledger_journal_transaction
+    ON journals(product, transaction_id);
+
+CREATE INDEX idx_ledger_journal_line_account
+    ON journal_lines(account_id);
+
+CREATE TABLE outbox_events (
+    event_id UUID PRIMARY KEY,
+    aggregate_id UUID NOT NULL,
+    event_type TEXT NOT NULL,
+    payload JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    published_at TIMESTAMPTZ,
+    attempt_count INTEGER NOT NULL DEFAULT 0
+        CHECK (attempt_count >= 0)
+);
+
+CREATE INDEX idx_outbox_unpublished
+    ON outbox_events(created_at)
+    WHERE published_at IS NULL;
+=== V002 POSTING FUNCTIONS ===
+-- WBS-006.02: controlled ledger initialization and postings.
+-- Financial writes remain unavailable directly to ledger_app.
+
+ALTER DEFAULT PRIVILEGES
+    REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+
+CREATE FUNCTION public.create_account(
+    p_account_id UUID,
+    p_customer_id UUID,
+    p_account_type TEXT,
+    p_product TEXT,
+    p_currency TEXT
+)
+RETURNS UUID
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = pg_catalog, pg_temp
+AS $function$
+DECLARE
+    v_account public.accounts%ROWTYPE;
+BEGIN
+    IF p_account_id IS NULL
+       OR p_account_type IS NULL
+       OR p_currency IS NULL
+       OR p_currency !~ '^[A-Z]{3}$'
+       OR p_account_type NOT IN (
+           'CUSTOMER', 'CLEARING', 'SETTLEMENT',
+           'FEE', 'FX_POSITION'
+       )
+    THEN
+        RAISE EXCEPTION 'Invalid account attributes';
+    END IF;
+
+    IF p_account_type = 'CUSTOMER' THEN
+        IF p_customer_id IS NULL OR p_product IS NOT NULL THEN
+            RAISE EXCEPTION 'Invalid customer account ownership';
+        END IF;
+    ELSE
+        IF p_customer_id IS NOT NULL
+           OR p_product IS NULL
+           OR p_product NOT IN ('GMT', 'WIRE')
+        THEN
+            RAISE EXCEPTION 'Invalid internal account ownership';
+        END IF;
+    END IF;
+
+    INSERT INTO public.accounts (
+        account_id, customer_id, account_type,
+        product, currency
+    )
+    VALUES (
+        p_account_id, p_customer_id, p_account_type,
+        p_product, p_currency
+    )
+    ON CONFLICT (account_id) DO NOTHING;
+
+    SELECT *
+    INTO STRICT v_account
+    FROM public.accounts
+    WHERE account_id = p_account_id
+    FOR UPDATE;
+
+    IF v_account.customer_id IS DISTINCT FROM p_customer_id
+       OR v_account.account_type IS DISTINCT FROM p_account_type
+       OR v_account.product IS DISTINCT FROM p_product
+       OR v_account.currency IS DISTINCT FROM p_currency
+    THEN
+        RAISE EXCEPTION 'Conflicting account identity';
+    END IF;
+
+    INSERT INTO public.account_balances (
+        account_id, currency
+    )
+    VALUES (
+        p_account_id, p_currency
+    )
+    ON CONFLICT (account_id) DO NOTHING;
+
+    RETURN p_account_id;
+END;
+$function$;
+
+
+CREATE FUNCTION public.post_opening_balance(
+    p_operation_id UUID,
+    p_journal_id UUID,
+    p_transaction_id UUID,
+    p_customer_account UUID,
+    p_settlement_account UUID,
+    p_product TEXT,
+    p_currency TEXT,
+    p_amount NUMERIC
+)
+RETURNS UUID
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = pg_catalog, pg_temp
+AS $function$
+DECLARE
+    v_existing public.journals%ROWTYPE;
+    v_customer public.accounts%ROWTYPE;
+    v_settlement public.accounts%ROWTYPE;
+    v_count INTEGER;
+BEGIN
+    IF p_operation_id IS NULL
+       OR p_journal_id IS NULL
+       OR p_transaction_id IS NULL
+       OR p_customer_account IS NULL
+       OR p_settlement_account IS NULL
+       OR p_customer_account = p_settlement_account
+       OR p_product IS NULL
+       OR p_product NOT IN ('GMT', 'WIRE')
+       OR p_currency IS NULL
+       OR p_currency !~ '^[A-Z]{3}$'
+       OR p_amount IS NULL
+       OR p_amount::TEXT IN ('NaN', 'Infinity', '-Infinity')
+       OR p_amount <= 0
+       OR p_amount <> round(p_amount, 4)
+       OR p_amount >= 10000000000000000
+    THEN
+        RAISE EXCEPTION 'Invalid opening posting parameters';
+    END IF;
+
+    -- Serialize retries of the same financial operation.
+    PERFORM pg_advisory_xact_lock(
+        hashtextextended(p_operation_id::TEXT, 600602)
+    );
+
+    SELECT *
+    INTO v_existing
+    FROM public.journals
+    WHERE operation_id = p_operation_id;
+
+    IF FOUND THEN
+        IF v_existing.journal_id IS DISTINCT FROM p_journal_id
+           OR v_existing.transaction_id
+               IS DISTINCT FROM p_transaction_id
+           OR v_existing.product IS DISTINCT FROM p_product
+           OR v_existing.posting_type <> 'OPENING'
+        THEN
+            RAISE EXCEPTION 'Conflicting posting operation';
+        END IF;
+
+        SELECT count(*)
+        INTO v_count
+        FROM public.journal_lines
+        WHERE journal_id = v_existing.journal_id;
+
+        IF v_count <> 2
+           OR NOT EXISTS (
+               SELECT 1
+               FROM public.journal_lines
+               WHERE journal_id = v_existing.journal_id
+                 AND account_id = p_settlement_account
+                 AND direction = 'DEBIT'
+                 AND currency = p_currency
+                 AND amount = p_amount
+           )
+           OR NOT EXISTS (
+               SELECT 1
+               FROM public.journal_lines
+               WHERE journal_id = v_existing.journal_id
+                 AND account_id = p_customer_account
+                 AND direction = 'CREDIT'
+                 AND currency = p_currency
+                 AND amount = p_amount
+           )
+        THEN
+            RAISE EXCEPTION 'Conflicting posting operation';
+        END IF;
+
+        RETURN v_existing.journal_id;
+    END IF;
+
+    -- Acquire account locks in deterministic order.
+    PERFORM account_id
+    FROM public.accounts
+    WHERE account_id IN (
+        p_customer_account, p_settlement_account
+    )
+    ORDER BY account_id
+    FOR UPDATE;
+
+    SELECT *
+    INTO STRICT v_customer
+    FROM public.accounts
+    WHERE account_id = p_customer_account;
+
+    SELECT *
+    INTO STRICT v_settlement
+    FROM public.accounts
+    WHERE account_id = p_settlement_account;
+
+    IF v_customer.account_type <> 'CUSTOMER'
+       OR v_settlement.account_type <> 'SETTLEMENT'
+       OR v_customer.status <> 'ACTIVE'
+       OR v_settlement.status <> 'ACTIVE'
+       OR v_customer.currency <> p_currency
+       OR v_settlement.currency <> p_currency
+       OR v_settlement.product IS DISTINCT FROM p_product
+    THEN
+        RAISE EXCEPTION 'Invalid posting accounts';
+    END IF;
+
+    -- Lock balances using the same deterministic ordering.
+    PERFORM account_id
+    FROM public.account_balances
+    WHERE account_id IN (
+        p_customer_account, p_settlement_account
+    )
+    ORDER BY account_id
+    FOR UPDATE;
+
+    GET DIAGNOSTICS v_count = ROW_COUNT;
+
+    IF v_count <> 2 THEN
+        RAISE EXCEPTION 'Missing account balance';
+    END IF;
+
+    -- Opening funding is permitted only once per customer account.
+    IF EXISTS (
+        SELECT 1
+        FROM public.journal_lines AS line
+        JOIN public.journals AS journal
+          ON journal.journal_id = line.journal_id
+        WHERE line.account_id = p_customer_account
+          AND journal.posting_type = 'OPENING'
+    )
+    THEN
+        RAISE EXCEPTION 'Customer opening balance already posted';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM public.account_balances
+        WHERE account_id = p_customer_account
+          AND (
+              posted_balance <> 0
+              OR reserved_balance <> 0
+          )
+    )
+    THEN
+        RAISE EXCEPTION 'Customer account is not uninitialized';
+    END IF;
+
+    INSERT INTO public.journals (
+        journal_id, operation_id, transaction_id,
+        product, posting_type
+    )
+    VALUES (
+        p_journal_id, p_operation_id, p_transaction_id,
+        p_product, 'OPENING'
+    );
+
+    INSERT INTO public.journal_lines (
+        journal_id, line_number, account_id,
+        currency, direction, amount
+    )
+    VALUES
+        (
+            p_journal_id, 1, p_settlement_account,
+            p_currency, 'DEBIT', p_amount
+        ),
+        (
+            p_journal_id, 2, p_customer_account,
+            p_currency, 'CREDIT', p_amount
+        );
+
+    -- Asset debit and liability credit both increase
+    -- their respective normal balances.
+    UPDATE public.account_balances
+    SET posted_balance = posted_balance + p_amount,
+        version = version + 1,
+        updated_at = now()
+    WHERE account_id IN (
+        p_customer_account, p_settlement_account
+    );
+
+    GET DIAGNOSTICS v_count = ROW_COUNT;
+
+    IF v_count <> 2 THEN
+        RAISE EXCEPTION 'Incomplete balance update';
+    END IF;
+
+    -- Verify the journal balances independently by currency.
+    IF EXISTS (
+        SELECT currency
+        FROM public.journal_lines
+        WHERE journal_id = p_journal_id
+        GROUP BY currency
+        HAVING sum(
+            CASE direction
+                WHEN 'DEBIT' THEN amount
+                ELSE -amount
+            END
+        ) <> 0
+    )
+    THEN
+        RAISE EXCEPTION 'Unbalanced financial journal';
+    END IF;
+
+    RETURN p_journal_id;
+END;
+$function$;
+
+
+REVOKE ALL ON FUNCTION public.create_account(
+    UUID, UUID, TEXT, TEXT, TEXT
+) FROM PUBLIC, ledger_app;
+
+REVOKE ALL ON FUNCTION public.post_opening_balance(
+    UUID, UUID, UUID, UUID, UUID, TEXT, TEXT, NUMERIC
+) FROM PUBLIC, ledger_app;
+=== V003 RESERVATION FUNCTIONS ===
+-- WBS-006.03: atomic reservation and release.
+-- Owner-only execution pending service authorization.
+
+CREATE FUNCTION public.reserve_funds(
+    p_reservation_id UUID,
+    p_operation_id UUID,
+    p_transaction_id UUID,
+    p_product TEXT,
+    p_account_id UUID,
+    p_currency TEXT,
+    p_amount NUMERIC
+)
+RETURNS TEXT
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = pg_catalog, pg_temp
+SET lock_timeout = '500ms'
+AS $function$
+DECLARE
+    v_account public.accounts%ROWTYPE;
+    v_balance public.account_balances%ROWTYPE;
+    v_existing public.reservations%ROWTYPE;
+BEGIN
+    IF p_reservation_id IS NULL
+       OR p_operation_id IS NULL
+       OR p_transaction_id IS NULL
+       OR p_account_id IS NULL
+       OR p_product IS NULL
+       OR p_product NOT IN ('GMT', 'WIRE')
+       OR p_currency IS NULL
+       OR p_currency !~ '^[A-Z]{3}$'
+       OR p_amount IS NULL
+       OR p_amount::TEXT IN ('NaN', 'Infinity', '-Infinity')
+       OR p_amount <= 0
+       OR p_amount >= 10000000000000000
+       OR p_amount <> round(p_amount, 4)
+    THEN
+        RAISE EXCEPTION 'Invalid reservation input'
+            USING ERRCODE = '22023';
+    END IF;
+
+    PERFORM pg_advisory_xact_lock(
+        hashtextextended(p_operation_id::TEXT, 600603)
+    );
+
+    SELECT *
+    INTO v_account
+    FROM public.accounts
+    WHERE account_id = p_account_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Account not found';
+    END IF;
+
+    SELECT *
+    INTO v_balance
+    FROM public.account_balances
+    WHERE account_id = p_account_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Account balance not found';
+    END IF;
+
+    SELECT *
+    INTO v_existing
+    FROM public.reservations
+    WHERE operation_id = p_operation_id;
+
+    IF FOUND THEN
+        IF v_existing.reservation_id
+               IS DISTINCT FROM p_reservation_id
+           OR v_existing.transaction_id
+               IS DISTINCT FROM p_transaction_id
+           OR v_existing.product
+               IS DISTINCT FROM p_product
+           OR v_existing.account_id
+               IS DISTINCT FROM p_account_id
+           OR v_existing.currency
+               IS DISTINCT FROM p_currency
+           OR v_existing.amount
+               IS DISTINCT FROM p_amount
+        THEN
+            RAISE EXCEPTION 'Reservation operation conflict';
+        END IF;
+
+        RETURN v_existing.status;
+    END IF;
+
+    IF v_account.account_type <> 'CUSTOMER'
+       OR v_account.status <> 'ACTIVE'
+       OR v_account.currency <> p_currency
+       OR v_balance.currency <> p_currency
+    THEN
+        RAISE EXCEPTION 'Account ineligible for reservation';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM public.reservations
+        WHERE reservation_id = p_reservation_id
+           OR (
+               product = p_product
+               AND transaction_id = p_transaction_id
+           )
+    ) THEN
+        RAISE EXCEPTION 'Reservation identity conflict';
+    END IF;
+
+    IF v_balance.posted_balance
+       - v_balance.reserved_balance < p_amount
+    THEN
+        RAISE EXCEPTION 'Insufficient available funds';
+    END IF;
+
+    INSERT INTO public.reservations (
+        reservation_id,
+        operation_id,
+        transaction_id,
+        product,
+        account_id,
+        currency,
+        amount,
+        status
+    )
+    VALUES (
+        p_reservation_id,
+        p_operation_id,
+        p_transaction_id,
+        p_product,
+        p_account_id,
+        p_currency,
+        p_amount,
+        'ACTIVE'
+    );
+
+    UPDATE public.account_balances
+    SET reserved_balance = reserved_balance + p_amount,
+        version = version + 1,
+        updated_at = clock_timestamp()
+    WHERE account_id = p_account_id;
+
+    RETURN 'ACTIVE';
+END;
+$function$;
+
+
+CREATE FUNCTION public.release_reservation(
+    p_reservation_id UUID,
+    p_transaction_id UUID,
+    p_product TEXT,
+    p_account_id UUID
+)
+RETURNS TEXT
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = pg_catalog, pg_temp
+SET lock_timeout = '500ms'
+AS $function$
+DECLARE
+    v_balance public.account_balances%ROWTYPE;
+    v_reservation public.reservations%ROWTYPE;
+BEGIN
+    IF p_reservation_id IS NULL
+       OR p_transaction_id IS NULL
+       OR p_account_id IS NULL
+       OR p_product IS NULL
+       OR p_product NOT IN ('GMT', 'WIRE')
+    THEN
+        RAISE EXCEPTION 'Invalid release input'
+            USING ERRCODE = '22023';
+    END IF;
+
+    PERFORM 1
+    FROM public.accounts
+    WHERE account_id = p_account_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Account not found';
+    END IF;
+
+    SELECT *
+    INTO v_balance
+    FROM public.account_balances
+    WHERE account_id = p_account_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Account balance not found';
+    END IF;
+
+    SELECT *
+    INTO v_reservation
+    FROM public.reservations
+    WHERE reservation_id = p_reservation_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Reservation not found';
+    END IF;
+
+    IF v_reservation.transaction_id
+           IS DISTINCT FROM p_transaction_id
+       OR v_reservation.product
+           IS DISTINCT FROM p_product
+       OR v_reservation.account_id
+           IS DISTINCT FROM p_account_id
+       OR v_reservation.currency
+           IS DISTINCT FROM v_balance.currency
+    THEN
+        RAISE EXCEPTION 'Release identity conflict';
+    END IF;
+
+    IF v_reservation.status = 'RELEASED' THEN
+        RETURN 'RELEASED';
+    END IF;
+
+    IF v_reservation.status <> 'ACTIVE' THEN
+        RAISE EXCEPTION 'Reservation cannot be released';
+    END IF;
+
+    IF v_balance.reserved_balance < v_reservation.amount
+    THEN
+        RAISE EXCEPTION 'Reserved balance integrity violation';
+    END IF;
+
+    UPDATE public.reservations
+    SET status = 'RELEASED',
+        resolved_at = clock_timestamp()
+    WHERE reservation_id = p_reservation_id;
+
+    UPDATE public.account_balances
+    SET reserved_balance =
+            reserved_balance - v_reservation.amount,
+        version = version + 1,
+        updated_at = clock_timestamp()
+    WHERE account_id = p_account_id;
+
+    RETURN 'RELEASED';
+END;
+$function$;
+
+
+REVOKE ALL ON FUNCTION public.reserve_funds(
+    UUID, UUID, UUID, TEXT, UUID, TEXT, NUMERIC
+) FROM PUBLIC, ledger_app;
+
+REVOKE ALL ON FUNCTION public.release_reservation(
+    UUID, UUID, TEXT, UUID
+) FROM PUBLIC, ledger_app;
+=== LEDGER PERMISSIONS ===
+-- WBS-006.01: service-owned application grants
+-- Service: ledger
+BEGIN;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM ledger_app;
+GRANT USAGE ON SCHEMA public TO ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, ledger_app;
+REVOKE ALL ON SCHEMA migration_control FROM PUBLIC, ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA migration_control FROM PUBLIC, ledger_app;
+ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+GRANT SELECT ON public.accounts TO ledger_app;
+GRANT SELECT ON public.account_balances TO ledger_app;
+GRANT SELECT ON public.reservations TO ledger_app;
+GRANT SELECT ON public.journals TO ledger_app;
+GRANT SELECT ON public.journal_lines TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT UPDATE (published_at, attempt_count) ON public.outbox_events TO ledger_app;
+REVOKE ALL ON FUNCTION public.create_account(
+    UUID, UUID, TEXT, TEXT, TEXT
+) FROM PUBLIC, ledger_app;
+
+REVOKE ALL ON FUNCTION public.post_opening_balance(
+    UUID, UUID, UUID, UUID, UUID, TEXT, TEXT, NUMERIC
+) FROM PUBLIC, ledger_app;
+
+
+REVOKE ALL ON FUNCTION public.reserve_funds(
+    UUID, UUID, UUID, TEXT, UUID, TEXT, NUMERIC
+) FROM PUBLIC, ledger_app;
+
+REVOKE ALL ON FUNCTION public.release_reservation(
+    UUID, UUID, TEXT, UUID
+) FROM PUBLIC, ledger_app;
+
+COMMIT;
+=== EXISTING VALIDATION HELPERS ===
+
+FILE: scripts/engineering/postgresql/validate-ledger-postings.py
+new_id() lines 36-37
+query(statement, variables=None, check=True) lines 40-52
+scalar(statement, variables=None) lines 55-56
+create_account(account, check=True) lines 59-68
+post_opening(posting, check=True) lines 71-83
+rejected(result, expected) lines 86-88
+account(account_type, currency='CAD', product='GMT') lines 91-98
+posting(customer, settlement, amount='1000.0000') lines 101-111
+balance(account_id) lines 114-119
+snapshot() lines 122-150
+validate() lines 153-391
+validate_extended() lines 395-561
+main() lines 564-707
+
+FILE: scripts/engineering/postgresql/validate-ledger-reservations.py
+reservation(customer, product, amount) lines 39-48
+reserve(request, check=True) lines 51-62
+release(request, check=True) lines 65-73
+state(customer) lines 76-93
+expect_state(customer, reserved, version) lines 96-113
+snapshot() lines 116-146
+reject_unchanged(operation, request, expected) lines 149-156
+validate_reservations() lines 159-409
+validate_resilience() lines 413-748
+main() lines 751-894
+
+FILE: scripts/engineering/postgresql/validate-service-schemas.py
+run(args, data=None, check=True) lines 37-52
+record(name) lines 55-57
+sql(database, role, statement, check=True) lines 60-67
+value(database, role, statement) lines 70-71
+denied(database, role, statement, expected) lines 74-85
+migrate(directory, database, role, check=True) lines 88-96
+validate_service(service, expected_tables) lines 99-267
+validate_migration_resilience() lines 271-427
+validate_data_constraints() lines 430-596
+main() lines 599-753
+=== TARGETED ARCHITECTURE REFERENCES ===
+docs/02-planning/PLN-002-requirements-specification.md:165:| Financial commitment | Atomic customer debit, clearing credit and reservation consumption |
+docs/02-planning/PLN-002-requirements-specification.md:903:PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/sc
+docs/02-planning/PLN-003-architecture-and-design.md:493:instruction using its transactional outbox.
+docs/02-planning/PLN-003-architecture-and-design.md:541:| Debit commitment | Customer debit posted | Product clearing credited; reservation consumed |
+docs/02-planning/PLN-003-architecture-and-design.md:717:Transactional outbox and idempotent consumer processing protect
+docs/02-planning/PLN-003-architecture-and-design.md:911:The accounting view abstracts atomic reservation consumption and durable submission intent; both are mandatory before external submission as specified in the payment flows.
+docs/02-planning/PLN-003-architecture-and-design.md:916:| Customer debit commitment | Customer liability | Product clearing |
+docs/02-planning/PLN-003-architecture-and-design.md:928:Debit commitment consumes the reservation atomically and establishes
+docs/02-planning/PLN-003-architecture-and-design.md:1020:#### 2.4.4 Transactional outbox and durable event processing
+docs/02-planning/PLN-003-architecture-and-design.md:1024:![DATA-08 — Ledger transactional outbox](assets/architecture/04-data/DATA-08-ledger-outbox.svg)
+docs/02-planning/PLN-003-architecture-and-design.md:1029:- Reservation consumption.
+docs/02-planning/PLN-003-architecture-and-design.md:1070:Transactional outbox provides atomic local persistence and
+docs/02-planning/PLN-003-architecture-and-design.md:4670:| ADR-017 | Separate product clearing accounts within the shared ledger | 2.4 | Approved |
+docs/02-planning/PLN-003-architecture-and-design.md:4672:| ADR-019 | Transactional outbox and idempotent message consumption | 2.4 | Approved |
+docs/02-planning/assets/architecture/03-payments/payment-flow-reference.md:66:2. Atomically debit the customer, credit the relevant clearing account,
+docs/02-planning/assets/architecture/03-payments/payment-flow-reference.md:114:instruction using its transactional outbox.
+docs/02-planning/assets/architecture/03-payments/payment-flow-reference.md:167:| Debit commitment | Customer debit posted | Product clearing credited; reservation consumed |
+docs/02-planning/assets/architecture/03-payments/payment-flow-reference.md:342:Transactional outbox and idempotent consumer processing protect
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:117:| Customer debit commitment | Customer liability | Product clearing |
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:129:Debit commitment consumes the reservation atomically and establishes
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:221:#### 2.4.4 Transactional outbox and durable event processing
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:225:![DATA-08 — Ledger transactional outbox](../04-data/DATA-08-ledger-outbox.svg)
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:230:- Reservation consumption.
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:271:Transactional outbox provides atomic local persistence and
+docs/02-planning/diagram-sources/12-review/section-2.12.md:30:| ADR-017 | Separate product clearing accounts within the shared ledger | 2.4 | Approved |
+docs/02-planning/diagram-sources/12-review/section-2.12.md:32:| ADR-019 | Transactional outbox and idempotent message consumption | 2.4 | Approved |
+=== EXISTING IMPLEMENTATION CHECKSUMS ===
+fab803afc4ebb40e7f31b6ea994e070fa87a6a1f0c0450cb0973994fb1208138  services/ledger/infrastructure/migrations/V001__initial_schema.sql
+bad9d706172f581dcfca0c2e207c42b5f1e85a84397086bfbba9c9653f576905  services/ledger/infrastructure/migrations/V002__ledger_posting_functions.sql
+1102764ce6d73ae60e64c628b08e8766b52e0050ca68e5f2ffe8014ca53402b7  services/ledger/infrastructure/migrations/V003__ledger_reservations.sql
+fcf6873427b710ed266164cd988eaa1d82515180423752808fd7c225a46c1bdc  services/ledger/infrastructure/permissions.sql
+cfa200d3a14b820000fcc1386f98a332621654ecc5f48c251ed716f8e292ff6c  scripts/engineering/postgresql/validate-ledger-postings.py
+a659ef3d365f575e1c1b92673e06eb1b9e6e4bc0979aac593ddcdd771f7b18b5  scripts/engineering/postgresql/validate-ledger-reservations.py
+6851259a7b5256027745d9c147a2ce1608585737a0cc43474567529d58fe3d79  scripts/engineering/postgresql/validate-service-schemas.py
+=== EXISTING SECURITY RESTRICTIONS ===
+{"number":30,"state":"OPEN","title":"ISS-003 | PostgreSQL bundled Go utility vulnerabilities","url":"https://github.com/vishchandran/resilience-sim/issues/30"}
+{"number":31,"state":"OPEN","title":"ISS-004 | PostgreSQL image security compliance","url":"https://github.com/vishchandran/resilience-sim/issues/31"}
+=== VALIDATION IMAGE IDENTITY ===
+sha256:78f0200022e3989d735e74fc7798cb616e224d3c318191e5706b87f52dd1b1d6 arm64 linux
+=== SECURITY SCANNER PREREQUISITE ===
+__main__.py 1.9.4
+  python version = 3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]
+=== GOVERNANCE PROTECTION ===
+PASS: WBS-006.04 baseline inspection completed

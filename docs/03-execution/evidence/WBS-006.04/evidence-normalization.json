@@ -1,0 +1,65 @@
+[
+  {
+    "file": "baseline-inspection.txt",
+    "original_path": "/tmp/wbs-00604-baseline-inspection.txt",
+    "original_sha256": "34af013cf2a4fd7fb643ba0c8b386710fbf9e4af09f29181c320f2c950e6c813",
+    "published_sha256": "34af013cf2a4fd7fb643ba0c8b386710fbf9e4af09f29181c320f2c950e6c813",
+    "formatting_normalized": false
+  },
+  {
+    "file": "commitment-design-initial.txt",
+    "original_path": "/tmp/wbs-00604-commitment-design.txt",
+    "original_sha256": "815066e333fd3f0ad10bc9299e2ba94b44e9bc63e308eba451cba674f9aaeb79",
+    "published_sha256": "815066e333fd3f0ad10bc9299e2ba94b44e9bc63e308eba451cba674f9aaeb79",
+    "formatting_normalized": false
+  },
+  {
+    "file": "commitment-design-continuation.txt",
+    "original_path": "/tmp/wbs-00604-commitment-design-continuation.txt",
+    "original_sha256": "2f8747d47721ce42dacf7cd7b397575672064d4c8926a5f31bd9f45613a922a0",
+    "published_sha256": "2f8747d47721ce42dacf7cd7b397575672064d4c8926a5f31bd9f45613a922a0",
+    "formatting_normalized": false
+  },
+  {
+    "file": "implementation.txt",
+    "original_path": "/tmp/wbs-00604-implementation.txt",
+    "original_sha256": "ae1db370c2b75fb4c8691dff9ea96c09478f5375fc5d4b9ac041c5ff9e905978",
+    "published_sha256": "1150cad6398995cbe4341b5b695e1c305c34deb21b4c9c05e70f4cf6a824ea46",
+    "formatting_normalized": true
+  },
+  {
+    "file": "migration-regression.txt",
+    "original_path": "/tmp/wbs-00604-migration-regression.txt",
+    "original_sha256": "2381a67bf63b201519de553661ba63065d0bbf69c6c95ea8a14428eadef26fdb",
+    "published_sha256": "2381a67bf63b201519de553661ba63065d0bbf69c6c95ea8a14428eadef26fdb",
+    "formatting_normalized": false
+  },
+  {
+    "file": "financial-validation.txt",
+    "original_path": "/tmp/wbs-00604-financial-validation.txt",
+    "original_sha256": "5ed7f832059cb7ae06d9ed4c085cb04496b239debd153bb2f146930a062c7a48",
+    "published_sha256": "5ed7f832059cb7ae06d9ed4c085cb04496b239debd153bb2f146930a062c7a48",
+    "formatting_normalized": false
+  },
+  {
+    "file": "extended-validation.txt",
+    "original_path": "/tmp/wbs-00604-extended-validation.txt",
+    "original_sha256": "9729c99577d144c8b5c882a1259e3c658aacdbc40c71c53e08325062f77cc284",
+    "published_sha256": "9729c99577d144c8b5c882a1259e3c658aacdbc40c71c53e08325062f77cc284",
+    "formatting_normalized": false
+  },
+  {
+    "file": "source-security.txt",
+    "original_path": "/tmp/wbs-00604-source-security.txt",
+    "original_sha256": "d220f1180eae527038320f4996766e1deab8aa2f0afc8cb57475b9d7bb23da54",
+    "published_sha256": "d220f1180eae527038320f4996766e1deab8aa2f0afc8cb57475b9d7bb23da54",
+    "formatting_normalized": false
+  },
+  {
+    "file": "targeted-bandit.json",
+    "original_path": "/tmp/wbs-00604-targeted-bandit.json",
+    "original_sha256": "d304b113022b24c0c6a92cb3d5699d28c78842b4c45eb8841556575a7cff2143",
+    "published_sha256": "d304b113022b24c0c6a92cb3d5699d28c78842b4c45eb8841556575a7cff2143",
+    "formatting_normalized": false
+  }
+]

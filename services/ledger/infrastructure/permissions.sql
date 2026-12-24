@@ -33,4 +33,10 @@ REVOKE ALL ON FUNCTION public.release_reservation(
     UUID, UUID, TEXT, UUID
 ) FROM PUBLIC, ledger_app;
 
+
+-- WBS-006.04: owner-only financial commitment.
+REVOKE ALL ON FUNCTION public.commit_reserved_funds(
+    UUID, UUID, UUID, UUID, UUID, TEXT, UUID, UUID, TEXT
+) FROM PUBLIC, ledger_app;
+
 COMMIT;
