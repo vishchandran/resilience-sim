@@ -1,0 +1,87 @@
+=== ISOLATED SECURITY VALIDATION ENVIRONMENT ===
+Collecting bandit==1.9.4
+  Using cached bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+Collecting PyYAML>=5.3.1 (from bandit==1.9.4)
+  Using cached pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Collecting stevedore>=1.20.0 (from bandit==1.9.4)
+  Using cached stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting rich (from bandit==1.9.4)
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4)
+  Using cached markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit==1.9.4)
+  Using cached pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4)
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Using cached bandit-1.9.4-py3-none-any.whl (134 kB)
+Using cached pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl (180 kB)
+Using cached stevedore-5.10.0-py3-none-any.whl (56 kB)
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Using cached pygments-2.21.1-py3-none-any.whl (1.3 MB)
+Using cached markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: stevedore, PyYAML, pygments, mdurl, markdown-it-py, rich, bandit
+
+Successfully installed PyYAML-6.0.5 bandit-1.9.4 markdown-it-py-4.4.0 mdurl-0.1.2 pygments-2.21.1 rich-15.0.0 stevedore-5.10.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /private/tmp/resilience-wbs00603-security/bin/python -m pip install --upgrade pip
+__main__.py 1.9.4
+  python version = 3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]
+=== HOSTED CI SECURITY CONFIGURATION ===
+227-          python -m pip --isolated install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r tests/dependencies/requirements.txt
+228-          python -m pip check
+229-
+230-      - name: Enforce static security policy
+231:        run: python -m bandit -r services infra scripts tests -ll
+232-
+233-  dependency-security:
+234-    name: Dependency Security
+235-    runs-on: ubuntu-latest
+=== FULL SOURCE SECURITY ASSESSMENT ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.16
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+Run started:2026-12-24 03:03:44.856562+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 8507
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 231
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 230
+Files skipped (0):
+=== TARGETED FINDINGS INVENTORY ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /tmp/wbs-00603-targeted-bandit.json
+LOW B101 91
+LOW B404 1
+LOW B603 1
+PASS: No targeted medium or high severity findings
+=== IMPLEMENTATION CHECKSUMS ===
+1102764ce6d73ae60e64c628b08e8766b52e0050ca68e5f2ffe8014ca53402b7  services/ledger/infrastructure/migrations/V003__ledger_reservations.sql
+fcf6873427b710ed266164cd988eaa1d82515180423752808fd7c225a46c1bdc  services/ledger/infrastructure/permissions.sql
+6851259a7b5256027745d9c147a2ce1608585737a0cc43474567529d58fe3d79  scripts/engineering/postgresql/validate-service-schemas.py
+a659ef3d365f575e1c1b92673e06eb1b9e6e4bc0979aac593ddcdd771f7b18b5  scripts/engineering/postgresql/validate-ledger-reservations.py
+=== HISTORICAL IMPLEMENTATION PROTECTION ===
+=== GOVERNANCE PROTECTION ===
+PASS: Source security assessment completed

@@ -1,0 +1,2055 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-24T03:03:45Z",
+  "metrics": {
+    "./scripts/engineering/postgresql/validate-ledger-reservations.py": {
+      "CONFIDENCE.HIGH": 55,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 55,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 689,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./scripts/engineering/postgresql/validate-service-schemas.py": {
+      "CONFIDENCE.HIGH": 38,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 38,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 575,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 93,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 93,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1264,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "104 \n105     assert actual == expected, (actual, expected)\n106 \n",
+      "col_offset": 4,
+      "end_col_offset": 49,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 105,
+      "line_range": [
+        105
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "153 \n154     assert snapshot() == before\n155 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 154,
+      "line_range": [
+        154
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "194 \n195     assert reserve(gmt).stdout.strip() == \"ACTIVE\"\n196 \n",
+      "col_offset": 4,
+      "end_col_offset": 50,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 195,
+      "line_range": [
+        195
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "210 \n211     assert reserve(wire).stdout.strip() == \"ACTIVE\"\n212 \n",
+      "col_offset": 4,
+      "end_col_offset": 51,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 211,
+      "line_range": [
+        211
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "219 \n220     assert reserve(gmt).stdout.strip() == \"ACTIVE\"\n221     assert reserve(wire).stdout.strip() == \"ACTIVE\"\n",
+      "col_offset": 4,
+      "end_col_offset": 50,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 220,
+      "line_range": [
+        220
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "220     assert reserve(gmt).stdout.strip() == \"ACTIVE\"\n221     assert reserve(wire).stdout.strip() == \"ACTIVE\"\n222     assert snapshot() == before\n",
+      "col_offset": 4,
+      "end_col_offset": 51,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 221,
+      "line_range": [
+        221
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "221     assert reserve(wire).stdout.strip() == \"ACTIVE\"\n222     assert snapshot() == before\n223 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 222,
+      "line_range": [
+        222
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "245 \n246     assert release(gmt).stdout.strip() == \"RELEASED\"\n247 \n",
+      "col_offset": 4,
+      "end_col_offset": 52,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 246,
+      "line_range": [
+        246
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "253 \n254     assert release(gmt).stdout.strip() == \"RELEASED\"\n255     assert snapshot() == before\n",
+      "col_offset": 4,
+      "end_col_offset": 52,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 254,
+      "line_range": [
+        254
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "254     assert release(gmt).stdout.strip() == \"RELEASED\"\n255     assert snapshot() == before\n256 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 255,
+      "line_range": [
+        255
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "258 \n259     assert reserve(gmt).stdout.strip() == \"RELEASED\"\n260     assert snapshot() == before\n",
+      "col_offset": 4,
+      "end_col_offset": 52,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 259,
+      "line_range": [
+        259
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "259     assert reserve(gmt).stdout.strip() == \"RELEASED\"\n260     assert snapshot() == before\n261 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 260,
+      "line_range": [
+        260
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "269 \n270     assert release(wire).stdout.strip() == \"RELEASED\"\n271 \n",
+      "col_offset": 4,
+      "end_col_offset": 53,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 270,
+      "line_range": [
+        270
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "333 \n334     assert reserve(precise).stdout.strip() == \"ACTIVE\"\n335 \n",
+      "col_offset": 4,
+      "end_col_offset": 54,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 334,
+      "line_range": [
+        334
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "337 \n338     assert release(precise).stdout.strip() == \"RELEASED\"\n339 \n",
+      "col_offset": 4,
+      "end_col_offset": 56,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 338,
+      "line_range": [
+        338
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "343 \n344     assert scalar(\"\"\"\n345         SELECT count(*)\n346         FROM public.reservations\n347         WHERE status = 'RELEASED'\n348           AND resolved_at IS NOT NULL;\n349     \"\"\") == \"3\"\n350 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 344,
+      "line_range": [
+        344,
+        345,
+        346,
+        347,
+        348,
+        349
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "350 \n351     assert scalar(\"\"\"\n352         SELECT count(*)\n353         FROM public.reservations\n354         WHERE status = 'ACTIVE';\n355     \"\"\") == \"0\"\n356 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 351,
+      "line_range": [
+        351,
+        352,
+        353,
+        354,
+        355
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "356 \n357     assert scalar(\"\"\"\n358         SELECT count(*)\n359         FROM public.account_balances b\n360         WHERE b.reserved_balance <> COALESCE((\n361             SELECT sum(r.amount)\n362             FROM public.reservations r\n363             WHERE r.account_id = b.account_id\n364               AND r.status = 'ACTIVE'\n365         ), 0);\n366     \"\"\") == \"0\"\n367 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 357,
+      "line_range": [
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "384 \n385     assert final_books == opening_books\n386 \n",
+      "col_offset": 4,
+      "end_col_offset": 39,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 385,
+      "line_range": [
+        385
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "386 \n387     assert scalar(\"\"\"\n388         SELECT count(*) FROM public.outbox_events;\n389     \"\"\") == \"0\"\n390 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 387,
+      "line_range": [
+        387,
+        388,
+        389
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "390 \n391     assert posting.balance(\n392         settlement[\"account_id\"]\n393     ) == Decimal(\"1000\")\n394 \n",
+      "col_offset": 4,
+      "end_col_offset": 24,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 391,
+      "line_range": [
+        391,
+        392,
+        393
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "433     for signature in signatures:\n434         assert scalar(\"\"\"\n435             SELECT has_function_privilege(\n436                 'ledger_app', :'signature', 'EXECUTE'\n437             );\n438         \"\"\", {\"signature\": signature}) == \"f\"\n439 \n",
+      "col_offset": 8,
+      "end_col_offset": 45,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 434,
+      "line_range": [
+        434,
+        435,
+        436,
+        437,
+        438
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "439 \n440         assert scalar(\"\"\"\n441             SELECT has_function_privilege(\n442                 current_user, :'signature', 'EXECUTE'\n443             );\n444         \"\"\", {\"signature\": signature}) == \"t\"\n445 \n",
+      "col_offset": 8,
+      "end_col_offset": 45,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 440,
+      "line_range": [
+        440,
+        441,
+        442,
+        443,
+        444
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "445 \n446         assert scalar(\"\"\"\n447             SELECT NOT prosecdef\n448             FROM pg_proc\n449             WHERE oid = :'signature'::regprocedure;\n450         \"\"\", {\"signature\": signature}) == \"t\"\n451 \n",
+      "col_offset": 8,
+      "end_col_offset": 45,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 446,
+      "line_range": [
+        446,
+        447,
+        448,
+        449,
+        450
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "451 \n452         assert scalar(\"\"\"\n453             SELECT count(*)\n454             FROM pg_proc p,\n455                  LATERAL aclexplode(\n456                      COALESCE(\n457                          p.proacl,\n458                          acldefault('f', p.proowner)\n459                      )\n460                  ) a\n461             WHERE p.oid = :'signature'::regprocedure\n462               AND a.grantee = 0\n463               AND a.privilege_type = 'EXECUTE';\n464         \"\"\", {\"signature\": signature}) == \"0\"\n465 \n",
+      "col_offset": 8,
+      "end_col_offset": 45,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 452,
+      "line_range": [
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "488 \n489     assert snapshot() == before\n490 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 489,
+      "line_range": [
+        489
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "525 \n526     assert reserve(request).stdout.strip() == \"ACTIVE\"\n527 \n",
+      "col_offset": 4,
+      "end_col_offset": 54,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 526,
+      "line_range": [
+        526
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "562 \n563     assert release(request).stdout.strip() == \"RELEASED\"\n564 \n",
+      "col_offset": 4,
+      "end_col_offset": 56,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 563,
+      "line_range": [
+        563
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "570 \n571     assert reserve(consumed).stdout.strip() == \"ACTIVE\"\n572 \n",
+      "col_offset": 4,
+      "end_col_offset": 55,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 571,
+      "line_range": [
+        571
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "596 \n597     assert reserve(consumed).stdout.strip() == \"CONSUMED\"\n598     assert snapshot() == before\n",
+      "col_offset": 4,
+      "end_col_offset": 57,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 597,
+      "line_range": [
+        597
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "597     assert reserve(consumed).stdout.strip() == \"CONSUMED\"\n598     assert snapshot() == before\n599 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 598,
+      "line_range": [
+        598
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "665 \n666         assert \"Insufficient available funds\" not in result.stderr\n667         assert elapsed < 5, elapsed\n",
+      "col_offset": 8,
+      "end_col_offset": 66,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 666,
+      "line_range": [
+        666
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "666         assert \"Insufficient available funds\" not in result.stderr\n667         assert elapsed < 5, elapsed\n668         assert not holder.done(), \"Lock holder ended prematurely\"\n",
+      "col_offset": 8,
+      "end_col_offset": 35,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 667,
+      "line_range": [
+        667
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "667         assert elapsed < 5, elapsed\n668         assert not holder.done(), \"Lock holder ended prematurely\"\n669 \n",
+      "col_offset": 8,
+      "end_col_offset": 65,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 668,
+      "line_range": [
+        668
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "677 \n678     assert snapshot() == before\n679 \n",
+      "col_offset": 4,
+      "end_col_offset": 31,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 678,
+      "line_range": [
+        678
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "679 \n680     assert reserve(contended).stdout.strip() == \"ACTIVE\"\n681     assert release(contended).stdout.strip() == \"RELEASED\"\n",
+      "col_offset": 4,
+      "end_col_offset": 56,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 680,
+      "line_range": [
+        680
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "680     assert reserve(contended).stdout.strip() == \"ACTIVE\"\n681     assert release(contended).stdout.strip() == \"RELEASED\"\n682 \n",
+      "col_offset": 4,
+      "end_col_offset": 58,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 681,
+      "line_range": [
+        681
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "684 \n685     assert state(customer)[0] == Decimal(\"1000\")\n686     assert state(customer)[1] == Decimal(\"0\")\n",
+      "col_offset": 4,
+      "end_col_offset": 48,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 685,
+      "line_range": [
+        685
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "685     assert state(customer)[0] == Decimal(\"1000\")\n686     assert state(customer)[1] == Decimal(\"0\")\n687 \n",
+      "col_offset": 4,
+      "end_col_offset": 45,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 686,
+      "line_range": [
+        686
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "687 \n688     assert scalar(\"\"\"\n689         SELECT count(*)\n690         FROM public.account_balances b\n691         WHERE b.reserved_balance <> COALESCE((\n692             SELECT sum(r.amount)\n693             FROM public.reservations r\n694             WHERE r.account_id = b.account_id\n695               AND r.status = 'ACTIVE'\n696         ), 0);\n697     \"\"\") == \"0\"\n698 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 688,
+      "line_range": [
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "698 \n699     assert scalar(\"\"\"\n700         SELECT count(*)\n701         FROM public.reservations\n702         WHERE status = 'ACTIVE';\n703     \"\"\") == \"0\"\n704 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 699,
+      "line_range": [
+        699,
+        700,
+        701,
+        702,
+        703
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "704 \n705     assert scalar(\"\"\"\n706         SELECT count(*)\n707         FROM pg_trigger\n708         WHERE tgname IN (\n709             'test_reservation_failure',\n710             'test_release_failure'\n711         );\n712     \"\"\") == \"0\"\n713 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 705,
+      "line_range": [
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "713 \n714     assert scalar(\"\"\"\n715         SELECT count(*)\n716         FROM pg_proc\n717         WHERE proname IN (\n718             'test_reservation_failure',\n719             'test_release_failure'\n720         );\n721     \"\"\") == \"0\"\n722 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 714,
+      "line_range": [
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        721
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "722 \n723     assert scalar(\"\"\"\n724         SELECT count(*) FROM public.journals;\n725     \"\"\") == \"2\"\n726 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 723,
+      "line_range": [
+        723,
+        724,
+        725
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "726 \n727     assert scalar(\"\"\"\n728         SELECT count(*) FROM public.journal_lines;\n729     \"\"\") == \"4\"\n730 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 727,
+      "line_range": [
+        727,
+        728,
+        729
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "730 \n731     assert scalar(\"\"\"\n732         SELECT count(*) FROM public.outbox_events;\n733     \"\"\") == \"0\"\n734 \n",
+      "col_offset": 4,
+      "end_col_offset": 15,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 731,
+      "line_range": [
+        731,
+        732,
+        733
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "755 \n756     assert metadata[\"Architecture\"] == \"arm64\"\n757     assert metadata[\"Os\"] == \"linux\"\n",
+      "col_offset": 4,
+      "end_col_offset": 46,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 756,
+      "line_range": [
+        756
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "756     assert metadata[\"Architecture\"] == \"arm64\"\n757     assert metadata[\"Os\"] == \"linux\"\n758     assert metadata[\"Id\"] == IMAGE\n",
+      "col_offset": 4,
+      "end_col_offset": 36,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 757,
+      "line_range": [
+        757
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "757     assert metadata[\"Os\"] == \"linux\"\n758     assert metadata[\"Id\"] == IMAGE\n759 \n",
+      "col_offset": 4,
+      "end_col_offset": 34,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 758,
+      "line_range": [
+        758
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "839 \n840             assert \"APPLIED: V003__ledger_reservations.sql\" in result.stdout\n841 \n",
+      "col_offset": 12,
+      "end_col_offset": 76,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 840,
+      "line_range": [
+        840
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "852 \n853             assert runtime[\"HostConfig\"][\"NetworkMode\"] == \"none\"\n854             assert runtime[\"HostConfig\"][\"Memory\"] == 96 * 1024 * 1024\n",
+      "col_offset": 12,
+      "end_col_offset": 65,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 853,
+      "line_range": [
+        853
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "853             assert runtime[\"HostConfig\"][\"NetworkMode\"] == \"none\"\n854             assert runtime[\"HostConfig\"][\"Memory\"] == 96 * 1024 * 1024\n855             assert runtime[\"HostConfig\"][\"NanoCpus\"] == 250000000\n",
+      "col_offset": 12,
+      "end_col_offset": 70,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 854,
+      "line_range": [
+        854
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "854             assert runtime[\"HostConfig\"][\"Memory\"] == 96 * 1024 * 1024\n855             assert runtime[\"HostConfig\"][\"NanoCpus\"] == 250000000\n856             assert runtime[\"RestartCount\"] == 0\n",
+      "col_offset": 12,
+      "end_col_offset": 65,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 855,
+      "line_range": [
+        855
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "855             assert runtime[\"HostConfig\"][\"NanoCpus\"] == 250000000\n856             assert runtime[\"RestartCount\"] == 0\n857             assert not runtime[\"State\"][\"OOMKilled\"]\n",
+      "col_offset": 12,
+      "end_col_offset": 47,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 856,
+      "line_range": [
+        856
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "856             assert runtime[\"RestartCount\"] == 0\n857             assert not runtime[\"State\"][\"OOMKilled\"]\n858 \n",
+      "col_offset": 12,
+      "end_col_offset": 52,
+      "filename": "./scripts/engineering/postgresql/validate-ledger-reservations.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 857,
+      "line_range": [
+        857
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "7 import secrets\n8 import subprocess\n9 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 8,
+      "line_range": [
+        8
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "37 def run(args, data=None, check=True):\n38     result = subprocess.run(\n39         args,\n40         input=data,\n41         text=True,\n42         stdout=subprocess.PIPE,\n43         stderr=subprocess.PIPE\n44     )\n45 \n",
+      "col_offset": 13,
+      "end_col_offset": 5,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 38,
+      "line_range": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "78 \n79     assert result.returncode != 0, (\n80         \"Unexpected authorization\", database, role\n81     )\n82 \n",
+      "col_offset": 4,
+      "end_col_offset": 5,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 79,
+      "line_range": [
+        79,
+        80,
+        81
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "82 \n83     assert expected in result.stderr.lower(), (\n84         \"Unexpected rejection reason\", result.stderr\n85     )\n86 \n",
+      "col_offset": 4,
+      "end_col_offset": 5,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 83,
+      "line_range": [
+        83,
+        84,
+        85
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "134 \n135     assert migrations\n136 \n",
+      "col_offset": 4,
+      "end_col_offset": 21,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 135,
+      "line_range": [
+        135
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "137     for migration in migrations:\n138         assert f\"APPLIED: {migration.name}\" in first.stdout\n139 \n",
+      "col_offset": 8,
+      "end_col_offset": 59,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 138,
+      "line_range": [
+        138
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "146 \n147     assert int(count) == expected_tables, (\n148         service, count, expected_tables\n149     )\n150 \n",
+      "col_offset": 4,
+      "end_col_offset": 5,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 147,
+      "line_range": [
+        147,
+        148,
+        149
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "157     for migration in migrations:\n158         assert f\"SKIPPED: {migration.name}\" in second.stdout\n159 \n",
+      "col_offset": 8,
+      "end_col_offset": 60,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 158,
+      "line_range": [
+        158
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "159 \n160     assert value(database, owner, \"\"\"\n161         SELECT count(*)\n162         FROM migration_control.schema_migrations;\n163     \"\"\") == str(len(migrations))\n164 \n",
+      "col_offset": 4,
+      "end_col_offset": 32,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 160,
+      "line_range": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "181     for table in tables:\n182         assert value(database, app, f\"\"\"\n183             SELECT has_table_privilege(\n184                 current_user, 'public.{table}', 'SELECT'\n185             );\n186         \"\"\") == \"t\"\n187 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 182,
+      "line_range": [
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "187 \n188         assert value(database, app, f\"\"\"\n189             SELECT has_table_privilege(\n190                 current_user, 'public.{table}', 'DELETE'\n191             );\n192         \"\"\") == \"f\"\n193 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 188,
+      "line_range": [
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "193 \n194         assert value(database, app, f\"\"\"\n195             SELECT has_table_privilege(\n196                 current_user, 'public.{table}', 'TRUNCATE'\n197             );\n198         \"\"\") == \"f\"\n199 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 194,
+      "line_range": [
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "244 \n245         assert value(database, app, f\"\"\"\n246             SELECT has_table_privilege(\n247                 current_user, 'public.{table}', 'UPDATE'\n248             );\n249         \"\"\") == \"f\"\n250 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 245,
+      "line_range": [
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "258             for privilege in (\"INSERT\", \"UPDATE\"):\n259                 assert value(database, app, f\"\"\"\n260                     SELECT has_table_privilege(\n261                         current_user,\n262                         'public.{table}',\n263                         '{privilege}'\n264                     );\n265                 \"\"\") == \"f\"\n266 \n",
+      "col_offset": 16,
+      "end_col_offset": 27,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 259,
+      "line_range": [
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "288 \n289         assert migrations\n290 \n",
+      "col_offset": 8,
+      "end_col_offset": 25,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 289,
+      "line_range": [
+        289
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "313 \n314         assert result.returncode != 0\n315         assert \"Historical migration mismatch\" in result.stderr\n",
+      "col_offset": 8,
+      "end_col_offset": 37,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 314,
+      "line_range": [
+        314
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "314         assert result.returncode != 0\n315         assert \"Historical migration mismatch\" in result.stderr\n316 \n",
+      "col_offset": 8,
+      "end_col_offset": 63,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 315,
+      "line_range": [
+        315
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "339 \n340         assert result.returncode != 0\n341         assert \"duplicate key\" in result.stderr.lower()\n",
+      "col_offset": 8,
+      "end_col_offset": 37,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 340,
+      "line_range": [
+        340
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "340         assert result.returncode != 0\n341         assert \"duplicate key\" in result.stderr.lower()\n342 \n",
+      "col_offset": 8,
+      "end_col_offset": 55,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 341,
+      "line_range": [
+        341
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "342 \n343         assert value(database, owner, \"\"\"\n344             SELECT to_regclass(\n345                 'public.migration_rollback_probe'\n346             ) IS NULL;\n347         \"\"\") == \"t\"\n348 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 343,
+      "line_range": [
+        343,
+        344,
+        345,
+        346,
+        347
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "348 \n349         assert value(database, owner, \"\"\"\n350             SELECT count(*)\n351             FROM migration_control.schema_migrations;\n352         \"\"\") == str(len(migrations))\n353 \n",
+      "col_offset": 8,
+      "end_col_offset": 36,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 349,
+      "line_range": [
+        349,
+        350,
+        351,
+        352
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "366 \n367         assert f\"APPLIED: {second.name}\" in result.stdout\n368 \n",
+      "col_offset": 8,
+      "end_col_offset": 57,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 367,
+      "line_range": [
+        367
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "368 \n369         assert value(database, owner, \"\"\"\n370             SELECT count(*) FROM migration_rollback_probe;\n371         \"\"\") == \"1\"\n372 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 369,
+      "line_range": [
+        369,
+        370,
+        371
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "407 \n408         assert output.count(\n409             f\"APPLIED: {third.name}\"\n410         ) == 1\n411 \n",
+      "col_offset": 8,
+      "end_col_offset": 14,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 408,
+      "line_range": [
+        408,
+        409,
+        410
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "411 \n412         assert output.count(\n413             f\"SKIPPED: {third.name}\"\n414         ) == 1\n415 \n",
+      "col_offset": 8,
+      "end_col_offset": 14,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 412,
+      "line_range": [
+        412,
+        413,
+        414
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "415 \n416         assert value(database, owner, \"\"\"\n417             SELECT count(*)\n418             FROM migration_control.schema_migrations;\n419         \"\"\") == str(len(migrations) + 2)\n420 \n",
+      "col_offset": 8,
+      "end_col_offset": 40,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 416,
+      "line_range": [
+        416,
+        417,
+        418,
+        419
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "420 \n421         assert value(database, owner, \"\"\"\n422             SELECT count(*)\n423             FROM migration_concurrency_probe;\n424         \"\"\") == \"1\"\n425 \n",
+      "col_offset": 8,
+      "end_col_offset": 19,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 421,
+      "line_range": [
+        421,
+        422,
+        423,
+        424
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "450 \n451     assert value(database, owner, \"\"\"\n452         SELECT posted_balance\n453         FROM account_balances\n454         WHERE account_id = '00000000-0000-4000-8000-000000000001';\n455     \"\"\") == \"100.1234\"\n456 \n",
+      "col_offset": 4,
+      "end_col_offset": 22,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 451,
+      "line_range": [
+        451,
+        452,
+        453,
+        454,
+        455
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "539 \n540     assert value(database, owner, \"\"\"\n541         SELECT posted_balance\n542         FROM account_balances\n543         WHERE account_id = '00000000-0000-4000-8000-000000000001';\n544     \"\"\") == \"100.1234\"\n545 \n",
+      "col_offset": 4,
+      "end_col_offset": 22,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 540,
+      "line_range": [
+        540,
+        541,
+        542,
+        543,
+        544
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "591 \n592         assert value(service, role, \"\"\"\n593             SELECT principal FROM payments;\n594         \"\"\") == \"100.1234\"\n595 \n",
+      "col_offset": 8,
+      "end_col_offset": 26,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 592,
+      "line_range": [
+        592,
+        593,
+        594
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "607 \n608         assert image[\"Architecture\"] == \"arm64\"\n609         assert image[\"Os\"] == \"linux\"\n",
+      "col_offset": 8,
+      "end_col_offset": 47,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 608,
+      "line_range": [
+        608
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "608         assert image[\"Architecture\"] == \"arm64\"\n609         assert image[\"Os\"] == \"linux\"\n610 \n",
+      "col_offset": 8,
+      "end_col_offset": 37,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 609,
+      "line_range": [
+        609
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "671 \n672             assert value(\"postgres\", \"postgres\", \"\"\"\n673                 SELECT current_setting('server_version_num')::int\n674                     BETWEEN 170000 AND 179999;\n675             \"\"\") == \"t\"\n676 \n",
+      "col_offset": 12,
+      "end_col_offset": 23,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 672,
+      "line_range": [
+        672,
+        673,
+        674,
+        675
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "710 \n711             assert runtime[\"HostConfig\"][\"NetworkMode\"] == \"none\"\n712             assert runtime[\"HostConfig\"][\"Memory\"] == 96 * 1024 * 1024\n",
+      "col_offset": 12,
+      "end_col_offset": 65,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 711,
+      "line_range": [
+        711
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "711             assert runtime[\"HostConfig\"][\"NetworkMode\"] == \"none\"\n712             assert runtime[\"HostConfig\"][\"Memory\"] == 96 * 1024 * 1024\n713             assert runtime[\"HostConfig\"][\"NanoCpus\"] == 250000000\n",
+      "col_offset": 12,
+      "end_col_offset": 70,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 712,
+      "line_range": [
+        712
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "712             assert runtime[\"HostConfig\"][\"Memory\"] == 96 * 1024 * 1024\n713             assert runtime[\"HostConfig\"][\"NanoCpus\"] == 250000000\n714             assert runtime[\"RestartCount\"] == 0\n",
+      "col_offset": 12,
+      "end_col_offset": 65,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 713,
+      "line_range": [
+        713
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "713             assert runtime[\"HostConfig\"][\"NanoCpus\"] == 250000000\n714             assert runtime[\"RestartCount\"] == 0\n715             assert not runtime[\"State\"][\"OOMKilled\"]\n",
+      "col_offset": 12,
+      "end_col_offset": 47,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 714,
+      "line_range": [
+        714
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "714             assert runtime[\"RestartCount\"] == 0\n715             assert not runtime[\"State\"][\"OOMKilled\"]\n716 \n",
+      "col_offset": 12,
+      "end_col_offset": 52,
+      "filename": "./scripts/engineering/postgresql/validate-service-schemas.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 715,
+      "line_range": [
+        715
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    }
+  ]
+}

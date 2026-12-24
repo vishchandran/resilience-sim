@@ -1,0 +1,77 @@
+PASS: Reservation validation harness created
+PASS: Existing posting harness preserved
+PASS: Python syntax validated
+=== RESERVATION FINANCIAL ACCEPTANCE ===
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+Financial state: posted= 1000.0000 reserved= 0.0000 available= 1000.0000 version= 1
+PASS: Synthetic customer funded through balanced posting
+Financial state: posted= 1000.0000 reserved= 700.0000 available= 300.0000 version= 2
+PASS: RES-01: GMT reservation accepted
+PASS: Rejected without financial mutation: Insufficient available funds
+PASS: RES-02: Wire over-reservation rejected
+Financial state: posted= 1000.0000 reserved= 1000.0000 available= 0.0000 version= 3
+PASS: RES-03: Wire remaining funds reserved
+PASS: RES-04: Exact zero available balance
+PASS: RES-05: Identical reservation replay is idempotent
+PASS: Rejected without financial mutation: Reservation operation conflict
+PASS: RES-06: Conflicting operation replay rejected
+PASS: Rejected without financial mutation: Reservation identity conflict
+PASS: RES-07: Duplicate product transaction rejected
+Financial state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 4
+PASS: RES-08: GMT funds restored
+PASS: RES-09: Duplicate release is idempotent
+PASS: RES-10: Released reservation cannot reactivate
+PASS: Rejected without financial mutation: Release identity conflict
+Financial state: posted= 1000.0000 reserved= 0.0000 available= 1000.0000 version= 5
+PASS: Wire reservation released
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Invalid reservation input
+PASS: Rejected without financial mutation: Account ineligible for reservation
+PASS: RES-12: Invalid monetary and currency inputs rejected
+PASS: Rejected without financial mutation: Account ineligible for reservation
+PASS: Rejected without financial mutation: Account ineligible for reservation
+PASS: RES-13: Ineligible accounts rejected
+Financial state: posted= 1000.0000 reserved= 0.1234 available= 999.8766 version= 6
+Financial state: posted= 1000.0000 reserved= 0.0000 available= 1000.0000 version= 7
+PASS: Exact four-decimal reservation precision preserved
+PASS: Reservation and balance reconciliation
+PASS: RES-18: Original financial books unchanged
+=== FINAL RESERVATION FINANCIAL STATE ===
+{
+  "currency": "CAD",
+  "posted_balance": "1000.0000",
+  "reserved_balance": "0.0000",
+  "available_balance": "1000.0000",
+  "released_reservations": 3,
+  "additional_journals": 0,
+  "additional_journal_lines": 0,
+  "outbox_events": 0,
+  "reservation_balance_discrepancies": 0
+}
+PASS: Runtime resource limits and continuity
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.03",
+  "validation": "financial-reservations",
+  "checks_passed": 37,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+=== HISTORICAL IMPLEMENTATION PROTECTION ===
+=== GOVERNANCE PROTECTION ===
+=== CHANGE INVENTORY ===
+ M scripts/engineering/postgresql/validate-service-schemas.py
+ M services/ledger/infrastructure/permissions.sql
+?? scripts/engineering/postgresql/validate-ledger-reservations.py
+?? services/ledger/infrastructure/migrations/V003__ledger_reservations.sql
+PASS: Reservation financial acceptance completed

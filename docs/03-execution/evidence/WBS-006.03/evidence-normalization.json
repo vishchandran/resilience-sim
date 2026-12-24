@@ -1,0 +1,20 @@
+{
+  "purpose": "Repository evidence formatting compliance",
+  "original_evidence_retained_locally": true,
+  "normalized_files": [
+    {
+      "file": "compatibility-correction.txt",
+      "original_sha256": "dc1d4330dc57dac23de07a167d7b4a2a12d1ca2eae3582427377934e8ccc502c",
+      "normalized_sha256": "ae1da4946806529fc780aaa3a30d78a310720ae4b35af5e00767fe44b4d26b7e",
+      "transformation": "Line-ending and trailing-whitespace normalization",
+      "original_retained_at": "/tmp/wbs-00603-compatibility-correction.txt"
+    },
+    {
+      "file": "implementation.txt",
+      "original_sha256": "ce16da05efcb1e87788d37cd5682eafcff0979e7ff29dd6efacae2000c1d9569",
+      "normalized_sha256": "f9cbddefdc2b1931b2ad53437d19cb2c9d5833df0132abb462609dc8f28d3528",
+      "transformation": "Line-ending and trailing-whitespace normalization",
+      "original_retained_at": "/tmp/wbs-00603-implementation.txt"
+    }
+  ]
+}

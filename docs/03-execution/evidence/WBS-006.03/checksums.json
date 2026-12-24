@@ -1,0 +1,70 @@
+[
+  {
+    "file": "acceptance-summary.json",
+    "sha256": "7fd24c4476cb46ec967b6ccef5db5d172b2e6747efdca1748ac3752226233d3d"
+  },
+  {
+    "file": "baseline-inspection.txt",
+    "sha256": "0f4b8f6fbaa9a7b23e57b10fc3f4a6b9cb748759e5630389e3f35720ed1d7498"
+  },
+  {
+    "file": "compatibility-correction.txt",
+    "sha256": "ae1da4946806529fc780aaa3a30d78a310720ae4b35af5e00767fe44b4d26b7e"
+  },
+  {
+    "file": "compatibility-inspection.txt",
+    "sha256": "42a816e4545d74b7294ab61020fee56a9e57a78773cf90b3ff431417db0f4bdf"
+  },
+  {
+    "file": "evidence-normalization.json",
+    "sha256": "6ff99375b060a41656d9d480fdb1df09487dd668cccc4ed0f2b6298d5affab31"
+  },
+  {
+    "file": "extended-validation.txt",
+    "sha256": "762a3be131dc85125bb2a480f09b2c6667315903f72ecbd195ff1c4d62f25f37"
+  },
+  {
+    "file": "financial-validation.txt",
+    "sha256": "d258f8582ec9f35093496ba7027153b2c5cebe6d18117686c8a8e15440ccfb79"
+  },
+  {
+    "file": "implementation-checksums.json",
+    "sha256": "f1bc166a6f8d3de15a738ab3850eece77e1e7922f8ed9f56271ad21817d07a4e"
+  },
+  {
+    "file": "implementation.txt",
+    "sha256": "f9cbddefdc2b1931b2ad53437d19cb2c9d5833df0132abb462609dc8f28d3528"
+  },
+  {
+    "file": "locking-control.txt",
+    "sha256": "caa5d57a0829de41238e5ad50a36b524ff87db302cbd40593c444c1994aea380"
+  },
+  {
+    "file": "low-findings-review.txt",
+    "sha256": "5e9792aade96d29d7a18c7b90cdacdcba416f56d2ad1988b791c46af8538986f"
+  },
+  {
+    "file": "migration-regression.txt",
+    "sha256": "103560d58e4b8efdd4d79433c66b8a1f5c0d405025eb804fd957af384902d6b3"
+  },
+  {
+    "file": "root-cause-analysis.md",
+    "sha256": "66976f723cb77faea40fe04dfc61aef28819bf39dccc56f66d48d089eebcaec4"
+  },
+  {
+    "file": "source-security-initial-failure.txt",
+    "sha256": "94ba721db66d7a5b2f5f812329fb2de19e0120db946abdb219b6ce20a2f4aba6"
+  },
+  {
+    "file": "source-security.txt",
+    "sha256": "c50face5853a01078934de234c86c3cdfa087e943d5e6b39d39315f1e42db749"
+  },
+  {
+    "file": "targeted-bandit.json",
+    "sha256": "9ff0c47a492277bb9ac91a2c7e24b17996a2aa4519157ef16b0a08e6e5027f60"
+  },
+  {
+    "file": "test-integration.txt",
+    "sha256": "04338ef74537e86dc6b3c9a13bcadf88c65ac9405aa7d426e25bc303ede567b3"
+  }
+]
