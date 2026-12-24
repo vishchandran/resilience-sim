@@ -1,0 +1,82 @@
+[
+  {
+    "path": "scripts/engineering/postgresql/apply-migrations.py",
+    "sha256": "e35918f856c438f022c64283ec260f1b67f12d7c9cfb94f3747fe53c291004df"
+  },
+  {
+    "path": "scripts/engineering/postgresql/validate-service-schemas.py",
+    "sha256": "4cc7f72b5558c66950d375e58950d50debe1062f6ab38c78319882f76286b5dc"
+  },
+  {
+    "path": "services/compliance/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "d7842626319d906e16a6b48c2d162d60bb05897dddaf18cb7e9acf96ff80610d"
+  },
+  {
+    "path": "services/compliance/infrastructure/permissions.sql",
+    "sha256": "983b85b2d274fae7bd2fbcfe5439f85d5738cebd7455cb0157a7c325a7e498d9"
+  },
+  {
+    "path": "services/fraud-risk/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "cb6ea516c9f9cd38d1961bcb973bf616d44a6cfefbb5e41f970808ebab2fa32b"
+  },
+  {
+    "path": "services/fraud-risk/infrastructure/permissions.sql",
+    "sha256": "6ca7d189b8fb153372a6f221bf404377763b97dc282ab712be6373fa6455ea34"
+  },
+  {
+    "path": "services/fx-pricing/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "3879323953185f2cdcdf02babe1c33d705cc99177e3b235a8683127c1c34afac"
+  },
+  {
+    "path": "services/fx-pricing/infrastructure/permissions.sql",
+    "sha256": "75830ea00f3afbe2f52ee63d4e20213f28b896c65566cc1b54071e8d004020b4"
+  },
+  {
+    "path": "services/gmt/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "444b7e02368ff4a3a8d642ae03590444f121dfafc43d16a4c500d332eeac4f89"
+  },
+  {
+    "path": "services/gmt/infrastructure/permissions.sql",
+    "sha256": "0f972f5196fb803d10911d245e45fe5ad5d0d488503f790ab45e7faea051fcd6"
+  },
+  {
+    "path": "services/gmt-network/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "8409d769c3a9485fa48f72b5a8a85cf0e25367c003f767062c42fd504920446d"
+  },
+  {
+    "path": "services/gmt-network/infrastructure/permissions.sql",
+    "sha256": "09dc0f752b34bd6e795e46646fe712409f6eaf11e2eba1d197ad8993b9c97e1c"
+  },
+  {
+    "path": "services/ledger/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "fab803afc4ebb40e7f31b6ea994e070fa87a6a1f0c0450cb0973994fb1208138"
+  },
+  {
+    "path": "services/ledger/infrastructure/permissions.sql",
+    "sha256": "bb37ec1f587f3d7e29c132a3f4fc7f8bd8ac56e8dfb4f7afcb40907feac7c235"
+  },
+  {
+    "path": "services/reconciliation/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "a3434c085cb3d61ee37e373d45b2a481dc3cb5c4b15ca8d629ca4edd197b9c0b"
+  },
+  {
+    "path": "services/reconciliation/infrastructure/permissions.sql",
+    "sha256": "c08505a00a4ed89e5e285c07c4cb0ff3c9a8019a364e342fc27756d0b1d41dc0"
+  },
+  {
+    "path": "services/wire/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "7aaaa25a750a1817584cdace7a37132cf62069d626cbf9d2fcef3ef8749dd54e"
+  },
+  {
+    "path": "services/wire/infrastructure/permissions.sql",
+    "sha256": "82661613f20d7a710ad2655fee15510ad243412e4c27622015d6735a244dfe12"
+  },
+  {
+    "path": "services/wire-network/infrastructure/migrations/V001__initial_schema.sql",
+    "sha256": "49af25bd971c2b86050fef3fcf9031f3ac508d105c70d96409fe8be48f140cc6"
+  },
+  {
+    "path": "services/wire-network/infrastructure/permissions.sql",
+    "sha256": "10fd61e37666f12c3ea69e071ca37e09788f7de7a7b3d855f4c72bfa13aa3647"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "services_validated": 9,
+  "business_tables": 46,
+  "checks_passed": 190,
+  "cross_database_denials": 72,
+  "cleanup": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "wbs": "WBS-006.01",
+  "status": "LOCAL_COMPONENT_ACCEPTANCE_PASS",
+  "baseline_effort_hours": 4,
+  "actual_effort_hours": null,
+  "hosted_ci": "PENDING",
+  "physical_database_isolation_validated": false,
+  "application_credential_authentication_validated": false,
+  "independent_security_clearance": false,
+  "historical_independent_go_findings": 8,
+  "governance_publication_authorized": false,
+  "source_baseline": "f2efa423b6fa0abbc4189a57d5674fa418a8fa5c"
+}
