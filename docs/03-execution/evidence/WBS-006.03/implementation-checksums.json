@@ -1,0 +1,18 @@
+[
+  {
+    "path": "services/ledger/infrastructure/migrations/V003__ledger_reservations.sql",
+    "sha256": "1102764ce6d73ae60e64c628b08e8766b52e0050ca68e5f2ffe8014ca53402b7"
+  },
+  {
+    "path": "services/ledger/infrastructure/permissions.sql",
+    "sha256": "fcf6873427b710ed266164cd988eaa1d82515180423752808fd7c225a46c1bdc"
+  },
+  {
+    "path": "scripts/engineering/postgresql/validate-service-schemas.py",
+    "sha256": "6851259a7b5256027745d9c147a2ce1608585737a0cc43474567529d58fe3d79"
+  },
+  {
+    "path": "scripts/engineering/postgresql/validate-ledger-reservations.py",
+    "sha256": "a659ef3d365f575e1c1b92673e06eb1b9e6e4bc0979aac593ddcdd771f7b18b5"
+  }
+]

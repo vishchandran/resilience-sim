@@ -1,0 +1,17 @@
+PASS: Bounded lock wait configured for both functions
+PASS: PostgreSQL native lock timeout outcome retained
+=== LOCKING CONTROL REVIEW ===
+17:SET lock_timeout = '500ms'
+42:    PERFORM pg_advisory_xact_lock(
+50:    FOR UPDATE;
+60:    FOR UPDATE;
+114:        RAISE EXCEPTION 'Insufficient available funds';
+159:SET lock_timeout = '500ms'
+178:    FOR UPDATE;
+188:    FOR UPDATE;
+198:    FOR UPDATE;
+=== UPDATED MIGRATION CHECKSUM ===
+1102764ce6d73ae60e64c628b08e8766b52e0050ca68e5f2ffe8014ca53402b7  services/ledger/infrastructure/migrations/V003__ledger_reservations.sql
+=== HISTORICAL MIGRATION PROTECTION ===
+=== GOVERNANCE PROTECTION ===
+PASS: Bounded locking implementation completed

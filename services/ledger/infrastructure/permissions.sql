@@ -24,4 +24,13 @@ REVOKE ALL ON FUNCTION public.post_opening_balance(
     UUID, UUID, UUID, UUID, UUID, TEXT, TEXT, NUMERIC
 ) FROM PUBLIC, ledger_app;
 
+
+REVOKE ALL ON FUNCTION public.reserve_funds(
+    UUID, UUID, UUID, TEXT, UUID, TEXT, NUMERIC
+) FROM PUBLIC, ledger_app;
+
+REVOKE ALL ON FUNCTION public.release_reservation(
+    UUID, UUID, TEXT, UUID
+) FROM PUBLIC, ledger_app;
+
 COMMIT;

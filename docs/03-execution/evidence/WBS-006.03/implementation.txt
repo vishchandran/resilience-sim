@@ -1,0 +1,35 @@
+PASS: V003 reservation migration created
+PASS: Reservation and release functions defined
+PASS: Owner-only permission policy retained
+=== IMPLEMENTATION INTEGRITY ===
+PASS: V001 and V002 unchanged
+=== IMPLEMENTATION CHECKSUMS ===
+b2710a4cc34f555e0e4d985ec60a4ecc12469d26bc8803cf409e98ebb363f015  services/ledger/infrastructure/migrations/V003__ledger_reservations.sql
+fcf6873427b710ed266164cd988eaa1d82515180423752808fd7c225a46c1bdc  services/ledger/infrastructure/permissions.sql
+6851259a7b5256027745d9c147a2ce1608585737a0cc43474567529d58fe3d79  scripts/engineering/postgresql/validate-service-schemas.py
+=== PERMISSION CHANGE REVIEW ===
+diff --git a/services/ledger/infrastructure/permissions.sql b/services/ledger/infrastructure/permissions.sql
+index ef7eaef..dd8106d 100644
+--- a/services/ledger/infrastructure/permissions.sql
++++ b/services/ledger/infrastructure/permissions.sql
+@@ -24,4 +24,13 @@ REVOKE ALL ON FUNCTION public.post_opening_balance(
+     UUID, UUID, UUID, UUID, UUID, TEXT, TEXT, NUMERIC
+ ) FROM PUBLIC, ledger_app;
+
++
++REVOKE ALL ON FUNCTION public.reserve_funds(
++    UUID, UUID, UUID, TEXT, UUID, TEXT, NUMERIC
++) FROM PUBLIC, ledger_app;
++
++REVOKE ALL ON FUNCTION public.release_reservation(
++    UUID, UUID, TEXT, UUID
++) FROM PUBLIC, ledger_app;
++
+ COMMIT;
+=== GOVERNANCE PROTECTION ===
+PASS: Governance and main unchanged
+=== CHANGE INVENTORY ===
+ M scripts/engineering/postgresql/validate-service-schemas.py
+ M services/ledger/infrastructure/permissions.sql
+?? services/ledger/infrastructure/migrations/V003__ledger_reservations.sql
+PASS: WBS-006.03 implementation files created

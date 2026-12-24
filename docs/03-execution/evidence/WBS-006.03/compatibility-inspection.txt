@@ -1,0 +1,448 @@
+=== MIGRATION VALIDATION FUNCTIONS ===
+def migrate(directory, database, role, check=True):
+    return run([
+        sys.executable,
+        str(ROOT / "scripts/engineering/postgresql/apply-migrations.py"),
+        "--directory", str(directory),
+        "--container", CONTAINER,
+        "--database", database,
+        "--role", role
+    ], check=check)
+
+
+def validate_service(service, expected_tables):
+    database = service.replace("-", "_")
+    owner = database + "_migration"
+    app = database + "_app"
+
+    directory = (
+        ROOT / "services" / service / "infrastructure"
+    )
+
+    sql("postgres", "postgres", f"""
+        CREATE ROLE {owner} LOGIN
+            NOSUPERUSER NOCREATEDB NOCREATEROLE
+            NOREPLICATION NOBYPASSRLS;
+
+        CREATE ROLE {app} LOGIN
+            NOSUPERUSER NOCREATEDB NOCREATEROLE
+            NOREPLICATION NOBYPASSRLS;
+
+        CREATE DATABASE {database} OWNER {owner};
+
+        REVOKE ALL ON DATABASE {database} FROM PUBLIC;
+
+        GRANT CONNECT ON DATABASE {database}
+            TO {owner}, {app};
+    """)
+
+    record(f"{service}: dedicated database and roles")
+
+    first = migrate(
+        directory / "migrations", database, owner
+    )
+
+    assert "APPLIED: V001__initial_schema.sql" in first.stdout
+
+    count = value(database, owner, """
+        SELECT count(*)
+        FROM information_schema.tables
+        WHERE table_schema = 'public'
+          AND table_type = 'BASE TABLE';
+    """)
+
+    assert int(count) == expected_tables, (
+        service, count, expected_tables
+    )
+
+    record(f"{service}: {expected_tables} business tables")
+
+    second = migrate(
+        directory / "migrations", database, owner
+    )
+
+    assert "SKIPPED: V001__initial_schema.sql" in second.stdout
+
+    assert value(database, owner, """
+        SELECT count(*)
+        FROM migration_control.schema_migrations;
+    """) == "1"
+
+    record(f"{service}: repeat migration is idempotent")
+
+    sql(
+        database, owner,
+        (directory / "permissions.sql").read_text()
+    )
+
+    record(f"{service}: permission policy applied")
+
+    tables = value(database, owner, """
+        SELECT tablename
+        FROM pg_tables
+        WHERE schemaname = 'public'
+        ORDER BY tablename;
+    """).splitlines()
+
+    for table in tables:
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'SELECT'
+            );
+        """) == "t"
+
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'DELETE'
+            );
+        """) == "f"
+
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'TRUNCATE'
+            );
+        """) == "f"
+
+    record(f"{service}: read access and destructive grants checked")
+
+    denied(
+        database, app,
+        "CREATE TABLE unauthorized_table(id integer);",
+        "permission denied"
+    )
+
+    record(f"{service}: application DDL denied")
+
+    denied(
+        database, app,
+        "SELECT * FROM migration_control.schema_migrations;",
+        "permission denied"
+    )
+
+    record(f"{service}: migration metadata access denied")
+
+    denied(
+        database, app,
+        "UPDATE public.outbox_events SET payload = '{}'::jsonb;",
+        "permission denied"
+    )
+
+    record(f"{service}: outbox payload modification denied")
+
+    sql(database, app, """
+        UPDATE public.outbox_events
+        SET published_at = now(), attempt_count = 1
+        WHERE false;
+    """)
+
+    record(f"{service}: outbox status update permitted")
+
+    policy = (directory / "permissions.sql").read_text()
+
+    append_only = re.findall(
+        r"GRANT SELECT, INSERT ON public\.([a-z_]+)",
+        policy
+    )
+
+    for table in append_only:
+        if table == "outbox_events":
+            continue
+
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'UPDATE'
+            );
+        """) == "f"
+
+    record(f"{service}: append-only grants verified")
+
+    if service == "ledger":
+        for table in (
+            "accounts", "account_balances",
+            "reservations", "journals", "journal_lines"
+        ):
+            for privilege in ("INSERT", "UPDATE"):
+                assert value(database, app, f"""
+                    SELECT has_table_privilege(
+                        current_user,
+                        'public.{table}',
+                        '{privilege}'
+                    );
+                """) == "f"
+
+        record("ledger: direct financial writes denied")
+
+
+
+def validate_migration_resilience():
+    import concurrent.futures
+    import shutil
+
+    database = "ledger"
+    owner = "ledger_migration"
+
+    original = (
+        ROOT / "services/ledger/infrastructure/migrations"
+    )
+
+    with tempfile.TemporaryDirectory(
+        prefix="wbs00601-migration-"
+    ) as temporary:
+        directory = Path(temporary)
+
+        initial = directory / "V001__initial_schema.sql"
+
+        shutil.copyfile(
+            original / initial.name, initial
+        )
+
+        initial.write_text(
+            initial.read_text() + "\n-- tampered migration\n"
+        )
+
+        result = migrate(
+            directory, database, owner, check=False
+        )
+
+        assert result.returncode != 0
+        assert "Historical migration mismatch" in result.stderr
+
+        record("Migration: historical checksum tampering rejected")
+
+        shutil.copyfile(
+            original / initial.name, initial
+        )
+
+        second = directory / "V002__validation_probe.sql"
+
+        second.write_text("""
+CREATE TABLE migration_rollback_probe (
+    id INTEGER PRIMARY KEY
+);
+
+INSERT INTO migration_rollback_probe VALUES (1);
+INSERT INTO migration_rollback_probe VALUES (1);
+""")
+
+        result = migrate(
+            directory, database, owner, check=False
+        )
+
+        assert result.returncode != 0
+        assert "duplicate key" in result.stderr.lower()
+
+        assert value(database, owner, """
+            SELECT to_regclass(
+                'public.migration_rollback_probe'
+            ) IS NULL;
+        """) == "t"
+
+        assert value(database, owner, """
+            SELECT count(*)
+            FROM migration_control.schema_migrations
+            WHERE version = 2;
+        """) == "0"
+
+        record("Migration: failed DDL and DML rolled back")
+        record("Migration: failed version not recorded")
+
+        second.write_text("""
+CREATE TABLE migration_rollback_probe (
+    id INTEGER PRIMARY KEY
+);
+
+INSERT INTO migration_rollback_probe VALUES (1);
+""")
+
+        result = migrate(directory, database, owner)
+
+        assert "APPLIED: V002__validation_probe.sql" in result.stdout
+
+        assert value(database, owner, """
+            SELECT count(*) FROM migration_rollback_probe;
+        """) == "1"
+
+        record("Migration: corrected migration successfully retried")
+
+        third = directory / "V003__concurrency_probe.sql"
+
+        third.write_text("""
+SELECT pg_sleep(2);
+
+CREATE TABLE migration_concurrency_probe (
+    id INTEGER PRIMARY KEY
+);
+
+INSERT INTO migration_concurrency_probe VALUES (1);
+""")
+
+        with concurrent.futures.ThreadPoolExecutor(
+            max_workers=2
+        ) as executor:
+            futures = [
+                executor.submit(
+                    migrate, directory, database, owner
+                )
+                for _ in range(2)
+            ]
+
+            results = [
+                future.result(timeout=60)
+                for future in futures
+            ]
+
+        output = "\n".join(
+            result.stdout for result in results
+        )
+
+        assert output.count(
+            "APPLIED: V003__concurrency_probe.sql"
+        ) == 1
+
+        assert output.count(
+            "SKIPPED: V003__concurrency_probe.sql"
+        ) == 1
+
+        assert value(database, owner, """
+            SELECT count(*)
+            FROM migration_control.schema_migrations
+            WHERE version = 3;
+        """) == "1"
+
+        assert value(database, owner, """
+            SELECT count(*)
+            FROM migration_concurrency_probe;
+        """) == "1"
+
+        record("Migration: concurrent execution serialized")
+        record("Migration: concurrent version recorded exactly once")
+
+
+=== MIGRATION COUNT ASSUMPTIONS ===
+131:    assert "APPLIED: V001__initial_schema.sql" in first.stdout
+150:    assert "SKIPPED: V001__initial_schema.sql" in second.stdout
+154:        FROM migration_control.schema_migrations;
+204:        "SELECT * FROM migration_control.schema_migrations;",
+279:        initial = directory / "V001__initial_schema.sql"
+302:        second = directory / "V002__validation_probe.sql"
+328:            FROM migration_control.schema_migrations
+345:        assert "APPLIED: V002__validation_probe.sql" in result.stdout
+385:            "APPLIED: V003__concurrency_probe.sql"
+389:            "SKIPPED: V003__concurrency_probe.sql"
+394:            FROM migration_control.schema_migrations
+=== LEDGER PERMISSIONS ===
+-- WBS-006.01: service-owned application grants
+-- Service: ledger
+BEGIN;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM ledger_app;
+GRANT USAGE ON SCHEMA public TO ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, ledger_app;
+REVOKE ALL ON SCHEMA migration_control FROM PUBLIC, ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA migration_control FROM PUBLIC, ledger_app;
+ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+GRANT SELECT ON public.accounts TO ledger_app;
+GRANT SELECT ON public.account_balances TO ledger_app;
+GRANT SELECT ON public.reservations TO ledger_app;
+GRANT SELECT ON public.journals TO ledger_app;
+GRANT SELECT ON public.journal_lines TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT UPDATE (published_at, attempt_count) ON public.outbox_events TO ledger_app;
+REVOKE ALL ON FUNCTION public.create_account(
+    UUID, UUID, TEXT, TEXT, TEXT
+) FROM PUBLIC, ledger_app;
+
+REVOKE ALL ON FUNCTION public.post_opening_balance(
+    UUID, UUID, UUID, UUID, UUID, TEXT, TEXT, NUMERIC
+) FROM PUBLIC, ledger_app;
+
+COMMIT;
+=== LEDGER MIGRATION INVENTORY ===
+total 32
+-rw-r--r--  1 vishnuchandran  staff  3711 Dec 23 19:58 V001__initial_schema.sql
+-rw-r--r--  1 vishnuchandran  staff  8606 Dec 23 21:40 V002__ledger_posting_functions.sql
+=== APPROVED LOCKING DESIGN ===
+![DATA-07 — Cross-product concurrent funds reservation](../04-data/DATA-07-concurrent-funds-reservation.svg)
+
+The Ledger serializes conflicting funds reservations against the
+same authoritative customer account.
+
+The diagram uses an illustrative available balance of CAD 1,000.
+
+GMT requests CAD 700 and Wire requests CAD 600 concurrently.
+GMT acquires the account lock first and successfully reserves funds.
+
+Wire subsequently rechecks the remaining CAD 300 and receives
+an insufficient-funds result.
+
+| Control | Design |
+|---|---|
+| Locking | PostgreSQL row-level locking using SELECT FOR UPDATE |
+| Funds validation | Recheck authoritative available balance while locked |
+| Transaction duration | Short and bounded |
+| External dependency calls | Prohibited inside the account-lock transaction |
+| Lock contention | Bounded wait and controlled retry |
+| Duplicate reservation | Stable reservation identity and uniqueness enforcement |
+| Lock timeout | Technical outcome, not insufficient-funds rejection |
+
+The first successfully committed reservation wins.
+
+SKIP LOCKED is not used to bypass the authoritative account
+funds check.
+
+The reservation operation must remain correct when GMT and Wire
+requests arrive simultaneously across multiple service instances.
+
+Monitor lock wait duration, transaction duration, contention,
+timeouts and database connection-pool saturation.
+
+Validate the effect of contention on GMT and Wire latency targets.
+
+#### 2.4.4 Transactional outbox and durable event processing
+
+##### Ledger transaction and event publication
+
+![DATA-08 — Ledger transactional outbox](../04-data/DATA-08-ledger-outbox.svg)
+
+The following changes are committed atomically within the Ledger DB:
+
+- Customer debit and product clearing credit.
+- Reservation consumption.
+- Financial journal and balance updates.
+- Durable outbox event.
+
+A successful financial response is returned only after the required
+database durability condition is satisfied.
+
+The outbox publisher independently publishes committed events
+to the messaging platform.
+
+The publication marker is updated only after the required messaging
+durability acknowledgement.
+
+If publication succeeds but updating the publication marker fails,
+the event may be published again using the same event identity.
+
+##### Consumer transaction and duplicate protection
+
+![DATA-09 — Idempotent consumer processing](../04-data/DATA-09-consumer-idempotency.svg)
+
+The product consumer records the incoming event identity, updates
+the applicable transaction state and persists subsequent processing
+intent within one local database transaction.
+
+The consumer acknowledges the message only after durable commit.
+
+| Failure boundary | Recovery behaviour |
+|---|---|
+| Ledger commit succeeds but response is lost | Query original financial operation |
+| Ledger commits before product state is updated | Recover through durable event and operation verification |
+| Outbox publication fails | Retry the same event |
+| Event is published twice | Consumer inbox deduplicates event identity |
+| Consumer fails before local commit | Redeliver and process safely |
+| Consumer commits before message acknowledgement | Redeliver and recognize existing inbox record |
+| Product submission is interrupted | Recover durable processing intent |
+
+=== BASELINE INTEGRITY ===
+PASS: Read-only compatibility inspection completed

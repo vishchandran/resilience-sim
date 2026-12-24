@@ -1,0 +1,96 @@
+=== FINDINGS BY FILE AND RULE ===
+validate-ledger-reservations.py LOW B101 55
+validate-service-schemas.py LOW B101 36
+validate-service-schemas.py LOW B404 1
+validate-service-schemas.py LOW B603 1
+=== NEW RESERVATION HARNESS FINDINGS ===
+B101 LOW line 105
+B101 LOW line 154
+B101 LOW line 195
+B101 LOW line 211
+B101 LOW line 220
+B101 LOW line 221
+B101 LOW line 222
+B101 LOW line 246
+B101 LOW line 254
+B101 LOW line 255
+B101 LOW line 259
+B101 LOW line 260
+B101 LOW line 270
+B101 LOW line 334
+B101 LOW line 338
+B101 LOW line 344
+B101 LOW line 351
+B101 LOW line 357
+B101 LOW line 385
+B101 LOW line 387
+B101 LOW line 391
+B101 LOW line 434
+B101 LOW line 440
+B101 LOW line 446
+B101 LOW line 452
+B101 LOW line 489
+B101 LOW line 526
+B101 LOW line 563
+B101 LOW line 571
+B101 LOW line 597
+B101 LOW line 598
+B101 LOW line 666
+B101 LOW line 667
+B101 LOW line 668
+B101 LOW line 678
+B101 LOW line 680
+B101 LOW line 681
+B101 LOW line 685
+B101 LOW line 686
+B101 LOW line 688
+B101 LOW line 699
+B101 LOW line 705
+B101 LOW line 714
+B101 LOW line 723
+B101 LOW line 727
+B101 LOW line 731
+B101 LOW line 756
+B101 LOW line 757
+B101 LOW line 758
+B101 LOW line 840
+B101 LOW line 853
+B101 LOW line 854
+B101 LOW line 855
+B101 LOW line 856
+B101 LOW line 857
+PASS: New reservation harness findings are test assertions only
+=== EXISTING NON-ASSERTION FINDINGS ===
+File: ./scripts/engineering/postgresql/validate-service-schemas.py
+Rule: B404
+Severity: LOW
+Line: 8
+Code: 7 import secrets
+8 import subprocess
+9 import sys
+Description: Consider possible security implications associated with the subprocess module.
+File: ./scripts/engineering/postgresql/validate-service-schemas.py
+Rule: B603
+Severity: LOW
+Line: 38
+Code: 37 def run(args, data=None, check=True):
+38     result = subprocess.run(
+39         args,
+40         input=data,
+41         text=True,
+42         stdout=subprocess.PIPE,
+43         stderr=subprocess.PIPE
+44     )
+45
+Description: subprocess call - check for execution of untrusted input.
+PASS: Non-assertion findings confined to existing harness
+=== FINDINGS RECONCILIATION ===
+Previous repository low findings: 174
+Current repository low findings: 231
+Net additional findings: 57
+New reservation harness findings: 55
+Net existing-harness change: 2
+PASS: Targeted low-severity review completed
+=== EXISTING SUBPROCESS IMPLEMENTATION PROTECTION ===
+PASS: Existing subprocess execution helper unchanged
+PASS: Low-severity findings reconciliation completed

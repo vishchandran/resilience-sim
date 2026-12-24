@@ -1,0 +1,141 @@
+PASS: All nine compatibility corrections applied
+PASS: Python syntax validated
+=== COMPATIBILITY CHANGE REVIEW ===
+diff --git a/scripts/engineering/postgresql/validate-service-schemas.py b/scripts/engineering/postgresql/validate-service-schemas.py
+index 70ceeac..2f35b4f 100755
+--- a/scripts/engineering/postgresql/validate-service-schemas.py
++++ b/scripts/engineering/postgresql/validate-service-schemas.py
+@@ -128,7 +128,14 @@ def validate_service(service, expected_tables):
+         directory / "migrations", database, owner
+     )
+
+-    assert "APPLIED: V001__initial_schema.sql" in first.stdout
++    migrations = sorted(
++        (directory / "migrations").glob("V*.sql")
++    )
++
++    assert migrations
++
++    for migration in migrations:
++        assert f"APPLIED: {migration.name}" in first.stdout
+
+     count = value(database, owner, """
+         SELECT count(*)
+@@ -147,12 +154,13 @@ def validate_service(service, expected_tables):
+         directory / "migrations", database, owner
+     )
+
+-    assert "SKIPPED: V001__initial_schema.sql" in second.stdout
++    for migration in migrations:
++        assert f"SKIPPED: {migration.name}" in second.stdout
+
+     assert value(database, owner, """
+         SELECT count(*)
+         FROM migration_control.schema_migrations;
+-    """) == "1"
++    """) == str(len(migrations))
+
+     record(f"{service}: repeat migration is idempotent")
+
+@@ -276,11 +284,24 @@ def validate_migration_resilience():
+     ) as temporary:
+         directory = Path(temporary)
+
+-        initial = directory / "V001__initial_schema.sql"
++        migrations = sorted(original.glob("V*.sql"))
+
+-        shutil.copyfile(
+-            original / initial.name, initial
+-        )
++        assert migrations
++
++        for migration in migrations:
++            shutil.copyfile(
++                migration, directory / migration.name
++            )
++
++        versions = [
++            int(migration.name.split("__", 1)[0][1:])
++            for migration in migrations
++        ]
++
++        rollback_version = max(versions) + 1
++        concurrency_version = rollback_version + 1
++
++        initial = directory / "V001__initial_schema.sql"
+
+         initial.write_text(
+             initial.read_text() + "\n-- tampered migration\n"
+@@ -299,7 +320,9 @@ def validate_migration_resilience():
+             original / initial.name, initial
+         )
+
+-        second = directory / "V002__validation_probe.sql"
++        second = directory / (
++            f"V{rollback_version:03d}__validation_probe.sql"
++        )
+
+         second.write_text("""
+ CREATE TABLE migration_rollback_probe (
+@@ -325,9 +348,8 @@ INSERT INTO migration_rollback_probe VALUES (1);
+
+         assert value(database, owner, """
+             SELECT count(*)
+-            FROM migration_control.schema_migrations
+-            WHERE version = 2;
+-        """) == "0"
++            FROM migration_control.schema_migrations;
++        """) == str(len(migrations))
+
+         record("Migration: failed DDL and DML rolled back")
+         record("Migration: failed version not recorded")
+@@ -342,7 +364,7 @@ INSERT INTO migration_rollback_probe VALUES (1);
+
+         result = migrate(directory, database, owner)
+
+-        assert "APPLIED: V002__validation_probe.sql" in result.stdout
++        assert f"APPLIED: {second.name}" in result.stdout
+
+         assert value(database, owner, """
+             SELECT count(*) FROM migration_rollback_probe;
+@@ -350,7 +372,9 @@ INSERT INTO migration_rollback_probe VALUES (1);
+
+         record("Migration: corrected migration successfully retried")
+
+-        third = directory / "V003__concurrency_probe.sql"
++        third = directory / (
++            f"V{concurrency_version:03d}__concurrency_probe.sql"
++        )
+
+         third.write_text("""
+ SELECT pg_sleep(2);
+@@ -382,18 +406,17 @@ INSERT INTO migration_concurrency_probe VALUES (1);
+         )
+
+         assert output.count(
+-            "APPLIED: V003__concurrency_probe.sql"
++            f"APPLIED: {third.name}"
+         ) == 1
+
+         assert output.count(
+-            "SKIPPED: V003__concurrency_probe.sql"
++            f"SKIPPED: {third.name}"
+         ) == 1
+
+         assert value(database, owner, """
+             SELECT count(*)
+-            FROM migration_control.schema_migrations
+-            WHERE version = 3;
+-        """) == "1"
++            FROM migration_control.schema_migrations;
++        """) == str(len(migrations) + 2)
+
+         assert value(database, owner, """
+             SELECT count(*)
+=== HISTORICAL MIGRATION PROTECTION ===
+PASS: Historical migrations unchanged
+=== GOVERNANCE PROTECTION ===
+PASS: Governance and main unchanged
+=== CHANGE SCOPE ===
+ M scripts/engineering/postgresql/validate-service-schemas.py
+PASS: Only the schema validation harness modified
