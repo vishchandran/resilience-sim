@@ -13,7 +13,7 @@
   },
   {
     "file": "implementation-checksums.json",
-    "sha256": "b07c22aa58ce0ee0bdc175c5adb4b6c5e9a0c7ab952d8ade80741fa42624fc0c"
+    "sha256": "091e6a58fb3264063a5c795956476652bcb9e8e77096ed610be023d182258407"
   },
   {
     "file": "postgresql-scan.json",
@@ -42,5 +42,13 @@
   {
     "file": "wbs-00601-security-assessment-corrected.txt",
     "sha256": "9d1c7f09af7c919ffd340e7815a4d86e2f9720862a2a25d494b3874d01ca3881"
+  },
+  {
+    "file": "post-remediation-runtime.txt",
+    "sha256": "26bb336ff1e53112eb4c627f17613bd567ac67493c210a92ff4019d2eef13428"
+  },
+  {
+    "file": "source-security-remediation.txt",
+    "sha256": "6097cedfeafb89a9d0f689d731268af0f4d9fa6ebb9f7578e0b2b30958d4effc"
   }
 ]

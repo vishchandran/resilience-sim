@@ -1,0 +1,210 @@
+=== REMEDIATION BOUNDARY ===
+PASS: scripts/engineering/postgresql/apply-migrations.py
+PASS: scripts/engineering/postgresql/validate-service-schemas.py
+PASS: Only authorized remediation changes present
+=== POST-REMEDIATION RUNTIME REGRESSION ===
+PASS: PostgreSQL readiness
+PASS: PostgreSQL major version 17
+PASS: ledger: dedicated database and roles
+PASS: ledger: 6 business tables
+PASS: ledger: repeat migration is idempotent
+PASS: ledger: permission policy applied
+PASS: ledger: read access and destructive grants checked
+PASS: ledger: application DDL denied
+PASS: ledger: migration metadata access denied
+PASS: ledger: outbox payload modification denied
+PASS: ledger: outbox status update permitted
+PASS: ledger: append-only grants verified
+PASS: ledger: direct financial writes denied
+PASS: gmt: dedicated database and roles
+PASS: gmt: 5 business tables
+PASS: gmt: repeat migration is idempotent
+PASS: gmt: permission policy applied
+PASS: gmt: read access and destructive grants checked
+PASS: gmt: application DDL denied
+PASS: gmt: migration metadata access denied
+PASS: gmt: outbox payload modification denied
+PASS: gmt: outbox status update permitted
+PASS: gmt: append-only grants verified
+PASS: wire: dedicated database and roles
+PASS: wire: 6 business tables
+PASS: wire: repeat migration is idempotent
+PASS: wire: permission policy applied
+PASS: wire: read access and destructive grants checked
+PASS: wire: application DDL denied
+PASS: wire: migration metadata access denied
+PASS: wire: outbox payload modification denied
+PASS: wire: outbox status update permitted
+PASS: wire: append-only grants verified
+PASS: compliance: dedicated database and roles
+PASS: compliance: 4 business tables
+PASS: compliance: repeat migration is idempotent
+PASS: compliance: permission policy applied
+PASS: compliance: read access and destructive grants checked
+PASS: compliance: application DDL denied
+PASS: compliance: migration metadata access denied
+PASS: compliance: outbox payload modification denied
+PASS: compliance: outbox status update permitted
+PASS: compliance: append-only grants verified
+PASS: fraud-risk: dedicated database and roles
+PASS: fraud-risk: 5 business tables
+PASS: fraud-risk: repeat migration is idempotent
+PASS: fraud-risk: permission policy applied
+PASS: fraud-risk: read access and destructive grants checked
+PASS: fraud-risk: application DDL denied
+PASS: fraud-risk: migration metadata access denied
+PASS: fraud-risk: outbox payload modification denied
+PASS: fraud-risk: outbox status update permitted
+PASS: fraud-risk: append-only grants verified
+PASS: fx-pricing: dedicated database and roles
+PASS: fx-pricing: 5 business tables
+PASS: fx-pricing: repeat migration is idempotent
+PASS: fx-pricing: permission policy applied
+PASS: fx-pricing: read access and destructive grants checked
+PASS: fx-pricing: application DDL denied
+PASS: fx-pricing: migration metadata access denied
+PASS: fx-pricing: outbox payload modification denied
+PASS: fx-pricing: outbox status update permitted
+PASS: fx-pricing: append-only grants verified
+PASS: reconciliation: dedicated database and roles
+PASS: reconciliation: 5 business tables
+PASS: reconciliation: repeat migration is idempotent
+PASS: reconciliation: permission policy applied
+PASS: reconciliation: read access and destructive grants checked
+PASS: reconciliation: application DDL denied
+PASS: reconciliation: migration metadata access denied
+PASS: reconciliation: outbox payload modification denied
+PASS: reconciliation: outbox status update permitted
+PASS: reconciliation: append-only grants verified
+PASS: gmt-network: dedicated database and roles
+PASS: gmt-network: 4 business tables
+PASS: gmt-network: repeat migration is idempotent
+PASS: gmt-network: permission policy applied
+PASS: gmt-network: read access and destructive grants checked
+PASS: gmt-network: application DDL denied
+PASS: gmt-network: migration metadata access denied
+PASS: gmt-network: outbox payload modification denied
+PASS: gmt-network: outbox status update permitted
+PASS: gmt-network: append-only grants verified
+PASS: wire-network: dedicated database and roles
+PASS: wire-network: 6 business tables
+PASS: wire-network: repeat migration is idempotent
+PASS: wire-network: permission policy applied
+PASS: wire-network: read access and destructive grants checked
+PASS: wire-network: application DDL denied
+PASS: wire-network: migration metadata access denied
+PASS: wire-network: outbox payload modification denied
+PASS: wire-network: outbox status update permitted
+PASS: wire-network: append-only grants verified
+PASS: Cross-database denial: ledger -> gmt
+PASS: Cross-database denial: ledger -> wire
+PASS: Cross-database denial: ledger -> compliance
+PASS: Cross-database denial: ledger -> fraud-risk
+PASS: Cross-database denial: ledger -> fx-pricing
+PASS: Cross-database denial: ledger -> reconciliation
+PASS: Cross-database denial: ledger -> gmt-network
+PASS: Cross-database denial: ledger -> wire-network
+PASS: Cross-database denial: gmt -> ledger
+PASS: Cross-database denial: gmt -> wire
+PASS: Cross-database denial: gmt -> compliance
+PASS: Cross-database denial: gmt -> fraud-risk
+PASS: Cross-database denial: gmt -> fx-pricing
+PASS: Cross-database denial: gmt -> reconciliation
+PASS: Cross-database denial: gmt -> gmt-network
+PASS: Cross-database denial: gmt -> wire-network
+PASS: Cross-database denial: wire -> ledger
+PASS: Cross-database denial: wire -> gmt
+PASS: Cross-database denial: wire -> compliance
+PASS: Cross-database denial: wire -> fraud-risk
+PASS: Cross-database denial: wire -> fx-pricing
+PASS: Cross-database denial: wire -> reconciliation
+PASS: Cross-database denial: wire -> gmt-network
+PASS: Cross-database denial: wire -> wire-network
+PASS: Cross-database denial: compliance -> ledger
+PASS: Cross-database denial: compliance -> gmt
+PASS: Cross-database denial: compliance -> wire
+PASS: Cross-database denial: compliance -> fraud-risk
+PASS: Cross-database denial: compliance -> fx-pricing
+PASS: Cross-database denial: compliance -> reconciliation
+PASS: Cross-database denial: compliance -> gmt-network
+PASS: Cross-database denial: compliance -> wire-network
+PASS: Cross-database denial: fraud-risk -> ledger
+PASS: Cross-database denial: fraud-risk -> gmt
+PASS: Cross-database denial: fraud-risk -> wire
+PASS: Cross-database denial: fraud-risk -> compliance
+PASS: Cross-database denial: fraud-risk -> fx-pricing
+PASS: Cross-database denial: fraud-risk -> reconciliation
+PASS: Cross-database denial: fraud-risk -> gmt-network
+PASS: Cross-database denial: fraud-risk -> wire-network
+PASS: Cross-database denial: fx-pricing -> ledger
+PASS: Cross-database denial: fx-pricing -> gmt
+PASS: Cross-database denial: fx-pricing -> wire
+PASS: Cross-database denial: fx-pricing -> compliance
+PASS: Cross-database denial: fx-pricing -> fraud-risk
+PASS: Cross-database denial: fx-pricing -> reconciliation
+PASS: Cross-database denial: fx-pricing -> gmt-network
+PASS: Cross-database denial: fx-pricing -> wire-network
+PASS: Cross-database denial: reconciliation -> ledger
+PASS: Cross-database denial: reconciliation -> gmt
+PASS: Cross-database denial: reconciliation -> wire
+PASS: Cross-database denial: reconciliation -> compliance
+PASS: Cross-database denial: reconciliation -> fraud-risk
+PASS: Cross-database denial: reconciliation -> fx-pricing
+PASS: Cross-database denial: reconciliation -> gmt-network
+PASS: Cross-database denial: reconciliation -> wire-network
+PASS: Cross-database denial: gmt-network -> ledger
+PASS: Cross-database denial: gmt-network -> gmt
+PASS: Cross-database denial: gmt-network -> wire
+PASS: Cross-database denial: gmt-network -> compliance
+PASS: Cross-database denial: gmt-network -> fraud-risk
+PASS: Cross-database denial: gmt-network -> fx-pricing
+PASS: Cross-database denial: gmt-network -> reconciliation
+PASS: Cross-database denial: gmt-network -> wire-network
+PASS: Cross-database denial: wire-network -> ledger
+PASS: Cross-database denial: wire-network -> gmt
+PASS: Cross-database denial: wire-network -> wire
+PASS: Cross-database denial: wire-network -> compliance
+PASS: Cross-database denial: wire-network -> fraud-risk
+PASS: Cross-database denial: wire-network -> fx-pricing
+PASS: Cross-database denial: wire-network -> reconciliation
+PASS: Cross-database denial: wire-network -> gmt-network
+PASS: Ledger: exact monetary precision preserved
+PASS: Ledger: negative reserved balance rejected
+PASS: Ledger: account currency mismatch rejected
+PASS: Ledger: duplicate account rejected
+PASS: Ledger: customer ownership constraint enforced
+PASS: Ledger: invalid account status rejected
+PASS: Ledger: malformed currency rejected
+PASS: Ledger: zero-value reservation rejected
+PASS: Ledger: unauthorized balance modification rejected
+PASS: Ledger: balance unchanged after rejected operations
+PASS: gmt: duplicate idempotency key rejected
+PASS: gmt: negative principal rejected
+PASS: gmt: pending reason required
+PASS: gmt: exact amount retained
+PASS: wire: duplicate idempotency key rejected
+PASS: wire: negative principal rejected
+PASS: wire: pending reason required
+PASS: wire: exact amount retained
+PASS: Migration: historical checksum tampering rejected
+PASS: Migration: failed DDL and DML rolled back
+PASS: Migration: failed version not recorded
+PASS: Migration: corrected migration successfully retried
+PASS: Migration: concurrent execution serialized
+PASS: Migration: concurrent version recorded exactly once
+PASS: Resource limits and runtime continuity
+=== CLEANUP ===
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "services_validated": 9,
+  "business_tables": 46,
+  "checks_passed": 190,
+  "cross_database_denials": 72,
+  "cleanup": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+=== WORKTREE PROTECTION ===
+PASS: Main worktree unchanged
+PASS: Post-remediation runtime regression

@@ -408,55 +408,53 @@ def validate_data_constraints():
     database = "ledger"
     owner = "ledger_migration"
 
-    account = "00000000-0000-4000-8000-000000000001"
-    customer = "00000000-0000-4000-8000-000000000002"
 
-    sql(database, owner, f"""
+    sql(database, owner, """
         INSERT INTO accounts (
             account_id, customer_id,
             account_type, currency
         ) VALUES (
-            '{account}', '{customer}',
+            '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002',
             'CUSTOMER', 'CAD'
         );
 
         INSERT INTO account_balances (
             account_id, currency, posted_balance
         ) VALUES (
-            '{account}', 'CAD', 100.1234
+            '00000000-0000-4000-8000-000000000001', 'CAD', 100.1234
         );
     """)
 
-    assert value(database, owner, f"""
+    assert value(database, owner, """
         SELECT posted_balance
         FROM account_balances
-        WHERE account_id = '{account}';
+        WHERE account_id = '00000000-0000-4000-8000-000000000001';
     """) == "100.1234"
 
     record("Ledger: exact monetary precision preserved")
 
-    denied(database, owner, f"""
+    denied(database, owner, """
         UPDATE account_balances
         SET reserved_balance = -1
-        WHERE account_id = '{account}';
+        WHERE account_id = '00000000-0000-4000-8000-000000000001';
     """, "check constraint")
 
     record("Ledger: negative reserved balance rejected")
 
-    denied(database, owner, f"""
+    denied(database, owner, """
         UPDATE account_balances
         SET currency = 'USD'
-        WHERE account_id = '{account}';
+        WHERE account_id = '00000000-0000-4000-8000-000000000001';
     """, "foreign key constraint")
 
     record("Ledger: account currency mismatch rejected")
 
-    denied(database, owner, f"""
+    denied(database, owner, """
         INSERT INTO accounts (
             account_id, customer_id,
             account_type, currency
         ) VALUES (
-            '{account}', '{customer}',
+            '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002',
             'CUSTOMER', 'CAD'
         );
     """, "duplicate key")
@@ -474,10 +472,10 @@ def validate_data_constraints():
 
     record("Ledger: customer ownership constraint enforced")
 
-    denied(database, owner, f"""
+    denied(database, owner, """
         UPDATE accounts
         SET status = 'INVALID'
-        WHERE account_id = '{account}';
+        WHERE account_id = '00000000-0000-4000-8000-000000000001';
     """, "check constraint")
 
     record("Ledger: invalid account status rejected")
@@ -493,7 +491,7 @@ def validate_data_constraints():
 
     record("Ledger: malformed currency rejected")
 
-    denied(database, owner, f"""
+    denied(database, owner, """
         INSERT INTO reservations (
             reservation_id, operation_id,
             transaction_id, product,
@@ -502,24 +500,24 @@ def validate_data_constraints():
             '00000000-0000-4000-8000-000000000010',
             '00000000-0000-4000-8000-000000000011',
             '00000000-0000-4000-8000-000000000012',
-            'GMT', '{account}', 'CAD', 0
+            'GMT', '00000000-0000-4000-8000-000000000001', 'CAD', 0
         );
     """, "check constraint")
 
     record("Ledger: zero-value reservation rejected")
 
-    denied(database, "ledger_app", f"""
+    denied(database, "ledger_app", """
         UPDATE account_balances
         SET posted_balance = 999999
-        WHERE account_id = '{account}';
+        WHERE account_id = '00000000-0000-4000-8000-000000000001';
     """, "permission denied")
 
     record("Ledger: unauthorized balance modification rejected")
 
-    assert value(database, owner, f"""
+    assert value(database, owner, """
         SELECT posted_balance
         FROM account_balances
-        WHERE account_id = '{account}';
+        WHERE account_id = '00000000-0000-4000-8000-000000000001';
     """) == "100.1234"
 
     record("Ledger: balance unchanged after rejected operations")
@@ -527,7 +525,7 @@ def validate_data_constraints():
     for service in ("gmt", "wire"):
         role = service + "_app"
 
-        insert = f"""
+        insert = """
             INSERT INTO payments (
                 transaction_id, customer_id, account_id,
                 idempotency_key, request_hash,
@@ -535,7 +533,7 @@ def validate_data_constraints():
                 principal
             ) VALUES (
                 '00000000-0000-4000-8000-000000000020',
-                '{customer}', '{account}',
+                '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000001',
                 'synthetic-request-001',
                 repeat('a', 64),
                 'CAD', 'USD', 100.1234

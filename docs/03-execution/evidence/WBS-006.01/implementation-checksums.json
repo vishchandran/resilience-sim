@@ -1,11 +1,11 @@
 [
   {
     "path": "scripts/engineering/postgresql/apply-migrations.py",
-    "sha256": "302ed502f0919c85b223d1a48476a94d0ff5f224039ec2631ff28f40ac2cf200"
+    "sha256": "e35918f856c438f022c64283ec260f1b67f12d7c9cfb94f3747fe53c291004df"
   },
   {
     "path": "scripts/engineering/postgresql/validate-service-schemas.py",
-    "sha256": "8bc2cb3d12da78fa51b2877afe90fb134add12c9d74363ec888ee65b7aef81a9"
+    "sha256": "4cc7f72b5558c66950d375e58950d50debe1062f6ab38c78319882f76286b5dc"
   },
   {
     "path": "services/compliance/infrastructure/migrations/V001__initial_schema.sql",

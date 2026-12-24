@@ -87,68 +87,101 @@ COMMIT;
     ]
 
     for version, filename, checksum, sql in migrations:
-        parts.append(f"""
+        if type(version) is not int or not 0 <= version <= 2147483647:
+            raise ValueError("Invalid migration version")
+
+        match = PATTERN.fullmatch(filename)
+
+        if not match or int(match.group(1)) != version:
+            raise ValueError("Invalid migration filename")
+
+        if not re.fullmatch(r"[a-f0-9]{64}", checksum):
+            raise ValueError("Invalid migration checksum")
+
+        parts.extend([
+            f"\\set migration_version {version}",
+            f"\\set migration_filename {filename}",
+            f"\\set migration_checksum {checksum}",
+            r"""
 BEGIN;
+
+SELECT EXISTS (
+    SELECT 1
+    FROM migration_control.schema_migrations
+    WHERE version = :'migration_version'::integer
+      AND (
+          checksum <> :'migration_checksum'
+          OR filename <> :'migration_filename'
+      )
+) AS historical_mismatch
+\gset
+
+\if :historical_mismatch
 
 DO $migration_check$
 BEGIN
-    IF EXISTS (
-        SELECT 1
-        FROM migration_control.schema_migrations
-        WHERE version = {version}
-          AND (
-              checksum <> '{checksum}'
-              OR filename <> '{filename}'
-          )
-    ) THEN
-        RAISE EXCEPTION
-            'Historical migration mismatch: {filename}';
-    END IF;
-
-    IF NOT EXISTS (
-        SELECT 1
-        FROM migration_control.schema_migrations
-        WHERE version = {version}
-    ) AND EXISTS (
-        SELECT 1
-        FROM migration_control.schema_migrations
-        WHERE version > {version}
-    ) THEN
-        RAISE EXCEPTION
-            'Out-of-order migration: {filename}';
-    END IF;
+    RAISE EXCEPTION 'Historical migration mismatch';
 END
 $migration_check$;
+
+\endif
+
+SELECT (
+    NOT EXISTS (
+        SELECT 1
+        FROM migration_control.schema_migrations
+        WHERE version = :'migration_version'::integer
+    )
+    AND EXISTS (
+        SELECT 1
+        FROM migration_control.schema_migrations
+        WHERE version > :'migration_version'::integer
+    )
+) AS out_of_order
+\gset
+
+\if :out_of_order
+
+DO $migration_check$
+BEGIN
+    RAISE EXCEPTION 'Out-of-order migration';
+END
+$migration_check$;
+
+\endif
 
 SELECT NOT EXISTS (
     SELECT 1
     FROM migration_control.schema_migrations
-    WHERE version = {version}
+    WHERE version = :'migration_version'::integer
 ) AS migration_required
-\\gset
+\gset
 
-\\if :migration_required
+\if :migration_required
 
 SET LOCAL search_path TO public, pg_catalog;
-
-{sql}
-
+""",
+            sql,
+            r"""
 INSERT INTO migration_control.schema_migrations (
     version, filename, checksum
 ) VALUES (
-    {version}, '{filename}', '{checksum}'
+    :'migration_version'::integer,
+    :'migration_filename',
+    :'migration_checksum'
 );
 
-\\echo APPLIED: {filename}
+\echo APPLIED: :migration_filename
 
-\\else
+\else
 
-\\echo SKIPPED: {filename}
+\echo SKIPPED: :migration_filename
 
-\\endif
+\endif
 
 COMMIT;
-""")
+"""
+        ])
 
     parts.append(
         "SELECT pg_advisory_unlock(600601);"
