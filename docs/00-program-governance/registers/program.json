@@ -3,7 +3,7 @@
   "governance_version": "1.0",
   "reporting_date": "2026-12-23",
   "owner": "Program Owner",
-  "overall_rag": "AMBER",
+  "overall_rag": "GREEN",
   "current_phase": "03 — Execution",
   "previous_gate": "G2 — Approved",
   "next_gate": "G3 — Execution closure",

@@ -9,6 +9,9 @@
 **Current phase:** 03 — Execution
 **Next gate:** G3 — Execution closure
 
+**LIFE-M1 — Foundation ready: HOLD.** foundation acceptance remains outstanding. Conditional sequencing authorization for independent WBS-006 activities only; DEC-025 / EXC-010.
+**Forecast qualification:** Actual effort remains unconfirmed for WBS-006.05. Current effort and modeled financial forecasts use recorded actuals and retained remaining estimates; they are provisional pending reconciliation.
+
 ## 02 — Delivery & Schedule Performance
 ![Integrated effort](assets/exec-effort.svg)
 ![Delivery performance](assets/exec-delivery.svg)
@@ -22,7 +25,7 @@
 | Integrated plan and traceability review | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
 | Governance exception closure and G2 readiness | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
 | G2 — Planning baseline approval | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
-| Foundation ready | 2026-12-22 | 2026-12-22 | — | Planned |
+| Foundation ready | 2026-12-22 | 2026-12-22 | — | HOLD |
 | Banking platform ready | 2027-01-14 | 2027-01-14 | — | Planned |
 | Observability ready | 2027-01-27 | 2027-01-27 | — | Planned |
 | Resilience and cybersecurity ready | 2027-02-24 | 2027-02-24 | — | Planned |
@@ -40,7 +43,7 @@
 ![Earned value](assets/exec-earned-value.svg)
 ![Financial indices](assets/exec-financial-index.svg)
 ![Cumulative cost trend](assets/exec-cost-trend.svg)
-**Financial health:** AMBER - cost pressure requires review
+**Financial health:** GREEN - within base budget
 
 ## 04 — Management Attention
 ### Priority risks
@@ -69,8 +72,6 @@
 ![Seven-day outlook](assets/exec-outlook.svg)
 | ID | Activity | Forecast finish | Remaining h |
 | --- | --- | --- | --- |
-| WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 4 |
-| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 4 |
 | WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 3 |
 | WBS-007.01 | Define banking API contracts and errors | 2026-12-25 | 3 |
 | WBS-007.02 | Implement balance and history APIs | 2026-12-25 | 3 |
@@ -86,12 +87,8 @@
 | ID | Activity | Forecast finish | Status |
 | --- | --- | --- | --- |
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2026-12-21 | Blocked |
-| WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | Planned |
-| WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | Planned |
-| WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | Planned |
-| WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | Planned |
-| WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | Planned |
-| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | Planned |
+| WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | Blocked |
+| LIFE-M1 | Foundation ready | 2026-12-22 | HOLD |
 
 ## 06 — Lifecycle & Governance Assurance
 ![Governance assurance](assets/exec-assurance.svg)
@@ -127,19 +124,27 @@ Expand the relevant section for supporting governance information. Executive met
 | 2026-12-23 | OpenTelemetry runtime assurance and acceptance | WBS-004.01 | Complete |
 | 2026-12-23 | Observability backend configuration and interim acceptance | WBS-004.02 | Blocked |
 | 2026-12-23 | SEC-004 registration and external qualification corrective engineering | Pending | Complete |
-| 2026-12-21 | Unplanned security stabilization | Pending | Complete |
-| 2026-12-21 | OpenTelemetry SDK and collector foundation | WBS-004.01 | Complete |
-| 2026-12-20 | Gateway JWT and JWKS validation | WBS-003.03 | Complete |
-| 2026-12-20 | Validate TLS and identity boundaries | WBS-003.04 | Complete |
-| 2026-12-20 | Unplanned security stabilization | Pending | Complete |
-| 2026-12-18 | SEC-004 implementation | Pending | Complete |
-| 2026-12-18 | Complete CIAM customer and workforce token flows | WBS-003.01 | Complete |
+| 2026-12-23 | Verify telemetry correlation and resource limits | WBS-004.03 | Blocked |
+| 2026-12-23 | Measure idle and peak container memory | WBS-005.01 | Complete |
+| 2026-12-23 | Benchmark ARM64 CPU and storage | WBS-005.02 | Complete |
+| 2026-12-23 | Tune resource limits and document feasibility | WBS-005.03 | Complete |
+| 2026-12-23 | Define service-owned schemas and migrations | WBS-006.01 | Complete |
+| 2026-12-23 | Implement ledger accounts and balanced postings | WBS-006.02 | Complete |
+| 2026-12-23 | Implement atomic reservation and release | WBS-006.03 | Complete |
 
 ### Recently completed activities
 
 | ID | Activity | Forecast finish | Remaining h | Status |
 | --- | --- | --- | --- | --- |
 | WBS-004.01 | Configure OTel SDK and collector | 2026-12-18 | 0 | Complete |
+| WBS-005 | ARM64 and resource feasibility benchmarks | 2026-12-22 | Pending | Complete |
+| WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | 0 | Complete |
+| WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | 0 | Complete |
+| WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | 0 | Complete |
+| WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | 0 | Complete |
+| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | 0 | Complete |
+| WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 0 | Complete |
+| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 0 | Complete |
 
 ### Technical sequencing sensitivity
 
@@ -147,19 +152,19 @@ Expand the relevant section for supporting governance information. Executive met
 | --- | --- | --- |
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 3.0 |
 | WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
-| WBS-005.01 | Measure idle and peak container memory | 0.0 |
-| WBS-005.02 | Benchmark ARM64 CPU and storage | 0.0 |
-| WBS-005.03 | Tune resource limits and document feasibility | 0.0 |
-| WBS-006.01 | Define service-owned schemas and migrations | 0.0 |
-| WBS-006.02 | Implement ledger accounts and balanced postings | 0.0 |
-| WBS-006.03 | Implement atomic reservation and release | 0.0 |
-| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 0.0 |
 | WBS-006.05 | Test concurrent reservations and accounting invariants | 0.0 |
 | WBS-007.01 | Define banking API contracts and errors | 0.0 |
 | WBS-007.02 | Implement balance and history APIs | 0.0 |
 | WBS-007.03 | Build customer login and account UI | 0.0 |
 | WBS-007.04 | Build GMT and Wire submission and status UI | 0.0 |
 | WBS-007.05 | Validate customer journeys | 0.0 |
+| WBS-008.01 | Implement mandatory AML and enhanced screening | 0.0 |
+| WBS-008.02 | Implement shared fraud profile and stale handling | 0.0 |
+| WBS-008.03 | Implement FX quotes expiry and reconfirmation | 0.0 |
+| WBS-008.04 | Test screening bypass rules and cross-product flags | 0.0 |
+| WBS-010.01 | Implement GMT validation and screening orchestration | 0.0 |
+| WBS-010.02 | Integrate FX reservation and ledger commitment | 0.0 |
+| WBS-010.03 | Implement GMT network adapter and durable acceptance | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
@@ -265,6 +270,7 @@ Baseline established; detailed coverage verification required.
 | EXC-007 | Detailed resource utilization reporting simplified | Active |
 | EXC-008 | Subsidiary management plans consolidated | Active |
 | EXC-009 | Temporary build-time pip and vendored setuptools vulnerability exposure | Active |
+| EXC-010 | Conditional sequencing of independent WBS-006 activities before LIFE-M1 acceptance | Active |
 
 </details>
 
