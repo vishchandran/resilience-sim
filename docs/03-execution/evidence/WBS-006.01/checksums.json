@@ -1,0 +1,46 @@
+[
+  {
+    "file": "acceptance-summary.json",
+    "sha256": "ffea18fa45c057d170110929525172f5d6b0bd4d751c209472e1da8481f471a6"
+  },
+  {
+    "file": "assessment-summary.json",
+    "sha256": "f4cd2c9cd038171dcce894f8dba3853dc7125e3481d9cd3e89afc1d624da58f0"
+  },
+  {
+    "file": "checksums.sha256",
+    "sha256": "e871ab2ad25f855b1ae33be8b6cda4406efce9c01960bb0b8d6cdefefde4a700"
+  },
+  {
+    "file": "implementation-checksums.json",
+    "sha256": "b07c22aa58ce0ee0bdc175c5adb4b6c5e9a0c7ab952d8ade80741fa42624fc0c"
+  },
+  {
+    "file": "postgresql-scan.json",
+    "sha256": "e0e670a790e0eb6d82015ad75bd95632612d3e9ca49bc0155881b3c8fa2d8a7e"
+  },
+  {
+    "file": "wbs-00601-extended-runtime-validation.txt",
+    "sha256": "1161eb1261220b4abaaf9c63ee82ad30598f6c3fd73ca3cffdb227091fb31cf9"
+  },
+  {
+    "file": "wbs-00601-migration-runner.txt",
+    "sha256": "21c21c03f9a2580ea40ad87578ae57e21b7d152382747781e61e906cf5b180b3"
+  },
+  {
+    "file": "wbs-00601-permissions.txt",
+    "sha256": "1f11e83649a61395dfab6e3f3f22c086ba79fe80e5590d2613ca51c9dc3c8176"
+  },
+  {
+    "file": "wbs-00601-runtime-validation.txt",
+    "sha256": "92cef0e034660fc9dcc9a145a8b670ca4c4c7287206359ed472a78bab8314fb0"
+  },
+  {
+    "file": "wbs-00601-schema-implementation.txt",
+    "sha256": "88f90a3a6c92861c07c49b9bf6a5103cace6ea286b976f1afd9a8113241cc0b4"
+  },
+  {
+    "file": "wbs-00601-security-assessment-corrected.txt",
+    "sha256": "9d1c7f09af7c919ffd340e7815a4d86e2f9720862a2a25d494b3874d01ca3881"
+  }
+]

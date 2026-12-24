@@ -1,0 +1,23 @@
+{
+  "docker_image_id": "sha256:78f0200022e3989d735e74fc7798cb616e224d3c318191e5706b87f52dd1b1d6",
+  "archive_sha256": "659028a7a230a190a034d9965e55207c3181753929f684cdf6577cd563a4fea7",
+  "configuration_digest": "sha256:562065cd7d49d09be464591a9ffc49e7b4a9261f68c450026835e5f8eb8004da",
+  "scanner_image_id": "sha256:562065cd7d49d09be464591a9ffc49e7b4a9261f68c450026835e5f8eb8004da",
+  "platform": "linux/arm64",
+  "scanner_execution": "PASS",
+  "identity_verification": "PASS",
+  "findings": {
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0,
+    "UNKNOWN": 0
+  },
+  "total_findings": 0,
+  "historical_independent_go_findings": 8,
+  "independent_security_clearance": false,
+  "isolated_engineering_testing_authorized": true,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "issue_closure_authorized": false
+}

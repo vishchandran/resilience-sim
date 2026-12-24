@@ -1,0 +1,32 @@
+CREATED: services/ledger/infrastructure/migrations/V001__initial_schema.sql | 6 tables
+CREATED: services/gmt/infrastructure/migrations/V001__initial_schema.sql | 5 tables
+CREATED: services/wire/infrastructure/migrations/V001__initial_schema.sql | 6 tables
+CREATED: services/compliance/infrastructure/migrations/V001__initial_schema.sql | 4 tables
+CREATED: services/fraud-risk/infrastructure/migrations/V001__initial_schema.sql | 5 tables
+CREATED: services/fx-pricing/infrastructure/migrations/V001__initial_schema.sql | 5 tables
+CREATED: services/reconciliation/infrastructure/migrations/V001__initial_schema.sql | 5 tables
+CREATED: services/gmt-network/infrastructure/migrations/V001__initial_schema.sql | 4 tables
+CREATED: services/wire-network/infrastructure/migrations/V001__initial_schema.sql | 6 tables
+PASS: Nine service-owned initial migrations created
+=== GENERATED MIGRATIONS ===
+d7842626319d906e16a6b48c2d162d60bb05897dddaf18cb7e9acf96ff80610d  services/compliance/infrastructure/migrations/V001__initial_schema.sql
+cb6ea516c9f9cd38d1961bcb973bf616d44a6cfefbb5e41f970808ebab2fa32b  services/fraud-risk/infrastructure/migrations/V001__initial_schema.sql
+3879323953185f2cdcdf02babe1c33d705cc99177e3b235a8683127c1c34afac  services/fx-pricing/infrastructure/migrations/V001__initial_schema.sql
+8409d769c3a9485fa48f72b5a8a85cf0e25367c003f767062c42fd504920446d  services/gmt-network/infrastructure/migrations/V001__initial_schema.sql
+444b7e02368ff4a3a8d642ae03590444f121dfafc43d16a4c500d332eeac4f89  services/gmt/infrastructure/migrations/V001__initial_schema.sql
+fab803afc4ebb40e7f31b6ea994e070fa87a6a1f0c0450cb0973994fb1208138  services/ledger/infrastructure/migrations/V001__initial_schema.sql
+a3434c085cb3d61ee37e373d45b2a481dc3cb5c4b15ca8d629ca4edd197b9c0b  services/reconciliation/infrastructure/migrations/V001__initial_schema.sql
+49af25bd971c2b86050fef3fcf9031f3ac508d105c70d96409fe8be48f140cc6  services/wire-network/infrastructure/migrations/V001__initial_schema.sql
+7aaaa25a750a1817584cdace7a37132cf62069d626cbf9d2fcef3ef8749dd54e  services/wire/infrastructure/migrations/V001__initial_schema.sql
+=== CHANGE INVENTORY ===
+?? services/compliance/
+?? services/fraud-risk/
+?? services/fx-pricing/
+?? services/gmt-network/
+?? services/gmt/
+?? services/ledger/
+?? services/reconciliation/
+?? services/wire-network/
+?? services/wire/
+=== PROTECTED FILES ===
+PASS: Initial schema generation completed

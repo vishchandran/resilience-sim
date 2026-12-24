@@ -1,0 +1,24 @@
+CREATED: scripts/engineering/postgresql/apply-migrations.py
+=== MIGRATION RUNNER STATIC VALIDATION ===
+PASS: services/compliance/infrastructure/migrations
+PASS: services/fraud-risk/infrastructure/migrations
+PASS: services/fx-pricing/infrastructure/migrations
+PASS: services/gmt/infrastructure/migrations
+PASS: services/gmt-network/infrastructure/migrations
+PASS: services/ledger/infrastructure/migrations
+PASS: services/reconciliation/infrastructure/migrations
+PASS: services/wire/infrastructure/migrations
+PASS: services/wire-network/infrastructure/migrations
+PASS: Migration runner static validation
+=== CHANGE INVENTORY ===
+?? scripts/engineering/postgresql/apply-migrations.py
+?? services/compliance/
+?? services/fraud-risk/
+?? services/fx-pricing/
+?? services/gmt-network/
+?? services/gmt/
+?? services/ledger/
+?? services/reconciliation/
+?? services/wire-network/
+?? services/wire/
+PASS: Migration runner implementation

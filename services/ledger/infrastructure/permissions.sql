@@ -1,0 +1,19 @@
+-- WBS-006.01: service-owned application grants
+-- Service: ledger
+BEGIN;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM ledger_app;
+GRANT USAGE ON SCHEMA public TO ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, ledger_app;
+REVOKE ALL ON SCHEMA migration_control FROM PUBLIC, ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA migration_control FROM PUBLIC, ledger_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+GRANT SELECT ON public.accounts TO ledger_app;
+GRANT SELECT ON public.account_balances TO ledger_app;
+GRANT SELECT ON public.reservations TO ledger_app;
+GRANT SELECT ON public.journals TO ledger_app;
+GRANT SELECT ON public.journal_lines TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT UPDATE (published_at, attempt_count) ON public.outbox_events TO ledger_app;
+COMMIT;
