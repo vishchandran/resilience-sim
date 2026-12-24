@@ -1,0 +1,757 @@
+=== FINANCIAL INTEGRITY REQUIREMENTS ===
+21: Financial institutions rely on interconnected applications, infrastructure and external payment networks. Failures can cause transaction delays, uncertain outcomes, financial exposure and operational intervention. Technical restoration alone does not establish business recovery or financial integrity.
+25: A simulated GMT and Wire banking ecosystem integrated with an Enterprise Resilience Command Centre demonstrates proactive detection, controlled recovery, transaction impact assessment, financial integrity and independent technical and business recovery. Controlled experiments validate these capabilities before steady-state Warranty.
+35: | BO03 | Transaction integrity, controlled recovery and reconciliation | BI-01–08; FR-R01–07; FR-RA01–18; NFR-DI01–12; RS08; AC06, AC14 |
+132: | BI-01 | A payment must not cause an unintended duplicate debit. |
+133: | BI-02 | Available balance must not become negative. |
+134: | BI-03 | No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity. |
+135: | BI-04 | A payment must not be marked completed before confirmed external success and internal settlement accounting. |
+136: | BI-05 | An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation. |
+137: | BI-06 | Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation. |
+138: | BI-07 | Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes. |
+139: | BI-08 | Every financial state change must be auditable. |
+165: | Financial commitment | Atomic customer debit, clearing credit and reservation consumption |
+253: | FR-E16 | Display post-recovery transaction and financial integrity validation status. |
+391: Incident closure requires technical and business recovery, all impacted transactions accounted for, verified financial integrity, resolved outstanding actions, recorded RTO/RPO and retained evidence. Record objective breaches even when eventual closure is achieved. Measure restoration of redundancy separately.
+424: | CYB-11 | CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption. |
+530: | NFR-RC08 | Validate transaction and financial integrity after recovery. |
+559: Technical RTO is the maximum acceptable time from disruption to validated restoration of required technical services. Business RTO is the maximum acceptable time from disruption to restored business capability, recovered impacted transactions and verified financial integrity. Actual recovery durations must be measured independently and compared against the approved RTO targets. RPO is the maximum acceptable data loss expressed in time. Time to Restore Redundancy (TTRR) measures restoration of required replication and standby protection independently of service recovery. PLN-004 must define exact clocks, stability windows and TTRR target; existing RTO/RPO targets remain unchanged.
+567: | NFR-DI01 | Prevent duplicate financial debits | Zero |
+568: | NFR-DI02 | Prevent loss of acknowledged payment transactions | Zero |
+569: | NFR-DI03 | Prevent unauthorized negative available balances | Zero |
+570: | NFR-DI04 | Prevent unexplained financial discrepancies | Zero |
+571: | NFR-DI05 | Ensure idempotent payment processing and retries | 100% of applicable operations |
+572: | NFR-DI06 | Maintain consistency between ledger, clearing, settlement, balance and funds reservations | 100% |
+573: | NFR-DI07 | Reconcile internal and downstream payment outcomes | 100% accounted for before incident closure |
+574: | NFR-DI08 | Prevent invalid transaction state transitions | Zero |
+575: | NFR-DI09 | Prevent mandatory fraud and compliance screening bypass | Zero |
+576: | NFR-DI10 | Maintain an auditable history of financial state changes | 100% |
+577: | NFR-DI11 | Preserve committed financial records during failover | Zero data loss |
+578: | NFR-DI12 | Prevent stale balance information from authorizing payments against unavailable funds | Zero |
+592: | NFR-SC07 | Maintain financial integrity during scaling operations. |
+736: Telemetry failure must not interrupt otherwise eligible payment processing. Controlled rolling deployment, compatible rollback, versioned configuration validation, drift detection and last-known-good recovery require technical and business validation. Schema migrations preserve financial integrity and compatibility. Testing runtime must be independently removable without affecting permanent capabilities.
+865: Posture: Normal (no known active threat and current monitoring), Elevated (suspicious activity), Critical (confirmed compromise or critical control failure), Contained (verified isolation pending assurance), Unknown (insufficient or stale information). Contained cannot automatically become Normal. Display blocked requests, incident severity, detection/containment time, unauthorized postings and recovery readiness; business view shows affected customers, held payments, confirmed loss and financial integrity. No invented savings or hardcoded runtime metrics.
+869: Post-production assessment: ongoing advisory monitoring, proposed quarterly formal threat review, immediate critical vulnerability assessment, proposed weekly and release dependency scans, material-change architecture reassessment, risk-based penetration testing and proposed annual comprehensive reassessment. Information Security accountable; TPM coordinates program changes, Technology and Information Security assume BAU ownership after Warranty. Assess threats before local exploitation; emergency containment and emergency change followed by retrospective validation and approval. No waiver of mandatory security or financial integrity.
+890: | AC14 | No unresolved critical defects or financial integrity violations at production authorization. |
+897: - A green dashboard does not establish financial integrity.
+899: - Unresolved financial integrity or critical security violations cannot be waived for production authorization.
+903: PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/schema recovery; and permanent capability validation after testing runtime removal. Verify removed testing controls cannot be invoked. All eight operational scenarios remain mandatory; cybersecurity scenarios are additional. Financial integrity and mandatory security take precedence over recovery speed; record and investigate breaches.
+933: The planning discussion approved FR-C01–08, payment journeys, the funds reservation model with controlled retries, FR-R01–07, BI-01–08 with revised BI-03, all six Command Centre modules, RS01–08, all eight NFR categories and AC01–14. The final “publish the doc” instruction and current publication request authorize consolidation and publication.
+Matched requirement references: 38
+=== AUTHORITATIVE OPERATION IDENTITY ===
+identities, idempotent processing and reconciliation.
+
+#### 2.4.5 Idempotency and authoritative operation identity
+
+![DATA-10 — Customer payment idempotency](assets/architecture/04-data/DATA-10-payment-idempotency.svg)
+
+The customer client generates an idempotency key before initial
+payment submission and reuses that key for retries.
+
+The Gateway rejects applicable payment requests without the
+required key.
+
+The product service atomically registers the key and request
+identity in its authoritative database.
+
+| Request condition | Behaviour |
+|---|---|
+| New customer and key combination | Establish a new transaction |
+| Existing key with identical payload | Return existing transaction identity and current status |
+| Existing key with different payload | Reject the conflicting request |
+| Original transaction still processing | Return current processing status |
+| Database outcome uncertain | Verify original key before creating another transaction |
+
+##### Identity boundaries
+
+| Operation | Stable identity |
+|---|---|
+| Customer payment | Customer identity and idempotency key |
+| Product transaction | Transaction ID |
+| Funds reservation | Reservation ID |
+| Ledger debit | Financial operation ID |
+| Outbox publication | Event ID |
+| Consumer processing | Consumer identity and event ID |
+| External submission | External instruction reference |
+| Settlement accounting | Settlement operation ID |
+| Compensation | Compensation operation ID linked to original posting |
+
+Authoritative uniqueness is enforced by the owning persistent
+database.
+
+Redis may accelerate eligible duplicate checks but cannot be the
+sole authority for financial idempotency.
+
+Idempotency records must survive applicable database failover
+and remain available for the required payment recovery lifecycle.
+
+The same financial operation must not be executed again merely
+because its original response was lost.
+
+#### 2.4.6 Database replication, durability and failover
+
+Protected recovery: restrict affected writes, verify a trusted backup point, restore in isolation, reconstruct acknowledged transactions from independently trusted evidence, reconcile financial and security integrity, and obtain independent authorization before enabling writes. Failed or unknown mandatory checks block recovery.
+
+
+##### Critical-data replication
+
+![DATA-11 — Critical database replication model](assets/architecture/04-data/DATA-11-critical-data-replication.svg)
+
+PostgreSQL replication protects selected critical data stores
+against simulated database and regional failure.
+
+The initial implementation establishes Ledger replication first.
+
+The target architecture proposes synchronous replication for
+seven critical banking and network data stores.
+
+| Data store | Proposed replication treatment |
+|---|---|
+| Account and Ledger | Synchronous replica |
+| GMT | Synchronous replica |
+| Wire | Synchronous replica |
+=== EXISTING OUTBOX EVENT CONTRACTS ===
+docs/02-planning/PLN-002-requirements-specification.md:102:Both journeys obtain recipient/amount and FX quote (and Wire fees), allow review and confirmation, validate account/payment and perform a preliminary funds check. Compliance precedes fraud screening; after approval, atomically recheck and reserve funds. Post customer debit and clearing credit and consume the reservation atomically; establish durable submission intent before external submission. GMT normally completes synchronously or ret
+docs/02-planning/PLN-002-requirements-specification.md:166:| Before external submission | Persist durable submission intent with stable reference |
+docs/02-planning/PLN-003-architecture-and-design.md:452:**Financial execution:** Reserve funds, atomically commit the debit and clearing credit, persist submission intent, submit with a stable reference, confirm the external outcome, complete settlement accounting and persist completion before responding.
+docs/02-planning/PLN-003-architecture-and-design.md:565:Containment preserves financial state: before reservation reject or suspend; after reservation preserve until authoritative determination; after debit preserve submission intent; unknown outcome requires verification, not resend or refund; confirmed failure permits authorized idempotent compensation; confirmed success completes accounting. Suspected unauthorized postings require investigation.
+docs/02-planning/PLN-003-architecture-and-design.md:911:The accounting view abstracts atomic reservation consumption and durable submission intent; both are mandatory before external submission as specified in the payment flows.
+docs/02-planning/assets/architecture/03-payments/payment-flow-reference.md:68:3. Persist the product submission intent.
+services/ciam/application/authentication.py:34:                identity_domain, event_type, outcome
+services/ciam/application/infrastructure/schema.sql:40:    event_type TEXT NOT NULL,
+services/compliance/infrastructure/migrations/V001__initial_schema.sql:33:    event_type TEXT NOT NULL,
+services/fraud-risk/infrastructure/migrations/V001__initial_schema.sql:22:    event_type TEXT NOT NULL,
+services/fraud-risk/infrastructure/migrations/V001__initial_schema.sql:48:    event_type TEXT NOT NULL,
+services/fx-pricing/infrastructure/migrations/V001__initial_schema.sql:50:    event_type TEXT NOT NULL,
+services/gmt-network/infrastructure/migrations/V001__initial_schema.sql:40:    event_type TEXT NOT NULL,
+services/gmt/infrastructure/migrations/V001__initial_schema.sql:52:CREATE TABLE submission_intents (
+services/gmt/infrastructure/migrations/V001__initial_schema.sql:79:    event_type TEXT NOT NULL,
+services/gmt/infrastructure/permissions.sql:14:GRANT SELECT, INSERT, UPDATE ON public.submission_intents TO gmt_app;
+services/ledger/infrastructure/migrations/V001__initial_schema.sql:104:    event_type TEXT NOT NULL,
+services/reconciliation/infrastructure/migrations/V001__initial_schema.sql:47:    event_type TEXT NOT NULL,
+services/wire-network/infrastructure/migrations/V001__initial_schema.sql:57:    event_type TEXT NOT NULL,
+services/wire/infrastructure/migrations/V001__initial_schema.sql:52:CREATE TABLE submission_intents (
+services/wire/infrastructure/migrations/V001__initial_schema.sql:79:        REFERENCES submission_intents(instruction_id),
+services/wire/infrastructure/migrations/V001__initial_schema.sql:92:    event_type TEXT NOT NULL,
+services/wire/infrastructure/permissions.sql:15:GRANT SELECT, INSERT, UPDATE ON public.submission_intents TO wire_app;
+Total matching references: 23
+=== EXISTING POSTING TEST HELPERS ===
+#!/usr/bin/env python3
+"""WBS-006.02 isolated ledger financial acceptance."""
+
+import importlib.util
+import json
+import os
+import secrets
+import tempfile
+import time
+import uuid
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+
+spec = importlib.util.spec_from_file_location(
+    "schema_validation",
+    Path(__file__).with_name("validate-service-schemas.py")
+)
+
+base = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(base)
+
+suffix = secrets.token_hex(5)
+base.CONTAINER = f"wbs00602-fin-{suffix}"
+base.VOLUME = f"wbs00602-fin-data-{suffix}"
+
+run = base.run
+record = base.record
+
+DATABASE = "ledger"
+OWNER = "ledger_migration"
+IMAGE = os.environ["POSTGRES_VALIDATION_IMAGE"]
+
+
+def new_id():
+    return str(uuid.uuid4())
+
+
+def query(statement, variables=None, check=True):
+    args = [
+        "docker", "exec", "-i", base.CONTAINER,
+        "psql", "-X", "-w", "-qAt",
+        "--set=ON_ERROR_STOP=1",
+        "--username", OWNER,
+        "--dbname", DATABASE
+    ]
+
+    for key, value in (variables or {}).items():
+        args.extend(["--set", f"{key}={value}"])
+
+    return run(args, statement, check=check)
+
+
+def scalar(statement, variables=None):
+    return query(statement, variables).stdout.strip()
+
+
+def create_account(account, check=True):
+    return query("""
+        SELECT public.create_account(
+            :'account_id'::uuid,
+            NULLIF(:'customer_id', '')::uuid,
+            :'account_type',
+            NULLIF(:'product', ''),
+            :'currency'
+        );
+    """, account, check=check)
+
+
+def post_opening(posting, check=True):
+    return query("""
+        SELECT public.post_opening_balance(
+            :'operation_id'::uuid,
+            :'journal_id'::uuid,
+            :'transaction_id'::uuid,
+            :'customer_account'::uuid,
+            :'settlement_account'::uuid,
+            :'product',
+            :'currency',
+            :'amount'::numeric
+        );
+    """, posting, check=check)
+
+
+def rejected(result, expected):
+    assert result.returncode != 0, "Unexpected success"
+    assert expected.lower() in result.stderr.lower(), result.stderr
+
+
+def account(account_type, currency="CAD", product="GMT"):
+    return {
+        "account_id": new_id(),
+        "customer_id": new_id() if account_type == "CUSTOMER" else "",
+        "account_type": account_type,
+        "product": "" if account_type == "CUSTOMER" else product,
+        "currency": currency
+    }
+
+
+def posting(customer, settlement, amount="1000.0000"):
+    return {
+        "operation_id": new_id(),
+        "journal_id": new_id(),
+        "transaction_id": new_id(),
+        "customer_account": customer["account_id"],
+        "settlement_account": settlement["account_id"],
+        "product": settlement["product"],
+        "currency": customer["currency"],
+        "amount": amount
+    }
+
+
+def balance(account_id):
+    return Decimal(scalar("""
+        SELECT posted_balance
+        FROM public.account_balances
+        WHERE account_id = :'account_id'::uuid;
+    """, {"account_id": account_id}))
+
+
+def snapshot():
+    return scalar("""
+        SELECT jsonb_build_object(
+            'accounts', (
+                SELECT jsonb_agg(to_jsonb(a) ORDER BY account_id)
+                FROM public.accounts a
+            ),
+            'balances', (
+                SELECT jsonb_agg(to_jsonb(b) ORDER BY account_id)
+                FROM public.account_balances b
+            ),
+            'journals', (
+                SELECT jsonb_agg(to_jsonb(j) ORDER BY journal_id)
+                FROM public.journals j
+            ),
+            'lines', (
+                SELECT jsonb_agg(
+                    to_jsonb(l) ORDER BY journal_id, line_number
+                )
+                FROM public.journal_lines l
+            ),
+            'reservations', (
+                SELECT count(*) FROM public.reservations
+            ),
+            'outbox', (
+                SELECT count(*) FROM public.outbox_events
+            )
+        );
+    """)
+=== EXISTING RESERVATION TEST HELPERS ===
+#!/usr/bin/env python3
+"""WBS-006.03 isolated reservation financial acceptance."""
+
+import importlib.util
+import json
+import secrets
+import tempfile
+import time
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+
+spec = importlib.util.spec_from_file_location(
+    "posting_validation",
+    Path(__file__).with_name("validate-ledger-postings.py")
+)
+
+posting = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(posting)
+
+base = posting.base
+suffix = secrets.token_hex(5)
+base.CONTAINER = f"wbs00603-res-{suffix}"
+base.VOLUME = f"wbs00603-res-data-{suffix}"
+
+run = base.run
+record = base.record
+query = posting.query
+scalar = posting.scalar
+new_id = posting.new_id
+rejected = posting.rejected
+
+IMAGE = posting.IMAGE
+DATABASE = posting.DATABASE
+OWNER = posting.OWNER
+
+
+def reservation(customer, product, amount):
+    return {
+        "reservation_id": new_id(),
+        "operation_id": new_id(),
+        "transaction_id": new_id(),
+        "product": product,
+        "account_id": customer["account_id"],
+        "currency": customer["currency"],
+        "amount": amount,
+    }
+
+
+def reserve(request, check=True):
+    return query("""
+        SELECT public.reserve_funds(
+            :'reservation_id'::uuid,
+            :'operation_id'::uuid,
+            :'transaction_id'::uuid,
+            :'product',
+            :'account_id'::uuid,
+            :'currency',
+            :'amount'::numeric
+        );
+    """, request, check=check)
+
+
+def release(request, check=True):
+    return query("""
+        SELECT public.release_reservation(
+            :'reservation_id'::uuid,
+            :'transaction_id'::uuid,
+            :'product',
+            :'account_id'::uuid
+        );
+    """, request, check=check)
+
+
+def state(customer):
+    result = scalar("""
+        SELECT posted_balance,
+               reserved_balance,
+               posted_balance - reserved_balance,
+               version
+        FROM public.account_balances
+        WHERE account_id = :'account_id'::uuid;
+    """, customer)
+
+    posted, reserved, available, version = result.split("|")
+
+    return (
+        Decimal(posted),
+        Decimal(reserved),
+        Decimal(available),
+        int(version),
+    )
+
+
+def expect_state(customer, reserved, version):
+    actual = state(customer)
+    expected = (
+        Decimal("1000"),
+        Decimal(reserved),
+        Decimal("1000") - Decimal(reserved),
+        version,
+    )
+
+    assert actual == expected, (actual, expected)
+
+    print(
+        "Financial state:",
+        "posted=", actual[0],
+        "reserved=", actual[1],
+        "available=", actual[2],
+        "version=", actual[3],
+    )
+
+
+def snapshot():
+    return scalar("""
+        SELECT jsonb_build_object(
+            'accounts', (
+                SELECT jsonb_agg(to_jsonb(a) ORDER BY account_id)
+                FROM public.accounts a
+            ),
+            'balances', (
+                SELECT jsonb_agg(to_jsonb(b) ORDER BY account_id)
+                FROM public.account_balances b
+            ),
+            'reservations', (
+                SELECT jsonb_agg(to_jsonb(r) ORDER BY reservation_id)
+                FROM public.reservations r
+            ),
+            'journals', (
+                SELECT jsonb_agg(to_jsonb(j) ORDER BY journal_id)
+                FROM public.journals j
+            ),
+            'lines', (
+                SELECT jsonb_agg(
+                    to_jsonb(l) ORDER BY journal_id, line_number
+                )
+                FROM public.journal_lines l
+            ),
+            'outbox', (
+                SELECT jsonb_agg(to_jsonb(e) ORDER BY event_id)
+                FROM public.outbox_events e
+            )
+        );
+    """)
+
+
+def reject_unchanged(operation, request, expected):
+    before = snapshot()
+
+    rejected(operation(request, check=False), expected)
+
+    assert snapshot() == before
+
+    record("Rejected without financial mutation: " + expected)
+
+
+=== EXISTING VALIDATION RUNTIME LIFECYCLE ===
+def main():
+    metadata = json.loads(run([
+        "docker", "image", "inspect", IMAGE
+    ]).stdout)[0]
+
+    assert metadata["Architecture"] == "arm64"
+    assert metadata["Os"] == "linux"
+    assert metadata["Id"] == IMAGE
+
+    record("Exact isolated PostgreSQL image verified")
+
+    volume_created = False
+    container_created = False
+
+    try:
+        with tempfile.TemporaryDirectory(
+            prefix="wbs00603-res-secret-"
+        ) as temporary:
+            secret = Path(temporary) / "password"
+            secret.write_text(secrets.token_hex(32))
+            secret.chmod(0o600)
+
+            run(["docker", "volume", "create", base.VOLUME])
+            volume_created = True
+
+            run([
+                "docker", "run", "-d",
+                "--name", base.CONTAINER,
+                "--platform", "linux/arm64",
+                "--pull", "never",
+                "--network", "none",
+                "--memory", "96m",
+                "--memory-swap", "96m",
+                "--cpus", "0.25",
+                "--security-opt", "no-new-privileges",
+                "-e", "POSTGRES_USER=postgres",
+                "-e", "POSTGRES_DB=postgres",
+                "-e", "POSTGRES_PASSWORD_FILE=/run/secrets/db_password",
+                "-e", "POSTGRES_INITDB_ARGS=--auth-local=trust --auth-host=scram-sha-256",
+                "-v", f"{secret}:/run/secrets/db_password:ro",
+                "-v", f"{base.VOLUME}:/var/lib/postgresql/data",
+                IMAGE,
+                "-c", "shared_buffers=16MB",
+                "-c", "max_connections=10",
+                "-c", "work_mem=1MB",
+                "-c", "maintenance_work_mem=8MB"
+            ])
+
+            container_created = True
+
+            deadline = time.monotonic() + 120
+
+            while time.monotonic() < deadline:
+                probe = base.sql(
+                    "postgres", "postgres",
+                    "SELECT 1;", check=False
+                )
+                if probe.returncode == 0:
+                    break
+                time.sleep(2)
+            else:
+                raise RuntimeError("PostgreSQL readiness timeout")
+
+            record("PostgreSQL readiness")
+
+            base.sql("postgres", "postgres", """
+                CREATE ROLE ledger_migration LOGIN
+                    NOSUPERUSER NOCREATEDB NOCREATEROLE
+                    NOREPLICATION NOBYPASSRLS;
+
+                CREATE ROLE ledger_app LOGIN
+                    NOSUPERUSER NOCREATEDB NOCREATEROLE
+                    NOREPLICATION NOBYPASSRLS;
+
+                CREATE DATABASE ledger OWNER ledger_migration;
+
+                REVOKE ALL ON DATABASE ledger FROM PUBLIC;
+
+                GRANT CONNECT ON DATABASE ledger
+                    TO ledger_migration, ledger_app;
+            """)
+
+            directory = ROOT / "services/ledger/infrastructure"
+
+            result = base.migrate(
+                directory / "migrations",
+                DATABASE, OWNER
+            )
+
+            assert "APPLIED: V003__ledger_reservations.sql" in result.stdout
+
+            query((directory / "permissions.sql").read_text())
+
+            record("Ledger migrations and permission policy applied")
+
+            validate_reservations()
+            validate_resilience()
+
+            runtime = json.loads(run([
+                "docker", "inspect", base.CONTAINER
+            ]).stdout)[0]
+
+            assert runtime["HostConfig"]["NetworkMode"] == "none"
+            assert runtime["HostConfig"]["Memory"] == 96 * 1024 * 1024
+            assert runtime["HostConfig"]["NanoCpus"] == 250000000
+            assert runtime["RestartCount"] == 0
+            assert not runtime["State"]["OOMKilled"]
+
+            record("Runtime resource limits and continuity")
+
+    finally:
+        errors = []
+
+        if container_created:
+            result = run([
+                "docker", "rm", "-f", base.CONTAINER
+            ], check=False)
+
+            if result.returncode:
+                errors.append("Container cleanup failed")
+
+        if volume_created:
+            result = run([
+                "docker", "volume", "rm", base.VOLUME
+            ], check=False)
+
+            if result.returncode:
+                errors.append("Volume cleanup failed")
+
+        if errors:
+            raise RuntimeError(str(errors))
+
+        record("Temporary runtime resources removed")
+
+    print("=== ACCEPTANCE SUMMARY ===")
+
+    print(json.dumps({
+        "activity": "WBS-006.03",
+        "validation": "financial-reservations",
+        "checks_passed": len(base.CHECKS),
+        "status": "PASS",
+        "publication_authorized": False,
+        "deployment_authorized": False
+    }, indent=2))
+
+
+
+if __name__ == "__main__":
+    main()
+=== EXISTING FAILURE INJECTION PATTERN ===
+def validate_resilience():
+    import concurrent.futures
+
+    customer = posting.account("CUSTOMER")
+    settlement = posting.account("SETTLEMENT")
+
+    posting.create_account(customer)
+    posting.create_account(settlement)
+
+    posting.post_opening(
+        posting.posting(customer, settlement, "1000.0000")
+    )
+
+    initial_version = state(customer)[3]
+
+    signatures = (
+        "public.reserve_funds(uuid,uuid,uuid,text,uuid,text,numeric)",
+        "public.release_reservation(uuid,uuid,text,uuid)",
+    )
+
+    for signature in signatures:
+        assert scalar("""
+            SELECT has_function_privilege(
+                'ledger_app', :'signature', 'EXECUTE'
+            );
+        """, {"signature": signature}) == "f"
+
+        assert scalar("""
+            SELECT has_function_privilege(
+                current_user, :'signature', 'EXECUTE'
+            );
+        """, {"signature": signature}) == "t"
+
+        assert scalar("""
+            SELECT NOT prosecdef
+            FROM pg_proc
+            WHERE oid = :'signature'::regprocedure;
+        """, {"signature": signature}) == "t"
+
+        assert scalar("""
+            SELECT count(*)
+            FROM pg_proc p,
+                 LATERAL aclexplode(
+                     COALESCE(
+                         p.proacl,
+                         acldefault('f', p.proowner)
+                     )
+                 ) a
+            WHERE p.oid = :'signature'::regprocedure
+              AND a.grantee = 0
+              AND a.privilege_type = 'EXECUTE';
+        """, {"signature": signature}) == "0"
+
+    before = snapshot()
+
+    base.denied(
+        DATABASE, "ledger_app",
+        """
+        SELECT public.reserve_funds(
+            NULL::uuid, NULL::uuid, NULL::uuid,
+            'GMT', NULL::uuid, 'CAD', 1
+        );
+        """,
+        "permission denied"
+    )
+
+    base.denied(
+        DATABASE, "ledger_app",
+        """
+        SELECT public.release_reservation(
+            NULL::uuid, NULL::uuid, 'GMT', NULL::uuid
+        );
+        """,
+        "permission denied"
+    )
+
+    assert snapshot() == before
+
+    record("RES-14: Owner-only execution authorization enforced")
+
+    request = reservation(customer, "GMT", "250.0000")
+
+    query("""
+        CREATE FUNCTION public.test_reservation_failure()
+        RETURNS trigger
+        LANGUAGE plpgsql
+        AS $test$
+        BEGIN
+            RAISE EXCEPTION 'Injected reservation balance failure';
+        END;
+        $test$;
+
+        CREATE TRIGGER test_reservation_failure
+        BEFORE UPDATE ON public.account_balances
+        FOR EACH ROW
+        EXECUTE FUNCTION public.test_reservation_failure();
+    """)
+
+    try:
+        reject_unchanged(
+            reserve, request,
+            "Injected reservation balance failure"
+        )
+    finally:
+        query("""
+            DROP TRIGGER test_reservation_failure
+                ON public.account_balances;
+
+            DROP FUNCTION public.test_reservation_failure();
+        """)
+
+    expect_state(customer, "0", initial_version)
+
+    assert reserve(request).stdout.strip() == "ACTIVE"
+
+    expect_state(customer, "250", initial_version + 1)
+
+    record("RES-15: Reservation rollback and successful retry")
+
+    query("""
+        CREATE FUNCTION public.test_release_failure()
+        RETURNS trigger
+        LANGUAGE plpgsql
+        AS $test$
+        BEGIN
+            RAISE EXCEPTION 'Injected release balance failure';
+        END;
+        $test$;
+
+        CREATE TRIGGER test_release_failure
+        BEFORE UPDATE ON public.account_balances
+        FOR EACH ROW
+        EXECUTE FUNCTION public.test_release_failure();
+    """)
+
+    try:
+        reject_unchanged(
+            release, request,
+            "Injected release balance failure"
+        )
+    finally:
+        query("""
+            DROP TRIGGER test_release_failure
+                ON public.account_balances;
+
+            DROP FUNCTION public.test_release_failure();
+        """)
+
+    expect_state(customer, "250", initial_version + 1)
+
+    assert release(request).stdout.strip() == "RELEASED"
+
+    expect_state(customer, "0", initial_version + 2)
+=== MIGRATION REGRESSION COMPATIBILITY ===
+163:     """) == str(len(migrations))
+352:         """) == str(len(migrations))
+419:         """) == str(len(migrations) + 2)
+=== GOVERNANCE AND WORKTREE PROTECTION ===
+PASS: Targeted commitment design inspection completed

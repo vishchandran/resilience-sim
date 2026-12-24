@@ -1,0 +1,37 @@
+PASS: Historical migrations unchanged
+PASS: V004 commitment migration created
+PASS: Deterministic account and balance locking
+PASS: Persistent commitment uniqueness defined
+PASS: Transactional outbox contract defined
+PASS: Owner-only permission policy retained
+PASS: Static implementation checks completed
+
+=== IMPLEMENTATION CHECKSUMS ===
+23b8ee4e807ad408f921706906075c3f2f3763317731fe36c103c4eaf31583bc services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql
+cf8d92cd6c9c605286fe77a39b8e5f9998a113dc38a34238151b48c319d4e10d services/ledger/infrastructure/permissions.sql
+
+=== VALIDATION STATUS ===
+Static implementation only
+PostgreSQL runtime acceptance pending
+=== GOVERNANCE PROTECTION ===
+=== IMPLEMENTATION CHANGE INVENTORY ===
+ M services/ledger/infrastructure/permissions.sql
+?? services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql
+=== PERMISSION POLICY DIFF ===
+diff --git a/services/ledger/infrastructure/permissions.sql b/services/ledger/infrastructure/permissions.sql
+index dd8106d..f8e16fe 100644
+--- a/services/ledger/infrastructure/permissions.sql
++++ b/services/ledger/infrastructure/permissions.sql
+@@ -33,4 +33,10 @@ REVOKE ALL ON FUNCTION public.release_reservation(
+     UUID, UUID, TEXT, UUID
+ ) FROM PUBLIC, ledger_app;
+
++
++-- WBS-006.04: owner-only financial commitment.
++REVOKE ALL ON FUNCTION public.commit_reserved_funds(
++    UUID, UUID, UUID, UUID, UUID, TEXT, UUID, UUID, TEXT
++) FROM PUBLIC, ledger_app;
++
+ COMMIT;
+=== HISTORICAL MIGRATION PROTECTION ===
+PASS: WBS-006.04 implementation completed

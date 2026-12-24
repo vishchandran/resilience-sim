@@ -1,0 +1,62 @@
+=== SECURITY SCANNER PREREQUISITES ===
+Python 3.12.16
+__main__.py 1.9.4
+  python version = 3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]
+PASS: Approved Bandit version verified
+PASS: Python assertions enabled
+=== HOSTED CI SECURITY CONTROL ===
+231:        run: python -m bandit -r services infra scripts tests -ll
+=== FULL REPOSITORY SOURCE SECURITY SCAN ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.16
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+Run started:2026-12-24 03:26:36.668367+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 9324
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 316
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 315
+Files skipped (0):
+PASS: Full repository source security scan
+=== TARGETED COMMITMENT HARNESS SCAN ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /tmp/wbs-00604-targeted-bandit.json
+=== TARGETED FINDINGS ANALYSIS ===
+Severity distribution: {'LOW': 85}
+Finding categories: {'B101': 85}
+Assertion findings: 85
+Non-assertion findings: 0
+PASS: No new scanner suppressions
+PASS: No targeted medium or high findings
+PASS: All targeted findings are test assertions
+=== IMPLEMENTATION CHECKSUMS ===
+23b8ee4e807ad408f921706906075c3f2f3763317731fe36c103c4eaf31583bc  services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql
+cf8d92cd6c9c605286fe77a39b8e5f9998a113dc38a34238151b48c319d4e10d  services/ledger/infrastructure/permissions.sql
+70ef629649cf9d31d91b669111fd6f490ce6288275695f36f24114a6df394a02  scripts/engineering/postgresql/validate-ledger-commitments.py
+=== GOVERNANCE PROTECTION ===
+=== CHANGE INVENTORY ===
+ M services/ledger/infrastructure/permissions.sql
+?? scripts/engineering/postgresql/validate-ledger-commitments.py
+?? services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql
+PASS: WBS-006.04 source security assessment completed

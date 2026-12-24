@@ -1,0 +1,54 @@
+[
+  {
+    "file": "acceptance-summary.json",
+    "sha256": "8aaa6b5aedf71b50cf63d4d3e4b94acfed2aafbb2709409fbfeb483b58649095"
+  },
+  {
+    "file": "baseline-inspection.txt",
+    "sha256": "34af013cf2a4fd7fb643ba0c8b386710fbf9e4af09f29181c320f2c950e6c813"
+  },
+  {
+    "file": "commitment-design-continuation.txt",
+    "sha256": "2f8747d47721ce42dacf7cd7b397575672064d4c8926a5f31bd9f45613a922a0"
+  },
+  {
+    "file": "commitment-design-initial.txt",
+    "sha256": "815066e333fd3f0ad10bc9299e2ba94b44e9bc63e308eba451cba674f9aaeb79"
+  },
+  {
+    "file": "evidence-normalization.json",
+    "sha256": "7c596561d7f0be1e84c47e668065f630b1d0d7ebaf0a2fd9e83299bed427fd7d"
+  },
+  {
+    "file": "extended-validation.txt",
+    "sha256": "9729c99577d144c8b5c882a1259e3c658aacdbc40c71c53e08325062f77cc284"
+  },
+  {
+    "file": "financial-validation.txt",
+    "sha256": "5ed7f832059cb7ae06d9ed4c085cb04496b239debd153bb2f146930a062c7a48"
+  },
+  {
+    "file": "implementation-checksums.json",
+    "sha256": "c4901884a064a1bf17727faa95f8ea3914b3dcb3e28e4e15cd60ef6e712a3de7"
+  },
+  {
+    "file": "implementation.txt",
+    "sha256": "1150cad6398995cbe4341b5b695e1c305c34deb21b4c9c05e70f4cf6a824ea46"
+  },
+  {
+    "file": "migration-regression.txt",
+    "sha256": "2381a67bf63b201519de553661ba63065d0bbf69c6c95ea8a14428eadef26fdb"
+  },
+  {
+    "file": "root-cause-analysis.md",
+    "sha256": "34ee14054612e25216bc474cfa68efe2dd72ff2ca0def5508e79d099e0b6ae6d"
+  },
+  {
+    "file": "source-security.txt",
+    "sha256": "d220f1180eae527038320f4996766e1deab8aa2f0afc8cb57475b9d7bb23da54"
+  },
+  {
+    "file": "targeted-bandit.json",
+    "sha256": "d304b113022b24c0c6a92cb3d5699d28c78842b4c45eb8841556575a7cff2143"
+  }
+]

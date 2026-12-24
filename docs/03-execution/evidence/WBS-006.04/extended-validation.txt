@@ -1,0 +1,108 @@
+=== EXTENDED COMMITMENT VALIDATION ===
+PASS: Extended acceptance harness created
+PASS: Python syntax validation
+PASS: Core acceptance scenarios retained
+=== EXTENDED FINANCIAL ACCEPTANCE EXECUTION ===
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+Customer state: posted= 1000.0000 reserved= 0.0000 available= 1000.0000 version= 1
+PASS: Opening financial state established
+Customer state: posted= 1000.0000 reserved= 700.0000 available= 300.0000 version= 2
+Customer state: posted= 1000.0000 reserved= 900.0000 available= 100.0000 version= 3
+PASS: Independent GMT and Wire holds established
+PASS: Rejected without financial mutation: Invalid commitment accounts
+PASS: Rejected without financial mutation: Invalid commitment accounts
+PASS: Rejected without financial mutation: Invalid commitment accounts
+PASS: Rejected without financial mutation: Commitment reservation identity conflict
+PASS: Rejected without financial mutation: Invalid commitment input
+PASS: Rejected without financial mutation: Commitment reservation identity conflict
+PASS: Rejected without financial mutation: Commitment reservation identity conflict
+PASS: Rejected without financial mutation: Commitment reservation not found
+PASS: COM-10/11: Account and currency controls
+Customer state: posted= 300.0000 reserved= 200.0000 available= 100.0000 version= 4
+PASS: COM-01: GMT commitment
+PASS: COM-03: Balanced accounting journal
+PASS: COM-04: Available balance preserved
+PASS: COM-05: Reservation consumed exactly once
+PASS: COM-12: Durable outbox event
+PASS: COM-06: Identical commitment replay
+PASS: Rejected without financial mutation: Conflicting commitment operation
+PASS: Rejected without financial mutation: Conflicting commitment evidence
+PASS: COM-07: Conflicting commitment replay
+PASS: Rejected without financial mutation: Reservation cannot be committed
+PASS: Rejected without financial mutation: Reservation cannot be released
+PASS: COM-09: Duplicate commitment prevented
+Customer state: posted= 100.0000 reserved= 0.0000 available= 100.0000 version= 5
+PASS: COM-02: Wire commitment
+Customer state: posted= 100.0000 reserved= 0.0000 available= 100.0000 version= 7
+PASS: Rejected without financial mutation: Reservation cannot be committed
+PASS: COM-08: Released reservation rejected
+PASS: Zero financial discrepancies
+PASS: Zero duplicate commitments
+PASS: Zero residual active reservations
+=== FINANCIAL ACCEPTANCE OUTCOME ===
+Customer posted balance: CAD 100.0000
+Customer reserved balance: CAD 0.0000
+GMT clearing balance: CAD 700.0000
+Wire clearing balance: CAD 200.0000
+Settlement asset balance: CAD 1000.0000
+Journals: 3
+Journal lines: 6
+Outbox events: 2
+Financial discrepancies: 0
+PASS: COM-16: Owner-only execution enforced
+Customer state: posted= 1000.0000 reserved= 250.1234 available= 749.8766 version= 2
+PASS: Rejected without financial mutation: Injected clearing credit failure
+Customer state: posted= 1000.0000 reserved= 250.1234 available= 749.8766 version= 2
+PASS: COM-13: Financial posting failure rolled back
+PASS: Rejected without financial mutation: Injected outbox insertion failure
+Customer state: posted= 1000.0000 reserved= 250.1234 available= 749.8766 version= 2
+PASS: COM-14: Outbox failure rolled back all financial changes
+Customer state: posted= 749.8766 reserved= 0.0000 available= 749.8766 version= 3
+PASS: COM-15: Same operation successfully retried
+PASS: COM-11: Exact four-decimal commitment preserved
+PASS: Retry after successful recovery remains idempotent
+PASS: Replay preserves existing publication metadata
+PASS: Persistent commitment uniqueness independently enforced
+PASS: Rejected without financial mutation: Commitment identity conflict
+PASS: Duplicate outbox event identity rejected
+Configured per-lock timeout: 500 ms
+Client-observed contention response: 601.98 ms
+PASS: COM-17: Technical lock timeout without mutation
+Customer state: posted= 649.8766 reserved= 0.0000 available= 649.8766 version= 5
+PASS: COM-17: Successful commitment after lock release
+PASS: Extended financial reconciliation: zero discrepancies
+PASS: All failure-injection controls removed
+=== EXTENDED FINANCIAL OUTCOME ===
+Customer posted balance: CAD 649.8766
+Customer reserved balance: CAD 0.0000
+GMT clearing balance: CAD 350.1234
+Settlement asset balance: CAD 1000.0000
+Combined journals: 6
+Combined journal lines: 12
+Combined outbox events: 4
+Financial discrepancies: 0
+PASS: Runtime resource limits and continuity
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.04",
+  "validation": "financial-commitments",
+  "checks_passed": 50,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+=== RUNTIME CLEANUP VERIFICATION ===
+PASS: No residual test containers or volumes
+=== FINANCIAL IMPLEMENTATION INTEGRITY ===
+PASS: services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql
+PASS: services/ledger/infrastructure/permissions.sql
+=== HISTORICAL IMPLEMENTATION PROTECTION ===
+=== GOVERNANCE PROTECTION ===
+=== CHANGE INVENTORY ===
+ M services/ledger/infrastructure/permissions.sql
+?? scripts/engineering/postgresql/validate-ledger-commitments.py
+?? services/ledger/infrastructure/migrations/V004__ledger_debit_commitment.sql
+PASS: WBS-006.04 extended financial acceptance completed
