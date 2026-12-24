@@ -1,0 +1,176 @@
+[
+  {
+    "file": "idle/original-failure.txt",
+    "source_filename": "original-failure.txt",
+    "original_sha256": "b42fb3b43be443a1c06a7947ec2ce528858032873eb3b9c726b5a4cde10e810c",
+    "published_sha256": "b42fb3b43be443a1c06a7947ec2ce528858032873eb3b9c726b5a4cde10e810c",
+    "transformation": "NONE"
+  },
+  {
+    "file": "idle/diagnostic-investigation.txt",
+    "source_filename": "diagnostic-investigation.txt",
+    "original_sha256": "575cb6d074b47092aa6583757a2f5ec9b97cb2e48f3dd2ff67cb1b8a17af6642",
+    "published_sha256": "575cb6d074b47092aa6583757a2f5ec9b97cb2e48f3dd2ff67cb1b8a17af6642",
+    "transformation": "NONE"
+  },
+  {
+    "file": "idle/idle-benchmark.py",
+    "source_filename": "idle-benchmark.py",
+    "original_sha256": "8b65f765a6acfdef22aa8ea3b0c8fa14a85b52c989b54aeaa0a54a53bea9c74b",
+    "published_sha256": "8b65f765a6acfdef22aa8ea3b0c8fa14a85b52c989b54aeaa0a54a53bea9c74b",
+    "transformation": "NONE"
+  },
+  {
+    "file": "idle/idle-samples.csv",
+    "source_filename": "idle-samples.csv",
+    "original_sha256": "0c1aa3804c74a32e4e536b5b2a7fedfc6c4f13fd30c4a61b6046253feac3aa12",
+    "published_sha256": "e681f7a7532e1b751a1b245338e047b4747b97162c5680d8a4dfb331f89ceecd",
+    "transformation": "Trailing whitespace and newline normalization"
+  },
+  {
+    "file": "idle/idle-summary.json",
+    "source_filename": "idle-summary.json",
+    "original_sha256": "8244e89959a85804458a083c021aa0dbf81ca4d910655cf51f9044e347328e9b",
+    "published_sha256": "8244e89959a85804458a083c021aa0dbf81ca4d910655cf51f9044e347328e9b",
+    "transformation": "NONE"
+  },
+  {
+    "file": "idle/runtime-before.json",
+    "source_filename": "runtime-before.json",
+    "original_sha256": "4d21d8f710929c45f3dda55bf47cfafe562a155354a1f450986ff80d74ad2f18",
+    "published_sha256": "4d21d8f710929c45f3dda55bf47cfafe562a155354a1f450986ff80d74ad2f18",
+    "transformation": "NONE"
+  },
+  {
+    "file": "idle/runtime-after.json",
+    "source_filename": "runtime-after.json",
+    "original_sha256": "4d21d8f710929c45f3dda55bf47cfafe562a155354a1f450986ff80d74ad2f18",
+    "published_sha256": "4d21d8f710929c45f3dda55bf47cfafe562a155354a1f450986ff80d74ad2f18",
+    "transformation": "NONE"
+  },
+  {
+    "file": "idle/checksums.sha256",
+    "source_filename": "checksums.sha256",
+    "original_sha256": "38f8b85a210d89dd8995e35b86f1f12e0160457365a6333bf4966d27ca279d49",
+    "published_sha256": "38f8b85a210d89dd8995e35b86f1f12e0160457365a6333bf4966d27ca279d49",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/benchmark.py",
+    "source_filename": "benchmark.py",
+    "original_sha256": "2aad9848730ea4e889ff93282128b948738a110f719691ba8f1bb4857548141a",
+    "published_sha256": "2aad9848730ea4e889ff93282128b948738a110f719691ba8f1bb4857548141a",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/traffic.py",
+    "source_filename": "traffic.py",
+    "original_sha256": "ffef396365a5aa43e1f057d6c5bac0c24d1aa77630eb4a0fc9c1d85532824a18",
+    "published_sha256": "ffef396365a5aa43e1f057d6c5bac0c24d1aa77630eb4a0fc9c1d85532824a18",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/preflight.json",
+    "source_filename": "preflight.json",
+    "original_sha256": "a45ac191942a3fe76636fe16e874fb86d8bd49e2f4169c5ae3b1b09ec87a89b2",
+    "published_sha256": "a45ac191942a3fe76636fe16e874fb86d8bd49e2f4169c5ae3b1b09ec87a89b2",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/combined-summary.json",
+    "source_filename": "combined-summary.json",
+    "original_sha256": "76203d01e3549849a0eb7d421ed87a5555239dc3539324809817d621dc3cb059",
+    "published_sha256": "76203d01e3549849a0eb7d421ed87a5555239dc3539324809817d621dc3cb059",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/cycle-1-summary.json",
+    "source_filename": "cycle-1-summary.json",
+    "original_sha256": "377d3448367904b0a8d3a914ab5aaca9c22f785be7eadb81ccbc7626e3718ee2",
+    "published_sha256": "377d3448367904b0a8d3a914ab5aaca9c22f785be7eadb81ccbc7626e3718ee2",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/cycle-2-summary.json",
+    "source_filename": "cycle-2-summary.json",
+    "original_sha256": "49e9a6cde486c8902f12b24550470267e10218963c55e23ffdef12d71a0d531f",
+    "published_sha256": "49e9a6cde486c8902f12b24550470267e10218963c55e23ffdef12d71a0d531f",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/cycle-1-samples.json",
+    "source_filename": "cycle-1-samples.json",
+    "original_sha256": "3a66aaebe1626982f79edc15fd71e006901334748222838bd03e6eb311c978e7",
+    "published_sha256": "3a66aaebe1626982f79edc15fd71e006901334748222838bd03e6eb311c978e7",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/cycle-2-samples.json",
+    "source_filename": "cycle-2-samples.json",
+    "original_sha256": "c7c9a77a5f0308b475b15e5b5eab1305c370695ba6c04f870b7eca67ae0a9f0e",
+    "published_sha256": "c7c9a77a5f0308b475b15e5b5eab1305c370695ba6c04f870b7eca67ae0a9f0e",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/runtime-before.json",
+    "source_filename": "runtime-before.json",
+    "original_sha256": "15ead731995d12a9d3e50512207de8164c6c7aaf95b17155f350e9e04048eafc",
+    "published_sha256": "15ead731995d12a9d3e50512207de8164c6c7aaf95b17155f350e9e04048eafc",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/runtime-after.json",
+    "source_filename": "runtime-after.json",
+    "original_sha256": "15ead731995d12a9d3e50512207de8164c6c7aaf95b17155f350e9e04048eafc",
+    "published_sha256": "15ead731995d12a9d3e50512207de8164c6c7aaf95b17155f350e9e04048eafc",
+    "transformation": "NONE"
+  },
+  {
+    "file": "load/checksums.sha256",
+    "source_filename": "checksums.sha256",
+    "original_sha256": "b9c1eb3322271161eb8780025772ee7e48d0c1e551441e5b163b8d6f7aa72203",
+    "published_sha256": "b9c1eb3322271161eb8780025772ee7e48d0c1e551441e5b163b8d6f7aa72203",
+    "transformation": "NONE"
+  },
+  {
+    "file": "assessment/wbs-005-foundation-inventory.txt",
+    "source_filename": "wbs-005-foundation-inventory.txt",
+    "original_sha256": "2bfdef6b3d12a1e4150c0c95e7dfe59a92aafa19ad13957412c3a47084a2d524",
+    "published_sha256": "2bfdef6b3d12a1e4150c0c95e7dfe59a92aafa19ad13957412c3a47084a2d524",
+    "transformation": "NONE"
+  },
+  {
+    "file": "assessment/wbs-00501-consolidated-evidence.txt",
+    "source_filename": "wbs-00501-consolidated-evidence.txt",
+    "original_sha256": "c491d0ec40c5eafc61a7a26a618a302d422abf5ebec00abed306de2e3e4059be",
+    "published_sha256": "c491d0ec40c5eafc61a7a26a618a302d422abf5ebec00abed306de2e3e4059be",
+    "transformation": "NONE"
+  },
+  {
+    "file": "assessment/wbs-00502-capacity-assessment.txt",
+    "source_filename": "wbs-00502-capacity-assessment.txt",
+    "original_sha256": "a2fdf61ff54b5dc27ce4e50949adcab352093ea30a677ad0c766e7641ae3b025",
+    "published_sha256": "a2fdf61ff54b5dc27ce4e50949adcab352093ea30a677ad0c766e7641ae3b025",
+    "transformation": "NONE"
+  },
+  {
+    "file": "assessment/wbs-00502-capacity-reconciliation.txt",
+    "source_filename": "wbs-00502-capacity-reconciliation.txt",
+    "original_sha256": "f03684c9d0b5a561be75cf5db1c1558487aa4b029038ee2a7f853e700bdf2381",
+    "published_sha256": "f03684c9d0b5a561be75cf5db1c1558487aa4b029038ee2a7f853e700bdf2381",
+    "transformation": "NONE"
+  },
+  {
+    "file": "assessment/wbs-00503-tuning-assessment.json",
+    "source_filename": "wbs-00503-tuning-assessment.json",
+    "original_sha256": "f9c252a8129bdce8a2a7c23dd423b84855be83f1081ce011a5203dddee2cf234",
+    "published_sha256": "f9c252a8129bdce8a2a7c23dd423b84855be83f1081ce011a5203dddee2cf234",
+    "transformation": "NONE"
+  },
+  {
+    "file": "acceptance-summary.json",
+    "original_sha256": "2fd6ba1e77b279fb7f4cac9a763ef4cd9e2a6139d10943111542a6f688f5af59",
+    "published_sha256": "2fd6ba1e77b279fb7f4cac9a763ef4cd9e2a6139d10943111542a6f688f5af59",
+    "transformation": "Generated assessment summary"
+  }
+]

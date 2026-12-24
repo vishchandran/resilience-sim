@@ -1,0 +1,2807 @@
+[
+  {
+    "sample": 0,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:41.661099804Z",
+        "wall_time": 1798071101.6655092,
+        "working_set_mib": 49.69921875,
+        "raw_memory_mib": 50.97265625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 948395094000,
+        "system_cpu_ns": 259372570000000,
+        "online_cpus": 8,
+        "periods": 117274,
+        "throttled_periods": 14574,
+        "throttled_ns": 678775534000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:41.661150304Z",
+        "wall_time": 1798071101.663184,
+        "working_set_mib": 49.921875,
+        "raw_memory_mib": 49.921875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 960741067000,
+        "system_cpu_ns": 259372560000000,
+        "online_cpus": 8,
+        "periods": 116156,
+        "throttled_periods": 14458,
+        "throttled_ns": 686064715000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:41.66119947Z",
+        "wall_time": 1798071101.6637352,
+        "working_set_mib": 40.30078125,
+        "raw_memory_mib": 40.3046875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1196429000,
+        "system_cpu_ns": 259372560000000,
+        "online_cpus": 8,
+        "periods": 1257,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:41.66513897Z",
+        "wall_time": 1798071101.6716318,
+        "working_set_mib": 14.74609375,
+        "raw_memory_mib": 14.74609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 529158000,
+        "system_cpu_ns": 259372600000000,
+        "online_cpus": 8,
+        "periods": 11,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:41.665055387Z",
+        "wall_time": 1798071101.6689348,
+        "working_set_mib": 14.85546875,
+        "raw_memory_mib": 14.859375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 404983000,
+        "system_cpu_ns": 259372600000000,
+        "online_cpus": 8,
+        "periods": 10,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 1,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:42.577011263Z",
+        "wall_time": 1798071102.5785532,
+        "working_set_mib": 49.61328125,
+        "raw_memory_mib": 50.88671875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 948856612000,
+        "system_cpu_ns": 259380050000000,
+        "online_cpus": 8,
+        "periods": 117283,
+        "throttled_periods": 14583,
+        "throttled_ns": 679273751000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:42.572916054Z",
+        "wall_time": 1798071102.574991,
+        "working_set_mib": 49.9296875,
+        "raw_memory_mib": 49.9296875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 961192198000,
+        "system_cpu_ns": 259380010000000,
+        "online_cpus": 8,
+        "periods": 116165,
+        "throttled_periods": 14467,
+        "throttled_ns": 686524379000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:42.577011804Z",
+        "wall_time": 1798071102.57849,
+        "working_set_mib": 39.4765625,
+        "raw_memory_mib": 39.48046875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1213354000,
+        "system_cpu_ns": 259380050000000,
+        "online_cpus": 8,
+        "periods": 1266,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:42.572801304Z",
+        "wall_time": 1798071102.575059,
+        "working_set_mib": 14.7421875,
+        "raw_memory_mib": 14.7421875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 625279000,
+        "system_cpu_ns": 259380010000000,
+        "online_cpus": 8,
+        "periods": 20,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:42.579013304Z",
+        "wall_time": 1798071102.579934,
+        "working_set_mib": 14.5390625,
+        "raw_memory_mib": 14.54296875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 494756000,
+        "system_cpu_ns": 259380080000000,
+        "online_cpus": 8,
+        "periods": 19,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 2,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:43.58017168Z",
+        "wall_time": 1798071103.581953,
+        "working_set_mib": 49.22265625,
+        "raw_memory_mib": 50.49609375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 949355559000,
+        "system_cpu_ns": 259388250000000,
+        "online_cpus": 8,
+        "periods": 117293,
+        "throttled_periods": 14593,
+        "throttled_ns": 679836240000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:43.578003055Z",
+        "wall_time": 1798071103.5803149,
+        "working_set_mib": 49.859375,
+        "raw_memory_mib": 49.859375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 961693466000,
+        "system_cpu_ns": 259388230000000,
+        "online_cpus": 8,
+        "periods": 116175,
+        "throttled_periods": 14477,
+        "throttled_ns": 687140275000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:43.577972055Z",
+        "wall_time": 1798071103.58021,
+        "working_set_mib": 39.68359375,
+        "raw_memory_mib": 39.6875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1223726000,
+        "system_cpu_ns": 259388230000000,
+        "online_cpus": 8,
+        "periods": 1275,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:43.581491888Z",
+        "wall_time": 1798071103.582866,
+        "working_set_mib": 14.94140625,
+        "raw_memory_mib": 14.94140625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 726952000,
+        "system_cpu_ns": 259388270000000,
+        "online_cpus": 8,
+        "periods": 30,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:43.583563846Z",
+        "wall_time": 1798071103.584291,
+        "working_set_mib": 14.99609375,
+        "raw_memory_mib": 15.0,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 600018000,
+        "system_cpu_ns": 259388280000000,
+        "online_cpus": 8,
+        "periods": 29,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 3,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:44.57930568Z",
+        "wall_time": 1798071104.581325,
+        "working_set_mib": 49.80078125,
+        "raw_memory_mib": 51.07421875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 949855747000,
+        "system_cpu_ns": 259396430000000,
+        "online_cpus": 8,
+        "periods": 117303,
+        "throttled_periods": 14603,
+        "throttled_ns": 680349511000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:44.579301805Z",
+        "wall_time": 1798071104.5814888,
+        "working_set_mib": 50.34765625,
+        "raw_memory_mib": 50.34765625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 962192541000,
+        "system_cpu_ns": 259396430000000,
+        "online_cpus": 8,
+        "periods": 116185,
+        "throttled_periods": 14487,
+        "throttled_ns": 687705519000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:44.579303555Z",
+        "wall_time": 1798071104.581572,
+        "working_set_mib": 39.82421875,
+        "raw_memory_mib": 39.828125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1233056000,
+        "system_cpu_ns": 259396430000000,
+        "online_cpus": 8,
+        "periods": 1284,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:44.58305968Z",
+        "wall_time": 1798071104.5852532,
+        "working_set_mib": 15.15234375,
+        "raw_memory_mib": 15.15234375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 824996000,
+        "system_cpu_ns": 259396450000000,
+        "online_cpus": 8,
+        "periods": 40,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:44.583089597Z",
+        "wall_time": 1798071104.585309,
+        "working_set_mib": 14.984375,
+        "raw_memory_mib": 14.98828125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 700344000,
+        "system_cpu_ns": 259396450000000,
+        "online_cpus": 8,
+        "periods": 39,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 4,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:45.576910083Z",
+        "wall_time": 1798071105.580148,
+        "working_set_mib": 54.8203125,
+        "raw_memory_mib": 56.09375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 950358145000,
+        "system_cpu_ns": 259404600000000,
+        "online_cpus": 8,
+        "periods": 117313,
+        "throttled_periods": 14613,
+        "throttled_ns": 681092240000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:45.576886416Z",
+        "wall_time": 1798071105.58037,
+        "working_set_mib": 55.953125,
+        "raw_memory_mib": 55.953125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 962692561000,
+        "system_cpu_ns": 259404600000000,
+        "online_cpus": 8,
+        "periods": 116195,
+        "throttled_periods": 14497,
+        "throttled_ns": 688434712000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:45.579280666Z",
+        "wall_time": 1798071105.582079,
+        "working_set_mib": 39.546875,
+        "raw_memory_mib": 39.55078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1239909000,
+        "system_cpu_ns": 259404630000000,
+        "online_cpus": 8,
+        "periods": 1293,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:45.579380625Z",
+        "wall_time": 1798071105.5830688,
+        "working_set_mib": 15.11328125,
+        "raw_memory_mib": 15.11328125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 916001000,
+        "system_cpu_ns": 259404630000000,
+        "online_cpus": 8,
+        "periods": 50,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:45.580315625Z",
+        "wall_time": 1798071105.582664,
+        "working_set_mib": 15.1640625,
+        "raw_memory_mib": 15.16796875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 791376000,
+        "system_cpu_ns": 259404630000000,
+        "online_cpus": 8,
+        "periods": 49,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 5,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:46.579138958Z",
+        "wall_time": 1798071106.5820532,
+        "working_set_mib": 49.9921875,
+        "raw_memory_mib": 51.265625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 950856246000,
+        "system_cpu_ns": 259412740000000,
+        "online_cpus": 8,
+        "periods": 117323,
+        "throttled_periods": 14623,
+        "throttled_ns": 682587550000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:46.58284975Z",
+        "wall_time": 1798071106.585741,
+        "working_set_mib": 50.01953125,
+        "raw_memory_mib": 50.01953125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963191842000,
+        "system_cpu_ns": 259412780000000,
+        "online_cpus": 8,
+        "periods": 116205,
+        "throttled_periods": 14507,
+        "throttled_ns": 690245459000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:46.5791765Z",
+        "wall_time": 1798071106.582256,
+        "working_set_mib": 39.546875,
+        "raw_memory_mib": 39.55078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1244941000,
+        "system_cpu_ns": 259412740000000,
+        "online_cpus": 8,
+        "periods": 1300,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:46.582850167Z",
+        "wall_time": 1798071106.585658,
+        "working_set_mib": 15.34765625,
+        "raw_memory_mib": 15.34765625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 978749000,
+        "system_cpu_ns": 259412780000000,
+        "online_cpus": 8,
+        "periods": 60,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:46.5832195Z",
+        "wall_time": 1798071106.5855732,
+        "working_set_mib": 15.36328125,
+        "raw_memory_mib": 15.3671875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 853194000,
+        "system_cpu_ns": 259412780000000,
+        "online_cpus": 8,
+        "periods": 59,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 6,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:47.576000667Z",
+        "wall_time": 1798071107.5795121,
+        "working_set_mib": 49.7265625,
+        "raw_memory_mib": 51.0,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 951356319000,
+        "system_cpu_ns": 259420940000000,
+        "online_cpus": 8,
+        "periods": 117333,
+        "throttled_periods": 14633,
+        "throttled_ns": 683139248000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:47.575998542Z",
+        "wall_time": 1798071107.5796459,
+        "working_set_mib": 50.08203125,
+        "raw_memory_mib": 50.08203125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963692238000,
+        "system_cpu_ns": 259420950000000,
+        "online_cpus": 8,
+        "periods": 116215,
+        "throttled_periods": 14517,
+        "throttled_ns": 690778168000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:47.579925542Z",
+        "wall_time": 1798071107.582287,
+        "working_set_mib": 39.78125,
+        "raw_memory_mib": 39.78515625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1254143000,
+        "system_cpu_ns": 259420960000000,
+        "online_cpus": 8,
+        "periods": 1308,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:47.579953626Z",
+        "wall_time": 1798071107.582634,
+        "working_set_mib": 15.30859375,
+        "raw_memory_mib": 15.30859375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1077223000,
+        "system_cpu_ns": 259420960000000,
+        "online_cpus": 8,
+        "periods": 70,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:47.580694542Z",
+        "wall_time": 1798071107.582861,
+        "working_set_mib": 15.296875,
+        "raw_memory_mib": 15.30078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 957608000,
+        "system_cpu_ns": 259420980000000,
+        "online_cpus": 8,
+        "periods": 69,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 7,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:48.579837626Z",
+        "wall_time": 1798071108.583091,
+        "working_set_mib": 49.765625,
+        "raw_memory_mib": 51.0390625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 951855490000,
+        "system_cpu_ns": 259429170000000,
+        "online_cpus": 8,
+        "periods": 117343,
+        "throttled_periods": 14643,
+        "throttled_ns": 683722171000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:48.583707293Z",
+        "wall_time": 1798071108.585618,
+        "working_set_mib": 49.98828125,
+        "raw_memory_mib": 49.98828125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 964191477000,
+        "system_cpu_ns": 259429190000000,
+        "online_cpus": 8,
+        "periods": 116225,
+        "throttled_periods": 14527,
+        "throttled_ns": 691436631000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:48.579837293Z",
+        "wall_time": 1798071108.584929,
+        "working_set_mib": 40.00390625,
+        "raw_memory_mib": 40.0078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1269865000,
+        "system_cpu_ns": 259429180000000,
+        "online_cpus": 8,
+        "periods": 1318,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:48.579938459Z",
+        "wall_time": 1798071108.584518,
+        "working_set_mib": 15.5546875,
+        "raw_memory_mib": 15.5546875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1175011000,
+        "system_cpu_ns": 259429170000000,
+        "online_cpus": 8,
+        "periods": 80,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:48.582994959Z",
+        "wall_time": 1798071108.5848901,
+        "working_set_mib": 15.2578125,
+        "raw_memory_mib": 15.26171875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1053477000,
+        "system_cpu_ns": 259429190000000,
+        "online_cpus": 8,
+        "periods": 79,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 8,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:49.57819096Z",
+        "wall_time": 1798071109.5811741,
+        "working_set_mib": 49.4296875,
+        "raw_memory_mib": 50.703125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 952356356000,
+        "system_cpu_ns": 259437370000000,
+        "online_cpus": 8,
+        "periods": 117353,
+        "throttled_periods": 14653,
+        "throttled_ns": 684234702000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:49.578608002Z",
+        "wall_time": 1798071109.5830688,
+        "working_set_mib": 50.05859375,
+        "raw_memory_mib": 50.05859375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 964693101000,
+        "system_cpu_ns": 259437380000000,
+        "online_cpus": 8,
+        "periods": 116235,
+        "throttled_periods": 14537,
+        "throttled_ns": 692096416000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:49.578269793Z",
+        "wall_time": 1798071109.5810099,
+        "working_set_mib": 40.00390625,
+        "raw_memory_mib": 40.0078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1277778000,
+        "system_cpu_ns": 259437370000000,
+        "online_cpus": 8,
+        "periods": 1325,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:49.580031668Z",
+        "wall_time": 1798071109.582444,
+        "working_set_mib": 15.98046875,
+        "raw_memory_mib": 15.98046875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1275883000,
+        "system_cpu_ns": 259437380000000,
+        "online_cpus": 8,
+        "periods": 90,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:49.581970252Z",
+        "wall_time": 1798071109.5841868,
+        "working_set_mib": 15.95703125,
+        "raw_memory_mib": 15.9609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1151671000,
+        "system_cpu_ns": 259437390000000,
+        "online_cpus": 8,
+        "periods": 89,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 9,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:50.571855877Z",
+        "wall_time": 1798071110.5750341,
+        "working_set_mib": 49.63671875,
+        "raw_memory_mib": 50.91015625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 952854044000,
+        "system_cpu_ns": 259445510000000,
+        "online_cpus": 8,
+        "periods": 117363,
+        "throttled_periods": 14663,
+        "throttled_ns": 684836482000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:50.571855544Z",
+        "wall_time": 1798071110.5753012,
+        "working_set_mib": 49.76953125,
+        "raw_memory_mib": 49.76953125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 965190553000,
+        "system_cpu_ns": 259445510000000,
+        "online_cpus": 8,
+        "periods": 116245,
+        "throttled_periods": 14547,
+        "throttled_ns": 692704386000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:50.576246085Z",
+        "wall_time": 1798071110.5785532,
+        "working_set_mib": 39.6328125,
+        "raw_memory_mib": 39.63671875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1285330000,
+        "system_cpu_ns": 259445540000000,
+        "online_cpus": 8,
+        "periods": 1334,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:50.576391627Z",
+        "wall_time": 1798071110.578967,
+        "working_set_mib": 16.15234375,
+        "raw_memory_mib": 16.15234375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1379642000,
+        "system_cpu_ns": 259445550000000,
+        "online_cpus": 8,
+        "periods": 100,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:50.576246627Z",
+        "wall_time": 1798071110.579574,
+        "working_set_mib": 15.875,
+        "raw_memory_mib": 15.87890625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1253063000,
+        "system_cpu_ns": 259445540000000,
+        "online_cpus": 8,
+        "periods": 99,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 10,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:51.585170086Z",
+        "wall_time": 1798071111.588447,
+        "working_set_mib": 55.3515625,
+        "raw_memory_mib": 56.625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 953356382000,
+        "system_cpu_ns": 259453770000000,
+        "online_cpus": 8,
+        "periods": 117373,
+        "throttled_periods": 14673,
+        "throttled_ns": 685521677000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:51.585182836Z",
+        "wall_time": 1798071111.5883431,
+        "working_set_mib": 55.91015625,
+        "raw_memory_mib": 55.91015625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 965691518000,
+        "system_cpu_ns": 259453770000000,
+        "online_cpus": 8,
+        "periods": 116255,
+        "throttled_periods": 14557,
+        "throttled_ns": 693274542000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:51.587946003Z",
+        "wall_time": 1798071111.5913448,
+        "working_set_mib": 40.1015625,
+        "raw_memory_mib": 40.10546875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1293126000,
+        "system_cpu_ns": 259453800000000,
+        "online_cpus": 8,
+        "periods": 1343,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:51.588679836Z",
+        "wall_time": 1798071111.5908968,
+        "working_set_mib": 16.546875,
+        "raw_memory_mib": 16.546875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1470901000,
+        "system_cpu_ns": 259453800000000,
+        "online_cpus": 8,
+        "periods": 110,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:51.588446419Z",
+        "wall_time": 1798071111.5905979,
+        "working_set_mib": 16.078125,
+        "raw_memory_mib": 16.08203125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1363136000,
+        "system_cpu_ns": 259453800000000,
+        "online_cpus": 8,
+        "periods": 109,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 11,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:52.573895878Z",
+        "wall_time": 1798071112.577694,
+        "working_set_mib": 49.7734375,
+        "raw_memory_mib": 51.046875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 953856551000,
+        "system_cpu_ns": 259461800000000,
+        "online_cpus": 8,
+        "periods": 117383,
+        "throttled_periods": 14683,
+        "throttled_ns": 686839112000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:52.578207795Z",
+        "wall_time": 1798071112.580329,
+        "working_set_mib": 60.125,
+        "raw_memory_mib": 60.125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 966194023000,
+        "system_cpu_ns": 259461830000000,
+        "online_cpus": 8,
+        "periods": 116265,
+        "throttled_periods": 14567,
+        "throttled_ns": 694749465000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:52.576497961Z",
+        "wall_time": 1798071112.5791008,
+        "working_set_mib": 39.8359375,
+        "raw_memory_mib": 39.83984375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1299018000,
+        "system_cpu_ns": 259461820000000,
+        "online_cpus": 8,
+        "periods": 1350,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:52.57642492Z",
+        "wall_time": 1798071112.57953,
+        "working_set_mib": 16.484375,
+        "raw_memory_mib": 16.484375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1538026000,
+        "system_cpu_ns": 259461820000000,
+        "online_cpus": 8,
+        "periods": 120,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:52.578314128Z",
+        "wall_time": 1798071112.580433,
+        "working_set_mib": 16.3046875,
+        "raw_memory_mib": 16.30859375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1412022000,
+        "system_cpu_ns": 259461830000000,
+        "online_cpus": 8,
+        "periods": 119,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 12,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:53.586488337Z",
+        "wall_time": 1798071113.588855,
+        "working_set_mib": 49.19140625,
+        "raw_memory_mib": 50.46484375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 954355682000,
+        "system_cpu_ns": 259470110000000,
+        "online_cpus": 8,
+        "periods": 117393,
+        "throttled_periods": 14693,
+        "throttled_ns": 687455550000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:53.582790295Z",
+        "wall_time": 1798071113.587362,
+        "working_set_mib": 50.1640625,
+        "raw_memory_mib": 50.1640625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 966693504000,
+        "system_cpu_ns": 259470090000000,
+        "online_cpus": 8,
+        "periods": 116275,
+        "throttled_periods": 14577,
+        "throttled_ns": 695513584000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:53.583025878Z",
+        "wall_time": 1798071113.586164,
+        "working_set_mib": 39.5390625,
+        "raw_memory_mib": 39.54296875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1307542000,
+        "system_cpu_ns": 259470080000000,
+        "online_cpus": 8,
+        "periods": 1358,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:53.587454212Z",
+        "wall_time": 1798071113.589521,
+        "working_set_mib": 16.4375,
+        "raw_memory_mib": 16.4375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1643455000,
+        "system_cpu_ns": 259470120000000,
+        "online_cpus": 8,
+        "periods": 130,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:53.583818378Z",
+        "wall_time": 1798071113.5871942,
+        "working_set_mib": 16.5234375,
+        "raw_memory_mib": 16.52734375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1505620000,
+        "system_cpu_ns": 259470090000000,
+        "online_cpus": 8,
+        "periods": 129,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 13,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:54.585419712Z",
+        "wall_time": 1798071114.593385,
+        "working_set_mib": 49.7578125,
+        "raw_memory_mib": 51.03125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 954854943000,
+        "system_cpu_ns": 259478310000000,
+        "online_cpus": 8,
+        "periods": 117403,
+        "throttled_periods": 14703,
+        "throttled_ns": 688169583000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:54.587804379Z",
+        "wall_time": 1798071114.5954719,
+        "working_set_mib": 50.234375,
+        "raw_memory_mib": 50.234375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 967190451000,
+        "system_cpu_ns": 259478340000000,
+        "online_cpus": 8,
+        "periods": 116285,
+        "throttled_periods": 14587,
+        "throttled_ns": 696135956000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:54.585422629Z",
+        "wall_time": 1798071114.5932028,
+        "working_set_mib": 39.4921875,
+        "raw_memory_mib": 39.49609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1322562000,
+        "system_cpu_ns": 259478310000000,
+        "online_cpus": 8,
+        "periods": 1366,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:54.591481587Z",
+        "wall_time": 1798071114.596339,
+        "working_set_mib": 16.8984375,
+        "raw_memory_mib": 16.8984375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1742731000,
+        "system_cpu_ns": 259478350000000,
+        "online_cpus": 8,
+        "periods": 140,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:54.590546171Z",
+        "wall_time": 1798071114.593855,
+        "working_set_mib": 16.7109375,
+        "raw_memory_mib": 16.71484375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1631500000,
+        "system_cpu_ns": 259478340000000,
+        "online_cpus": 8,
+        "periods": 139,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 14,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:55.587136713Z",
+        "wall_time": 1798071115.596802,
+        "working_set_mib": 49.87109375,
+        "raw_memory_mib": 51.14453125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 955354917000,
+        "system_cpu_ns": 259486430000000,
+        "online_cpus": 8,
+        "periods": 117413,
+        "throttled_periods": 14713,
+        "throttled_ns": 688799889000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:55.586927213Z",
+        "wall_time": 1798071115.596701,
+        "working_set_mib": 49.9921875,
+        "raw_memory_mib": 49.9921875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 967691422000,
+        "system_cpu_ns": 259486440000000,
+        "online_cpus": 8,
+        "periods": 116295,
+        "throttled_periods": 14597,
+        "throttled_ns": 696758362000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:55.586944713Z",
+        "wall_time": 1798071115.5964181,
+        "working_set_mib": 39.72265625,
+        "raw_memory_mib": 39.7265625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1333819000,
+        "system_cpu_ns": 259486430000000,
+        "online_cpus": 8,
+        "periods": 1375,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:55.597600004Z",
+        "wall_time": 1798071115.6004071,
+        "working_set_mib": 17.05078125,
+        "raw_memory_mib": 17.05078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1864255000,
+        "system_cpu_ns": 259486500000000,
+        "online_cpus": 8,
+        "periods": 150,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:55.597566879Z",
+        "wall_time": 1798071115.6004622,
+        "working_set_mib": 16.8671875,
+        "raw_memory_mib": 16.87109375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1746077000,
+        "system_cpu_ns": 259486500000000,
+        "online_cpus": 8,
+        "periods": 149,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 15,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:56.579029672Z",
+        "wall_time": 1798071116.582619,
+        "working_set_mib": 49.41796875,
+        "raw_memory_mib": 50.69140625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 955857017000,
+        "system_cpu_ns": 259494540000000,
+        "online_cpus": 8,
+        "periods": 117423,
+        "throttled_periods": 14723,
+        "throttled_ns": 689360874000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:56.57694213Z",
+        "wall_time": 1798071116.580288,
+        "working_set_mib": 49.984375,
+        "raw_memory_mib": 49.984375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 968191309000,
+        "system_cpu_ns": 259494510000000,
+        "online_cpus": 8,
+        "periods": 116305,
+        "throttled_periods": 14607,
+        "throttled_ns": 697268620000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:56.579045005Z",
+        "wall_time": 1798071116.582168,
+        "working_set_mib": 39.95703125,
+        "raw_memory_mib": 39.9609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1342346000,
+        "system_cpu_ns": 259494540000000,
+        "online_cpus": 8,
+        "periods": 1383,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:56.57902963Z",
+        "wall_time": 1798071116.5819771,
+        "working_set_mib": 17.69140625,
+        "raw_memory_mib": 17.69140625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1975328000,
+        "system_cpu_ns": 259494540000000,
+        "online_cpus": 8,
+        "periods": 160,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:56.583100255Z",
+        "wall_time": 1798071116.5849369,
+        "working_set_mib": 17.24609375,
+        "raw_memory_mib": 17.25,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1849040000,
+        "system_cpu_ns": 259494560000000,
+        "online_cpus": 8,
+        "periods": 159,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 16,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:57.590846422Z",
+        "wall_time": 1798071117.59525,
+        "working_set_mib": 59.21875,
+        "raw_memory_mib": 60.4921875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 956355861000,
+        "system_cpu_ns": 259502760000000,
+        "online_cpus": 8,
+        "periods": 117433,
+        "throttled_periods": 14733,
+        "throttled_ns": 690300953000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:57.590748464Z",
+        "wall_time": 1798071117.595347,
+        "working_set_mib": 49.98828125,
+        "raw_memory_mib": 49.98828125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 968692185000,
+        "system_cpu_ns": 259502760000000,
+        "online_cpus": 8,
+        "periods": 116315,
+        "throttled_periods": 14617,
+        "throttled_ns": 697935488000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:57.590900672Z",
+        "wall_time": 1798071117.5951092,
+        "working_set_mib": 39.91796875,
+        "raw_memory_mib": 39.921875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1351968000,
+        "system_cpu_ns": 259502760000000,
+        "online_cpus": 8,
+        "periods": 1393,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:57.595533797Z",
+        "wall_time": 1798071117.598122,
+        "working_set_mib": 17.55078125,
+        "raw_memory_mib": 17.55078125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2079593000,
+        "system_cpu_ns": 259502790000000,
+        "online_cpus": 8,
+        "periods": 170,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:57.595534922Z",
+        "wall_time": 1798071117.598044,
+        "working_set_mib": 17.45703125,
+        "raw_memory_mib": 17.4609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1979121000,
+        "system_cpu_ns": 259502790000000,
+        "online_cpus": 8,
+        "periods": 169,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 17,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:58.582132589Z",
+        "wall_time": 1798071118.585841,
+        "working_set_mib": 60.140625,
+        "raw_memory_mib": 61.4140625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 956857399000,
+        "system_cpu_ns": 259510660000000,
+        "online_cpus": 8,
+        "periods": 117443,
+        "throttled_periods": 14743,
+        "throttled_ns": 691880791000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:58.582138381Z",
+        "wall_time": 1798071118.586716,
+        "working_set_mib": 58.40234375,
+        "raw_memory_mib": 58.40234375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 969192831000,
+        "system_cpu_ns": 259510660000000,
+        "online_cpus": 8,
+        "periods": 116325,
+        "throttled_periods": 14627,
+        "throttled_ns": 699229668000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:58.582309089Z",
+        "wall_time": 1798071118.586606,
+        "working_set_mib": 39.6640625,
+        "raw_memory_mib": 39.66796875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1386873000,
+        "system_cpu_ns": 259510660000000,
+        "online_cpus": 8,
+        "periods": 1398,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:58.585155548Z",
+        "wall_time": 1798071118.5878358,
+        "working_set_mib": 17.734375,
+        "raw_memory_mib": 17.734375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2135995000,
+        "system_cpu_ns": 259510680000000,
+        "online_cpus": 8,
+        "periods": 180,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:58.585023381Z",
+        "wall_time": 1798071118.588346,
+        "working_set_mib": 17.36328125,
+        "raw_memory_mib": 17.3671875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2053461000,
+        "system_cpu_ns": 259510680000000,
+        "online_cpus": 8,
+        "periods": 179,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 18,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:11:59.582714298Z",
+        "wall_time": 1798071119.585997,
+        "working_set_mib": 49.66015625,
+        "raw_memory_mib": 50.93359375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 957355387000,
+        "system_cpu_ns": 259518830000000,
+        "online_cpus": 8,
+        "periods": 117453,
+        "throttled_periods": 14753,
+        "throttled_ns": 692872586000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:11:59.582854256Z",
+        "wall_time": 1798071119.5861561,
+        "working_set_mib": 50.4921875,
+        "raw_memory_mib": 50.4921875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 969692196000,
+        "system_cpu_ns": 259518830000000,
+        "online_cpus": 8,
+        "periods": 116335,
+        "throttled_periods": 14637,
+        "throttled_ns": 700539265000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:11:59.586568881Z",
+        "wall_time": 1798071119.589786,
+        "working_set_mib": 39.890625,
+        "raw_memory_mib": 39.89453125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1394187000,
+        "system_cpu_ns": 259518880000000,
+        "online_cpus": 8,
+        "periods": 1406,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:11:59.586568756Z",
+        "wall_time": 1798071119.589366,
+        "working_set_mib": 17.90625,
+        "raw_memory_mib": 17.90625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2237955000,
+        "system_cpu_ns": 259518860000000,
+        "online_cpus": 8,
+        "periods": 190,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:11:59.586568715Z",
+        "wall_time": 1798071119.589248,
+        "working_set_mib": 17.5703125,
+        "raw_memory_mib": 17.57421875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2138954000,
+        "system_cpu_ns": 259518860000000,
+        "online_cpus": 8,
+        "periods": 189,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 19,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:00.581604423Z",
+        "wall_time": 1798071120.584835,
+        "working_set_mib": 49.453125,
+        "raw_memory_mib": 50.7265625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 957856925000,
+        "system_cpu_ns": 259526970000000,
+        "online_cpus": 8,
+        "periods": 117463,
+        "throttled_periods": 14763,
+        "throttled_ns": 693436586000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:00.581298548Z",
+        "wall_time": 1798071120.583998,
+        "working_set_mib": 50.06640625,
+        "raw_memory_mib": 50.06640625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 970193885000,
+        "system_cpu_ns": 259526960000000,
+        "online_cpus": 8,
+        "periods": 116345,
+        "throttled_periods": 14647,
+        "throttled_ns": 701147397000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:00.58478134Z",
+        "wall_time": 1798071120.588,
+        "working_set_mib": 40.09375,
+        "raw_memory_mib": 40.09765625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1404479000,
+        "system_cpu_ns": 259527000000000,
+        "online_cpus": 8,
+        "periods": 1414,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:00.586437965Z",
+        "wall_time": 1798071120.588512,
+        "working_set_mib": 17.8125,
+        "raw_memory_mib": 17.8125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2356328000,
+        "system_cpu_ns": 259527010000000,
+        "online_cpus": 8,
+        "periods": 200,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:00.58431209Z",
+        "wall_time": 1798071120.587183,
+        "working_set_mib": 17.7734375,
+        "raw_memory_mib": 17.77734375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2261387000,
+        "system_cpu_ns": 259527000000000,
+        "online_cpus": 8,
+        "periods": 199,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 20,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:01.576130257Z",
+        "wall_time": 1798071121.579506,
+        "working_set_mib": 49.9375,
+        "raw_memory_mib": 51.2109375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 958356380000,
+        "system_cpu_ns": 259535100000000,
+        "online_cpus": 8,
+        "periods": 117473,
+        "throttled_periods": 14773,
+        "throttled_ns": 693992961000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:01.577495591Z",
+        "wall_time": 1798071121.5804422,
+        "working_set_mib": 50.03125,
+        "raw_memory_mib": 50.03125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 970692796000,
+        "system_cpu_ns": 259535100000000,
+        "online_cpus": 8,
+        "periods": 116355,
+        "throttled_periods": 14657,
+        "throttled_ns": 701712427000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:01.580542549Z",
+        "wall_time": 1798071121.583006,
+        "working_set_mib": 40.05859375,
+        "raw_memory_mib": 40.0625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1426710000,
+        "system_cpu_ns": 259535120000000,
+        "online_cpus": 8,
+        "periods": 1422,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:01.580607966Z",
+        "wall_time": 1798071121.583067,
+        "working_set_mib": 17.78515625,
+        "raw_memory_mib": 17.78515625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2456726000,
+        "system_cpu_ns": 259535120000000,
+        "online_cpus": 8,
+        "periods": 210,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:01.581178424Z",
+        "wall_time": 1798071121.582942,
+        "working_set_mib": 17.95703125,
+        "raw_memory_mib": 17.9609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2369069000,
+        "system_cpu_ns": 259535120000000,
+        "online_cpus": 8,
+        "periods": 209,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 21,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:02.578225549Z",
+        "wall_time": 1798071122.5810292,
+        "working_set_mib": 49.5703125,
+        "raw_memory_mib": 50.84375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 958855995000,
+        "system_cpu_ns": 259543240000000,
+        "online_cpus": 8,
+        "periods": 117483,
+        "throttled_periods": 14783,
+        "throttled_ns": 694574931000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:02.578223966Z",
+        "wall_time": 1798071122.5812218,
+        "working_set_mib": 49.71484375,
+        "raw_memory_mib": 49.71484375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 971190016000,
+        "system_cpu_ns": 259543240000000,
+        "online_cpus": 8,
+        "periods": 116365,
+        "throttled_periods": 14667,
+        "throttled_ns": 702318118000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:02.581910716Z",
+        "wall_time": 1798071122.584692,
+        "working_set_mib": 40.05859375,
+        "raw_memory_mib": 40.0625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1435499000,
+        "system_cpu_ns": 259543260000000,
+        "online_cpus": 8,
+        "periods": 1431,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:02.581585674Z",
+        "wall_time": 1798071122.585603,
+        "working_set_mib": 18.8515625,
+        "raw_memory_mib": 18.8515625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2560628000,
+        "system_cpu_ns": 259543290000000,
+        "online_cpus": 8,
+        "periods": 220,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:02.584122133Z",
+        "wall_time": 1798071122.586593,
+        "working_set_mib": 18.4140625,
+        "raw_memory_mib": 18.41796875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2469993000,
+        "system_cpu_ns": 259543290000000,
+        "online_cpus": 8,
+        "periods": 219,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 22,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:03.584877258Z",
+        "wall_time": 1798071123.588912,
+        "working_set_mib": 49.78125,
+        "raw_memory_mib": 51.0546875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 959355451000,
+        "system_cpu_ns": 259551510000000,
+        "online_cpus": 8,
+        "periods": 117493,
+        "throttled_periods": 14793,
+        "throttled_ns": 695163340000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:03.585779883Z",
+        "wall_time": 1798071123.5889652,
+        "working_set_mib": 50.0390625,
+        "raw_memory_mib": 50.0390625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 971690267000,
+        "system_cpu_ns": 259551510000000,
+        "online_cpus": 8,
+        "periods": 116375,
+        "throttled_periods": 14677,
+        "throttled_ns": 702920436000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:03.587433967Z",
+        "wall_time": 1798071123.589525,
+        "working_set_mib": 39.93359375,
+        "raw_memory_mib": 39.9375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1444155000,
+        "system_cpu_ns": 259551520000000,
+        "online_cpus": 8,
+        "periods": 1441,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:03.586050508Z",
+        "wall_time": 1798071123.589013,
+        "working_set_mib": 18.8359375,
+        "raw_memory_mib": 18.8359375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2663678000,
+        "system_cpu_ns": 259551510000000,
+        "online_cpus": 8,
+        "periods": 230,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:03.586072633Z",
+        "wall_time": 1798071123.588659,
+        "working_set_mib": 18.57421875,
+        "raw_memory_mib": 18.578125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2572157000,
+        "system_cpu_ns": 259551510000000,
+        "online_cpus": 8,
+        "periods": 229,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 23,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:04.573221842Z",
+        "wall_time": 1798071124.575447,
+        "working_set_mib": 58.24609375,
+        "raw_memory_mib": 59.51953125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 959858382000,
+        "system_cpu_ns": 259559530000000,
+        "online_cpus": 8,
+        "periods": 117503,
+        "throttled_periods": 14803,
+        "throttled_ns": 696471943000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:04.573387384Z",
+        "wall_time": 1798071124.5756102,
+        "working_set_mib": 56.26953125,
+        "raw_memory_mib": 56.26953125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 972190623000,
+        "system_cpu_ns": 259559550000000,
+        "online_cpus": 8,
+        "periods": 116385,
+        "throttled_periods": 14687,
+        "throttled_ns": 703771527000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:04.572437717Z",
+        "wall_time": 1798071124.574877,
+        "working_set_mib": 39.91796875,
+        "raw_memory_mib": 39.921875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1450532000,
+        "system_cpu_ns": 259559530000000,
+        "online_cpus": 8,
+        "periods": 1446,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:04.5746008Z",
+        "wall_time": 1798071124.5764952,
+        "working_set_mib": 18.8046875,
+        "raw_memory_mib": 18.8046875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2740628000,
+        "system_cpu_ns": 259559550000000,
+        "online_cpus": 8,
+        "periods": 240,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:04.575193384Z",
+        "wall_time": 1798071124.5772018,
+        "working_set_mib": 18.734375,
+        "raw_memory_mib": 18.73828125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2662524000,
+        "system_cpu_ns": 259559560000000,
+        "online_cpus": 8,
+        "periods": 239,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 24,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:05.576299051Z",
+        "wall_time": 1798071125.578977,
+        "working_set_mib": 49.75,
+        "raw_memory_mib": 51.0234375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 960355470000,
+        "system_cpu_ns": 259567750000000,
+        "online_cpus": 8,
+        "periods": 117513,
+        "throttled_periods": 14813,
+        "throttled_ns": 697312323000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:05.576318509Z",
+        "wall_time": 1798071125.57886,
+        "working_set_mib": 49.875,
+        "raw_memory_mib": 49.875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 972692197000,
+        "system_cpu_ns": 259567750000000,
+        "online_cpus": 8,
+        "periods": 116395,
+        "throttled_periods": 14697,
+        "throttled_ns": 705244045000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:05.579351884Z",
+        "wall_time": 1798071125.581413,
+        "working_set_mib": 39.9140625,
+        "raw_memory_mib": 39.91796875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1456473000,
+        "system_cpu_ns": 259567760000000,
+        "online_cpus": 8,
+        "periods": 1455,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:05.579995718Z",
+        "wall_time": 1798071125.5817769,
+        "working_set_mib": 18.93359375,
+        "raw_memory_mib": 18.93359375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2823262000,
+        "system_cpu_ns": 259567760000000,
+        "online_cpus": 8,
+        "periods": 250,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:05.581271301Z",
+        "wall_time": 1798071125.582759,
+        "working_set_mib": 18.95703125,
+        "raw_memory_mib": 18.9609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2726121000,
+        "system_cpu_ns": 259567780000000,
+        "online_cpus": 8,
+        "periods": 249,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 25,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:06.575521801Z",
+        "wall_time": 1798071126.578775,
+        "working_set_mib": 49.3125,
+        "raw_memory_mib": 50.5859375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 960856705000,
+        "system_cpu_ns": 259575910000000,
+        "online_cpus": 8,
+        "periods": 117523,
+        "throttled_periods": 14823,
+        "throttled_ns": 697853672000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:06.575868676Z",
+        "wall_time": 1798071126.5785642,
+        "working_set_mib": 49.82421875,
+        "raw_memory_mib": 49.82421875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 973191377000,
+        "system_cpu_ns": 259575910000000,
+        "online_cpus": 8,
+        "periods": 116405,
+        "throttled_periods": 14707,
+        "throttled_ns": 705753386000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:06.57990851Z",
+        "wall_time": 1798071126.5826461,
+        "working_set_mib": 39.6484375,
+        "raw_memory_mib": 39.65234375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1465078000,
+        "system_cpu_ns": 259575930000000,
+        "online_cpus": 8,
+        "periods": 1465,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:06.579751551Z",
+        "wall_time": 1798071126.5816572,
+        "working_set_mib": 19.15625,
+        "raw_memory_mib": 19.15625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2925061000,
+        "system_cpu_ns": 259575930000000,
+        "online_cpus": 8,
+        "periods": 260,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:06.577975176Z",
+        "wall_time": 1798071126.5801501,
+        "working_set_mib": 18.86328125,
+        "raw_memory_mib": 18.8671875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2825464000,
+        "system_cpu_ns": 259575920000000,
+        "online_cpus": 8,
+        "periods": 259,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 26,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:07.585426093Z",
+        "wall_time": 1798071127.588629,
+        "working_set_mib": 49.72265625,
+        "raw_memory_mib": 50.99609375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 961356179000,
+        "system_cpu_ns": 259584130000000,
+        "online_cpus": 8,
+        "periods": 117533,
+        "throttled_periods": 14833,
+        "throttled_ns": 698369956000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:07.585424593Z",
+        "wall_time": 1798071127.5885282,
+        "working_set_mib": 49.68359375,
+        "raw_memory_mib": 49.68359375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 973692789000,
+        "system_cpu_ns": 259584130000000,
+        "online_cpus": 8,
+        "periods": 116415,
+        "throttled_periods": 14717,
+        "throttled_ns": 706269737000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:07.58772526Z",
+        "wall_time": 1798071127.5945659,
+        "working_set_mib": 39.875,
+        "raw_memory_mib": 39.87890625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1482628000,
+        "system_cpu_ns": 259584130000000,
+        "online_cpus": 8,
+        "periods": 1474,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:07.588622218Z",
+        "wall_time": 1798071127.594723,
+        "working_set_mib": 19.61328125,
+        "raw_memory_mib": 19.61328125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3029477000,
+        "system_cpu_ns": 259584150000000,
+        "online_cpus": 8,
+        "periods": 270,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:07.593893635Z",
+        "wall_time": 1798071127.596024,
+        "working_set_mib": 19.34375,
+        "raw_memory_mib": 19.34765625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 2937773000,
+        "system_cpu_ns": 259584180000000,
+        "online_cpus": 8,
+        "periods": 269,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 27,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:08.574389261Z",
+        "wall_time": 1798071128.577043,
+        "working_set_mib": 49.953125,
+        "raw_memory_mib": 51.2265625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 961855462000,
+        "system_cpu_ns": 259592220000000,
+        "online_cpus": 8,
+        "periods": 117543,
+        "throttled_periods": 14843,
+        "throttled_ns": 698935937000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:08.574359177Z",
+        "wall_time": 1798071128.577261,
+        "working_set_mib": 50.109375,
+        "raw_memory_mib": 50.109375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 974191565000,
+        "system_cpu_ns": 259592220000000,
+        "online_cpus": 8,
+        "periods": 116425,
+        "throttled_periods": 14727,
+        "throttled_ns": 706880974000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:08.577008636Z",
+        "wall_time": 1798071128.5791092,
+        "working_set_mib": 40.1171875,
+        "raw_memory_mib": 40.12109375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1491004000,
+        "system_cpu_ns": 259592240000000,
+        "online_cpus": 8,
+        "periods": 1484,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:08.577109594Z",
+        "wall_time": 1798071128.578932,
+        "working_set_mib": 19.734375,
+        "raw_memory_mib": 19.734375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3145420000,
+        "system_cpu_ns": 259592240000000,
+        "online_cpus": 8,
+        "periods": 280,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:08.578471719Z",
+        "wall_time": 1798071128.580041,
+        "working_set_mib": 19.7421875,
+        "raw_memory_mib": 19.74609375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3039600000,
+        "system_cpu_ns": 259592250000000,
+        "online_cpus": 8,
+        "periods": 279,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 28,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:09.582893969Z",
+        "wall_time": 1798071129.585595,
+        "working_set_mib": 50.1015625,
+        "raw_memory_mib": 51.375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 962355712000,
+        "system_cpu_ns": 259600440000000,
+        "online_cpus": 8,
+        "periods": 117553,
+        "throttled_periods": 14853,
+        "throttled_ns": 699499713000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:09.587094594Z",
+        "wall_time": 1798071129.589223,
+        "working_set_mib": 49.8828125,
+        "raw_memory_mib": 49.8828125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 974691836000,
+        "system_cpu_ns": 259600460000000,
+        "online_cpus": 8,
+        "periods": 116435,
+        "throttled_periods": 14737,
+        "throttled_ns": 707479343000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:09.582893678Z",
+        "wall_time": 1798071129.585865,
+        "working_set_mib": 39.8203125,
+        "raw_memory_mib": 39.82421875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1498661000,
+        "system_cpu_ns": 259600430000000,
+        "online_cpus": 8,
+        "periods": 1492,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:09.587188011Z",
+        "wall_time": 1798071129.589299,
+        "working_set_mib": 19.93359375,
+        "raw_memory_mib": 19.93359375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3249497000,
+        "system_cpu_ns": 259600460000000,
+        "online_cpus": 8,
+        "periods": 290,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:09.582894469Z",
+        "wall_time": 1798071129.586059,
+        "working_set_mib": 19.640625,
+        "raw_memory_mib": 19.64453125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3145267000,
+        "system_cpu_ns": 259600430000000,
+        "online_cpus": 8,
+        "periods": 289,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 29,
+    "phase": "load",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:10.585885387Z",
+        "wall_time": 1798071130.588703,
+        "working_set_mib": 56.5625,
+        "raw_memory_mib": 57.8359375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 962855779000,
+        "system_cpu_ns": 259608570000000,
+        "online_cpus": 8,
+        "periods": 117563,
+        "throttled_periods": 14863,
+        "throttled_ns": 700801789000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:10.58628772Z",
+        "wall_time": 1798071130.588523,
+        "working_set_mib": 59.64453125,
+        "raw_memory_mib": 59.64453125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975191612000,
+        "system_cpu_ns": 259608570000000,
+        "online_cpus": 8,
+        "periods": 116445,
+        "throttled_periods": 14747,
+        "throttled_ns": 708067304000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:10.58654672Z",
+        "wall_time": 1798071130.589653,
+        "working_set_mib": 39.8203125,
+        "raw_memory_mib": 39.82421875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1506014000,
+        "system_cpu_ns": 259608570000000,
+        "online_cpus": 8,
+        "periods": 1500,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      },
+      "generator_ca": {
+        "timestamp": "2026-12-24T00:12:10.590161928Z",
+        "wall_time": 1798071130.591867,
+        "working_set_mib": 20.34765625,
+        "raw_memory_mib": 20.34765625,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3328887000,
+        "system_cpu_ns": 259608590000000,
+        "online_cpus": 8,
+        "periods": 300,
+        "throttled_periods": 0,
+        "throttled_ns": 0
+      },
+      "generator_us": {
+        "timestamp": "2026-12-24T00:12:10.590181803Z",
+        "wall_time": 1798071130.592992,
+        "working_set_mib": 20.05078125,
+        "raw_memory_mib": 20.0546875,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 3255026000,
+        "system_cpu_ns": 259608590000000,
+        "online_cpus": 8,
+        "periods": 299,
+        "throttled_periods": 1,
+        "throttled_ns": 3787000
+      }
+    }
+  },
+  {
+    "sample": 0,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:11.789282679Z",
+        "wall_time": 1798071131.7924302,
+        "working_set_mib": 48.3515625,
+        "raw_memory_mib": 49.625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963316785000,
+        "system_cpu_ns": 259618290000000,
+        "online_cpus": 8,
+        "periods": 117575,
+        "throttled_periods": 14873,
+        "throttled_ns": 702196143000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:11.789298054Z",
+        "wall_time": 1798071131.7925272,
+        "working_set_mib": 48.8203125,
+        "raw_memory_mib": 48.8203125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975691558000,
+        "system_cpu_ns": 259618290000000,
+        "online_cpus": 8,
+        "periods": 116457,
+        "throttled_periods": 14758,
+        "throttled_ns": 709724640000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:11.792902345Z",
+        "wall_time": 1798071131.7954109,
+        "working_set_mib": 38.70703125,
+        "raw_memory_mib": 38.7109375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1511335000,
+        "system_cpu_ns": 259618320000000,
+        "online_cpus": 8,
+        "periods": 1509,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 1,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:12.811751096Z",
+        "wall_time": 1798071132.816687,
+        "working_set_mib": 48.8359375,
+        "raw_memory_mib": 50.109375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963332466000,
+        "system_cpu_ns": 259626460000000,
+        "online_cpus": 8,
+        "periods": 117581,
+        "throttled_periods": 14873,
+        "throttled_ns": 702196143000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:12.811751013Z",
+        "wall_time": 1798071132.816444,
+        "working_set_mib": 49.3203125,
+        "raw_memory_mib": 49.3203125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975709210000,
+        "system_cpu_ns": 259626460000000,
+        "online_cpus": 8,
+        "periods": 116465,
+        "throttled_periods": 14758,
+        "throttled_ns": 709724640000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:12.823913804Z",
+        "wall_time": 1798071132.827513,
+        "working_set_mib": 39.70703125,
+        "raw_memory_mib": 39.7109375,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1514084000,
+        "system_cpu_ns": 259626580000000,
+        "online_cpus": 8,
+        "periods": 1511,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 2,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:13.808184305Z",
+        "wall_time": 1798071133.8119922,
+        "working_set_mib": 48.83203125,
+        "raw_memory_mib": 50.10546875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963346369000,
+        "system_cpu_ns": 259634430000000,
+        "online_cpus": 8,
+        "periods": 117588,
+        "throttled_periods": 14873,
+        "throttled_ns": 702196143000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:13.80818243Z",
+        "wall_time": 1798071133.812256,
+        "working_set_mib": 49.31640625,
+        "raw_memory_mib": 49.31640625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975722056000,
+        "system_cpu_ns": 259634430000000,
+        "online_cpus": 8,
+        "periods": 116473,
+        "throttled_periods": 14758,
+        "throttled_ns": 709724640000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:13.81074343Z",
+        "wall_time": 1798071133.815064,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1516172000,
+        "system_cpu_ns": 259634470000000,
+        "online_cpus": 8,
+        "periods": 1513,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 3,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:14.818557055Z",
+        "wall_time": 1798071134.824096,
+        "working_set_mib": 48.83203125,
+        "raw_memory_mib": 50.10546875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963350634000,
+        "system_cpu_ns": 259642510000000,
+        "online_cpus": 8,
+        "periods": 117595,
+        "throttled_periods": 14873,
+        "throttled_ns": 702196143000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:14.818554639Z",
+        "wall_time": 1798071134.824835,
+        "working_set_mib": 49.31640625,
+        "raw_memory_mib": 49.31640625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975726954000,
+        "system_cpu_ns": 259642520000000,
+        "online_cpus": 8,
+        "periods": 116479,
+        "throttled_periods": 14758,
+        "throttled_ns": 709724640000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:14.818556055Z",
+        "wall_time": 1798071134.8244731,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1516635000,
+        "system_cpu_ns": 259642510000000,
+        "online_cpus": 8,
+        "periods": 1513,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 4,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:15.815809416Z",
+        "wall_time": 1798071135.8258932,
+        "working_set_mib": 48.83203125,
+        "raw_memory_mib": 50.10546875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963355469000,
+        "system_cpu_ns": 259650510000000,
+        "online_cpus": 8,
+        "periods": 117603,
+        "throttled_periods": 14873,
+        "throttled_ns": 702196143000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:15.815810833Z",
+        "wall_time": 1798071135.82571,
+        "working_set_mib": 49.3125,
+        "raw_memory_mib": 49.3125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975732365000,
+        "system_cpu_ns": 259650510000000,
+        "online_cpus": 8,
+        "periods": 116488,
+        "throttled_periods": 14758,
+        "throttled_ns": 709724640000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:15.815826Z",
+        "wall_time": 1798071135.825522,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1517058000,
+        "system_cpu_ns": 259650510000000,
+        "online_cpus": 8,
+        "periods": 1515,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 5,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:16.805368Z",
+        "wall_time": 1798071136.810828,
+        "working_set_mib": 49.1015625,
+        "raw_memory_mib": 50.375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963634678000,
+        "system_cpu_ns": 259658420000000,
+        "online_cpus": 8,
+        "periods": 117613,
+        "throttled_periods": 14878,
+        "throttled_ns": 702399472000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:16.809898Z",
+        "wall_time": 1798071136.815181,
+        "working_set_mib": 58.921875,
+        "raw_memory_mib": 58.921875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975896067000,
+        "system_cpu_ns": 259658450000000,
+        "online_cpus": 8,
+        "periods": 116494,
+        "throttled_periods": 14761,
+        "throttled_ns": 709833258000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:16.806981209Z",
+        "wall_time": 1798071136.811347,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1517614000,
+        "system_cpu_ns": 259658420000000,
+        "online_cpus": 8,
+        "periods": 1517,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 6,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:17.814812042Z",
+        "wall_time": 1798071137.82395,
+        "working_set_mib": 49.1015625,
+        "raw_memory_mib": 50.375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963638287000,
+        "system_cpu_ns": 259666480000000,
+        "online_cpus": 8,
+        "periods": 117618,
+        "throttled_periods": 14878,
+        "throttled_ns": 702399472000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:17.814812126Z",
+        "wall_time": 1798071137.82412,
+        "working_set_mib": 49.703125,
+        "raw_memory_mib": 49.703125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975984687000,
+        "system_cpu_ns": 259666490000000,
+        "online_cpus": 8,
+        "periods": 116502,
+        "throttled_periods": 14762,
+        "throttled_ns": 709883038000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:17.814926876Z",
+        "wall_time": 1798071137.8237078,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1517756000,
+        "system_cpu_ns": 259666480000000,
+        "online_cpus": 8,
+        "periods": 1517,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 7,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:18.817291335Z",
+        "wall_time": 1798071138.824144,
+        "working_set_mib": 49.1015625,
+        "raw_memory_mib": 50.375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963642347000,
+        "system_cpu_ns": 259674500000000,
+        "online_cpus": 8,
+        "periods": 117624,
+        "throttled_periods": 14878,
+        "throttled_ns": 702399472000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:18.82239496Z",
+        "wall_time": 1798071138.8286579,
+        "working_set_mib": 49.703125,
+        "raw_memory_mib": 49.703125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975989165000,
+        "system_cpu_ns": 259674530000000,
+        "online_cpus": 8,
+        "periods": 116508,
+        "throttled_periods": 14762,
+        "throttled_ns": 709883038000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:18.822394293Z",
+        "wall_time": 1798071138.828733,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1518478000,
+        "system_cpu_ns": 259674530000000,
+        "online_cpus": 8,
+        "periods": 1519,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 8,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:19.813170502Z",
+        "wall_time": 1798071139.823499,
+        "working_set_mib": 49.1015625,
+        "raw_memory_mib": 50.375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963645772000,
+        "system_cpu_ns": 259682470000000,
+        "online_cpus": 8,
+        "periods": 117630,
+        "throttled_periods": 14878,
+        "throttled_ns": 702399472000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:19.813170335Z",
+        "wall_time": 1798071139.8231459,
+        "working_set_mib": 49.703125,
+        "raw_memory_mib": 49.703125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 975991895000,
+        "system_cpu_ns": 259682470000000,
+        "online_cpus": 8,
+        "periods": 116513,
+        "throttled_periods": 14762,
+        "throttled_ns": 709883038000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:19.813293752Z",
+        "wall_time": 1798071139.823671,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1518852000,
+        "system_cpu_ns": 259682470000000,
+        "online_cpus": 8,
+        "periods": 1519,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 9,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:20.81158096Z",
+        "wall_time": 1798071140.818673,
+        "working_set_mib": 49.1015625,
+        "raw_memory_mib": 50.375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963655900000,
+        "system_cpu_ns": 259690420000000,
+        "online_cpus": 8,
+        "periods": 117636,
+        "throttled_periods": 14878,
+        "throttled_ns": 702399472000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:20.808344377Z",
+        "wall_time": 1798071140.816629,
+        "working_set_mib": 49.703125,
+        "raw_memory_mib": 49.703125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 976002295000,
+        "system_cpu_ns": 259690400000000,
+        "online_cpus": 8,
+        "periods": 116519,
+        "throttled_periods": 14762,
+        "throttled_ns": 709883038000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:20.808473377Z",
+        "wall_time": 1798071140.817034,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1528572000,
+        "system_cpu_ns": 259690400000000,
+        "online_cpus": 8,
+        "periods": 1521,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 10,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:21.805322753Z",
+        "wall_time": 1798071141.8104389,
+        "working_set_mib": 57.34765625,
+        "raw_memory_mib": 58.62109375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963760779000,
+        "system_cpu_ns": 259698370000000,
+        "online_cpus": 8,
+        "periods": 117644,
+        "throttled_periods": 14879,
+        "throttled_ns": 702404878000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:21.805687794Z",
+        "wall_time": 1798071141.810278,
+        "working_set_mib": 49.6953125,
+        "raw_memory_mib": 49.6953125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 976005979000,
+        "system_cpu_ns": 259698370000000,
+        "online_cpus": 8,
+        "periods": 116525,
+        "throttled_periods": 14762,
+        "throttled_ns": 709883038000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:21.806798003Z",
+        "wall_time": 1798071141.810911,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1529036000,
+        "system_cpu_ns": 259698380000000,
+        "online_cpus": 8,
+        "periods": 1521,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 11,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:22.812383753Z",
+        "wall_time": 1798071142.8188758,
+        "working_set_mib": 49.015625,
+        "raw_memory_mib": 50.2890625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963938968000,
+        "system_cpu_ns": 259706430000000,
+        "online_cpus": 8,
+        "periods": 117652,
+        "throttled_periods": 14883,
+        "throttled_ns": 702605347000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:22.812485086Z",
+        "wall_time": 1798071142.8198211,
+        "working_set_mib": 49.921875,
+        "raw_memory_mib": 49.921875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 976261793000,
+        "system_cpu_ns": 259706430000000,
+        "online_cpus": 8,
+        "periods": 116533,
+        "throttled_periods": 14766,
+        "throttled_ns": 710088700000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:22.812462545Z",
+        "wall_time": 1798071142.821436,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1529222000,
+        "system_cpu_ns": 259706430000000,
+        "online_cpus": 8,
+        "periods": 1523,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 12,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:23.83311017Z",
+        "wall_time": 1798071143.840492,
+        "working_set_mib": 49.01171875,
+        "raw_memory_mib": 50.28515625,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963953910000,
+        "system_cpu_ns": 259714570000000,
+        "online_cpus": 8,
+        "periods": 117659,
+        "throttled_periods": 14883,
+        "throttled_ns": 702605347000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:23.831764379Z",
+        "wall_time": 1798071143.840353,
+        "working_set_mib": 49.8828125,
+        "raw_memory_mib": 49.8828125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 976279699000,
+        "system_cpu_ns": 259714570000000,
+        "online_cpus": 8,
+        "periods": 116541,
+        "throttled_periods": 14766,
+        "throttled_ns": 710088700000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:23.83195017Z",
+        "wall_time": 1798071143.8401952,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1532761000,
+        "system_cpu_ns": 259714570000000,
+        "online_cpus": 8,
+        "periods": 1526,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 13,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:24.805342796Z",
+        "wall_time": 1798071144.8128488,
+        "working_set_mib": 49.0078125,
+        "raw_memory_mib": 50.28125,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963957216000,
+        "system_cpu_ns": 259722340000000,
+        "online_cpus": 8,
+        "periods": 117663,
+        "throttled_periods": 14883,
+        "throttled_ns": 702605347000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:24.810939712Z",
+        "wall_time": 1798071144.817543,
+        "working_set_mib": 49.83984375,
+        "raw_memory_mib": 49.83984375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 976283694000,
+        "system_cpu_ns": 259722380000000,
+        "online_cpus": 8,
+        "periods": 116547,
+        "throttled_periods": 14766,
+        "throttled_ns": 710088700000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:24.805234296Z",
+        "wall_time": 1798071144.812653,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1533324000,
+        "system_cpu_ns": 259722340000000,
+        "online_cpus": 8,
+        "periods": 1526,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  },
+  {
+    "sample": 14,
+    "phase": "recovery",
+    "components": {
+      "ca": {
+        "timestamp": "2026-12-24T00:12:25.81487063Z",
+        "wall_time": 1798071145.82306,
+        "working_set_mib": 48.9453125,
+        "raw_memory_mib": 50.21875,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 963962932000,
+        "system_cpu_ns": 259730400000000,
+        "online_cpus": 8,
+        "periods": 117671,
+        "throttled_periods": 14883,
+        "throttled_ns": 702605347000
+      },
+      "us": {
+        "timestamp": "2026-12-24T00:12:25.814871213Z",
+        "wall_time": 1798071145.823423,
+        "working_set_mib": 49.83984375,
+        "raw_memory_mib": 49.83984375,
+        "memory_limit_mib": 96.0,
+        "cpu_ns": 976287562000,
+        "system_cpu_ns": 259730400000000,
+        "online_cpus": 8,
+        "periods": 116554,
+        "throttled_periods": 14766,
+        "throttled_ns": 710088700000
+      },
+      "collector": {
+        "timestamp": "2026-12-24T00:12:25.814870255Z",
+        "wall_time": 1798071145.82367,
+        "working_set_mib": 39.69921875,
+        "raw_memory_mib": 39.703125,
+        "memory_limit_mib": 128.0,
+        "cpu_ns": 1533592000,
+        "system_cpu_ns": 259730400000000,
+        "online_cpus": 8,
+        "periods": 1526,
+        "throttled_periods": 1,
+        "throttled_ns": 53226000
+      }
+    }
+  }
+]

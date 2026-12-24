@@ -1,0 +1,221 @@
+=== WORKLOAD EVIDENCE INTEGRITY ===
+./cycle-1-ca-generator-state.json: OK
+./cycle-1-samples.json: OK
+./cycle-1-us.json: OK
+./benchmark.py: OK
+./cycle-1-us-generator-state.json: OK
+./runtime-before.json: OK
+./cycle-2-us-generator-state.json: OK
+./cycle-1-summary.json: OK
+./cycle-2-us.json: OK
+./combined-summary.json: OK
+./cycle-2-ca-generator-state.json: OK
+./cycle-2-summary.json: OK
+./traffic.py: OK
+./runtime-after.json: OK
+./cycle-2-ca.json: OK
+./preflight.json: OK
+./cycle-1-ca.json: OK
+./cycle-2-samples.json: OK
+=== EXISTING FOUNDATION ACCEPTANCE ARTIFACTS ===
+docs/03-execution/evidence/WBS-001.01-validation.txt
+docs/03-execution/evidence/WBS-001.02-connectivity-results.txt
+docs/03-execution/evidence/WBS-001.02-validation.txt
+docs/03-execution/evidence/WBS-001.03-resource-results.txt
+docs/03-execution/evidence/WBS-001.03-routing-results.txt
+docs/03-execution/evidence/WBS-001.03-validation.txt
+docs/03-execution/evidence/WBS-001.04-validation.txt
+docs/03-execution/evidence/WBS-001.05-resource-results.txt
+docs/03-execution/evidence/WBS-001.05-validation.txt
+docs/03-execution/evidence/WBS-002.01-validation.txt
+docs/03-execution/evidence/WBS-002.02-validation.txt
+docs/03-execution/evidence/WBS-002.03-validation.txt
+docs/03-execution/evidence/WBS-002.04-validation.txt
+docs/03-execution/evidence/WBS-002.05-validation.txt
+docs/03-execution/evidence/WBS-003.01-acceptance.txt
+docs/03-execution/evidence/WBS-003.01-image-comparison.txt
+docs/03-execution/evidence/WBS-003.01-integration.txt
+docs/03-execution/evidence/WBS-003.01-security.txt
+docs/03-execution/evidence/WBS-003.02-acceptance.txt
+docs/03-execution/evidence/WBS-003.03-acceptance.txt
+docs/03-execution/evidence/WBS-003.04-acceptance.txt
+docs/03-execution/evidence/WBS-004.03/resources-after.txt
+docs/03-execution/evidence/WBS-004.03/resources-before.txt
+docs/03-execution/evidence/WBS-004.03/resources-outage.txt
+=== FOUNDATION RESOURCE EVIDENCE REFERENCES ===
+docs/03-execution/evidence/WBS-001.01-validation.txt:5:arm64
+docs/03-execution/evidence/WBS-001.01-validation.txt:25:OS: linux Architecture: arm64
+docs/03-execution/evidence/WBS-001.01-validation.txt:28:Total: 6816 MiB
+docs/03-execution/evidence/WBS-001.02-validation.txt:3:Environment: Local ARM64 Docker Compose
+docs/03-execution/evidence/WBS-001.02-validation.txt:32:Aggregate reported container memory: approximately 19 MiB
+docs/03-execution/evidence/WBS-001.03-resource-results.txt:2:resilience-routing-test-global-router-1    0.09%     21.68MiB / 32MiB    67.76%
+docs/03-execution/evidence/WBS-001.03-resource-results.txt:3:resilience-routing-test-ca-regional-lb-1   0.14%     20.63MiB / 32MiB    64.47%
+docs/03-execution/evidence/WBS-001.03-resource-results.txt:4:resilience-routing-test-us-regional-lb-1   0.00%     18.3MiB / 32MiB     57.20%
+docs/03-execution/evidence/WBS-001.03-resource-results.txt:5:resilience-routing-test-us-gateway-1-1     0.02%     15.25MiB / 64MiB    23.82%
+docs/03-execution/evidence/WBS-001.03-resource-results.txt:6:resilience-routing-test-ca-gateway-2-1     0.20%     15.13MiB / 64MiB    23.65%
+docs/03-execution/evidence/WBS-001.03-resource-results.txt:7:resilience-routing-test-ca-gateway-1-1     0.02%     16.24MiB / 64MiB    25.38%
+docs/03-execution/evidence/WBS-001.03-validation.txt:29:- Configured memory limits: 288 MiB
+docs/03-execution/evidence/WBS-001.03-validation.txt:30:- Observed idle memory usage: 107.08 MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:5:darwin / arm64
+docs/03-execution/evidence/WBS-001.04-validation.txt:57:=== Runtime Resource Consumption ===
+docs/03-execution/evidence/WBS-001.04-validation.txt:59:resilience-sim-prod-authorized-probe-1        0.00%     1.824MiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:60:resilience-sim-prod-unauthorized-probe-1      0.00%     1.555MiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:61:resilience-sim-preprod-authorized-probe-1     0.00%     1.273MiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:62:resilience-sim-preprod-unauthorized-probe-1   0.00%     1.594MiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:63:resilience-sim-sit-unauthorized-probe-1       0.00%     1.117MiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:64:resilience-sim-sit-authorized-probe-1         0.00%     1.488MiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:65:resilience-sim-dev-authorized-probe-1         0.00%     1008KiB / 16MiB
+docs/03-execution/evidence/WBS-001.04-validation.txt:66:resilience-sim-dev-unauthorized-probe-1       0.00%     636KiB / 16MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:7:=== CONTAINER RESOURCE CONSUMPTION ===
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:15:resilience-sim-dev-global-router-1         0.07%     17.59MiB / 32MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:16:resilience-sim-dev-us-regional-lb-1        0.06%     21.29MiB / 32MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:20:resilience-sim-dev-us-gateway-1-1          0.02%     15.22MiB / 64MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:29:resilience-sim-dev-ca-regional-lb-1        0.06%     15.99MiB / 32MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:36:resilience-sim-dev-ca-gateway-1-1          0.02%     14.97MiB / 64MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:37:resilience-sim-dev-ca-gateway-2-1          0.19%     14.6MiB / 64MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:41:resilience-sim-dev-unauthorized-probe-1    0.00%     612KiB / 16MiB
+docs/03-execution/evidence/WBS-001.05-resource-results.txt:42:resilience-sim-dev-authorized-probe-1      0.00%     636KiB / 16MiB
+docs/03-execution/evidence/WBS-001.05-validation.txt:32:FND-07 — Resource consumption
+docs/03-execution/evidence/WBS-001.05-validation.txt:34:Docker host: ARM64, 8 CPUs, approximately 7.75 GiB memory.
+docs/03-execution/evidence/WBS-001.05-validation.txt:35:Aggregate idle container memory: approximately 112 MiB.
+docs/03-execution/evidence/WBS-002.02-validation.txt:1:WBS-002.02 — Build ARM64 images and pin dependencies
+docs/03-execution/evidence/WBS-002.02-validation.txt:8:PASS: Native ARM64 compatibility verified.
+docs/03-execution/evidence/WBS-002.02-validation.txt:13:PASS: All three images executed on ARM64.
+docs/03-execution/evidence/WBS-002.02-validation.txt:25:BLD-05 — Native ARM64 build
+docs/03-execution/evidence/WBS-002.02-validation.txt:27:PASS: Linux ARM64 architecture verified.
+docs/03-execution/evidence/WBS-002.02-validation.txt:45:Original container: 34.86 MiB / 96 MiB.
+docs/03-execution/evidence/WBS-002.02-validation.txt:46:Rebuilt container: 33.41 MiB / 96 MiB.
+docs/03-execution/evidence/WBS-002.02-validation.txt:47:Combined memory consumption: 68.27 MiB.
+docs/03-execution/evidence/WBS-002.03-validation.txt:10:  "architecture": "linux/arm64",
+docs/03-execution/evidence/WBS-002.03-validation.txt:27:PASS: ARM64 architecture
+docs/03-execution/evidence/WBS-002.03-validation.txt:30:PASS: Native ARM64 execution
+docs/03-execution/evidence/WBS-002.05-validation.txt:6:Clean ARM64 builds: 2/2 passed.
+docs/03-execution/evidence/WBS-003.01-acceptance.txt:10:ARM64 build: PASS
+docs/03-execution/evidence/WBS-003.01-image-comparison.txt:47:Architecture=arm64 Size=715792598 bytes
+docs/03-execution/evidence/WBS-003.01-image-comparison.txt:51:5.29 MiB / 148.68 MiB [-->___________________________________________________________] 3.56% ? p/s ?21.69 MiB / 148.68 MiB [-------->___________________________________________________] 14.59% ? p/s ?36.48 MiB / 148.68 MiB [--------------
+docs/03-execution/evidence/WBS-003.01-image-comparison.txt:1211:Architecture=arm64 Size=735613371 bytes
+docs/03-execution/evidence/WBS-003.01-image-comparison.txt:1215:8.71 MiB / 148.68 MiB [--->__________________________________________________________] 5.86% ? p/s ?20.80 MiB / 148.68 MiB [-------->___________________________________________________] 13.99% ? p/s ?33.40 MiB / 148.68 MiB [------------
+docs/03-execution/evidence/WBS-003.01-integration.txt:68:Image=sha256:0c27e5837035fbb7c3d4e3b71d51605f7706e9ed606b757f75f56852edf4e180 Architecture=arm64 OS=linux User=10001:10001
+docs/03-execution/evidence/WBS-003.01-integration.txt:137:resilience-ciam-validation-6970-app 45.06MiB / 96MiB CPU=31.77%
+docs/03-execution/evidence/WBS-003.01-integration.txt:138:resilience-ciam-validation-6970-db 13.76MiB / 96MiB CPU=9.32%
+docs/03-execution/evidence/WBS-003.01-integration.txt:139:PASS INT-17: Bounded workload within enforced memory limits
+docs/03-execution/evidence/WBS-003.01-security.txt:5:ImageID=sha256:0c27e5837035fbb7c3d4e3b71d51605f7706e9ed606b757f75f56852edf4e180 Architecture=arm64
+docs/03-execution/evidence/WBS-003.01-security.txt:9:5.39 MiB / 148.68 MiB [-->___________________________________________________________] 3.63% ? p/s ?18.53 MiB / 148.68 MiB [------->____________________________________________________] 12.46% ? p/s ?33.13 MiB / 148.68 MiB [------------->_________
+docs/03-execution/evidence/WBS-003.01-security.txt:52:ImageID=sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767 Architecture=arm64
+docs/03-execution/evidence/WBS-003.01-security.txt:56:5.48 MiB / 148.68 MiB [-->___________________________________________________________] 3.68% ? p/s ?18.41 MiB / 148.68 MiB [------->____________________________________________________] 12.38% ? p/s ?32.20 MiB / 148.68 MiB [------------>_________
+docs/03-execution/evidence/WBS-003.03-acceptance.txt:16:ARM64 runtime: PASS
+docs/03-execution/evidence/WBS-003.03-acceptance.txt:18:Gateway memory allocation: 64 MiB
+docs/03-execution/evidence/WBS-003.03-acceptance.txt:19:Final observed gateway memory: 49.54 MiB
+docs/03-execution/evidence/WBS-003.04-acceptance.txt:23:Gateway: 37.60 MiB / 64 MiB
+docs/03-execution/evidence/WBS-003.04-acceptance.txt:24:Temporary endpoint: 11.98 MiB / 32 MiB
+=== EXISTING COMPOSE CONFIGURATIONS ===
+infra/compose/network-test.yaml
+infra/compose/observability-backends.yaml
+infra/compose/observability-test.yaml
+infra/compose/routing-test.yaml
+infra/compose/service-inventory.csv
+infra/compose/service-isolation-test.yaml
+infra/compose/storage-test.yaml
+=== LOCAL FOUNDATION IMAGES ===
+REPOSITORY                                              TAG                               IMAGE ID       SIZE
+resilience-sim/reference-service                        wbs-00401-final                   261eae397bdd   127MB
+resilience-sim/reference-service                        wbs-00401-hardened                040551dc1265   127MB
+resilience-sim/reference-service                        wbs-00401-instrumented            cdfb882ca3fe   127MB
+resilience-sim/reference-service                        wbs-00401-telemetry               ccc65003ae73   127MB
+resilience-sim/reference-service                        wbs-00401-sdk                     2c6b9363d48c   127MB
+grafana/grafana                                         13.4.1                            5733544633c2   1.88GB
+resilience-sim/ciam                                     0.1.0                             e4436b702ca1   156MB
+resilience-remediation/postgresql                       assessment                        ba397fec8a1c   436MB
+resilience-remediation/alpine                           assessment                        64501e8bcc60   15.9MB
+resilience-remediation/python                           assessment                        ff62569becf2   87.3MB
+resilience-sim/postgresql                               validation                        78f0200022e3   438MB
+resilience-sim/postgresql                               17.12                             726363131bb0   438MB
+resilience-postgres                                     suexec-candidate                  20ebd0ce4fda   436MB
+resilience-postgres                                     gosu-candidate                    5943371d7d06   438MB
+ghcr.io/vishchandran/resilience-sim/validation-probe    <none>                            63e9775492df   16.2MB
+ghcr.io/vishchandran/resilience-sim/reference-service   <none>                            e3d0409cb3a8   113MB
+ghcr.io/vishchandran/resilience-sim/python-runtime      <none>                            ba55845aeeb7   87.4MB
+resilience-sim/api-gateway                              0.1.0                             85bad878135a   137MB
+resilience-sim/validation-probe                         20261218T161933Z-5016-candidate   252b829fcd98   14.5MB
+resilience-sim/python-runtime                           20261218T161933Z-5016-candidate   40d050c1256f   79.2MB
+resilience-sim/reference-service                        20261218T161933Z-5016-candidate   4c93aa033262   104MB
+resilience-sim/validation-probe                         20261218T161933Z-5016-baseline    5a8ef01f9b17   14.5MB
+resilience-sim/python-runtime                           20261218T161933Z-5016-baseline    7810ba4b7d4b   83.3MB
+resilience-sim/reference-service                        20261218T161933Z-5016-baseline    84de21c092c7   109MB
+resilience-sim/python-runtime                           sec004-candidate                  66ed523e8b45   79.2MB
+resilience-sim/reference-service                        sec004-candidate                  2ec034450ea6   104MB
+resilience-sim/python-runtime                           sec004-baseline                   21dcf06fc2bd   83.3MB
+resilience-sim/reference-service                        sec004-baseline                   b21ad702a3d4   109MB
+resilience-sim/ciam                                     acceptance                        6ce7f15a6f61   152MB
+resilience-sim/validation-probe                         security-validation               11ff5cd73ac9   14.5MB
+resilience-sim/python-runtime                           security-validation               4ba526f625a2   83.3MB
+resilience-sim/reference-service                        security-validation               ce2559ecad8c   109MB
+python                                                  <none>                            62dfff558065   79MB
+golang                                                  alpine                            8a75a689dd0c   374MB
+postgres                                                17-alpine                         84962f84a57f   431MB
+postgres                                                <none>                            9124959a4a85   430MB
+alpine                                                  <none>                            b5ac4df5e996   13.5MB
+ghcr.io/vishchandran/resilience-sim/python-runtime      <none>                            e9d415c3331d   82.5MB
+ghcr.io/vishchandran/resilience-sim/reference-service   <none>                            e73e5eca93fd   108MB
+postgres                                                <none>                            db3cf56319c2   716MB
+postgres                                                <none>                            1d6abd16ad97   736MB
+resilience-sim/python-runtime                           promotion                         bc100378ffb4   82.5MB
+resilience-sim/reference-service                        promotion                         aa57bf2031aa   108MB
+resilience-sim/python-runtime                           security-test                     366995fd998d   82.5MB
+resilience-sim/reference-service                        0.1.0-security-test               9db19a36d32b   108MB
+ghcr.io/vishchandran/resilience-sim/python-runtime      <none>                            45dd3c0ee52a   79MB
+resilience-sim/python-runtime                           0.1.0                             ffa85a65d5fc   79MB
+ghcr.io/vishchandran/resilience-sim/validation-probe    <none>                            cf5ef779159d   13.8MB
+resilience-sim/validation-probe                         0.1.0                             9cc9ab1044b7   13.8MB
+ghcr.io/vishchandran/resilience-sim/reference-service   <none>                            1d9d9d559c1b   104MB
+resilience-sim/reference-service                        rebuild-test                      e0badd311b11   104MB
+resilience-sim/reference-service                        automation-test                   5caec1a47104   104MB
+resilience-sim/reference-service                        0.1.0                             48d134331905   104MB
+grafana/loki                                            3.6.24                            d17f748c4d41   172MB
+prom/prometheus                                         v3.17.0                           a6f2ddb4d32d   376MB
+otel/opentelemetry-collector                            latest                            5aa3a4501ec3   203MB
+grafana/tempo                                           3.1.2                             9864b014568a   162MB
+python                                                  3.12-alpine                       bc21b0346f53   79.6MB
+haproxy                                                 3.2-alpine                        eafff59d6182   59.2MB
+alpine                                                  <none>                            694479177966   13.6MB
+aquasec/trivy                                           latest                            6c905f47039c   259MB
+grafana/loki                                            3.7.11                            4c86f2ad5003   200MB
+python                                                  3.12-slim-trixie                  5b5fe805d367   205MB
+debian                                                  trixie-slim                       8aa5a7bf5a19   142MB
+payment-sim-app                                         latest                            b775299c073b   227MB
+payment-sim-worker                                      latest                            db363fcf2728   227MB
+payment-sim-outbox                                      latest                            c49445e43009   227MB
+payment-sim-migrate                                     latest                            d016921f1fe5   227MB
+epos-system-api                                         latest                            3ae20aee0b25   535MB
+redis                                                   7                                 d3be87a10604   192MB
+postgres                                                16                                4b7183ac05f8   663MB
+ghcr.io/gitleaks/gitleaks                               <none>                            c00b6bd0aeb3   77.9MB
+apache/kafka                                            latest                            9516fb7634ba   680MB
+busybox                                                 1.37                              a7dbc319b143   6.14MB
+=== RUNNING CONTAINERS ===
+NAMES                                     IMAGE                                              STATUS
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-final   Up 7 hours (healthy)
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-final   Up 7 hours (healthy)
+wbs00401-observability-otel-collector-1   5aa3a4501ec3                                       Up 21 minutes
+=== CURRENT ENGINEERING ISSUES ===
+"ID","Ref","Issue","Description","Priority","Owner","Status","Target"
+"ISS-001","https://github.com/vishchandran/resilience-sim/issues/28","Alpine BusyBox vulnerabilities","BusyBox system utilities contain vulnerabilities. Required ARM64 patches are unavailable in the assessed repositories. Resolved Dec 21, 2026. Updated BusyBox packages validated across affected images. Engineering run 50858061676 and scheduled monitoring run 50839645194 confirmed zero BusyBox findings.","High","Platform Engineering","Closed","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-002","https://github.com/vishchandran/resilience-sim/issues/29","Alpine SQLite vulnerability","The operating system SQLite library contains a vulnerability. An updated package is required. Resolved Dec 20, 2026 EST. SQLite remediation validated through PR #55 and engineering run 50712271187.","High","Platform Engineering","Closed","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-003","https://github.com/vishchandran/resilience-sim/issues/30","PostgreSQL bundled Go utility vulnerabilities","A bundled utility uses a vulnerable Go runtime. Identify the affected binary and update the utility or image. Managed PostgreSQL derivative implemented through PR #57. Trivy reported zero findings, but independent Go binary assessment identified eight vulnerabilities in Alpine-managed gosu. Await upstream remediation. No residual risk acceptance or publication clearance.","Critical","Data Engineering","Awaiting upstream patch","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-004","https://github.com/vishchandran/resilience-sim/issues/31","PostgreSQL image security compliance","Assessed PostgreSQL images failed the security release gate. Publication remains blocked until blocking findings are resolved. Managed PostgreSQL functional regression passed. Independent Go binary assessment prevents security clearance. Publication remains blocked.","High","Data Engineering","Blocked by ISS-003 and independent security verification","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-005","https://github.com/vishchandran/resilience-sim/issues/32","CIAM image security compliance","CIAM functional testing passed but its image contains operating system vulnerabilities. Publication remains blocked. Resolved Dec 20, 2026 EST. CIAM-specific security acceptance satisfied through engineering run 50712271187 against approved clarified criteria.","High","Identity Engineering","Closed","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-006","https://github.com/vishchandran/resilience-sim/issues/33","Outstanding security PR #19","The Alpine security pull request remains unresolved because required ARM64 patches are unavailable. Resolved Dec 20, 2026 EST. PR #19 superseded by validated SEC-004 remediation.","High","Platform Engineering","Closed","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-007","https://github.com/vishchandran/resilience-sim/issues/34","Positive publication gate validation","The gate has blocked vulnerable images. A compliant image must also be shown to pass and publish successfully. Resolved Dec 20, 2026. Three compliant ARM64 images successfully published (runs 50708514600, 50708623326, 50708773675). Independent registry verification passed. Release inventory updated through PR #55. Monitoring run 50710234821 confirmed zero findings across all three images. Security policy unchanged.","High","DevSecOps","Closed","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-008","https://github.com/vishchandran/resilience-sim/issues/35","Dependabot coverage of custom dependency locks","Dependency monitoring is configured. Verify coverage of custom lock files and image inventory. Resolved Dec 21, 2026. PRs #58 and #61 established native Dependabot coverage across six Python dependency directories. Update 1808639821 completed 18 direct dependency assessments. Superseded Docker Dependabot PR #49 closed.","Medium","DevSecOps","Closed","Execution — Feb 12, 2027 [WBS-025.01]"
+"ISS-009","https://github.com/vishchandran/resilience-sim/issues/36","GitHub Actions Node.js runtime deprecation","Some actions use a retiring runtime. Review and update affected actions to maintain pipeline compatibility. Resolved Dec 20, 2026. Affected GitHub Actions upgraded through PRs #23, #24, #25 and #52. TLS regression reliability corrected through PR #51. Mandatory engineering and governance checks passed (runs 50709706978 and 50709707002). Hosted monitoring and remediation workflows validated (runs 50710234821 and 50706281456). Security policy unchanged.","Medium","DevSecOps","Closed","Execution — Feb 16, 2027 [WBS-025.05]"
+"ISS-010","https://github.com/vishchandran/resilience-sim/issues/37","Scheduled vulnerability monitoring validation","Scheduled vulnerability monitoring validated. Initial manual run 50706170211 failed. Subsequent manual run 50710234821 and scheduled runs 50839645194, 51082210560 and 51352476669 passed. PR #53 corrected scanner database handling. Closed Dec 21, 2026. Monitoring remains operational.","Medium","DevSecOps","Closed","Execution — Feb 12, 2027 [WBS-025.01]"
+"ISS-011","https://github.com/vishchandran/resilience-sim/issues/38","CIAM authentication concurrency and capacity","Password verification concurrency is limited to protect memory. Test whether capacity meets performance requirements. Program owner approved retention under WBS-031.01 on Dec 21, 2026. Original performance acceptance criteria retained. GitHub comment 7922240437.","Medium","Identity Engineering","Scheduled validation","Performance testing — Mar 09, 2027 [WBS-031.01]"
+"ISS-012","https://github.com/vishchandran/resilience-sim/issues/27","Automated patch and remediation management","Automate patch discovery, remediation proposals, regression testing, rescanning and verified closure while retaining approval controls. Resolved Dec 21, 2026. SEC-004 operational acceptance completed through runs 50720110938 and 50859663036. Engineering-controlled closure approved in comment 7922261782. Evidence handover recorded in comment 7924368458. Routine maintenance continues in parallel with WBS execution.","High","DevSecOps","Closed","Execution — Feb 12, 2027 [WBS-025.01]"
+"ISS-013","https://github.com/vishchandran/resilience-sim/issues/46","CVE-2026-155441: krb5-libs","Affected published images replaced with compliant versions. Resolved Dec 21, 2026. Engineering run 50858061676 and monitoring run 50839645194 confirmed zero krb5-libs findings across assessed images. Registration and closure approved by Program Owner.","Medium","DevSecOps","Closed","Before Pre-Prod — Mar 15, 2027 [LIFE-G3]"
+"ISS-014","https://github.com/vishchandran/resilience-sim/issues/62","Scanner online fallback cache permissions","Non-root scanner fallback lacks an explicit writable cache directory. Existing verified database preparation workflow remains the mitigation. RCA-006. Parallel maintenance approved Dec 23, 2026.","High","DevSecOps","Remediation pending","Parallel maintenance"
+"ISS-015","https://github.com/vishchandran/resilience-sim/issues/63","External vulnerability reconciliation automation","External runtime monitoring is configured. Automated reconciliation across managed and external inventories remains outstanding. Human-controlled reconciliation retained. Parallel maintenance approved Dec 23, 2026.","Medium","DevSecOps","Remediation pending","Parallel maintenance"
+"ISS-016","https://github.com/vishchandran/resilience-sim/issues/64","OpenTelemetry exporter DNS timeout boundary","DNS resolution exceeded the configured exporter timeout during collector outage. Application failure isolation and recovery validated. RCA-004. Further assessment approved under WBS-004.03.","Medium","Observability Engineering","Scheduled validation","Execution — Dec 21, 2026 [WBS-004.03]"
+"ISS-017","https://github.com/vishchandran/resilience-sim/issues/65","Regional latency and memory variation","CA and US latency and memory differences remain unexplained. Both regions completed all measured outage requests without observed restart or OOM. Investigation approved under WBS-005.","Medium","Infrastructure / SRE","Scheduled validation","Execution — Dec 22, 2026 [WBS-005]"
+"ISS-018","https://github.com/vishchandran/resilience-sim/issues/67","Observability backend image security compliance","Prometheus, Loki, Tempo and Grafana candidates remain security-blocked. Runtime acceptance and publication not authorized. RCA-010 and RCA-012. Upstream patch discovery continues under parallel maintenance.","High","DevSecOps","Awaiting upstream patches","Before acceptance — Dec 21, 2026 [WBS-004.02]"
+=== GOVERNANCE PROTECTION ===
+PASS: Foundation evidence inventory completed

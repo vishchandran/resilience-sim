@@ -1,0 +1,67 @@
+{
+  "component_assessment": [
+    {
+      "component": "CA reference service",
+      "allocation_mib": 96,
+      "normal_guideline_mib": 67.2,
+      "peak_guideline_mib": 81.6,
+      "observed_idle_median_mib": 49.285,
+      "observed_load_sampled_max_mib": 60.141,
+      "idle_allocation_consumed_percent": 51.34,
+      "load_allocation_consumed_percent": 62.65,
+      "idle_within_normal_guideline": true,
+      "load_sample_within_peak_guideline": true,
+      "normal_workload_acceptance_established": false,
+      "instantaneous_peak_verified": false,
+      "proposed_allocation_change": false
+    },
+    {
+      "component": "US reference service",
+      "allocation_mib": 96,
+      "normal_guideline_mib": 67.2,
+      "peak_guideline_mib": 81.6,
+      "observed_idle_median_mib": 49.883,
+      "observed_load_sampled_max_mib": 61.805,
+      "idle_allocation_consumed_percent": 51.96,
+      "load_allocation_consumed_percent": 64.38,
+      "idle_within_normal_guideline": true,
+      "load_sample_within_peak_guideline": true,
+      "normal_workload_acceptance_established": false,
+      "instantaneous_peak_verified": false,
+      "proposed_allocation_change": false
+    },
+    {
+      "component": "OTel Collector",
+      "allocation_mib": 128,
+      "normal_guideline_mib": 89.6,
+      "peak_guideline_mib": 108.8,
+      "observed_idle_median_mib": 29.895,
+      "observed_load_sampled_max_mib": 40.301,
+      "idle_allocation_consumed_percent": 23.36,
+      "load_allocation_consumed_percent": 31.49,
+      "idle_within_normal_guideline": true,
+      "load_sample_within_peak_guideline": true,
+      "normal_workload_acceptance_established": false,
+      "instantaneous_peak_verified": false,
+      "proposed_allocation_change": false
+    }
+  ],
+  "engineering_disposition": {
+    "memory_allocation_changes": "NONE",
+    "cpu_quota_changes": "NONE",
+    "docker_capacity_changes": "NONE",
+    "additional_load_testing": "NOT_PROPOSED",
+    "component_memory_guidelines": {
+      "normal_percent": 70,
+      "peak_percent": 85,
+      "mandatory_acceptance_gate": false
+    },
+    "original_regional_latency_root_cause": "UNRESOLVED",
+    "reference_service_cpu_quota_saturation": "CONFIRMED_UNDER_TESTED_LOAD",
+    "healthcheck_memory_impact": "UNCONFIRMED_HYPOTHESIS",
+    "collector_memory_leak": "NOT_ESTABLISHED",
+    "iss_017_proposed_status": "OPEN_RESIDUAL_VALIDATION_PENDING",
+    "iss_018_dependency": "BACKEND_RUNTIME_VALIDATION_PENDING",
+    "full_stack_feasibility": "NOT_YET_DEMONSTRATED"
+  }
+}

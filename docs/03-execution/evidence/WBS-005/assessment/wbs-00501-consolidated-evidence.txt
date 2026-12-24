@@ -1,0 +1,353 @@
+=== ISS-017 ACCEPTANCE CRITERIA ===
+{"body":"## Engineering issue\n\nFinal collector outage testing recorded CA P95 latency of 75.029 ms versus US P95 of 16.629 ms. Post-recovery memory was 58.47 MiB in CA and 48.07 MiB in US. The cause of the regional variation has not been established.\n\n## Governance\n\n- Engineering reference: ISS-017\n- Originating activity: WBS-004.01\n- Priority: Medium\n- Responsible team: Infrastructure / SRE\n- Approved disposition: WBS-005\n- Program Owner approval: December 23, 2026\n\n## Current mitigation\n\nBoth regions completed 300 of 300 measured outage requests without observed restart or OOM.\n\n## Acceptance criteria\n\n- [ ] Establish repeatable idle and peak resource baselines.\n- [ ] Investigate regional latency differences.\n- [ ] Assess CPU contention and throttling.\n- [ ] Assess memory behaviour across outage and recovery.\n- [ ] Separate load-generator and application overhead.\n- [ ] Document confirmed causes or unresolved hypotheses.\n- [ ] Retain original performance acceptance criteria.\n\n## Evidence references\n\n- `docs/03-execution/evidence/WBS-004.01-acceptance.md`\n- `docs/03-execution/rca/RCA-003-http-client-initialization.md`\n\nEvidence is retained in the WBS-004.01 engineering worktree pending PR publication.\n\nNo residual risk acceptance, automatic image publication, deployment or issue closure is implied.","number":65,"state":"OPEN","title":"ISS-017 | Regional latency and memory variation"}
+=== EXISTING OUTAGE RESOURCE EVIDENCE ===
+=== PHASE: before ===
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O          BLOCK I/O     PIDS
+43867f9cd762   wbs00401-observability-reference-a-1      15.10%    56.02MiB / 96MiB    58.36%    618kB / 4.36MB   1.34MB / 0B   6
+d092707c6989   wbs00401-observability-reference-b-1      0.46%     49.21MiB / 96MiB    51.27%    618kB / 4.36MB   1.39MB / 0B   5
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.05%     29.2MiB / 128MiB    22.81%    8.27MB / 842kB   0B / 0B       8
+=== PHASE: outage ===
+CONTAINER ID   NAME                                   CPU %     MEM USAGE / LIMIT   MEM %     NET I/O          BLOCK I/O     PIDS
+43867f9cd762   wbs00401-observability-reference-a-1   0.51%     49.6MiB / 96MiB     51.66%    621kB / 4.37MB   1.34MB / 0B   8
+d092707c6989   wbs00401-observability-reference-b-1   0.41%     50.7MiB / 96MiB     52.82%    621kB / 4.37MB   1.39MB / 0B   8
+=== PHASE: after ===
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O          BLOCK I/O     PIDS
+43867f9cd762   wbs00401-observability-reference-a-1      0.47%     49.19MiB / 96MiB    51.24%    625kB / 4.46MB   1.34MB / 0B   5
+d092707c6989   wbs00401-observability-reference-b-1      0.45%     49.8MiB / 96MiB     51.88%    625kB / 4.47MB   1.39MB / 0B   5
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.21%     25.38MiB / 128MiB   19.83%    186kB / 8.37kB   0B / 0B       7
+=== APPLICATION CONTINUITY ===
+Name=/wbs00401-observability-reference-a-1 RestartCount=0 OOMKilled=false Running=true
+Name=/wbs00401-observability-reference-b-1 RestartCount=0 OOMKilled=false Running=true
+Name=/wbs00401-observability-otel-collector-1 RestartCount=0 OOMKilled=false Running=true
+=== WBS-004.01 FINAL ASSURANCE ===
+
+=== FINAL IMAGE VALIDATION ===
+PASS: Both final candidate instances healthy
+
+=== ENABLE DETAILED SIGNAL CAPTURE ===
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Collector listener reachable
+PASS: Collector listener reachable
+
+=== NORMAL OPERATION SIGNAL PROBES ===
+PROBE {"phase": "normal", "region": "ca", "trace_id": "8265a0637df8a90f06c437701402466b", "parent_id": "f88d80045099e65e", "before_ns": 1798046139451449262, "after_ns": 1798046139452209304}
+PROBE {"phase": "normal", "region": "us", "trace_id": "f6b2112d01e77c3c8413e2649861cee7", "parent_id": "a1e0f2ac5f45f1c1", "before_ns": 1798046139999437096, "after_ns": 1798046140000313179}
+
+=== INJECT COLLECTOR OUTAGE ===
+ Container wbs00401-observability-otel-collector-1 Stopping
+ Container wbs00401-observability-otel-collector-1 Stopped
+PASS: Collector stopped
+
+=== CONCURRENT REGIONAL OUTAGE LOAD ===
+PASS: Application and load generator ready
+{"region": "a", "successful_requests": 300, "p50_ms": 11.289, "p95_ms": 75.029, "p99_ms": 91.993, "max_ms": 94.044, "duration_seconds": 30.003}
+PASS: 300/300 outage requests
+PASS: Application and load generator ready
+{"region": "b", "successful_requests": 300, "p50_ms": 12.923, "p95_ms": 16.629, "p99_ms": 17.382, "max_ms": 18.25, "duration_seconds": 30.014}
+PASS: 300/300 outage requests
+
+=== APPLICATION CONTINUITY ===
+Health=healthy RestartCount=0 OOMKilled=false
+Health=healthy RestartCount=0 OOMKilled=false
+
+=== OUTAGE RESOURCE SNAPSHOT ===
+CONTAINER ID   NAME                                   CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O   PIDS
+43867f9cd762   wbs00401-observability-reference-a-1   10.05%    49.82MiB / 96MiB    51.90%    195kB / 203kB   0B / 0B     11
+d092707c6989   wbs00401-observability-reference-b-1   0.34%     48.36MiB / 96MiB    50.37%    194kB / 203kB   0B / 0B     14
+
+=== EXPORT FAILURE EVIDENCE ===
+reference-a-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+reference-b-1  | Failed to export logs batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export metrics batch due to timeout, max retries or shutdown.
+reference-a-1  | Failed to export spans batch due to timeout, max retries or shutdown.
+
+=== RESTORE COLLECTOR ===
+ Container wbs00401-observability-otel-collector-1 Starting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Collector listener reachable
+PASS: Collector listener reachable
+
+=== RECOVERY SIGNAL PROBES ===
+PROBE {"phase": "recovered", "region": "ca", "trace_id": "9e60e5c74e9d8d024e22c687dd575391", "parent_id": "1dcb667982eb5e22", "before_ns": 1798046189747957632, "after_ns": 1798046189748736341}
+PROBE {"phase": "recovered", "region": "us", "trace_id": "cf7e1b2787ac93a2fbda5adb5bcc1918", "parent_id": "d9e15ffc10bab028", "before_ns": 1798046190294003508, "after_ns": 1798046190294993174}
+
+=== SIGNAL AND LOG METADATA ASSERTIONS ===
+PASS: normal ca trace, parent, log span, event timestamp and INFO severity
+PASS: normal us trace, parent, log span, event timestamp and INFO severity
+PASS: normal metric and regional evidence
+PASS: recovered ca trace, parent, log span, event timestamp and INFO severity
+PASS: recovered us trace, parent, log span, event timestamp and INFO severity
+PASS: recovered metric and regional evidence
+PASS: Final exported log metadata and correlation
+
+=== RESTORE BASIC COLLECTOR CONFIGURATION ===
+
+=== RESTORE ORIGINAL ENVIRONMENT ===
+ Container wbs00401-observability-otel-collector-1 Running
+ Container wbs00401-observability-otel-collector-1 Restarting
+ Container wbs00401-observability-otel-collector-1 Started
+PASS: Original configuration restored
+PASS: Collector listener reachable
+PASS: Collector listener reachable
+
+=== FINAL RUNTIME STATUS ===
+NAME                                      IMAGE                                                                                                  COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+wbs00401-observability-otel-collector-1   otel/opentelemetry-collector@sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83   "/otelcol --config=/…"   otel-collector   43 hours ago    Up Less than a second    4317-4318/tcp, 55679/tcp
+wbs00401-observability-reference-a-1      resilience-sim/reference-service:wbs-00401-final                                                       "python -m uvicorn a…"   reference-a      2 minutes ago   Up 2 minutes (healthy)   8080/tcp
+wbs00401-observability-reference-b-1      resilience-sim/reference-service:wbs-00401-final                                                       "python -m uvicorn a…"   reference-b      2 minutes ago   Up 2 minutes (healthy)   8080/tcp
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O   PIDS
+4a76ba879d91   wbs00401-observability-otel-collector-1   0.03%     25.59MiB / 128MiB   20.00%    2.46kB / 616B   0B / 0B     7
+43867f9cd762   wbs00401-observability-reference-a-1      16.77%    58.47MiB / 96MiB    60.90%    198kB / 227kB   0B / 0B     6
+d092707c6989   wbs00401-observability-reference-b-1      0.32%     48.07MiB / 96MiB    50.07%    197kB / 230kB   0B / 0B     5
+
+=== REPOSITORY VALIDATION ===
+ M services/reference-service/application/main.py
+ M services/reference-service/requirements.in
+ M services/reference-service/requirements.txt
+?? infra/compose/observability-test.yaml
+?? infra/observability/
+?? services/reference-service/application/infrastructure/
+?? tests/unit/reference-service/test_telemetry_lifecycle.py
+?? tests/unit/reference-service/test_telemetry_log_metadata.py
+?? tests/unit/reference-service/test_telemetry_middleware.py
+
+PASS: Final runtime assurance
+PASS: 600/600 measured outage requests
+PASS: Collector recovery and signal validation
+=== CURRENT IDLE BASELINE ===
+{
+  "ca": {
+    "memory_samples": 13,
+    "cpu_intervals": 12,
+    "working_set_min_mib": 48.949,
+    "working_set_median_mib": 49.285,
+    "working_set_sampled_max_mib": 56.184,
+    "raw_memory_sampled_max_mib": 57.457,
+    "cpu_median_percent": 5.274,
+    "cpu_interval_max_percent": 5.5506,
+    "cpu_periods_delta": 345,
+    "throttled_periods_delta": 44,
+    "throttled_time_delta_ms": 2032.425,
+    "throttled_periods_percent": 12.754,
+    "lifetime_memory_peak_bytes": null,
+    "measurement_duration_seconds": 60.002
+  },
+  "us": {
+    "memory_samples": 13,
+    "cpu_intervals": 12,
+    "working_set_min_mib": 49.387,
+    "working_set_median_mib": 49.883,
+    "working_set_sampled_max_mib": 56.223,
+    "raw_memory_sampled_max_mib": 56.223,
+    "cpu_median_percent": 5.256,
+    "cpu_interval_max_percent": 5.7455,
+    "cpu_periods_delta": 331,
+    "throttled_periods_delta": 44,
+    "throttled_time_delta_ms": 2047.786,
+    "throttled_periods_percent": 13.293,
+    "lifetime_memory_peak_bytes": null,
+    "measurement_duration_seconds": 60.002
+  },
+  "collector": {
+    "memory_samples": 13,
+    "cpu_intervals": 12,
+    "working_set_min_mib": 29.895,
+    "working_set_median_mib": 29.895,
+    "working_set_sampled_max_mib": 29.895,
+    "raw_memory_sampled_max_mib": 29.898,
+    "cpu_median_percent": 0.066,
+    "cpu_interval_max_percent": 0.4642,
+    "cpu_periods_delta": 63,
+    "throttled_periods_delta": 0,
+    "throttled_time_delta_ms": 0.0,
+    "throttled_periods_percent": 0.0,
+    "lifetime_memory_peak_bytes": null,
+    "measurement_duration_seconds": 60.003
+  },
+  "aggregate": {
+    "working_set_median_mib": 129.019,
+    "working_set_sampled_max_mib": 142.301,
+    "combined_container_limit_mib": 320,
+    "measurement_scope": "three running components",
+    "full_stack_capacity_validated": false,
+    "instantaneous_peak_validated": false
+  }
+}
+=== CURRENT WORKLOAD BASELINE ===
+[
+  {
+    "ca": {
+      "load_samples": 30,
+      "memory_median_mib": 49.559,
+      "memory_sampled_max_mib": 59.781,
+      "raw_memory_sampled_max_mib": 61.055,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.976,
+      "cpu_interval_max_percent": 50.61,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 21493.782,
+      "recovery_median_mib": 49.016
+    },
+    "us": {
+      "load_samples": 30,
+      "memory_median_mib": 50.148,
+      "memory_sampled_max_mib": 61.805,
+      "raw_memory_sampled_max_mib": 61.805,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.871,
+      "cpu_interval_max_percent": 52.553,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 21197.956,
+      "recovery_median_mib": 50.062
+    },
+    "collector": {
+      "load_samples": 30,
+      "memory_median_mib": 39.387,
+      "memory_sampled_max_mib": 40.18,
+      "raw_memory_sampled_max_mib": 40.184,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 0.828,
+      "cpu_interval_max_percent": 1.37,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0,
+      "recovery_median_mib": 39.82
+    },
+    "generator_ca": {
+      "load_samples": 30,
+      "memory_median_mib": 16.967,
+      "memory_sampled_max_mib": 20.383,
+      "raw_memory_sampled_max_mib": 20.383,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.452,
+      "cpu_interval_max_percent": 10.585,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    },
+    "generator_us": {
+      "load_samples": 30,
+      "memory_median_mib": 16.738,
+      "memory_sampled_max_mib": 19.996,
+      "raw_memory_sampled_max_mib": 20.0,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.866,
+      "cpu_interval_max_percent": 11.098,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    }
+  },
+  {
+    "ca": {
+      "load_samples": 30,
+      "memory_median_mib": 49.762,
+      "memory_sampled_max_mib": 60.141,
+      "raw_memory_sampled_max_mib": 61.414,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.918,
+      "cpu_interval_max_percent": 50.789,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 22026.255,
+      "recovery_median_mib": 49.012
+    },
+    "us": {
+      "load_samples": 30,
+      "memory_median_mib": 50.035,
+      "memory_sampled_max_mib": 60.125,
+      "raw_memory_sampled_max_mib": 60.125,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.934,
+      "cpu_interval_max_percent": 50.698,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 22002.589,
+      "recovery_median_mib": 49.703
+    },
+    "collector": {
+      "load_samples": 30,
+      "memory_median_mib": 39.855,
+      "memory_sampled_max_mib": 40.301,
+      "raw_memory_sampled_max_mib": 40.305,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 0.841,
+      "cpu_interval_max_percent": 3.535,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0,
+      "recovery_median_mib": 39.699
+    },
+    "generator_ca": {
+      "load_samples": 30,
+      "memory_median_mib": 17.301,
+      "memory_sampled_max_mib": 20.348,
+      "raw_memory_sampled_max_mib": 20.348,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.904,
+      "cpu_interval_max_percent": 11.929,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    },
+    "generator_us": {
+      "load_samples": 30,
+      "memory_median_mib": 17.057,
+      "memory_sampled_max_mib": 20.051,
+      "raw_memory_sampled_max_mib": 20.055,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.943,
+      "cpu_interval_max_percent": 12.645,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    }
+  }
+]
+=== WORKLOAD AGGREGATE MEMORY ===
+{
+  "cycle": 1,
+  "phase": "load",
+  "samples": 30,
+  "runtime_median_mib": 139.137,
+  "runtime_sampled_max_mib": 156.504,
+  "including_generators_sampled_max_mib": 195.09,
+  "runtime_combined_limit_mib": 320
+}
+{
+  "cycle": 1,
+  "phase": "recovery",
+  "samples": 15,
+  "runtime_median_mib": 138.871,
+  "runtime_sampled_max_mib": 158.469,
+  "including_generators_sampled_max_mib": 158.469,
+  "runtime_combined_limit_mib": 320
+}
+{
+  "cycle": 2,
+  "phase": "load",
+  "samples": 30,
+  "runtime_median_mib": 139.684,
+  "runtime_sampled_max_mib": 158.207,
+  "including_generators_sampled_max_mib": 196.426,
+  "runtime_combined_limit_mib": 320
+}
+{
+  "cycle": 2,
+  "phase": "recovery",
+  "samples": 15,
+  "runtime_median_mib": 138.504,
+  "runtime_sampled_max_mib": 147.723,
+  "including_generators_sampled_max_mib": 147.723,
+  "runtime_combined_limit_mib": 320
+}
+PASS: Aggregate memory calculated from concurrent samples
+=== GOVERNANCE PROTECTION ===
+PASS: Consolidated resource evidence reviewed

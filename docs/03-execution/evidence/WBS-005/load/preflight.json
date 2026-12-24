@@ -1,0 +1,46 @@
+{
+  "ca": {
+    "container": "wbs00401-observability-reference-a-1",
+    "image": "sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e",
+    "architecture": "arm64",
+    "application_network": "wbs00401-observability_app_a",
+    "network_internal": true,
+    "target_address": "172.30.240.10",
+    "healthcheck": {
+      "Test": [
+        "CMD",
+        "python",
+        "-c",
+        "import urllib.request; urllib.request.urlopen('http://172.30.240.10:8080/health/live', timeout=2).close()"
+      ],
+      "Interval": 5000000000,
+      "Timeout": 3000000000,
+      "StartPeriod": 5000000000,
+      "Retries": 5
+    },
+    "memory_limit": 100663296,
+    "nano_cpus": 500000000
+  },
+  "us": {
+    "container": "wbs00401-observability-reference-b-1",
+    "image": "sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e",
+    "architecture": "arm64",
+    "application_network": "wbs00401-observability_app_b",
+    "network_internal": true,
+    "target_address": "172.30.241.10",
+    "healthcheck": {
+      "Test": [
+        "CMD",
+        "python",
+        "-c",
+        "import urllib.request; urllib.request.urlopen('http://172.30.241.10:8080/health/live', timeout=2).close()"
+      ],
+      "Interval": 5000000000,
+      "Timeout": 3000000000,
+      "StartPeriod": 5000000000,
+      "Retries": 5
+    },
+    "memory_limit": 100663296,
+    "nano_cpus": 500000000
+  }
+}

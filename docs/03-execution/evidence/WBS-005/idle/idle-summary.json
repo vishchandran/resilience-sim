@@ -1,0 +1,58 @@
+{
+  "ca": {
+    "memory_samples": 13,
+    "cpu_intervals": 12,
+    "working_set_min_mib": 48.949,
+    "working_set_median_mib": 49.285,
+    "working_set_sampled_max_mib": 56.184,
+    "raw_memory_sampled_max_mib": 57.457,
+    "cpu_median_percent": 5.274,
+    "cpu_interval_max_percent": 5.5506,
+    "cpu_periods_delta": 345,
+    "throttled_periods_delta": 44,
+    "throttled_time_delta_ms": 2032.425,
+    "throttled_periods_percent": 12.754,
+    "lifetime_memory_peak_bytes": null,
+    "measurement_duration_seconds": 60.002
+  },
+  "us": {
+    "memory_samples": 13,
+    "cpu_intervals": 12,
+    "working_set_min_mib": 49.387,
+    "working_set_median_mib": 49.883,
+    "working_set_sampled_max_mib": 56.223,
+    "raw_memory_sampled_max_mib": 56.223,
+    "cpu_median_percent": 5.256,
+    "cpu_interval_max_percent": 5.7455,
+    "cpu_periods_delta": 331,
+    "throttled_periods_delta": 44,
+    "throttled_time_delta_ms": 2047.786,
+    "throttled_periods_percent": 13.293,
+    "lifetime_memory_peak_bytes": null,
+    "measurement_duration_seconds": 60.002
+  },
+  "collector": {
+    "memory_samples": 13,
+    "cpu_intervals": 12,
+    "working_set_min_mib": 29.895,
+    "working_set_median_mib": 29.895,
+    "working_set_sampled_max_mib": 29.895,
+    "raw_memory_sampled_max_mib": 29.898,
+    "cpu_median_percent": 0.066,
+    "cpu_interval_max_percent": 0.4642,
+    "cpu_periods_delta": 63,
+    "throttled_periods_delta": 0,
+    "throttled_time_delta_ms": 0.0,
+    "throttled_periods_percent": 0.0,
+    "lifetime_memory_peak_bytes": null,
+    "measurement_duration_seconds": 60.003
+  },
+  "aggregate": {
+    "working_set_median_mib": 129.019,
+    "working_set_sampled_max_mib": 142.301,
+    "combined_container_limit_mib": 320,
+    "measurement_scope": "three running components",
+    "full_stack_capacity_validated": false,
+    "instantaneous_peak_validated": false
+  }
+}
