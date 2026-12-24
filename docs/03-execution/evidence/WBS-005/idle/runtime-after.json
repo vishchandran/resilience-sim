@@ -1,0 +1,38 @@
+{
+  "ca": {
+    "id": "43867f9cd76284f23090e1da390cd57ca52647a2a48905ad69132950ec4e62e6",
+    "image": "sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e",
+    "running": true,
+    "started_at": "2026-12-23T17:14:32.186270009Z",
+    "restart_count": 0,
+    "oom_killed": false,
+    "health": "healthy",
+    "memory_limit": 100663296,
+    "nano_cpus": 500000000,
+    "readonly_rootfs": true
+  },
+  "us": {
+    "id": "d092707c6989678c2efdcd8dd217547dc0941a36bf75aedfc88132bc9e160129",
+    "image": "sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e",
+    "running": true,
+    "started_at": "2026-12-23T17:14:32.078226342Z",
+    "restart_count": 0,
+    "oom_killed": false,
+    "health": "healthy",
+    "memory_limit": 100663296,
+    "nano_cpus": 500000000,
+    "readonly_rootfs": true
+  },
+  "collector": {
+    "id": "4a76ba879d91bc5765aabea735e39c4e6823f57428fef52c8718833c3c600ad6",
+    "image": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+    "running": true,
+    "started_at": "2026-12-23T23:53:18.722652335Z",
+    "restart_count": 0,
+    "oom_killed": false,
+    "health": null,
+    "memory_limit": 134217728,
+    "nano_cpus": 500000000,
+    "readonly_rootfs": true
+  }
+}

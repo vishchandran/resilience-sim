@@ -1,0 +1,54 @@
+=== INVENTORY AND CAPACITY RECONCILIATION ===
+{
+  "allocation_by_category_mib": {
+    "banking": 2368,
+    "data": 1760,
+    "observability": 1344,
+    "operations": 512,
+    "testing": 320,
+    "overhead": 512
+  },
+  "allocation_units_by_category": {
+    "banking": 29,
+    "data": 19,
+    "observability": 8,
+    "operations": 7,
+    "testing": 2,
+    "overhead": 1
+  },
+  "total_allocation_units": 66,
+  "total_planned_memory_mib": 6816,
+  "inventory_reconciled": true
+}
+{
+  "docker_cpus": 8,
+  "normal_cpu_threshold_cores": 5.6,
+  "peak_cpu_threshold_cores": 6.8,
+  "docker_memory_mib": 7934.29,
+  "allocation_above_normal_mib": 468.57,
+  "allocation_margin_below_peak_mib": 324.86
+}
+{
+  "cycle": 1,
+  "runtime_sum_of_component_cpu_medians_cores": 0.9868,
+  "generator_sum_of_component_cpu_medians_cores": 0.1932,
+  "estimated_share_of_docker_cpu_percent": 14.749,
+  "ca_throttled_periods_percent": 100.0,
+  "us_throttled_periods_percent": 100.0,
+  "aggregate_host_cpu_validated": false,
+  "full_stack_cpu_validated": false
+}
+{
+  "cycle": 2,
+  "runtime_sum_of_component_cpu_medians_cores": 0.9869,
+  "generator_sum_of_component_cpu_medians_cores": 0.1985,
+  "estimated_share_of_docker_cpu_percent": 14.817,
+  "ca_throttled_periods_percent": 100.0,
+  "us_throttled_periods_percent": 100.0,
+  "aggregate_host_cpu_validated": false,
+  "full_stack_cpu_validated": false
+}
+PASS: Inventory reconciled with architecture baseline
+PASS: Existing CPU evidence assessed
+=== GOVERNANCE PROTECTION ===
+PASS: WBS-005.02 capacity reconciliation completed

@@ -1,0 +1,154 @@
+=== ORIGINAL FAILED EVIDENCE ===
+total 0
+drwx------    2 vishnuchandran  wheel    64 Dec 23 19:05 .
+drwxrwxrwt  248 root            wheel  7936 Dec 23 19:06 ..
+=== CONTAINER DIAGNOSTIC CAPABILITIES ===
+
+=== CA ===
+{
+  "image": "sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e",
+  "running": true,
+  "oom_killed": false,
+  "restart_count": 0,
+  "readonly_rootfs": true,
+  "memory_limit": 100663296,
+  "nano_cpus": 500000000
+}
+{
+  "command": [
+    "sh",
+    "-c",
+    "echo SHELL_AVAILABLE"
+  ],
+  "exit_code": 0,
+  "stdout": "SHELL_AVAILABLE",
+  "stderr": ""
+}
+{
+  "command": [
+    "cat",
+    "/sys/fs/cgroup/memory.current"
+  ],
+  "exit_code": 0,
+  "stdout": "60018688",
+  "stderr": ""
+}
+
+=== US ===
+{
+  "image": "sha256:261eae397bddc4394d9b55a7a4a4316e7b7ba2e7880e51ce55f6d8ed6864f15e",
+  "running": true,
+  "oom_killed": false,
+  "restart_count": 0,
+  "readonly_rootfs": true,
+  "memory_limit": 100663296,
+  "nano_cpus": 500000000
+}
+{
+  "command": [
+    "sh",
+    "-c",
+    "echo SHELL_AVAILABLE"
+  ],
+  "exit_code": 0,
+  "stdout": "SHELL_AVAILABLE",
+  "stderr": ""
+}
+{
+  "command": [
+    "cat",
+    "/sys/fs/cgroup/memory.current"
+  ],
+  "exit_code": 0,
+  "stdout": "57053184",
+  "stderr": ""
+}
+
+=== COLLECTOR ===
+{
+  "image": "sha256:5aa3a4501ec3748a48ec7bc1558ce8803d8250f3f859cd8fbc789f3f771dac83",
+  "running": true,
+  "oom_killed": false,
+  "restart_count": 0,
+  "readonly_rootfs": true,
+  "memory_limit": 134217728,
+  "nano_cpus": 500000000
+}
+{
+  "command": [
+    "sh",
+    "-c",
+    "echo SHELL_AVAILABLE"
+  ],
+  "exit_code": 127,
+  "stdout": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"sh\": executable file not found in $PATH",
+  "stderr": ""
+}
+{
+  "command": [
+    "cat",
+    "/sys/fs/cgroup/memory.current"
+  ],
+  "exit_code": 127,
+  "stdout": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"cat\": executable file not found in $PATH",
+  "stderr": ""
+}
+PASS: Diagnostic capability inspection completed
+=== DOCKER STATS API AVAILABILITY ===
+Docker endpoint: unix:///Users/vishnuchandran/.docker/run/docker.sock
+=== COLLECTOR MEMORY STATISTICS ===
+{
+  "usage": 31281152,
+  "stats": {
+    "active_anon": 28659712,
+    "active_file": 4096,
+    "anon": 28663808,
+    "anon_thp": 27262976,
+    "file": 4096,
+    "file_dirty": 0,
+    "file_mapped": 0,
+    "file_writeback": 0,
+    "inactive_anon": 0,
+    "inactive_file": 4096,
+    "kernel_stack": 131072,
+    "pgactivate": 0,
+    "pgdeactivate": 0,
+    "pgfault": 6186,
+    "pglazyfree": 0,
+    "pglazyfreed": 0,
+    "pgmajfault": 0,
+    "pgrefill": 0,
+    "pgscan": 0,
+    "pgsteal": 0,
+    "shmem": 0,
+    "slab": 474576,
+    "slab_reclaimable": 83464,
+    "slab_unreclaimable": 391112,
+    "sock": 0,
+    "thp_collapse_alloc": 2,
+    "thp_fault_alloc": 18,
+    "unevictable": 0,
+    "workingset_activate": 0,
+    "workingset_nodereclaim": 0,
+    "workingset_refault": 0
+  },
+  "limit": 134217728
+}
+=== COLLECTOR CPU STATISTICS ===
+{
+  "cpu_usage": {
+    "total_usage": 694763000,
+    "usage_in_kernelmode": 266285000,
+    "usage_in_usermode": 428477000
+  },
+  "system_cpu_usage": 256654960000000,
+  "online_cpus": 8,
+  "throttling_data": {
+    "periods": 701,
+    "throttled_periods": 1,
+    "throttled_time": 53226000
+  }
+}
+PASS: External resource statistics available
+=== GOVERNANCE PROTECTION ===
+PASS: Read-only diagnostic investigation completed

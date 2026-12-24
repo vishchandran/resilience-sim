@@ -1,0 +1,122 @@
+[
+  {
+    "ca": {
+      "load_samples": 30,
+      "memory_median_mib": 49.559,
+      "memory_sampled_max_mib": 59.781,
+      "raw_memory_sampled_max_mib": 61.055,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.976,
+      "cpu_interval_max_percent": 50.61,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 21493.782,
+      "recovery_median_mib": 49.016
+    },
+    "us": {
+      "load_samples": 30,
+      "memory_median_mib": 50.148,
+      "memory_sampled_max_mib": 61.805,
+      "raw_memory_sampled_max_mib": 61.805,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.871,
+      "cpu_interval_max_percent": 52.553,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 21197.956,
+      "recovery_median_mib": 50.062
+    },
+    "collector": {
+      "load_samples": 30,
+      "memory_median_mib": 39.387,
+      "memory_sampled_max_mib": 40.18,
+      "raw_memory_sampled_max_mib": 40.184,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 0.828,
+      "cpu_interval_max_percent": 1.37,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0,
+      "recovery_median_mib": 39.82
+    },
+    "generator_ca": {
+      "load_samples": 30,
+      "memory_median_mib": 16.967,
+      "memory_sampled_max_mib": 20.383,
+      "raw_memory_sampled_max_mib": 20.383,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.452,
+      "cpu_interval_max_percent": 10.585,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    },
+    "generator_us": {
+      "load_samples": 30,
+      "memory_median_mib": 16.738,
+      "memory_sampled_max_mib": 19.996,
+      "raw_memory_sampled_max_mib": 20.0,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.866,
+      "cpu_interval_max_percent": 11.098,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    }
+  },
+  {
+    "ca": {
+      "load_samples": 30,
+      "memory_median_mib": 49.762,
+      "memory_sampled_max_mib": 60.141,
+      "raw_memory_sampled_max_mib": 61.414,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.918,
+      "cpu_interval_max_percent": 50.789,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 22026.255,
+      "recovery_median_mib": 49.012
+    },
+    "us": {
+      "load_samples": 30,
+      "memory_median_mib": 50.035,
+      "memory_sampled_max_mib": 60.125,
+      "raw_memory_sampled_max_mib": 60.125,
+      "memory_limit_mib": 96.0,
+      "cpu_median_percent": 48.934,
+      "cpu_interval_max_percent": 50.698,
+      "throttled_periods_percent": 100.0,
+      "throttled_time_ms": 22002.589,
+      "recovery_median_mib": 49.703
+    },
+    "collector": {
+      "load_samples": 30,
+      "memory_median_mib": 39.855,
+      "memory_sampled_max_mib": 40.301,
+      "raw_memory_sampled_max_mib": 40.305,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 0.841,
+      "cpu_interval_max_percent": 3.535,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0,
+      "recovery_median_mib": 39.699
+    },
+    "generator_ca": {
+      "load_samples": 30,
+      "memory_median_mib": 17.301,
+      "memory_sampled_max_mib": 20.348,
+      "raw_memory_sampled_max_mib": 20.348,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.904,
+      "cpu_interval_max_percent": 11.929,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    },
+    "generator_us": {
+      "load_samples": 30,
+      "memory_median_mib": 17.057,
+      "memory_sampled_max_mib": 20.051,
+      "raw_memory_sampled_max_mib": 20.055,
+      "memory_limit_mib": 128.0,
+      "cpu_median_percent": 9.943,
+      "cpu_interval_max_percent": 12.645,
+      "throttled_periods_percent": 0.0,
+      "throttled_time_ms": 0.0
+    }
+  }
+]

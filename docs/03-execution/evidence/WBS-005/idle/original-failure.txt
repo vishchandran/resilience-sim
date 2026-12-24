@@ -1,0 +1,13 @@
+=== EVIDENCE DIRECTORY ===
+/tmp/wbs005-idle.CJEXmu
+PASS: Runtime readiness
+Traceback (most recent call last):
+  File "<stdin>", line 73, in <module>
+  File "<stdin>", line 32, in cgroups
+  File "<stdin>", line 19, in run
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('docker', 'exec', 'wbs00401-observability-otel-collector-1', 'sh', '-c', 'for f in memory.current memory.peak memory.max memory.events cpu.stat cpu.max; do printf "\\n=== %s ===\\n" "$f"; if [ -r "/sys/fs/cgroup/$f" ]; then cat "/sys/fs/cgroup/$f"; else echo UNAVAILABLE; fi; done')' returned non-zero exit status 127.
