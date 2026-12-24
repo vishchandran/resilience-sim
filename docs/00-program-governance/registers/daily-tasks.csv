@@ -24,3 +24,11 @@ TASK-20261221-00401,WBS-004.01,2026-12-21,OpenTelemetry SDK and collector founda
 TASK-20261223-00401,WBS-004.01,2026-12-23,OpenTelemetry runtime assurance and acceptance,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/66
 TASK-20261223-00402,WBS-004.02,2026-12-23,Observability backend configuration and interim acceptance,4,1.5,1.5,Blocked,ISS-018: upstream image security compliance,https://github.com/vishchandran/resilience-sim/pull/68
 TASK-20261223-SEC004,,2026-12-23,SEC-004 registration and external qualification corrective engineering,0,1.5,0,Complete,,GitHub PRs 69 and 70; RCA-011 and RCA-012
+TASK-20261223-00403,WBS-004.03,2026-12-23,Verify telemetry correlation and resource limits,0,0.333333,0.5,Blocked,Backend availability and residual telemetry validation; ISS-016 and ISS-018,https://github.com/vishchandran/resilience-sim/pull/72
+TASK-20261223-00501,WBS-005.01,2026-12-23,Measure idle and peak container memory,0,0.25,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/73
+TASK-20261223-00502,WBS-005.02,2026-12-23,Benchmark ARM64 CPU and storage,0,0.166667,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/73
+TASK-20261223-00503,WBS-005.03,2026-12-23,Tune resource limits and document feasibility,0,0.166667,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/73
+TASK-20261223-00601,WBS-006.01,2026-12-23,Define service-owned schemas and migrations,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/74
+TASK-20261223-00602,WBS-006.02,2026-12-23,Implement ledger accounts and balanced postings,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/75
+TASK-20261223-00603,WBS-006.03,2026-12-23,Implement atomic reservation and release,0,0.5,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/76
+TASK-20261223-00604,WBS-006.04,2026-12-23,Implement atomic debit clearing credit and reservation consumption,0,0.5,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/77

@@ -79,6 +79,42 @@ def render(ctx):
             "approved", "implemented", "validated", "cancelled"
         }
 
+    def display_status(r):
+        note = r.get("schedule_note", "")
+        if not terminal(r) and "HOLD:" in note:
+            return "HOLD"
+        return r["status"]
+
+    held_events = [
+        r for r in events if display_status(r) == "HOLD"
+    ]
+
+    pending_effort = [
+        r for r in activities
+        if r["status"] == "In Progress"
+        and r.get("actual_start")
+        and not r.get("actual_hours", "").strip()
+    ]
+
+    reporting_notes = []
+
+    for r in held_events:
+        hold_note = r["schedule_note"].split("HOLD:", 1)[1].strip()
+        reporting_notes.append(
+            f"**{r['id']} — {r['activity']}: HOLD.** "
+            + hold_note
+        )
+
+    if pending_effort:
+        refs = ", ".join(r["id"] for r in pending_effort)
+        reporting_notes.append(
+            "**Forecast qualification:** Actual effort remains "
+            f"unconfirmed for {refs}. Current effort and modeled "
+            "financial forecasts use recorded actuals and retained "
+            "remaining estimates; they are provisional pending "
+            "reconciliation."
+        )
+
     def cards(name, title, items, footer=""):
         e = [txt(20, 32, title, 22, NAVY, 700)]
         for i, (label, value, color) in enumerate(items):
@@ -490,6 +526,9 @@ def render(ctx):
             r["status"]=="Blocked" or r["forecast_end"]<=str(asof)
         )
     ]
+    blocked.extend(held_events)
+    blocked.sort(key=lambda r: (r["forecast_end"], r["id"]))
+
     capacity = sum(
         num(r,"hours") for r in data["daily-capacity"]
         if r["kind"]=="Human"
@@ -541,6 +580,8 @@ def render(ctx):
         f"**Current phase:** {program['current_phase']}  ",
         f"**Next gate:** {program['next_gate']}",
         "",
+        *reporting_notes,
+        "",
         "## 02 — Delivery & Schedule Performance",
         image("exec-effort","Integrated effort"),
         image("exec-delivery","Delivery performance"),
@@ -549,7 +590,7 @@ def render(ctx):
         "### Key milestones",
         table(["Milestone / gate","Baseline","Forecast","Actual","Status"],[
             (r["activity"],r["baseline_end"],r["forecast_end"],
-             r["actual_end"] or "—",r["status"])
+             r["actual_end"] or "—",display_status(r))
             for r in sorted(events,key=lambda r:r["baseline_end"])
         ]),
         "",
@@ -594,7 +635,7 @@ def render(ctx):
         "",
         "### Blocked or overdue",
         section_table(["ID","Activity","Forecast finish","Status"],[
-            (r["id"],r["activity"],r["forecast_end"],r["status"])
+            (r["id"],r["activity"],r["forecast_end"],display_status(r))
             for r in blocked
         ],"No blocked or overdue activities recorded."),
         "",
@@ -602,7 +643,7 @@ def render(ctx):
         image("exec-assurance","Governance assurance"),
         table(["Gate","Target","Actual","Status"],[
             (r["activity"],r["forecast_end"],r["actual_end"] or "—",
-             r["status"]) for r in gates
+             display_status(r)) for r in gates
         ]),
         f"**Formal G2 authorization:** {ctx['authorization_status']}",
         "",
