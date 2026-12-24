@@ -1,0 +1,73 @@
+PASS: Exact PostgreSQL image identity
+PASS: PostgreSQL readiness
+PASS: PostgreSQL major version 17
+PASS: Dedicated ledger database and restricted roles
+SET
+ pg_advisory_lock
+------------------
+
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+COMMIT
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+INSERT 0 1
+APPLIED: V001__initial_schema.sql
+COMMIT
+BEGIN
+SET
+ALTER DEFAULT PRIVILEGES
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+REVOKE
+INSERT 0 1
+APPLIED: V002__ledger_posting_functions.sql
+COMMIT
+ pg_advisory_unlock
+--------------------
+ t
+(1 row)
+
+
+PASS: V001 and V002 migrations applied
+PASS: Migration reapplication is idempotent
+PASS: Ledger permission policy applied
+PASS: Existing six-table ledger schema preserved
+PASS: Function ownership and SECURITY INVOKER verified
+PASS: ledger_app: financial function execution denied
+PASS: ledger_unauthorized: financial function execution denied
+PASS: Unauthorized account creation rejected
+PASS: Unauthorized opening funding rejected
+PASS: Direct financial writes remain prohibited
+PASS: New functions do not inherit PUBLIC execution
+PASS: Unauthorized attempts caused no financial changes
+PASS: Runtime isolation and resource limits verified
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.02",
+  "validation": "migration-and-authorization",
+  "checks_passed": 18,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+=== REPOSITORY PROTECTION ===
+ M services/ledger/infrastructure/permissions.sql
+?? services/ledger/infrastructure/migrations/V002__ledger_posting_functions.sql
+PASS: Main worktree unchanged

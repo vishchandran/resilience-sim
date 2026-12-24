@@ -1,0 +1,63 @@
+{
+  "activity": "WBS-006.02",
+  "title": "Implement ledger accounts and balanced postings",
+  "status": "LOCAL_ACCEPTANCE_PASS",
+  "baseline_effort_hours": 4,
+  "actual_effort_hours": null,
+  "authorization_checks_passed": 18,
+  "financial_checks_passed": 33,
+  "combined_checks_passed": 51,
+  "checks_failed": 0,
+  "ledger_tables": 6,
+  "committed_journals": 4,
+  "journal_lines": 8,
+  "duplicate_postings": 0,
+  "currency_books": {
+    "CAD": {
+      "debits": "1198.5801",
+      "credits": "1198.5801",
+      "difference": "0.0000"
+    },
+    "USD": {
+      "debits": "250.5678",
+      "credits": "250.5678",
+      "difference": "0.0000"
+    }
+  },
+  "source_security": {
+    "scanner": "Bandit 1.9.4",
+    "lines_scanned": 7801,
+    "high": 0,
+    "medium": 0,
+    "low": 174,
+    "previous_low": 121,
+    "additional_low": 53,
+    "specific_suppressions": 1,
+    "files_skipped": 0,
+    "gate": "PASS",
+    "additional_low_classification": "B101_TEST_ASSERTIONS",
+    "additional_low_reviewed": 53,
+    "additional_non_assertion_findings": 0,
+    "new_suppressions": 0,
+    "disposition": "RETAIN_TEST_ASSERTIONS",
+    "python_optimization_permitted": false
+  },
+  "postgresql_image": "sha256:78f0200022e3989d735e74fc7798cb616e224d3c318191e5706b87f52dd1b1d6",
+  "runtime": {
+    "platform": "linux/arm64",
+    "memory_mib": 96,
+    "cpu_limit": 0.25,
+    "network": "none",
+    "cleanup": "PASS"
+  },
+  "open_security_issues": [
+    "ISS-003",
+    "ISS-004"
+  ],
+  "independent_security_clearance": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "risk_acceptance": false,
+  "hosted_ci": "PENDING",
+  "merge_verification": "PENDING"
+}

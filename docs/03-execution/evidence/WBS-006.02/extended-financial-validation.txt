@@ -1,0 +1,60 @@
+PASS: Six extended financial checks added
+PASS: Python syntax validated
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+PASS: FIN-01: Customer account initialized
+PASS: FIN-02: Settlement account initialized
+PASS: FIN-03: Account retry is idempotent
+PASS: FIN-04: Conflicting account identity rejected
+PASS: FIN-05: Opening balance and balanced journal
+PASS: FIN-06: Financial retry causes no duplicate posting
+PASS: FIN-07: Conflicting operation rejected
+PASS: FIN-08: Second opening deposit rejected
+PASS: FIN-09: Currency mismatch rejected
+PASS: FIN-10: Incorrect posting account type rejected
+PASS: FIN-11: Blocked account posting rejected
+PASS: FIN-12: Invalid amount rejected: 0
+PASS: FIN-12: Invalid amount rejected: -1
+PASS: FIN-12: Invalid amount rejected: 0.00001
+PASS: FIN-12: Invalid amount rejected: NaN
+PASS: FIN-12: Invalid amount rejected: Infinity
+PASS: FIN-12: Invalid amount rejected: -Infinity
+PASS: FIN-12: Invalid amount rejected: 10000000000000000
+PASS: FIN-13: Exact four-decimal accounting
+PASS: FIN-14: Transaction rollback preserves financial state
+PASS: FIN-15: All journals balance independently by currency
+PASS: FIN-16: Authoritative balances reconcile to journals
+=== FINAL FINANCIAL STATE ===
+{
+    "journals": 2,
+    "journal_lines": 4,
+    "settlement_assets": 1123.4567,
+    "customer_liability": 1123.4567
+}
+PASS: FIN-17: Internal posting failure rolls back journal and balance changes
+PASS: FIN-18: Corrected operation retries exactly once
+PASS: FIN-19: Independent USD opening posting
+PASS: FIN-20: CAD and USD books independently balanced
+PASS: FIN-21: Extended journal and balance reconciliation
+PASS: FIN-22: Temporary fault injection removed
+=== EXTENDED FINANCIAL STATE ===
+CAD debits: 1198.5801 credits: 1198.5801 difference: 0.0000
+USD debits: 250.5678 credits: 250.5678 difference: 0.0000
+PASS: Runtime resource limits and continuity
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.02",
+  "validation": "financial-postings",
+  "checks_passed": 33,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+=== REPOSITORY PROTECTION ===
+ M services/ledger/infrastructure/permissions.sql
+?? scripts/engineering/postgresql/validate-ledger-postings.py
+?? services/ledger/infrastructure/migrations/V002__ledger_posting_functions.sql
+PASS: Previous implementation preserved
+PASS: Main worktree unchanged
