@@ -1,0 +1,50 @@
+[
+  {
+    "file": "acceptance-summary.json",
+    "sha256": "910e910e5f421d223c7fefea0ba994056f7e02277a26d6ea273dc3f8ca42c21c"
+  },
+  {
+    "file": "accounting-design.txt",
+    "sha256": "db996f134798bd965fadef2707a8d1465672fa7b84c567a6a7b199c584858f04"
+  },
+  {
+    "file": "authorization-validation.txt",
+    "sha256": "b766b45b4ba3749c9d8317a5e8c263df4124c635126a3327065f74031fe39df0"
+  },
+  {
+    "file": "baseline-inspection.txt",
+    "sha256": "6fa97ab6ae13c05f288ec7f4653c6aedf4b44d906c82624c73da7116ed5e683f"
+  },
+  {
+    "file": "evidence-formatting-correction.json",
+    "sha256": "15944c3c89e86482f80e97aa621d293d91a713bb4d735ec1604b91c5450e004e"
+  },
+  {
+    "file": "extended-financial-validation.txt",
+    "sha256": "c07f82edc8074f00dd75e6783b3cb9fe81e0893de819c64cee9f5db95ab265d8"
+  },
+  {
+    "file": "financial-validation.txt",
+    "sha256": "f9fe7d78ecad4eb818ecb25ce1232f1977ec9af55edc7516ed7376d6cfc3deaa"
+  },
+  {
+    "file": "implementation-checksums.json",
+    "sha256": "caaed43d868fc10534f3ddddc1c27d486e76f75988153b78ae06b9779ba660cc"
+  },
+  {
+    "file": "implementation.txt",
+    "sha256": "041105f911bcb5b190ae8a349fa7bf2f7d8abff1ae203fbf266f6b883d158300"
+  },
+  {
+    "file": "low-findings-review.txt",
+    "sha256": "2a1de29acc70b5fe61e76ae064f3402023666aee283afc93ca407e137312e115"
+  },
+  {
+    "file": "source-security.txt",
+    "sha256": "3ce705ab76569e21e4d42b433ebe968b64235a27615dc266456caeb0f41db057"
+  },
+  {
+    "file": "targeted-bandit.json",
+    "sha256": "8d1dc9240abad2bdb8e9119500f74f9191f8c94df8e2c6963c5e9c602aa2b51d"
+  }
+]

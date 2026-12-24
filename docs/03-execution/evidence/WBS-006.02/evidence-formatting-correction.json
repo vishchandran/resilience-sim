@@ -1,0 +1,19 @@
+{
+  "activity": "WBS-006.02",
+  "classification": "EVIDENCE_FORMATTING",
+  "affected_file": "authorization-validation.txt",
+  "symptom": "Git staged trailing whitespace validation failed",
+  "confirmed_cause": "Trailing whitespace in PostgreSQL advisory lock output",
+  "corrective_action": "Remove trailing spaces and tabs without changing substantive transcript content",
+  "preventive_action": "Validate evidence formatting before staging and record any normalization",
+  "normalized_lines": [
+    6,
+    8,
+    41
+  ],
+  "original_sha256": "448865e427f70f6dbaa3dd2e49798c7f3ce36786cb69df011f787ad0d71496b6",
+  "normalized_sha256": "b766b45b4ba3749c9d8317a5e8c263df4124c635126a3327065f74031fe39df0",
+  "original_local_path": "/tmp/wbs-00602-authorization-validation.txt",
+  "financial_implementation_changed": false,
+  "runtime_retest_required": false
+}

@@ -1,0 +1,725 @@
+=== DATA ARCHITECTURE AND FINANCIAL INTEGRITY ===
+### 2.4 Data Architecture & Financial Integrity
+
+[Detailed architecture reference](assets/architecture/04-data/data-design-reference.md)
+
+#### 2.4.1 Database ownership and persistence boundaries
+
+![DATA-01 — Service-owned database architecture](assets/architecture/04-data/DATA-01-service-data-ownership.svg)
+
+Each stateful banking service owns its logical database and controls
+access through its application interfaces.
+
+| Service | Authoritative data ownership |
+|---|---|
+| API Gateway | No dedicated relational database |
+| CIAM | Identities, credentials and sessions |
+| GMT | GMT transactions, lifecycle and processing instructions |
+| Wire | Wire transactions, lifecycle and settlement instructions |
+| Account and Ledger | Accounts, balances, reservations and financial postings |
+| Compliance | Rules, screening decisions and evidence |
+| Fraud and Risk | Risk profiles, velocity history and decisions |
+| FX and Pricing | Rates, quotes, pricing and fees |
+| Reconciliation | Discrepancies, recovery cases and assurance evidence |
+| GMT Network Simulator | External GMT instructions and outcomes |
+| Wire Network Simulator | External Wire instructions and settlement outcomes |
+
+The initial database topology consists of ten dedicated PostgreSQL
+primary instances and ten service-owned logical databases.
+
+The Ledger receives the first dedicated replica. The critical-data
+replication target extends this baseline as defined in Section 2.4.6.
+
+Cross-service database queries and direct modification of another
+service's records are prohibited.
+
+**Execution design refinement — DEC-016 (December 14, 2026)**
+
+Each service-owned PostgreSQL instance is assigned a dedicated
+logical data network. Only its owning application service and
+explicitly authorized infrastructure components may attach to it.
+
+Database authentication and authorization remain mandatory.
+Network isolation provides an additional independent security
+control against unauthorized direct database access.
+
+
+Redis supports rate limiting and eligible risk acceleration.
+It does not replace authoritative financial or screening records.
+
+Operational control, availability and change-history persistence
+require additional allocation during implementation planning.
+
+##### Account and Ledger logical data model
+
+![DATA-02 — Account and Ledger ERD](assets/architecture/04-data/DATA-02-ledger-erd.svg)
+
+| Entity | Responsibility |
+|---|---|
+| Account | Customer or internal accounting account identity |
+| Account balance | Authoritative posted, reserved and available balance |
+| Reservation | Temporary funds commitment against a payment |
+| Journal entry | Immutable financial operation |
+| Journal line | Debit or credit against an accounting account |
+| Outbox event | Durable financial event awaiting publication |
+
+Financial journal entries are append-only.
+
+Compensating entries reference the original posting. They do not
+overwrite the original financial history.
+
+Balance updates, reservation changes and applicable journal entries
+are committed within the same authoritative database transaction.
+
+The ERD represents a logical design. Physical constraints, indexes,
+decimal precision and database migrations are implementation details.
+
+##### Product transaction logical data model
+
+![DATA-03A — Payment records and references](assets/architecture/04-data/DATA-03A-payment-records-erd.svg)
+
+![DATA-03B — Payment processing and durable messaging](assets/architecture/04-data/DATA-03B-payment-processing-erd.svg)
+
+The PAYMENT entity in Part B refers to the same product-owned entity shown in Part A. Only its primary key is repeated for clarity. The logical model applies independently to the GMT and Wire databases.
+
+GMT and Wire maintain independent physical transaction stores
+using common logical lifecycle concepts.
+
+Customer, account, quote, screening and ledger references identify
+records owned by other services.
+
+These external references are not cross-database foreign keys.
+
+The product database enforces composite uniqueness for customer
+identity and idempotency key within its defined request scope.
+
+Wire settlement-specific fields and GMT processing-specific fields
+extend the common logical model.
+
+#### 2.4.2 Ledger, clearing and currency accounting
+
+![DATA-04 — Shared ledger and product-specific clearing](assets/architecture/04-data/DATA-04-clearing-account-structure.svg)
+
+The Account and Ledger Service maintains one authoritative customer
+balance across GMT and Wire.
+
+Each product has separate clearing and settlement accounting
+structures within the shared ledger.
+
+This supports product-specific reconciliation without creating
+independent customer balance authorities.
+
+##### Financial posting lifecycle
+
+![DATA-05 — Financial commitment and settlement accounting](assets/architecture/04-data/DATA-05-financial-posting-lifecycle.svg)
+
+The accounting view abstracts atomic reservation consumption and durable submission intent; both are mandatory before external submission as specified in the payment flows.
+
+| Event | Debit | Credit |
+|---|---|---|
+| Funds reservation | No journal posting | No journal posting |
+| Customer debit commitment | Customer liability | Product clearing |
+| External submission | No additional posting | No additional posting |
+| Network ACK | No additional posting | No additional posting |
+| Confirmed settlement | Product clearing | Settlement asset |
+| Confirmed unsuccessful payment | Product clearing | Customer liability |
+
+The table illustrates principal accounting for a same-currency
+payment. FX and fee accounting introduce additional balanced entries.
+
+A reservation reduces available funds without creating a completed
+customer debit.
+
+Debit commitment consumes the reservation atomically and establishes
+the relevant clearing obligation.
+
+External submission is prohibited until the financial commitment
+has been confirmed.
+
+An unknown external outcome retains the committed debit until
+authoritative verification establishes the appropriate next action.
+
+##### Illustrative cross-currency accounting
+
+![DATA-06 — Illustrative currency-specific accounting](assets/architecture/04-data/DATA-06-fx-accounting.svg)
+
+The diagram illustrates one logical accounting model for a GMT
+payment of CAD 5,000 at a confirmed CAD/USD rate of 0.72.
+
+The destination amount is USD 3,600.
+
+Each currency book is balanced independently through the appropriate
+clearing, FX position and settlement accounts.
+
+A CAD debit cannot be directly balanced against a USD credit.
+
+The illustrated account names and posting decomposition are logical
+design representations, not a finalized bank chart of accounts.
+
+| Illustrative payment | GMT | Wire |
+|---|---:|---:|
+| Source principal | CAD 5,000 | CAD 5,000 |
+| Confirmed FX rate | 0.72 | 0.73 |
+| Fee | CAD 0 | CAD 30 |
+| Total customer debit | CAD 5,000 | CAD 5,030 |
+| Destination amount | USD 3,600 | USD 3,650 |
+
+All values are synthetic examples, not production pricing.
+
+The confirmed rate is fixed after financial commitment.
+
+The initial reservation covers the principal and applicable fees.
+
+##### Fee and compensation policy
+
+| Failure condition | Proposed financial treatment |
+|---|---|
+| Failure before internal financial commitment | Release any applicable reservation |
+| Confirmed internal failure before external submission | Full principal and fee compensation proposed |
+| Definitive external rejection | Return principal, subject to applicable fee policy |
+| Confirmed pre-submission cancellation | Principal returned, fee policy applicable |
+| Scheduled settlement delay | No automatic refund |
+| Unknown external outcome | No compensation until authoritative verification |
+
+Exact fee recognition and refund rules remain open for product
+policy confirmation.
+
+#### 2.4.3 Concurrent funds reservation
+
+![DATA-07 — Cross-product concurrent funds reservation](assets/architecture/04-data/DATA-07-concurrent-funds-reservation.svg)
+
+The Ledger serializes conflicting funds reservations against the
+same authoritative customer account.
+
+The diagram uses an illustrative available balance of CAD 1,000.
+
+GMT requests CAD 700 and Wire requests CAD 600 concurrently.
+GMT acquires the account lock first and successfully reserves funds.
+
+Wire subsequently rechecks the remaining CAD 300 and receives
+an insufficient-funds result.
+
+| Control | Design |
+|---|---|
+| Locking | PostgreSQL row-level locking using SELECT FOR UPDATE |
+| Funds validation | Recheck authoritative available balance while locked |
+| Transaction duration | Short and bounded |
+| External dependency calls | Prohibited inside the account-lock transaction |
+| Lock contention | Bounded wait and controlled retry |
+| Duplicate reservation | Stable reservation identity and uniqueness enforcement |
+| Lock timeout | Technical outcome, not insufficient-funds rejection |
+
+The first successfully committed reservation wins.
+
+SKIP LOCKED is not used to bypass the authoritative account
+funds check.
+
+The reservation operation must remain correct when GMT and Wire
+requests arrive simultaneously across multiple service instances.
+
+Monitor lock wait duration, transaction duration, contention,
+timeouts and database connection-pool saturation.
+
+Validate the effect of contention on GMT and Wire latency targets.
+
+#### 2.4.4 Transactional outbox and durable event processing
+
+##### Ledger transaction and event publication
+
+![DATA-08 — Ledger transactional outbox](assets/architecture/04-data/DATA-08-ledger-outbox.svg)
+
+The following changes are committed atomically within the Ledger DB:
+
+- Customer debit and product clearing credit.
+- Reservation consumption.
+- Financial journal and balance updates.
+- Durable outbox event.
+
+A successful financial response is returned only after the required
+database durability condition is satisfied.
+
+The outbox publisher independently publishes committed events
+to the messaging platform.
+
+The publication marker is updated only after the required messaging
+durability acknowledgement.
+
+If publication succeeds but updating the publication marker fails,
+the event may be published again using the same event identity.
+
+##### Consumer transaction and duplicate protection
+
+![DATA-09 — Idempotent consumer processing](assets/architecture/04-data/DATA-09-consumer-idempotency.svg)
+
+The product consumer records the incoming event identity, updates
+the applicable transaction state and persists subsequent processing
+intent within one local database transaction.
+
+The consumer acknowledges the message only after durable commit.
+
+| Failure boundary | Recovery behaviour |
+|---|---|
+| Ledger commit succeeds but response is lost | Query original financial operation |
+| Ledger commits before product state is updated | Recover through durable event and operation verification |
+| Outbox publication fails | Retry the same event |
+| Event is published twice | Consumer inbox deduplicates event identity |
+=== DETAILED LEDGER DESIGN ===
+=== FINANCIAL REQUIREMENTS ===
+35:| BO03 | Transaction integrity, controlled recovery and reconciliation | BI-01–08; FR-R01–07; FR-RA01–18; NFR-DI01–12; RS08; AC06, AC14 |
+132:| BI-01 | A payment must not cause an unintended duplicate debit. |
+133:| BI-02 | Available balance must not become negative. |
+134:| BI-03 | No payment may bypass its applicable mandatory screening controls. Enhanced screening must be triggered based on individual transaction risk and aggregate customer activity. |
+135:| BI-04 | A payment must not be marked completed before confirmed external success and internal settlement accounting. |
+136:| BI-05 | An uncertain downstream outcome must remain unresolved until verified; no premature failure, duplicate submission or compensation. |
+137:| BI-06 | Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation. |
+138:| BI-07 | Recovery must preserve transaction, ledger, clearing, reservation and account consistency and verify authoritative outcomes. |
+139:| BI-08 | Every financial state change must be auditable. |
+567:| NFR-DI01 | Prevent duplicate financial debits | Zero |
+568:| NFR-DI02 | Prevent loss of acknowledged payment transactions | Zero |
+569:| NFR-DI03 | Prevent unauthorized negative available balances | Zero |
+570:| NFR-DI04 | Prevent unexplained financial discrepancies | Zero |
+571:| NFR-DI05 | Ensure idempotent payment processing and retries | 100% of applicable operations |
+572:| NFR-DI06 | Maintain consistency between ledger, clearing, settlement, balance and funds reservations | 100% |
+573:| NFR-DI07 | Reconcile internal and downstream payment outcomes | 100% accounted for before incident closure |
+574:| NFR-DI08 | Prevent invalid transaction state transitions | Zero |
+575:| NFR-DI09 | Prevent mandatory fraud and compliance screening bypass | Zero |
+576:| NFR-DI10 | Maintain an auditable history of financial state changes | 100% |
+577:| NFR-DI11 | Preserve committed financial records during failover | Zero data loss |
+578:| NFR-DI12 | Prevent stale balance information from authorizing payments against unavailable funds | Zero |
+912:| CYAC-04 | Zero unauthorized financial postings. |
+933:The planning discussion approved FR-C01–08, payment journeys, the funds reservation model with controlled retries, FR-R01–07, BI-01–08 with revised BI-03, all six Command Centre modules, RS01–08, all eight NFR categories and AC01–14. The final “publish the doc” instruction and current publication request authorize consolidation and publication.
+=== DATABASE VALIDATION FOUNDATION ===
+#!/usr/bin/env python3
+"""WBS-006.01 isolated PostgreSQL schema acceptance."""
+
+import json
+import os
+import re
+import secrets
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+
+SERVICES = {
+    "ledger": 6,
+    "gmt": 5,
+    "wire": 6,
+    "compliance": 4,
+    "fraud-risk": 5,
+    "fx-pricing": 5,
+    "reconciliation": 5,
+    "gmt-network": 4,
+    "wire-network": 6
+}
+
+IMAGE = os.environ["POSTGRES_VALIDATION_IMAGE"]
+SUFFIX = secrets.token_hex(5)
+CONTAINER = f"wbs00601-db-{SUFFIX}"
+VOLUME = f"wbs00601-data-{SUFFIX}"
+
+CHECKS = []
+CLEANUP_ERRORS = []
+
+
+def run(args, data=None, check=True):
+    result = subprocess.run(
+        args,
+        input=data,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE
+    )
+
+    if check and result.returncode:
+        raise RuntimeError(
+            f"Command failed: {args[0]} {args[1]}\n"
+            f"{result.stdout}\n{result.stderr}"
+        )
+
+    return result
+
+
+def record(name):
+    CHECKS.append(name)
+    print(f"PASS: {name}", flush=True)
+
+
+def sql(database, role, statement, check=True):
+    return run([
+        "docker", "exec", "-i", CONTAINER,
+        "psql", "-X", "-w", "-qAt",
+        "--set=ON_ERROR_STOP=1",
+        "--username", role,
+        "--dbname", database
+    ], statement, check=check)
+
+
+def value(database, role, statement):
+    return sql(database, role, statement).stdout.strip()
+
+
+def denied(database, role, statement, expected):
+    result = sql(
+        database, role, statement, check=False
+    )
+
+    assert result.returncode != 0, (
+        "Unexpected authorization", database, role
+    )
+
+    assert expected in result.stderr.lower(), (
+        "Unexpected rejection reason", result.stderr
+    )
+
+
+def migrate(directory, database, role, check=True):
+    return run([
+        sys.executable,
+        str(ROOT / "scripts/engineering/postgresql/apply-migrations.py"),
+        "--directory", str(directory),
+        "--container", CONTAINER,
+        "--database", database,
+        "--role", role
+    ], check=check)
+
+
+def validate_service(service, expected_tables):
+    database = service.replace("-", "_")
+    owner = database + "_migration"
+    app = database + "_app"
+
+    directory = (
+        ROOT / "services" / service / "infrastructure"
+    )
+
+    sql("postgres", "postgres", f"""
+        CREATE ROLE {owner} LOGIN
+            NOSUPERUSER NOCREATEDB NOCREATEROLE
+            NOREPLICATION NOBYPASSRLS;
+
+        CREATE ROLE {app} LOGIN
+            NOSUPERUSER NOCREATEDB NOCREATEROLE
+            NOREPLICATION NOBYPASSRLS;
+
+        CREATE DATABASE {database} OWNER {owner};
+
+        REVOKE ALL ON DATABASE {database} FROM PUBLIC;
+
+        GRANT CONNECT ON DATABASE {database}
+            TO {owner}, {app};
+    """)
+
+    record(f"{service}: dedicated database and roles")
+
+    first = migrate(
+        directory / "migrations", database, owner
+    )
+
+    assert "APPLIED: V001__initial_schema.sql" in first.stdout
+
+    count = value(database, owner, """
+        SELECT count(*)
+        FROM information_schema.tables
+        WHERE table_schema = 'public'
+          AND table_type = 'BASE TABLE';
+    """)
+
+    assert int(count) == expected_tables, (
+        service, count, expected_tables
+    )
+
+    record(f"{service}: {expected_tables} business tables")
+
+    second = migrate(
+        directory / "migrations", database, owner
+    )
+
+    assert "SKIPPED: V001__initial_schema.sql" in second.stdout
+
+    assert value(database, owner, """
+        SELECT count(*)
+        FROM migration_control.schema_migrations;
+    """) == "1"
+
+    record(f"{service}: repeat migration is idempotent")
+
+    sql(
+        database, owner,
+        (directory / "permissions.sql").read_text()
+    )
+
+    record(f"{service}: permission policy applied")
+
+    tables = value(database, owner, """
+        SELECT tablename
+        FROM pg_tables
+        WHERE schemaname = 'public'
+        ORDER BY tablename;
+    """).splitlines()
+
+    for table in tables:
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'SELECT'
+            );
+        """) == "t"
+
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'DELETE'
+            );
+        """) == "f"
+
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'TRUNCATE'
+            );
+        """) == "f"
+
+    record(f"{service}: read access and destructive grants checked")
+
+    denied(
+        database, app,
+        "CREATE TABLE unauthorized_table(id integer);",
+        "permission denied"
+    )
+
+    record(f"{service}: application DDL denied")
+
+    denied(
+        database, app,
+        "SELECT * FROM migration_control.schema_migrations;",
+        "permission denied"
+    )
+
+    record(f"{service}: migration metadata access denied")
+
+    denied(
+        database, app,
+        "UPDATE public.outbox_events SET payload = '{}'::jsonb;",
+        "permission denied"
+    )
+
+    record(f"{service}: outbox payload modification denied")
+
+    sql(database, app, """
+        UPDATE public.outbox_events
+        SET published_at = now(), attempt_count = 1
+        WHERE false;
+    """)
+
+    record(f"{service}: outbox status update permitted")
+
+    policy = (directory / "permissions.sql").read_text()
+
+    append_only = re.findall(
+        r"GRANT SELECT, INSERT ON public\.([a-z_]+)",
+        policy
+    )
+
+    for table in append_only:
+        if table == "outbox_events":
+            continue
+
+        assert value(database, app, f"""
+            SELECT has_table_privilege(
+                current_user, 'public.{table}', 'UPDATE'
+            );
+        """) == "f"
+
+    record(f"{service}: append-only grants verified")
+
+    if service == "ledger":
+        for table in (
+            "accounts", "account_balances",
+            "reservations", "journals", "journal_lines"
+        ):
+            for privilege in ("INSERT", "UPDATE"):
+                assert value(database, app, f"""
+                    SELECT has_table_privilege(
+                        current_user,
+                        'public.{table}',
+                        '{privilege}'
+                    );
+                """) == "f"
+
+        record("ledger: direct financial writes denied")
+
+
+
+def main():
+    created_volume = False
+    created_container = False
+
+    try:
+        image = json.loads(run([
+            "docker", "image", "inspect", IMAGE
+        ]).stdout)[0]
+
+        assert image["Architecture"] == "arm64"
+        assert image["Os"] == "linux"
+
+        with tempfile.TemporaryDirectory(
+            prefix="wbs00601-secret-"
+        ) as temporary:
+            secret = Path(temporary) / "password"
+            secret.write_text(secrets.token_hex(32))
+            secret.chmod(0o600)
+
+            run(["docker", "volume", "create", VOLUME])
+            created_volume = True
+
+            run([
+                "docker", "run", "-d",
+                "--name", CONTAINER,
+                "--platform", "linux/arm64",
+                "--pull", "never",
+                "--network", "none",
+                "--memory", "96m",
+                "--memory-swap", "96m",
+                "--cpus", "0.25",
+                "--security-opt", "no-new-privileges",
+                "-e", "POSTGRES_USER=postgres",
+                "-e", "POSTGRES_DB=postgres",
+                "-e", "POSTGRES_PASSWORD_FILE=/run/secrets/db_password",
+                "-e", "POSTGRES_INITDB_ARGS=--auth-local=trust --auth-host=scram-sha-256",
+                "-v", f"{secret}:/run/secrets/db_password:ro",
+                "-v", f"{VOLUME}:/var/lib/postgresql/data",
+                IMAGE,
+                "-c", "shared_buffers=16MB",
+                "-c", "max_connections=10",
+                "-c", "work_mem=1MB",
+                "-c", "maintenance_work_mem=8MB"
+            ])
+
+            created_container = True
+
+            deadline = time.monotonic() + 120
+
+            while time.monotonic() < deadline:
+                ready = run([
+                    "docker", "exec", CONTAINER,
+                    "pg_isready", "-U", "postgres",
+                    "-d", "postgres"
+                ], check=False)
+
+                if ready.returncode == 0:
+                    probe = sql(
+                        "postgres", "postgres",
+                        "SELECT 1;", check=False
+                    )
+
+                    if probe.returncode == 0:
+                        break
+
+                time.sleep(2)
+            else:
+                raise RuntimeError(
+                    "PostgreSQL readiness timeout"
+                )
+
+            record("PostgreSQL readiness")
+
+            assert value("postgres", "postgres", """
+                SELECT current_setting('server_version_num')::int
+                    BETWEEN 170000 AND 179999;
+            """) == "t"
+
+            record("PostgreSQL major version 17")
+
+            sql("postgres", "postgres", """
+                REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
+                REVOKE CONNECT ON DATABASE template1 FROM PUBLIC;
+            """)
+
+            for service, expected_tables in SERVICES.items():
+                validate_service(service, expected_tables)
+
+            for source in SERVICES:
+                role = source.replace("-", "_") + "_app"
+
+                for target in SERVICES:
+                    if source == target:
+                        continue
+
+                    database = target.replace("-", "_")
+
+                    denied(
+                        database, role,
+                        "SELECT 1;",
+                        "permission denied"
+                    )
+
+                    record(f"Cross-database denial: {source} -> {target}")
+
+            validate_data_constraints()
+            validate_migration_resilience()
+
+            runtime = json.loads(run([
+                "docker", "inspect", CONTAINER
+            ]).stdout)[0]
+
+            assert runtime["HostConfig"]["NetworkMode"] == "none"
+            assert runtime["HostConfig"]["Memory"] == 96 * 1024 * 1024
+            assert runtime["HostConfig"]["NanoCpus"] == 250000000
+            assert runtime["RestartCount"] == 0
+            assert not runtime["State"]["OOMKilled"]
+
+            record("Resource limits and runtime continuity")
+
+    finally:
+        if created_container:
+            result = run([
+                "docker", "rm", "-f", CONTAINER
+            ], check=False)
+
+            if result.returncode:
+                CLEANUP_ERRORS.append("Container removal failed")
+
+        if created_volume:
+            result = run([
+                "docker", "volume", "rm", VOLUME
+            ], check=False)
+
+            if result.returncode:
+                CLEANUP_ERRORS.append("Volume removal failed")
+
+        print("=== CLEANUP ===", flush=True)
+
+        if CLEANUP_ERRORS:
+            raise RuntimeError(str(CLEANUP_ERRORS))
+
+        print("PASS: Temporary runtime resources removed")
+
+    print("=== ACCEPTANCE SUMMARY ===")
+
+    print(json.dumps({
+        "services_validated": len(SERVICES),
+        "business_tables": sum(SERVICES.values()),
+        "checks_passed": len(CHECKS),
+        "cross_database_denials": 72,
+        "cleanup": "PASS",
+        "publication_authorized": False,
+        "deployment_authorized": False
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+=== FUNCTION SECURITY CONVENTIONS ===
+services/compliance/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/fraud-risk/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/fx-pricing/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/gmt-network/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/gmt/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/ledger/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/reconciliation/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/wire-network/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+services/wire/infrastructure/permissions.sql:10:ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+=== WORKTREE PROTECTION ===
+PASS: Accounting design inspection complete
+PASS: No implementation changes

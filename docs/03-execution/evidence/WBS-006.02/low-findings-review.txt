@@ -1,0 +1,48 @@
+Collecting bandit==1.9.4
+  Using cached bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+Collecting PyYAML>=5.3.1 (from bandit==1.9.4)
+  Using cached pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Collecting stevedore>=1.20.0 (from bandit==1.9.4)
+  Using cached stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting rich (from bandit==1.9.4)
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4)
+  Using cached markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit==1.9.4)
+  Using cached pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4)
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Using cached bandit-1.9.4-py3-none-any.whl (134 kB)
+Using cached pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl (180 kB)
+Using cached stevedore-5.10.0-py3-none-any.whl (56 kB)
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Using cached pygments-2.21.1-py3-none-any.whl (1.3 MB)
+Using cached markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: stevedore, PyYAML, pygments, mdurl, markdown-it-py, rich, bandit
+
+Successfully installed PyYAML-6.0.5 bandit-1.9.4 markdown-it-py-4.4.0 mdurl-0.1.2 pygments-2.21.1 rich-15.0.0 stevedore-5.10.0
+=== TARGETED SOURCE SECURITY ASSESSMENT ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /tmp/wbs-00602-targeted-bandit.json
+=== FINDINGS BY SEVERITY ===
+HIGH: 0
+MEDIUM: 0
+LOW: 53
+=== FINDINGS BY SECURITY RULE ===
+B101 | assert_used | LOW | 53
+=== NON-ASSERTION FINDINGS ===
+No non-assertion findings
+=== BASELINE RECONCILIATION ===
+Previous repository low findings: 121
+Current repository low findings: 174
+Net increase: 53
+New harness low findings: 53
+PASS: Additional low findings reconcile to new harness
+PASS: Targeted assessment completed
+NOTE: Final classification requires review of rule details
+=== REPOSITORY PROTECTION ===
+PASS: Main and governance unchanged

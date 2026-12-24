@@ -1,0 +1,506 @@
+From https://github.com/vishchandran/resilience-sim
+ * branch            main       -> FETCH_HEAD
+From https://github.com/vishchandran/resilience-sim
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+=== WBS-006.02 BASELINE ===
+de9adc7 Merge pull request #74 from vishchandran/feat/wbs-006-ledger-foundation
+26ceaf8 fix: resolve WBS-006.01 SQL source security findings
+388408c feat: implement WBS-006.01 service-owned database schemas
+f2efa42 Merge pull request #73 from vishchandran/feat/wbs-005-resource-feasibility
+a056d25 docs: establish WBS-005 foundation resource feasibility evidence
+=== ENGINEERING WORKTREE ===
+Switched to a new branch 'feat/wbs-00602-ledger-postings'
+branch 'feat/wbs-00602-ledger-postings' set up to track 'origin/main'.
+## feat/wbs-00602-ledger-postings...origin/main
+=== LEDGER FILE INVENTORY ===
+services/ledger/infrastructure/migrations/V001__initial_schema.sql
+services/ledger/infrastructure/permissions.sql
+=== LEDGER SCHEMA ===
+-- WBS-006.01: service-owned initial schema
+-- Service: ledger
+-- Applied by transactional migration runner.
+
+CREATE TABLE accounts (
+    account_id UUID PRIMARY KEY,
+    customer_id UUID,
+    account_type TEXT NOT NULL CHECK (
+        account_type IN (
+            'CUSTOMER', 'CLEARING', 'SETTLEMENT',
+            'FEE', 'FX_POSITION'
+        )
+    ),
+    product TEXT CHECK (product IN ('GMT', 'WIRE')),
+    currency VARCHAR(3) NOT NULL
+        CHECK (currency ~ '^[A-Z]{3}$'),
+    status TEXT NOT NULL DEFAULT 'ACTIVE'
+        CHECK (status IN ('ACTIVE', 'BLOCKED', 'CLOSED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (account_id, currency),
+    CHECK (
+        account_type <> 'CUSTOMER'
+        OR customer_id IS NOT NULL
+    )
+);
+
+CREATE TABLE account_balances (
+    account_id UUID PRIMARY KEY,
+    currency VARCHAR(3) NOT NULL,
+    posted_balance NUMERIC(20,4) NOT NULL DEFAULT 0,
+    reserved_balance NUMERIC(20,4) NOT NULL DEFAULT 0
+        CHECK (reserved_balance >= 0),
+    version BIGINT NOT NULL DEFAULT 0 CHECK (version >= 0),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    FOREIGN KEY (account_id, currency)
+        REFERENCES accounts(account_id, currency)
+);
+
+CREATE TABLE reservations (
+    reservation_id UUID PRIMARY KEY,
+    operation_id UUID NOT NULL UNIQUE,
+    transaction_id UUID NOT NULL,
+    product TEXT NOT NULL CHECK (product IN ('GMT', 'WIRE')),
+    account_id UUID NOT NULL,
+    currency VARCHAR(3) NOT NULL,
+    amount NUMERIC(20,4) NOT NULL CHECK (amount > 0),
+    status TEXT NOT NULL DEFAULT 'ACTIVE'
+        CHECK (status IN ('ACTIVE', 'RELEASED', 'CONSUMED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    resolved_at TIMESTAMPTZ,
+    UNIQUE (product, transaction_id),
+    FOREIGN KEY (account_id, currency)
+        REFERENCES accounts(account_id, currency),
+    CHECK (
+        (status = 'ACTIVE' AND resolved_at IS NULL)
+        OR
+        (status <> 'ACTIVE' AND resolved_at IS NOT NULL)
+    )
+);
+
+CREATE TABLE journals (
+    journal_id UUID PRIMARY KEY,
+    operation_id UUID NOT NULL UNIQUE,
+    transaction_id UUID NOT NULL,
+    product TEXT NOT NULL CHECK (product IN ('GMT', 'WIRE')),
+    posting_type TEXT NOT NULL CHECK (
+        posting_type IN (
+            'OPENING', 'DEBIT_COMMITMENT',
+            'SETTLEMENT', 'COMPENSATION', 'FEE', 'FX'
+        )
+    ),
+    original_journal_id UUID REFERENCES journals(journal_id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CHECK (
+        posting_type <> 'COMPENSATION'
+        OR original_journal_id IS NOT NULL
+    )
+);
+
+CREATE TABLE journal_lines (
+    journal_id UUID NOT NULL REFERENCES journals(journal_id),
+    line_number INTEGER NOT NULL CHECK (line_number > 0),
+    account_id UUID NOT NULL,
+    currency VARCHAR(3) NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('DEBIT', 'CREDIT')),
+    amount NUMERIC(20,4) NOT NULL CHECK (amount > 0),
+    PRIMARY KEY (journal_id, line_number),
+    FOREIGN KEY (account_id, currency)
+        REFERENCES accounts(account_id, currency)
+);
+
+CREATE INDEX idx_ledger_reservation_account
+    ON reservations(account_id, status);
+
+CREATE INDEX idx_ledger_journal_transaction
+    ON journals(product, transaction_id);
+
+CREATE INDEX idx_ledger_journal_line_account
+    ON journal_lines(account_id);
+
+CREATE TABLE outbox_events (
+    event_id UUID PRIMARY KEY,
+    aggregate_id UUID NOT NULL,
+    event_type TEXT NOT NULL,
+    payload JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    published_at TIMESTAMPTZ,
+    attempt_count INTEGER NOT NULL DEFAULT 0
+        CHECK (attempt_count >= 0)
+);
+
+CREATE INDEX idx_outbox_unpublished
+    ON outbox_events(created_at)
+    WHERE published_at IS NULL;
+=== LEDGER PERMISSIONS ===
+-- WBS-006.01: service-owned application grants
+-- Service: ledger
+BEGIN;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM ledger_app;
+GRANT USAGE ON SCHEMA public TO ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, ledger_app;
+REVOKE ALL ON SCHEMA migration_control FROM PUBLIC, ledger_app;
+REVOKE ALL ON ALL TABLES IN SCHEMA migration_control FROM PUBLIC, ledger_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+GRANT SELECT ON public.accounts TO ledger_app;
+GRANT SELECT ON public.account_balances TO ledger_app;
+GRANT SELECT ON public.reservations TO ledger_app;
+GRANT SELECT ON public.journals TO ledger_app;
+GRANT SELECT ON public.journal_lines TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT SELECT ON public.outbox_events TO ledger_app;
+GRANT UPDATE (published_at, attempt_count) ON public.outbox_events TO ledger_app;
+COMMIT;
+=== MIGRATION RUNNER ===
+#!/usr/bin/env python3
+"""Apply immutable, transactional PostgreSQL migrations."""
+
+import argparse
+import hashlib
+import re
+import subprocess
+from pathlib import Path
+
+
+PATTERN = re.compile(
+    r"V([0-9]{3,})__([a-z0-9_]+)\.sql"
+)
+
+
+def load_migrations(directory):
+    migrations = []
+    versions = set()
+
+    for path in sorted(directory.glob("*.sql")):
+        match = PATTERN.fullmatch(path.name)
+
+        if not match:
+            raise ValueError(
+                f"Invalid migration filename: {path.name}"
+            )
+
+        version = int(match.group(1))
+
+        if version in versions:
+            raise ValueError(
+                f"Duplicate migration version: {version}"
+            )
+
+        versions.add(version)
+        raw = path.read_bytes()
+        sql = raw.decode("utf-8")
+
+        if not sql.strip():
+            raise ValueError(
+                f"Empty migration: {path.name}"
+            )
+
+        if re.search(r"(?m)^\s*\\", sql):
+            raise ValueError(
+                f"psql metacommand prohibited: {path.name}"
+            )
+
+        migrations.append((
+            version,
+            path.name,
+            hashlib.sha256(raw).hexdigest(),
+            sql
+        ))
+
+    if not migrations:
+        raise ValueError("No migrations found")
+
+    return sorted(migrations)
+
+
+def build_script(migrations):
+    parts = [
+        r"\set ON_ERROR_STOP on",
+        """
+SET search_path TO pg_catalog, public;
+
+SELECT pg_advisory_lock(600601);
+
+BEGIN;
+
+CREATE SCHEMA IF NOT EXISTS migration_control;
+
+REVOKE ALL ON SCHEMA migration_control FROM PUBLIC;
+
+CREATE TABLE IF NOT EXISTS
+migration_control.schema_migrations (
+    version INTEGER PRIMARY KEY,
+    filename TEXT NOT NULL UNIQUE,
+    checksum VARCHAR(64) NOT NULL,
+    applied_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CHECK (checksum ~ '^[a-f0-9]{64}$')
+);
+
+COMMIT;
+"""
+    ]
+
+    for version, filename, checksum, sql in migrations:
+        if type(version) is not int or not 0 <= version <= 2147483647:
+            raise ValueError("Invalid migration version")
+
+        match = PATTERN.fullmatch(filename)
+
+        if not match or int(match.group(1)) != version:
+            raise ValueError("Invalid migration filename")
+
+        if not re.fullmatch(r"[a-f0-9]{64}", checksum):
+            raise ValueError("Invalid migration checksum")
+
+        parts.extend([
+            f"\\set migration_version {version}",
+            f"\\set migration_filename {filename}",
+            f"\\set migration_checksum {checksum}",
+            r"""
+BEGIN;
+
+SELECT EXISTS (
+    SELECT 1
+    FROM migration_control.schema_migrations
+    WHERE version = :'migration_version'::integer
+      AND (
+          checksum <> :'migration_checksum'
+          OR filename <> :'migration_filename'
+      )
+) AS historical_mismatch
+\gset
+
+\if :historical_mismatch
+
+DO $migration_check$
+BEGIN
+    RAISE EXCEPTION 'Historical migration mismatch';
+END
+$migration_check$;
+
+\endif
+
+SELECT (
+    NOT EXISTS (
+        SELECT 1
+        FROM migration_control.schema_migrations
+        WHERE version = :'migration_version'::integer
+    )
+    AND EXISTS (
+        SELECT 1
+        FROM migration_control.schema_migrations
+        WHERE version > :'migration_version'::integer
+    )
+) AS out_of_order
+\gset
+
+\if :out_of_order
+
+DO $migration_check$
+BEGIN
+    RAISE EXCEPTION 'Out-of-order migration';
+END
+$migration_check$;
+
+\endif
+
+SELECT NOT EXISTS (
+    SELECT 1
+    FROM migration_control.schema_migrations
+    WHERE version = :'migration_version'::integer
+) AS migration_required
+\gset
+
+\if :migration_required
+
+SET LOCAL search_path TO public, pg_catalog;
+""",
+            sql,
+            r"""
+INSERT INTO migration_control.schema_migrations (
+    version, filename, checksum
+) VALUES (
+    :'migration_version'::integer,
+    :'migration_filename',
+    :'migration_checksum'
+);
+
+\echo APPLIED: :migration_filename
+
+\else
+
+\echo SKIPPED: :migration_filename
+
+\endif
+
+COMMIT;
+"""
+        ])
+
+    parts.append(
+        "SELECT pg_advisory_unlock(600601);"
+    )
+
+    return "\n".join(parts)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--directory",
+        type=Path,
+        required=True
+    )
+
+    parser.add_argument(
+        "--container",
+        required=True
+    )
+
+    parser.add_argument(
+        "--database",
+        required=True
+    )
+
+    parser.add_argument(
+        "--role",
+        required=True
+    )
+
+    args = parser.parse_args()
+
+    migrations = load_migrations(args.directory)
+    script = build_script(migrations)
+
+    subprocess.run(
+        [
+            "docker", "exec", "-i",
+            args.container,
+            "psql",
+            "-X",
+            "-w",
+            "--set=ON_ERROR_STOP=1",
+            "--username", args.role,
+            "--dbname", args.database
+        ],
+        input=script,
+        text=True,
+        check=True
+    )
+
+
+if __name__ == "__main__":
+    main()
+=== EXISTING VALIDATION FUNCTIONS ===
+37:def run(args, data=None, check=True):
+55:def record(name):
+60:def sql(database, role, statement, check=True):
+70:def value(database, role, statement):
+74:def denied(database, role, statement, expected):
+88:def migrate(directory, database, role, check=True):
+99:def validate_service(service, expected_tables):
+263:def validate_migration_resilience():
+407:def validate_data_constraints():
+576:def main():
+=== WBS REQUIREMENTS ===
+docs/00-program-governance/GOV-001-command-centre.md:72:| WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 4 |
+docs/00-program-governance/GOV-001-command-centre.md:73:| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 4 |
+docs/00-program-governance/GOV-001-command-centre.md:94:| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | Planned |
+docs/00-program-governance/GOV-001-command-centre.md:154:| WBS-006.02 | Implement ledger accounts and balanced postings | 0.0 |
+docs/00-program-governance/GOV-001-command-centre.md:155:| WBS-006.03 | Implement atomic reservation and release | 0.0 |
+docs/00-program-governance/GOV-001-command-centre.md:156:| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 0.0 |
+docs/00-program-governance/registers/daily-capacity.csv:27:2026-12-23,2,WBS-006.02,Human,4
+docs/00-program-governance/registers/daily-capacity.csv:28:2026-12-23,2,WBS-006.03,Human,1
+docs/00-program-governance/registers/daily-capacity.csv:29:2026-12-24,2,WBS-006.03,Human,3
+docs/00-program-governance/registers/daily-capacity.csv:30:2026-12-24,2,WBS-006.04,Human,4
+docs/00-program-governance/registers/dependencies.csv:34:DEP-0033,WBS-006.01,WBS-006.02,FS technical,0,2026-12-23,2026-12-23,WS04,Proposed,Derived from WBS
+docs/00-program-governance/registers/dependencies.csv:35:DEP-0034,WBS-006.02,WBS-006.03,FS technical,0,2026-12-23,2026-12-23,WS04,Proposed,Derived from WBS
+docs/00-program-governance/registers/dependencies.csv:36:DEP-0035,WBS-006.03,WBS-006.04,FS technical,0,2026-12-24,2026-12-24,WS04,Proposed,Derived from WBS
+docs/00-program-governance/registers/dependencies.csv:37:DEP-0036,WBS-006.04,WBS-006.05,FS technical,0,2026-12-24,2026-12-24,WS04,Proposed,Derived from WBS
+docs/00-program-governance/registers/traceability.csv:10:TR-0009,BO03,BI-01,PLN-003 §2.4,WBS-009.01;WBS-006.04;WBS-009.03,PLAN-BI-01,,Not Run,A payment must not cause an unintended duplicate debit.,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:11:TR-0010,BO03,BI-02,PLN-003 §2.4,WBS-006.03;WBS-006.04,PLAN-BI-02,,Not Run,Available balance must not become negative.,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:15:TR-0014,BO03,BI-06,PLN-003 §2.4,WBS-006.03;WBS-010.04;WBS-011.04,PLAN-BI-06,,Not Run,"Following a confirmed unsuccessful payment, release any unconsumed reservation or post an appropriate compensating credit where funds have already been debited. Uncertain outcomes must not trigger automatic release or compensation.",Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:17:TR-0016,BO03,BI-08,PLN-003 §2.4,WBS-006.02;WBS-015.03,PLAN-BI-08,,Not Run,Every financial state change must be auditable.,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:176:TR-0175,BO03,NFR-DI01,PLN-003 §2.4,WBS-006.04;WBS-009.01,PLAN-NFR-DI01,,Not Run,Prevent duplicate financial debits,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:178:TR-0177,BO03,NFR-DI03,PLN-003 §2.4,WBS-006.03,PLAN-NFR-DI03,,Not Run,Prevent unauthorized negative available balances,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:181:TR-0180,BO03,NFR-DI06,PLN-003 §2.4,WBS-006.02;WBS-006.04;WBS-011.04,PLAN-NFR-DI06,,Not Run,"Maintain consistency between ledger, clearing, settlement, balance and funds reservations",Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:185:TR-0184,BO03,NFR-DI10,PLN-003 §2.4,WBS-015.03;WBS-006.02,PLAN-NFR-DI10,,Not Run,Maintain an auditable history of financial state changes,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:187:TR-0186,BO03,NFR-DI12,PLN-003 §2.4,WBS-006.03,PLAN-NFR-DI12,,Not Run,Prevent stale balance information from authorizing payments against unavailable funds,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:194:TR-0193,BO01,NFR-SC07,PLN-003 §2.5,WBS-006.04;WBS-009.03;WBS-019.03,PLAN-NFR-SC07,,Not Run,Maintain financial integrity during scaling operations.,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:329:TR-0328,BO06,AC06,PLN-003 §2.12,WBS-006.04;WBS-009.03;WBS-013.02;WBS-012.02,PLAN-AC06,,Not Run,"Zero duplicate debits, lost acknowledged transactions or unexplained financial discrepancies.",Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/traceability.csv:341:TR-0340,BO06,CYAC-04,PLN-003 §2.9,WBS-006.04;WBS-017.01,PLAN-CYAC-04,,Not Run,Zero unauthorized financial postings.,Mapped — planned coverage; execution evidence pending
+docs/00-program-governance/registers/wbs.csv:34:WBS-006.01,WBS-006,Execution,WS04,Define service-owned schemas and migrations,WS04,WS04,2026-12-22,2026-12-23,2026-12-22,2026-12-23,,,4,4,,0,Planned,,BI-02,Define service-owned schemas and migrations,Retain reviewed evidence of Define service-owned schemas and migrations,,0.0,Activity,LIFE-M1;WBS-001.05;WBS-005.03,WBS-006.02,WBS-001.05;WBS-005.03;LIFE-M1,,,4,55,59,LIFE-M1,Fixed resource sequence; technical float is not usable schedule buffer without resequencing; resource-constrained float not established
+docs/00-program-governance/registers/wbs.csv:35:WBS-006.02,WBS-006,Execution,WS04,Implement ledger accounts and balanced postings,WS04,WS04,2026-12-23,2026-12-23,2026-12-23,2026-12-23,,,4,4,,0,Planned,,,Implement ledger accounts and balanced postings,Retain reviewed evidence of Implement ledger accounts and balanced postings,,0.0,Activity,WBS-006.01,WBS-006.03,WBS-006.01,,,4,59,63,WBS-006.01,Fixed resource sequence; technical float is not usable schedule buffer without resequencing; resource-constrained float not established
+docs/00-program-governance/registers/wbs.csv:36:WBS-006.03,WBS-006,Execution,WS04,Implement atomic reservation and release,WS04,WS04,2026-12-23,2026-12-24,2026-12-23,2026-12-24,,,4,4,,0,Planned,,,Implement atomic reservation and release,Retain reviewed evidence of Implement atomic reservation and release,,0.0,Activity,WBS-006.02,WBS-006.04,WBS-006.02,,,4,63,67,WBS-006.02,Fixed resource sequence; technical float is not usable schedule buffer without resequencing; resource-constrained float not established
+docs/00-program-governance/registers/wbs.csv:37:WBS-006.04,WBS-006,Execution,WS04,Implement atomic debit clearing credit and reservation consumption,WS04,WS04,2026-12-24,2026-12-24,2026-12-24,2026-12-24,,,4,4,,0,Planned,,,Implement atomic debit clearing credit and reservation consumption,Retain reviewed evidence of Implement atomic debit clearing credit and reservation consumption,,0.0,Activity,WBS-006.03,WBS-006.05,WBS-006.03,,,4,67,71,WBS-006.03,Fixed resource sequence; technical float is not usable schedule buffer without resequencing; resource-constrained float not established
+docs/00-program-governance/registers/wbs.csv:38:WBS-006.05,WBS-006,Execution,WS04,Test concurrent reservations and accounting invariants,WS04,WS04,2026-12-24,2026-12-25,2026-12-24,2026-12-25,,,3,3,,0,Planned,,,Test concurrent reservations and accounting invariants,Retain reviewed evidence of Test concurrent reservations and accounting invariants,,0.0,Activity,WBS-006.04,WBS-007.01;WBS-009.01;WBS-013.01,WBS-006.04,,,3,71,74,WBS-006.04,Fixed resource sequence; technical float is not usable schedule buffer without resequencing; resource-constrained float not established
+docs/00-program-governance/wbs-execution.csv:35:WBS-006.02,WS04,Planned,Implement ledger accounts and balanced postings,2026-12-23,2026-12-23,,,4,,,WBS-006.01
+docs/00-program-governance/wbs-execution.csv:36:WBS-006.03,WS04,Planned,Implement atomic reservation and release,2026-12-23,2026-12-24,,,4,,,WBS-006.02
+docs/00-program-governance/wbs-execution.csv:37:WBS-006.04,WS04,Planned,Implement atomic debit clearing credit and reservation consumption,2026-12-24,2026-12-24,,,4,,,WBS-006.03
+docs/00-program-governance/wbs-execution.csv:38:WBS-006.05,WS04,Planned,Test concurrent reservations and accounting invariants,2026-12-24,2026-12-25,,,3,,,WBS-006.04
+=== APPROVED ACCOUNTING DESIGN ===
+README.md:64:| Partial transaction failure | Financial integrity and reconciliation |
+docs/00-program-governance/GOV-001-command-centre.md:94:| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | Planned |
+docs/00-program-governance/GOV-001-command-centre.md:154:| WBS-006.02 | Implement ledger accounts and balanced postings | 0.0 |
+docs/02-planning/PLN-001-integrated-program-plan.md:8:Demonstrate proactive detection, safe recovery and measurable business continuity for simulated banking payments. Financial integrity and business recovery are assessed independently of technical recovery. The local simulation uses synthetic transactions and controlled failures; all enterprise financial figures are hypothetical.
+docs/02-planning/PLN-001-integrated-program-plan.md:31:| Financial integrity | Zero lost acknowledged financial records, duplicate postings or unexplained discrepancies |
+docs/02-planning/PLN-001-integrated-program-plan.md:115:Acceptance requires all 19 resilience scenarios, mandatory requirement coverage, independent technical, business, financial and security recovery evidence, financial integrity, security clearance and operational readiness at the applicable gates. Production validation and simulation removal precede the mandatory Warranty period; closure requires accepted stability and operational handover.
+docs/02-planning/PLN-002-requirements-specification.md:21:Financial institutions rely on interconnected applications, infrastructure and external payment networks. Failures can cause transaction delays, uncertain outcomes, financial exposure and operational intervention. Technical restoration alone does not establish business recovery or financial integrity.
+docs/02-planning/PLN-002-requirements-specification.md:25:A simulated GMT and Wire banking ecosystem integrated with an Enterprise Resilience Command Centre demonstrates proactive detection, controlled recovery, transaction impact assessment, financial integrity and independent technical and business recovery. Controlled experiments validate these capabilities before steady-state Warranty.
+docs/02-planning/PLN-002-requirements-specification.md:253:| FR-E16 | Display post-recovery transaction and financial integrity validation status. |
+docs/02-planning/PLN-002-requirements-specification.md:391:Incident closure requires technical and business recovery, all impacted transactions accounted for, verified financial integrity, resolved outstanding actions, recorded RTO/RPO and retained evidence. Record objective breaches even when eventual closure is achieved. Measure restoration of redundancy separately.
+docs/02-planning/PLN-002-requirements-specification.md:424:| CYB-11 | CI/CD and deployment identity compromise: detect unauthorized workflow or deployment activity using isolated synthetic credentials; independently suspend deployment, revoke affected credentials, preserve audit evidence, assess artifacts and both logical regions, restore trusted deployment capability and independently verify security, technical, business and financial integrity before authorized resumption. |
+docs/02-planning/PLN-002-requirements-specification.md:530:| NFR-RC08 | Validate transaction and financial integrity after recovery. |
+docs/02-planning/PLN-002-requirements-specification.md:559:Technical RTO is the maximum acceptable time from disruption to validated restoration of required technical services. Business RTO is the maximum acceptable time from disruption to restored business capability, recovered impacted transactions and verified financial integrity. Actual recovery durations must be measured independently and compared against the approved RTO targets. RPO is the maximum acceptable data loss expressed in time. Time to Restore Redundancy (TTRR) measures restoration of required replication and standby protection independently of service recovery. PLN-004 must define exact clocks, stability windows and TTRR target; existing RTO/RPO targets remain unchanged.
+docs/02-planning/PLN-002-requirements-specification.md:592:| NFR-SC07 | Maintain financial integrity during scaling operations. |
+docs/02-planning/PLN-002-requirements-specification.md:736:Telemetry failure must not interrupt otherwise eligible payment processing. Controlled rolling deployment, compatible rollback, versioned configuration validation, drift detection and last-known-good recovery require technical and business validation. Schema migrations preserve financial integrity and compatibility. Testing runtime must be independently removable without affecting permanent capabilities.
+docs/02-planning/PLN-002-requirements-specification.md:865:Posture: Normal (no known active threat and current monitoring), Elevated (suspicious activity), Critical (confirmed compromise or critical control failure), Contained (verified isolation pending assurance), Unknown (insufficient or stale information). Contained cannot automatically become Normal. Display blocked requests, incident severity, detection/containment time, unauthorized postings and recovery readiness; business view shows affected customers, held payments, confirmed loss and financial integrity. No invented savings or hardcoded runtime metrics.
+docs/02-planning/PLN-002-requirements-specification.md:869:Post-production assessment: ongoing advisory monitoring, proposed quarterly formal threat review, immediate critical vulnerability assessment, proposed weekly and release dependency scans, material-change architecture reassessment, risk-based penetration testing and proposed annual comprehensive reassessment. Information Security accountable; TPM coordinates program changes, Technology and Information Security assume BAU ownership after Warranty. Assess threats before local exploitation; emergency containment and emergency change followed by retrospective validation and approval. No waiver of mandatory security or financial integrity.
+docs/02-planning/PLN-002-requirements-specification.md:890:| AC14 | No unresolved critical defects or financial integrity violations at production authorization. |
+docs/02-planning/PLN-002-requirements-specification.md:897:- A green dashboard does not establish financial integrity.
+docs/02-planning/PLN-002-requirements-specification.md:899:- Unresolved financial integrity or critical security violations cannot be waived for production authorization.
+docs/02-planning/PLN-002-requirements-specification.md:903:PA-001 acceptance extensions: demonstrate atomic posting and reservation consumption; idempotent compensation; safe unknown-outcome handling; distinct Bank ACK, Network ACK and settlement confirmation; bounded retry ownership; fencing and safe replica promotion; regional readiness and zero acknowledged financial loss within scope; independent recovery and TTRR measurement; secure degraded operation; compatible deployment/configuration/schema recovery; and permanent capability validation after testing runtime removal. Verify removed testing controls cannot be invoked. All eight operational scenarios remain mandatory; cybersecurity scenarios are additional. Financial integrity and mandatory security take precedence over recovery speed; record and investigate breaches.
+docs/02-planning/PLN-003-architecture-and-design.md:55:been reconciled or financial integrity has been restored.
+docs/02-planning/PLN-003-architecture-and-design.md:66:affected transactions without compromising financial integrity.
+docs/02-planning/PLN-003-architecture-and-design.md:73:- Transaction reconciliation and financial integrity assurance.
+docs/02-planning/PLN-003-architecture-and-design.md:106:| Banking Transaction | Payment processing, domain services and financial integrity | Permanent |
+docs/02-planning/PLN-003-architecture-and-design.md:120:| Financial integrity first | Availability must not compromise balances, screening or transaction correctness. |
+docs/02-planning/PLN-003-architecture-and-design.md:797:### 2.4 Data Architecture & Financial Integrity
+docs/02-planning/PLN-003-architecture-and-design.md:1532:data store and enforce the same financial integrity controls.
+docs/02-planning/PLN-003-architecture-and-design.md:1634:| 9 | Validate business recovery and financial integrity |
+docs/02-planning/PLN-003-architecture-and-design.md:1650:financial integrity or security requirements.
+docs/02-planning/PLN-003-architecture-and-design.md:1780:financial integrity and authorized access.
+docs/02-planning/PLN-003-architecture-and-design.md:2132:| Financial integrity | No duplicate debit or unexplained discrepancy |
+docs/02-planning/PLN-003-architecture-and-design.md:2142:and financial integrity are fully established.
+docs/02-planning/PLN-003-architecture-and-design.md:2184:| Financial integrity | Established |
+docs/02-planning/PLN-003-architecture-and-design.md:3557:| Financial integrity violation | P0 | Immediate containment and investigation |
+docs/02-planning/PLN-003-architecture-and-design.md:3835:| Financial integrity | No duplicate, lost or inconsistent accepted operations |
+docs/02-planning/PLN-003-architecture-and-design.md:4106:| DBM-V04 | Financial integrity and migration reconciliation |
+docs/02-planning/PLN-003-architecture-and-design.md:4810:| BO-03 Financial integrity and reconciliation | Ledger, idempotency, durable messaging and reconciliation | 2.2–2.4 |
+docs/02-planning/PLN-003-architecture-and-design.md:4836:| NFR-DI01–12 | Financial integrity and transaction consistency | 2.2–2.4, 2.6 |
+docs/02-planning/PLN-003-architecture-and-design.md:4883:| RS-08 Partial transaction | Idempotency, outcome verification and reconciliation | Financial integrity and recovery |
+docs/02-planning/PLN-003-architecture-and-design.md:5018:| EV-004 | Financial integrity | Transaction conservation and reconciliation |
+docs/02-planning/PLN-003-architecture-and-design.md:5154:- Financial integrity, security and mandatory resilience requirements cannot be relaxed without formal change approval.
+docs/02-planning/PLN-004-integrated-test-strategy.md:10:Validate continuity, financial integrity, detection, recovery, capacity, security and operational readiness. Requirements-driven, shift-left, automation-first testing uses actual committed transactions, independent validation, controlled faults, separate technical/business outcomes and reproducible evidence. No waiver of mandatory controls. Synthetic data and logical regions do not establish real network, physical disaster recovery or regulatory certification.
+docs/02-planning/PLN-004-integrated-test-strategy.md:25:| TT-01 Functional; TT-02 Financial integrity; TT-03 Negative/boundary | Quality / Banking / Database |
+docs/02-planning/PLN-004-integrated-test-strategy.md:188:| EV-004 | Ledger / Quality | WBS-006.05;WBS-012.04;WBS-028.02 | Zero unexplained discrepancy, duplicate debit or unbalanced posting |
+docs/02-planning/PLN-005-tpmo-exception-register.md:17:without compromising engineering quality, financial integrity,
+docs/02-planning/PLN-005-tpmo-exception-register.md:43:- Financial integrity and approved RPO requirements.
+docs/02-planning/assets/architecture/04-data/data-design-reference.md:13:### 2.4 Data Architecture & Financial Integrity
+docs/02-planning/diagram-sources/06-resilience/RS-06-messaging-backlog.mmd:23:    D --> R["Verify outcomes and financial integrity"]
+docs/02-planning/diagram-sources/09-security/generate-security.py:831:        ("Financial integrity violation", "P0", "Immediate containment and investigation"),
+docs/02-planning/diagram-sources/09-security/section-2.9.md:410:| Financial integrity violation | P0 | Immediate containment and investigation |
+docs/02-planning/diagram-sources/10-deployment/DBM-01-schema-migration-lifecycle.mmd.reference:10:    I["Validate counts, constraints and financial integrity"]
+docs/02-planning/diagram-sources/10-deployment/DEP-04-deployment-rollback.mmd:11:    J["Revalidate service and financial integrity"]
+docs/02-planning/diagram-sources/12-review/section-2.12.md:84:| BO-03 Financial integrity and reconciliation | Ledger, idempotency, durable messaging and reconciliation | 2.2–2.4 |
+docs/02-planning/diagram-sources/12-review/section-2.12.md:110:| NFR-DI01–12 | Financial integrity and transaction consistency | 2.2–2.4, 2.6 |
+docs/02-planning/diagram-sources/12-review/section-2.12.md:157:| RS-08 Partial transaction | Idempotency, outcome verification and reconciliation | Financial integrity and recovery |
+docs/02-planning/diagram-sources/12-review/section-2.12.md:284:| EV-004 | Financial integrity | Transaction conservation and reconciliation |
+docs/03-execution/evidence/WBS-006.01-acceptance.md:83:- Ledger balanced posting, available balance enforcement,
+=== EXISTING DATABASE SECURITY ISSUES ===
+{"number":30,"state":"OPEN","title":"ISS-003 | PostgreSQL bundled Go utility vulnerabilities"}
+{"number":31,"state":"OPEN","title":"ISS-004 | PostgreSQL image security compliance"}
+=== WORKTREE PROTECTION ===
+PASS: WBS-006.02 inspection complete
+PASS: No implementation files modified

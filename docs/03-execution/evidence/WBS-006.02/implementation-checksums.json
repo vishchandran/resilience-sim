@@ -1,0 +1,14 @@
+[
+  {
+    "path": "scripts/engineering/postgresql/validate-ledger-postings.py",
+    "sha256": "cfa200d3a14b820000fcc1386f98a332621654ecc5f48c251ed716f8e292ff6c"
+  },
+  {
+    "path": "services/ledger/infrastructure/migrations/V002__ledger_posting_functions.sql",
+    "sha256": "bad9d706172f581dcfca0c2e207c42b5f1e85a84397086bfbba9c9653f576905"
+  },
+  {
+    "path": "services/ledger/infrastructure/permissions.sql",
+    "sha256": "588b58c2eb9363a11b6ec286f28966f8b80385d5e3fbcba4bb5bb30b378e1646"
+  }
+]
