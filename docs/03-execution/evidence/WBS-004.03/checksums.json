@@ -1,0 +1,51 @@
+{
+  "wbs": "WBS-004.03",
+  "acceptance": "INTERIM",
+  "source_evidence_verified": true,
+  "exact_record_loss_verified": false,
+  "backend_correlation_accepted": false,
+  "files": [
+    {
+      "file": "summary.json",
+      "source_sha256": "97b54b012c4fe302e7d2db9b0b863b4e047605dbd5439ef6021335f3ea3239e2",
+      "published_sha256": "97b54b012c4fe302e7d2db9b0b863b4e047605dbd5439ef6021335f3ea3239e2",
+      "transformation": "trailing whitespace normalization"
+    },
+    {
+      "file": "corrected-telemetry-assessment.json",
+      "source_sha256": "c2a1d90ce771def54a4798056887aa06159b2953ff0077d63889629d7f01021b",
+      "published_sha256": "c2a1d90ce771def54a4798056887aa06159b2953ff0077d63889629d7f01021b",
+      "transformation": "trailing whitespace normalization"
+    },
+    {
+      "file": "resources-before.txt",
+      "source_sha256": "728335832e8e6b25169c242116f50a15256834ef4c5253340188aeae05ecbcc8",
+      "published_sha256": "728335832e8e6b25169c242116f50a15256834ef4c5253340188aeae05ecbcc8",
+      "transformation": "trailing whitespace normalization"
+    },
+    {
+      "file": "resources-outage.txt",
+      "source_sha256": "b4d24d274230283ffc2c9babbbdd19d762da630af67af9c5a27b919d591b838e",
+      "published_sha256": "b4d24d274230283ffc2c9babbbdd19d762da630af67af9c5a27b919d591b838e",
+      "transformation": "trailing whitespace normalization"
+    },
+    {
+      "file": "resources-after.txt",
+      "source_sha256": "085a538b984399af76ab56acc93bb25f6174b99b2c5a9afafd046660667a34a3",
+      "published_sha256": "085a538b984399af76ab56acc93bb25f6174b99b2c5a9afafd046660667a34a3",
+      "transformation": "trailing whitespace normalization"
+    },
+    {
+      "file": "container-continuity.txt",
+      "source_sha256": "f49342c6c17890b6dc72bfb15305664aa1a873055f3284ba59bbd40b50c13cc3",
+      "published_sha256": "f49342c6c17890b6dc72bfb15305664aa1a873055f3284ba59bbd40b50c13cc3",
+      "transformation": "trailing whitespace normalization"
+    },
+    {
+      "file": "traffic.py",
+      "source_sha256": "b4ef5db91edb7e04cac8f44440791fb4f9f4351217583f756a507b8d48ad8a8e",
+      "published_sha256": "b4ef5db91edb7e04cac8f44440791fb4f9f4351217583f756a507b8d48ad8a8e",
+      "transformation": "trailing whitespace normalization"
+    }
+  ]
+}

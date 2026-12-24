@@ -1,0 +1,3 @@
+Name=/wbs00401-observability-reference-a-1 RestartCount=0 OOMKilled=false Running=true
+Name=/wbs00401-observability-reference-b-1 RestartCount=0 OOMKilled=false Running=true
+Name=/wbs00401-observability-otel-collector-1 RestartCount=0 OOMKilled=false Running=true
