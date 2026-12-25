@@ -1,5 +1,5 @@
 {
-  "acceptance_document_sha256": "1bcec3c853f8d766c36bcc7d967ec6efb8293a0805d82a89526516cafeaf84c9",
+  "acceptance_document_sha256": "e12fb7a22a6d1b526530b28e22ba80f4ee15e1e5abd0d270d9b759bea1ef818a",
   "activity": "WBS-007.01",
   "actual_effort": "OWNER_CONFIRMATION_REQUIRED",
   "api_operations_mapped": 9,
@@ -75,17 +75,44 @@
   },
   "governance_closure": "PENDING",
   "hosted_ci": "PENDING",
-  "implementation_checksums": {
-    "contracts/banking/v1/README.md": "ca0648a671c706b236523903ee29204b54b4d3118af662a107af557a8ceb3e4c",
-    "contracts/banking/v1/error-catalogue.json": "cedf3cecbde916546bca7e890097fce5a5ff6021362df91ba6b6d5bcfd2f383c",
-    "contracts/banking/v1/openapi.json": "e76bb81a07b2ece3f711fe1303cd6cc4eceebbbbcded0232186cee6891a800aa",
-    "contracts/banking/v1/requirements-traceability.json": "fa375c64a8a2e46eebbe261e2cf413d194a524c10433b32b3d8c0c6656710510",
-    "contracts/banking/v1/security-lifecycle-controls.json": "ff04e8b6d44eadf84bc7f64cc50ab25315523ff3542ce6d6502272d181ca4529",
-    "tests/contracts/dependencies/requirements.in": "3b6f1ef55965758501afe14b5ffaed73b22e24b470025e7f6e34b37cc7740505",
-    "tests/contracts/dependencies/requirements.txt": "d17fca887abc4584a34184dd743a2dcd7dc7d5386d295c8126045f5e5793985b",
-    "tests/contracts/test_banking_contract.py": "87d2025037c5566197d3b1ae352ab625f1326fc65f53f1089ef8956e60180bd8",
-    "tests/contracts/test_banking_payloads.py": "a9f6e17efd30ecc2d31c0c4c425841b2be6615aaac87325be68c54b56bdb6398"
-  },
+  "implementation_checksums": [
+    {
+      "path": "contracts/banking/v1/README.md",
+      "sha256": "ca0648a671c706b236523903ee29204b54b4d3118af662a107af557a8ceb3e4c"
+    },
+    {
+      "path": "contracts/banking/v1/error-catalogue.json",
+      "sha256": "cedf3cecbde916546bca7e890097fce5a5ff6021362df91ba6b6d5bcfd2f383c"
+    },
+    {
+      "path": "contracts/banking/v1/openapi.json",
+      "sha256": "e76bb81a07b2ece3f711fe1303cd6cc4eceebbbbcded0232186cee6891a800aa"
+    },
+    {
+      "path": "contracts/banking/v1/requirements-traceability.json",
+      "sha256": "fa375c64a8a2e46eebbe261e2cf413d194a524c10433b32b3d8c0c6656710510"
+    },
+    {
+      "path": "contracts/banking/v1/security-lifecycle-controls.json",
+      "sha256": "ff04e8b6d44eadf84bc7f64cc50ab25315523ff3542ce6d6502272d181ca4529"
+    },
+    {
+      "path": "tests/contracts/dependencies/requirements.in",
+      "sha256": "3b6f1ef55965758501afe14b5ffaed73b22e24b470025e7f6e34b37cc7740505"
+    },
+    {
+      "path": "tests/contracts/dependencies/requirements.txt",
+      "sha256": "d17fca887abc4584a34184dd743a2dcd7dc7d5386d295c8126045f5e5793985b"
+    },
+    {
+      "path": "tests/contracts/test_banking_contract.py",
+      "sha256": "87d2025037c5566197d3b1ae352ab625f1326fc65f53f1089ef8956e60180bd8"
+    },
+    {
+      "path": "tests/contracts/test_banking_payloads.py",
+      "sha256": "a9f6e17efd30ecc2d31c0c4c425841b2be6615aaac87325be68c54b56bdb6398"
+    }
+  ],
   "local_security": {
     "dependency_coverage": 25,
     "independent_osv_coverage": 1,
