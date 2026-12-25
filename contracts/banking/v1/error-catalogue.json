@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "format": "RFC 9457 Problem Details",
+  "retry_policy": {
+    "retryable_means": "Eligible for bounded retry only when operation-specific safety conditions are satisfied.",
+    "financial_submission": "Never generate a new idempotency key for an uncertain submission. Recover using the original key and authoritative transaction status.",
+    "ownership": "Return RESOURCE_NOT_FOUND for missing or non-owned customer resources without revealing their existence."
+  },
+  "errors": {
+    "MALFORMED_REQUEST": {
+      "type": "urn:resilience-sim:problem:malformed-request",
+      "status": 400,
+      "retryable": false
+    },
+    "AUTHENTICATION_REQUIRED": {
+      "type": "urn:resilience-sim:problem:authentication-required",
+      "status": 401,
+      "retryable": false
+    },
+    "AUTHENTICATION_REJECTED": {
+      "type": "urn:resilience-sim:problem:authentication-rejected",
+      "status": 401,
+      "retryable": false
+    },
+    "ACCESS_DENIED": {
+      "type": "urn:resilience-sim:problem:access-denied",
+      "status": 403,
+      "retryable": false
+    },
+    "RESOURCE_NOT_FOUND": {
+      "type": "urn:resilience-sim:problem:resource-not-found",
+      "status": 404,
+      "retryable": false
+    },
+    "INSUFFICIENT_FUNDS": {
+      "type": "urn:resilience-sim:problem:insufficient-funds",
+      "status": 409,
+      "retryable": false
+    },
+    "ACCOUNT_UNAVAILABLE": {
+      "type": "urn:resilience-sim:problem:account-unavailable",
+      "status": 409,
+      "retryable": false
+    },
+    "QUOTE_EXPIRED": {
+      "type": "urn:resilience-sim:problem:quote-expired",
+      "status": 409,
+      "retryable": false
+    },
+    "IDEMPOTENCY_CONFLICT": {
+      "type": "urn:resilience-sim:problem:idempotency-conflict",
+      "status": 409,
+      "retryable": false
+    },
+    "INVALID_TRANSACTION_STATE": {
+      "type": "urn:resilience-sim:problem:invalid-transaction-state",
+      "status": 409,
+      "retryable": false
+    },
+    "VALIDATION_FAILED": {
+      "type": "urn:resilience-sim:problem:validation-failed",
+      "status": 422,
+      "retryable": false
+    },
+    "RATE_LIMIT_EXCEEDED": {
+      "type": "urn:resilience-sim:problem:rate-limit-exceeded",
+      "status": 429,
+      "retryable": true
+    },
+    "INTERNAL_ERROR": {
+      "type": "urn:resilience-sim:problem:internal-error",
+      "status": 500,
+      "retryable": false
+    },
+    "SERVICE_UNAVAILABLE": {
+      "type": "urn:resilience-sim:problem:service-unavailable",
+      "status": 503,
+      "retryable": true
+    },
+    "UPSTREAM_TIMEOUT": {
+      "type": "urn:resilience-sim:problem:upstream-timeout",
+      "status": 504,
+      "retryable": false
+    },
+    "OUTCOME_UNCERTAIN": {
+      "type": "urn:resilience-sim:problem:outcome-uncertain",
+      "status": 503,
+      "retryable": false
+    }
+  }
+}

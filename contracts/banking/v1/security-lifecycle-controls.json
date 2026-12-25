@@ -1,0 +1,205 @@
+{
+  "version": "1.0.0-draft",
+  "scope": "WBS-007.01 banking contract requirements",
+  "implementation_status": "Not runtime validated",
+  "controls": [
+    {
+      "id": "BC-SEC-001",
+      "title": "Verified customer identity",
+      "requirement": "All banking endpoints derive customer identity from a verified customer JWT. Validate signature, issuer, audience, expiry, domain and required authorization claims. Reject workforce tokens and untrusted identity headers.",
+      "future_runtime_validation": "Runtime negative authentication tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-002",
+      "title": "Customer ownership",
+      "requirement": "Enforce customer ownership at the service and data-query boundary for accounts, balances, postings, quotations and payments. Non-owned and nonexistent resources must return indistinguishable responses.",
+      "future_runtime_validation": "Cross-customer resource access tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-003",
+      "title": "Identity mapping",
+      "requirement": "Synthetic CIAM subject and ledger customer identifiers must be provisioned consistently. Never derive ownership from a customer identifier supplied by the browser.",
+      "future_runtime_validation": "Provisioning and identity mapping validation",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-004",
+      "title": "Authenticated transport",
+      "requirement": "Customer ingress requires HTTPS. Internal service calls require approved authenticated transport and service authorization. Databases remain on service-owned networks.",
+      "future_runtime_validation": "TLS and network isolation tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-005",
+      "title": "Session lifecycle",
+      "requirement": "Preserve existing CIAM refresh rotation, replay detection and logout behaviour. Logout invalidates the refresh session but must not be described as immediate revocation of every previously issued stateless access token.",
+      "future_runtime_validation": "Login, refresh, replay, logout and token expiry tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-006",
+      "title": "Browser security",
+      "requirement": "Do not persist access tokens in local storage. Preserve CIAM Secure, HttpOnly and SameSite cookie controls. Enforce approved origins, safe rendering and CSRF controls for cookie-authenticated operations.",
+      "future_runtime_validation": "Browser security and origin validation tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-007",
+      "title": "Input validation",
+      "requirement": "Reject malformed, oversized and unexpected input. Validate supported currencies, countries, identifiers and product-specific business constraints. Use parameterized database access and safe frontend rendering.",
+      "future_runtime_validation": "Malformed input, injection and boundary tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-SEC-008",
+      "title": "Sensitive information",
+      "requirement": "Do not expose credentials, tokens, beneficiary account references, customer personal information or financial payloads in logs, traces or metric labels. Error details must be sanitized.",
+      "future_runtime_validation": "Telemetry and error payload inspection",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-001",
+      "title": "Authoritative balances",
+      "requirement": "Available balance equals posted balance minus reserved balance from a consistent authoritative ledger snapshot. The frontend must not calculate authoritative balances from independently retrieved values.",
+      "future_runtime_validation": "Balance consistency and reservation tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-002",
+      "title": "Decimal precision",
+      "requirement": "Use exact decimal arithmetic. Monetary values must fit ledger NUMERIC(20,4). Validate currency-specific precision, rounding and amount limits before financial commitment.",
+      "future_runtime_validation": "Precision, rounding and overflow tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Payment contract and downstream implementation",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-003",
+      "title": "Quotation integrity",
+      "requirement": "Bind immutable quotation details to the authenticated customer, source account, beneficiary, currencies, amounts, exchange rate, fees and expiry. A changed payment requires a new quotation and confirmation.",
+      "future_runtime_validation": "Quote tampering, expiry and ownership tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Payment contract and downstream implementation",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-004",
+      "title": "Idempotent acceptance",
+      "requirement": "Scope idempotency to customer, product operation and key. Persist canonical request identity and acceptance result. An identical retry returns the original accepted payment. Conflicting key reuse returns HTTP 409.",
+      "future_runtime_validation": "Duplicate, conflicting and concurrent submission tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Payment contract and downstream implementation",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-005",
+      "title": "Single quotation consumption",
+      "requirement": "Enforce atomic durable acceptance and quotation consumption. Different idempotency keys must not produce multiple accepted payments from one quotation.",
+      "future_runtime_validation": "Concurrent distinct-key submission tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Payment contract and downstream implementation",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-006",
+      "title": "Durable acceptance",
+      "requirement": "Return HTTP 202 only after durable acceptance. An acknowledgement is not evidence of debit, external confirmation or settlement.",
+      "future_runtime_validation": "Crash and acknowledgement boundary tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Payment contract and downstream implementation",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-007",
+      "title": "Financial processing sequence",
+      "requirement": "AML precedes fraud assessment. Apply the approved reservation, atomic debit and clearing credit, external submission, confirmation and settlement accounting model. Do not bypass approved financial controls.",
+      "future_runtime_validation": "Downstream financial lifecycle tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Downstream payment service and financial recovery",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-008",
+      "title": "Uncertain outcomes",
+      "requirement": "A timeout or unavailable upstream response is not proof of failure. Preserve pending status where an accepted payment outcome is uncertain. Recover using the original idempotency key and authoritative status.",
+      "future_runtime_validation": "Timeout, restart and reconciliation tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Payment contract and downstream implementation",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-009",
+      "title": "Compensating credit",
+      "requirement": "Compensating credit requires confirmed unsuccessful outcome. Recovery must be idempotent and must not produce duplicate credits.",
+      "future_runtime_validation": "Downstream compensation and replay tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Downstream payment service and financial recovery",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-010",
+      "title": "Posting history",
+      "requirement": "Expose only customer-owned journal postings. Amounts are nonnegative magnitudes with separate debit or credit direction. Posting history must not imply external payment settlement.",
+      "future_runtime_validation": "Posting ownership and reconciliation tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-FIN-011",
+      "title": "Stable pagination",
+      "requirement": "Use deterministic posting order and opaque cursors bound to the customer and account. Reject tampered or cross-account cursors. Document consistency behaviour when new postings arrive between page requests.",
+      "future_runtime_validation": "Pagination consistency and cursor tampering tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-RES-001",
+      "title": "Bounded retries",
+      "requirement": "Retry eligibility does not authorize unrestricted retry. Apply bounded attempts and backoff. Financial submission recovery must reuse the original key. Respect Retry-After when supplied.",
+      "future_runtime_validation": "Retry exhaustion and duplicate prevention tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-RES-002",
+      "title": "Correlation and telemetry",
+      "requirement": "Generate or validate an opaque correlation identifier and propagate approved trace context. Correlation IDs must not contain customer or account identifiers.",
+      "future_runtime_validation": "Request correlation and trace propagation tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BC-RES-003",
+      "title": "Error consistency",
+      "requirement": "Problem Details status must match the HTTP response. Error code, type and retryability must match the catalogue. Never expose internal exception details.",
+      "future_runtime_validation": "Error catalogue and response consistency tests",
+      "status": "CONTRACT_DEFINED",
+      "implementation_scope": "Applicable WBS-007 and downstream runtime components",
+      "runtime_validation_status": "NOT_EXECUTED"
+    }
+  ]
+}

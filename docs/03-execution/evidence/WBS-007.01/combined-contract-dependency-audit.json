@@ -1,0 +1,136 @@
+{
+  "assessment_time": "2026-12-24T21:34:46.222339-05:00",
+  "coverage": "25/25",
+  "dependencies": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "vulns": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "vulns": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "vulns": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "vulns": []
+    },
+    {
+      "name": "jsonschema-path",
+      "version": "0.5.0",
+      "vulns": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "vulns": []
+    },
+    {
+      "name": "lazy-object-proxy",
+      "version": "1.13.1",
+      "vulns": []
+    },
+    {
+      "name": "openapi-schema-validator",
+      "version": "0.9.0",
+      "vulns": []
+    },
+    {
+      "name": "openapi-spec-validator",
+      "version": "0.9.0",
+      "vulns": []
+    },
+    {
+      "audit_source": "OSV direct query",
+      "name": "packaging",
+      "version": "26.4",
+      "vulns": []
+    },
+    {
+      "name": "pathable",
+      "version": "0.6.0",
+      "vulns": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "vulns": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "vulns": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "vulns": []
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "vulns": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.1",
+      "vulns": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "vulns": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "vulns": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.5",
+      "vulns": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "vulns": []
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "vulns": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.12.2",
+      "vulns": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "vulns": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "vulns": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "vulns": []
+    }
+  ],
+  "independent_osv_coverage": 1,
+  "original_report_sha256": "f0b97a2ac842cdf2ec5204e2b81aad3dfaa3f44018df0c753d25e9865ed4d7a7",
+  "osv_report_sha256": "a5f0c40bfcd2cf09562169482de6cb0cc2124f9f7993104a09e5b82ef14b39ad",
+  "pip_audit_coverage": 24
+}
