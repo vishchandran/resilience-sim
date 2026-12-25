@@ -32,3 +32,5 @@ TASK-20261223-00601,WBS-006.01,2026-12-23,Define service-owned schemas and migra
 TASK-20261223-00602,WBS-006.02,2026-12-23,Implement ledger accounts and balanced postings,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/75
 TASK-20261223-00603,WBS-006.03,2026-12-23,Implement atomic reservation and release,0,0.5,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/76
 TASK-20261223-00604,WBS-006.04,2026-12-23,Implement atomic debit clearing credit and reservation consumption,0,0.5,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/77
+TASK-20261224-00605,WBS-006.05,2026-12-24,Shared clearing component acceptance; cumulative Dec 23-24 effort recognized at Dec 24 cutoff; daily allocation unconfirmed.,0,1.5,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/79
+TASK-20261224-00701,WBS-007.01,2026-12-24,Banking API contract component acceptance completed Dec 24.,0,1,0,Complete,,https://github.com/vishchandran/resilience-sim/pull/81
