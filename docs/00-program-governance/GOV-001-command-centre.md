@@ -1,6 +1,6 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Executive Command Centre V2
-**Reporting snapshot:** 2026-12-23
+**Reporting snapshot:** 2026-12-24
 **Generated view — do not edit manually.**
 
 ## 01 — Executive Summary
@@ -10,7 +10,6 @@
 **Next gate:** G3 — Execution closure
 
 **LIFE-M1 — Foundation ready: HOLD.** foundation acceptance remains outstanding. Conditional sequencing authorization for independent WBS-006 activities only; DEC-025 / EXC-010.
-**Forecast qualification:** Actual effort remains unconfirmed for WBS-006.05. Current effort and modeled financial forecasts use recorded actuals and retained remaining estimates; they are provisional pending reconciliation.
 
 ## 02 — Delivery & Schedule Performance
 ![Integrated effort](assets/exec-effort.svg)
@@ -54,7 +53,7 @@
 | AR-017 | CI/CD identity compromise | DevOps / Security | Monitor available alerts; independently verify releases and emergency suspension | Not assigned |
 
 ### Priority issues
-**Engineering issues:** 8 open; 4 Critical/High. [Engineering issues register](engineering-issues-register.md).
+**Engineering issues:** 11 open; 4 Critical/High. [Engineering issues register](engineering-issues-register.md).
 
 | ID | Issue | Owner | Resolution / action | Due |
 | --- | --- | --- | --- | --- |
@@ -62,9 +61,7 @@
 | ISS-003 | Docker network address pool exhaustion | WS02 | Explicit IPAM validated across 92 allocations. Deployment preflight and negative tests passed. Adaptive validation 93/93. RCA closure review pending. | 2026-12-15 |
 
 ### Pending decisions
-| ID | Decision | Authority | Due |
-| --- | --- | --- | --- |
-| DEC-004 | Architecture approval | Program Owner | Not assigned |
+No pending decisions recorded.
 
 [Exceptions](registers/exceptions.csv) · [All governance registers](registers/)
 
@@ -72,8 +69,6 @@
 ![Seven-day outlook](assets/exec-outlook.svg)
 | ID | Activity | Forecast finish | Remaining h |
 | --- | --- | --- | --- |
-| WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 3 |
-| WBS-007.01 | Define banking API contracts and errors | 2026-12-25 | 3 |
 | WBS-007.02 | Implement balance and history APIs | 2026-12-25 | 3 |
 | WBS-007.03 | Build customer login and account UI | 2026-12-28 | 4 |
 | WBS-007.04 | Build GMT and Wire submission and status UI | 2026-12-28 | 4 |
@@ -82,6 +77,8 @@
 | WBS-008.02 | Implement shared fraud profile and stale handling | 2026-12-30 | 4 |
 | WBS-008.03 | Implement FX quotes expiry and reconfirmation | 2026-12-30 | 4 |
 | WBS-008.04 | Test screening bypass rules and cross-product flags | 2026-12-31 | 3 |
+| WBS-009.01 | Implement client idempotency and payload conflict checks | 2026-12-31 | 3 |
+| WBS-009.02 | Implement transactional outbox and durable submission intent | 2027-01-01 | 4 |
 
 ### Blocked or overdue
 | ID | Activity | Forecast finish | Status |
@@ -121,6 +118,8 @@ Expand the relevant section for supporting governance information. Executive met
 
 | Date | Task | WBS | Status |
 | --- | --- | --- | --- |
+| 2026-12-24 | Shared clearing component acceptance; cumulative Dec 23-24 effort recognized at Dec 24 cutoff; daily allocation unconfirmed. | WBS-006.05 | Complete |
+| 2026-12-24 | Banking API contract component acceptance completed Dec 24. | WBS-007.01 | Complete |
 | 2026-12-23 | OpenTelemetry runtime assurance and acceptance | WBS-004.01 | Complete |
 | 2026-12-23 | Observability backend configuration and interim acceptance | WBS-004.02 | Blocked |
 | 2026-12-23 | SEC-004 registration and external qualification corrective engineering | Pending | Complete |
@@ -129,8 +128,6 @@ Expand the relevant section for supporting governance information. Executive met
 | 2026-12-23 | Benchmark ARM64 CPU and storage | WBS-005.02 | Complete |
 | 2026-12-23 | Tune resource limits and document feasibility | WBS-005.03 | Complete |
 | 2026-12-23 | Define service-owned schemas and migrations | WBS-006.01 | Complete |
-| 2026-12-23 | Implement ledger accounts and balanced postings | WBS-006.02 | Complete |
-| 2026-12-23 | Implement atomic reservation and release | WBS-006.03 | Complete |
 
 ### Recently completed activities
 
@@ -141,10 +138,13 @@ Expand the relevant section for supporting governance information. Executive met
 | WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | 0 | Complete |
 | WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | 0 | Complete |
 | WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | 0 | Complete |
+| WBS-006 | Service schemas and ledger reservation atomicity | 2026-12-25 | Pending | Complete |
 | WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | 0 | Complete |
 | WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | 0 | Complete |
 | WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 0 | Complete |
 | WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 0 | Complete |
+| WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 0 | Complete |
+| WBS-007.01 | Define banking API contracts and errors | 2026-12-25 | 0 | Complete |
 
 ### Technical sequencing sensitivity
 
@@ -152,8 +152,6 @@ Expand the relevant section for supporting governance information. Executive met
 | --- | --- | --- |
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 3.0 |
 | WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
-| WBS-006.05 | Test concurrent reservations and accounting invariants | 0.0 |
-| WBS-007.01 | Define banking API contracts and errors | 0.0 |
 | WBS-007.02 | Implement balance and history APIs | 0.0 |
 | WBS-007.03 | Build customer login and account UI | 0.0 |
 | WBS-007.04 | Build GMT and Wire submission and status UI | 0.0 |
@@ -165,6 +163,8 @@ Expand the relevant section for supporting governance information. Executive met
 | WBS-010.01 | Implement GMT validation and screening orchestration | 0.0 |
 | WBS-010.02 | Integrate FX reservation and ledger commitment | 0.0 |
 | WBS-010.03 | Implement GMT network adapter and durable acceptance | 0.0 |
+| WBS-010.04 | Implement pending unknown and confirmed failure handling | 0.0 |
+| WBS-010.05 | Test GMT normal degraded and compensation paths | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
@@ -206,9 +206,7 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ### Decisions requiring attention
 
-| ID | Decision | Status |
-| --- | --- | --- |
-| DEC-004 | Architecture approval | Approved with conditions |
+No outstanding decision requests recorded.
 
 ### Governance items due or overdue
 

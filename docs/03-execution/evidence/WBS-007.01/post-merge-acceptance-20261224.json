@@ -1,0 +1,40 @@
+{
+  "reporting_date": "2026-12-24",
+  "wbs_id": "WBS-007.01",
+  "acceptance_scope": "Component contract validation only",
+  "governance_decision": "DEC-032",
+  "implementation_merge": "ac848744428cc8108c8902192261be346dd1f1d8",
+  "rca_merge": "9f45cba2e73c13a62fddde932aec9791d548427a",
+  "historical_manifest": {
+    "path": "docs/03-execution/evidence/WBS-007.01/evidence-manifest.json",
+    "sha256": "0431a4c4da034f70ff88c3339336ec5c147e6f56ccb774ac4e4517fc5d7d6b1c",
+    "preserved": true
+  },
+  "implementation_checksums": {
+    "verified": 9,
+    "total": 9
+  },
+  "evidence_checksums": {
+    "verified": 9,
+    "total": 9
+  },
+  "workflow": {
+    "path": ".github/workflows/engineering-ci.yml",
+    "historical_sha256": "e9b16604a0783166b2804602ec087b55d1c6385ecb6a8de970582b62115911ac",
+    "corrected_sha256": "0493d648a65c49115a724f5c02dd879b88209591d7b007188c6c5f741a519c11",
+    "correction_reference": "RCA-016"
+  },
+  "acceptance_document": {
+    "path": "docs/03-execution/evidence/WBS-007.01-acceptance.md",
+    "historical_sha256": "e12fb7a22a6d1b526530b28e22ba80f4ee15e1e5abd0d270d9b759bea1ef818a",
+    "current_sha256": "e12fb7a22a6d1b526530b28e22ba80f4ee15e1e5abd0d270d9b759bea1ef818a"
+  },
+  "residual_engineering_issues": [
+    "ISS-020",
+    "ISS-021"
+  ],
+  "integrated_acceptance": false,
+  "security_exception": false,
+  "deployment_authorized": false,
+  "life_m1_status": "HOLD"
+}

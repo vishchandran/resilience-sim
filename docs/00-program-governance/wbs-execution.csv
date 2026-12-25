@@ -30,14 +30,14 @@ WBS-005.01,WS10,Complete,Measure idle and peak container memory,2026-12-21,2026-
 WBS-005.02,WS10,Complete,Benchmark ARM64 CPU and storage,2026-12-22,2026-12-22,2026-12-23,2026-12-23,3,0.166667,,WBS-005.01
 WBS-005.03,WS10,Complete,Tune resource limits and document feasibility,2026-12-22,2026-12-22,2026-12-23,2026-12-23,3,0.166667,,WBS-005.02
 LIFE-M1,,Planned,Foundation ready,2026-12-22,2026-12-22,,,0,,,WBS-005.03
-WBS-006,WS04,In Progress,Service schemas and ledger reservation atomicity,2026-12-22,2026-12-25,2026-12-23,,19,3,,
+WBS-006,WS04,Complete,Service schemas and ledger reservation atomicity,2026-12-22,2026-12-25,2026-12-23,2026-12-24,19,4.5,,
 WBS-006.01,WS04,Complete,Define service-owned schemas and migrations,2026-12-22,2026-12-23,2026-12-23,2026-12-23,4,1,,LIFE-M1;WBS-001.05;WBS-005.03
 WBS-006.02,WS04,Complete,Implement ledger accounts and balanced postings,2026-12-23,2026-12-23,2026-12-23,2026-12-23,4,1,,WBS-006.01
 WBS-006.03,WS04,Complete,Implement atomic reservation and release,2026-12-23,2026-12-24,2026-12-23,2026-12-23,4,0.5,,WBS-006.02
 WBS-006.04,WS04,Complete,Implement atomic debit clearing credit and reservation consumption,2026-12-24,2026-12-24,2026-12-23,2026-12-23,4,0.5,,WBS-006.03
-WBS-006.05,WS04,In Progress,Test concurrent reservations and accounting invariants,2026-12-24,2026-12-25,2026-12-23,,3,,,WBS-006.04
-WBS-007,WS03,Planned,Customer journeys and API contracts,2026-12-25,2026-12-29,,,17,,,
-WBS-007.01,WS03,Planned,Define banking API contracts and errors,2026-12-25,2026-12-25,,,3,,,WBS-003.04;WBS-006.05
+WBS-006.05,WS04,Complete,Test concurrent reservations and accounting invariants,2026-12-24,2026-12-25,2026-12-23,2026-12-24,3,1.5,,WBS-006.04
+WBS-007,WS03,In Progress,Customer journeys and API contracts,2026-12-25,2026-12-29,2026-12-24,,17,1,,
+WBS-007.01,WS03,Complete,Define banking API contracts and errors,2026-12-25,2026-12-25,2026-12-24,2026-12-24,3,1,,WBS-003.04;WBS-006.05
 WBS-007.02,WS03,Planned,Implement balance and history APIs,2026-12-25,2026-12-25,,,3,,,WBS-007.01
 WBS-007.03,WS03,Planned,Build customer login and account UI,2026-12-28,2026-12-28,,,4,,,WBS-007.02
 WBS-007.04,WS03,Planned,Build GMT and Wire submission and status UI,2026-12-28,2026-12-28,,,4,,,WBS-007.03
