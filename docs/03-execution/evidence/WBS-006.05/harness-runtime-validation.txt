@@ -1,0 +1,388 @@
+=== BASELINE PROTECTION ===
+PASS: Validation source integrity
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+=== CONTROLLED HARNESS VALIDATION ===
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 3
+Persistent backend PID: 172
+=== HAR-01: SUCCESSFUL COMMITMENT ===
+{
+  "scenario": "HAR-01",
+  "error": null,
+  "sqlstate": "00000",
+  "operation_id": "e9498e0f-20c4-4c0e-9de3-bb676c2536bb",
+  "error_context": null,
+  "server_function_ms": 10.471,
+  "returned_journal_id": "af0e5925-9384-4a61-aa2f-184d9fc2e91c",
+  "requested_journal_id": "af0e5925-9384-4a61-aa2f-184d9fc2e91c",
+  "journal_id": "af0e5925-9384-4a61-aa2f-184d9fc2e91c",
+  "client_ms": 11.845,
+  "psql_statement_ms": 11.173
+}
+Customer state: posted= 900.0000 reserved= 200.0000 available= 700.0000 version= 4
+PASS: HAR-01: Successful response attribution
+PASS: HAR-01: Successful response attribution
+=== HAR-02: CONTROLLED LOCK TIMEOUT ===
+PASS: Database lock holder readiness confirmed
+{
+  "scenario": "HAR-02",
+  "error": "canceling statement due to lock timeout",
+  "sqlstate": "55P03",
+  "operation_id": "c2102791-f192-4cc5-a8cc-31212cff4189",
+  "error_context": "while locking tuple (0,1) in relation \"accounts\"\nSQL statement \"SELECT account_id\n    FROM public.accounts\n    WHERE account_id IN (\n        p_customer_account, p_clearing_account\n    )\n    ORDER BY account_id\n    FOR UPDATE\"\nPL/pgSQL function public.commit_reserved_funds(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 37 at PERFORM\nPL/pgSQL function pg_temp_3.measure_commitment(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 12 at assignment",
+  "server_function_ms": 505.711,
+  "returned_journal_id": null,
+  "requested_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "client_ms": 508.183,
+  "psql_statement_ms": 506.321
+}
+PASS: HAR-02: Lock-timeout response attribution
+PASS: HAR-02: Lock-timeout response attribution
+=== HAR-03: FINANCIAL ROLLBACK ===
+Customer state: posted= 900.0000 reserved= 200.0000 available= 700.0000 version= 4
+PASS: HAR-03: No financial mutation after timeout
+PASS: HAR-03: No financial mutation after timeout
+=== HAR-04: CONTROLLED RETRY ===
+{
+  "scenario": "HAR-04",
+  "error": null,
+  "sqlstate": "00000",
+  "operation_id": "c2102791-f192-4cc5-a8cc-31212cff4189",
+  "error_context": null,
+  "server_function_ms": 1.94,
+  "returned_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "requested_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "client_ms": 3.376,
+  "psql_statement_ms": 2.563
+}
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 5
+PASS: HAR-04: Successful retry after timeout
+PASS: HAR-04: Successful retry after timeout
+=== HAR-05: IDEMPOTENT REPLAY ===
+{
+  "scenario": "HAR-05",
+  "error": null,
+  "sqlstate": "00000",
+  "operation_id": "c2102791-f192-4cc5-a8cc-31212cff4189",
+  "error_context": null,
+  "server_function_ms": 0.996,
+  "returned_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "requested_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+  "client_ms": 2.549,
+  "psql_statement_ms": 1.833
+}
+PASS: HAR-05: Replay without duplicate mutation
+PASS: HAR-05: Replay without duplicate mutation
+PASS: Same PostgreSQL backend retained
+PASS: Negative available balances = 0
+PASS: Reservation balance discrepancies = 0
+PASS: Residual active reservations = 0
+PASS: Unbalanced journals = 0
+PASS: Duplicate debit commitments = 0
+PASS: Financial reconciliation passed
+PASS: Commitment journal without two lines = 0
+PASS: Commitment journal without exactly one outbox event = 0
+PASS: Consumed reservation without commitment = 0
+PASS: Released reservation with commitment = 0
+PASS: Orphan commitment outbox event = 0
+PASS: Commitment and outbox reconciliation passed
+PASS: Customer balance versus journal discrepancy = 0
+PASS: Clearing balance versus journal discrepancy = 0
+PASS: Commitment event unexpectedly published = 0
+Final journal, line and event counts: (3, 6, 2)
+PASS: CON-12: Final financial reconciliation
+=== CONTROLLED MEASUREMENT RESULTS ===
+[
+  {
+    "scenario": "HAR-01",
+    "error": null,
+    "sqlstate": "00000",
+    "operation_id": "e9498e0f-20c4-4c0e-9de3-bb676c2536bb",
+    "error_context": null,
+    "server_function_ms": 10.471,
+    "returned_journal_id": "af0e5925-9384-4a61-aa2f-184d9fc2e91c",
+    "requested_journal_id": "af0e5925-9384-4a61-aa2f-184d9fc2e91c",
+    "journal_id": "af0e5925-9384-4a61-aa2f-184d9fc2e91c",
+    "client_ms": 11.845,
+    "psql_statement_ms": 11.173
+  },
+  {
+    "scenario": "HAR-02",
+    "error": "canceling statement due to lock timeout",
+    "sqlstate": "55P03",
+    "operation_id": "c2102791-f192-4cc5-a8cc-31212cff4189",
+    "error_context": "while locking tuple (0,1) in relation \"accounts\"\nSQL statement \"SELECT account_id\n    FROM public.accounts\n    WHERE account_id IN (\n        p_customer_account, p_clearing_account\n    )\n    ORDER BY account_id\n    FOR UPDATE\"\nPL/pgSQL function public.commit_reserved_funds(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 37 at PERFORM\nPL/pgSQL function pg_temp_3.measure_commitment(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 12 at assignment",
+    "server_function_ms": 505.711,
+    "returned_journal_id": null,
+    "requested_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "client_ms": 508.183,
+    "psql_statement_ms": 506.321
+  },
+  {
+    "scenario": "HAR-04",
+    "error": null,
+    "sqlstate": "00000",
+    "operation_id": "c2102791-f192-4cc5-a8cc-31212cff4189",
+    "error_context": null,
+    "server_function_ms": 1.94,
+    "returned_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "requested_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "client_ms": 3.376,
+    "psql_statement_ms": 2.563
+  },
+  {
+    "scenario": "HAR-05",
+    "error": null,
+    "sqlstate": "00000",
+    "operation_id": "c2102791-f192-4cc5-a8cc-31212cff4189",
+    "error_context": null,
+    "server_function_ms": 0.996,
+    "returned_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "requested_journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "journal_id": "42e025ed-f230-4d1c-9985-15a10c51cdac",
+    "client_ms": 2.549,
+    "psql_statement_ms": 1.833
+  }
+]
+PASS: Runtime resource limits and continuity
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.04",
+  "validation": "financial-commitments",
+  "checks_passed": 13,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+=== RUNTIME INVENTORY RECONCILIATION ===
+{
+  "before": {
+    "containers": [
+      "partner-kafka",
+      "payment-sim-app-1",
+      "payment-sim-migrate-1",
+      "payment-sim-outbox-1",
+      "payment-sim-postgres-1",
+      "payment-sim-redis-1",
+      "payment-sim-worker-1",
+      "resilience-sim-dev-authorized-probe-1",
+      "resilience-sim-dev-ca-app-probe-1",
+      "resilience-sim-dev-ca-authorized-probe-1",
+      "resilience-sim-dev-ca-data-probe-1",
+      "resilience-sim-dev-ca-gateway-1-1",
+      "resilience-sim-dev-ca-gateway-2-1",
+      "resilience-sim-dev-ca-gmt-app-1",
+      "resilience-sim-dev-ca-gmt-db-1",
+      "resilience-sim-dev-ca-ledger-app-1",
+      "resilience-sim-dev-ca-ledger-db-1",
+      "resilience-sim-dev-ca-regional-lb-1",
+      "resilience-sim-dev-ca-wire-app-1",
+      "resilience-sim-dev-ca-wire-db-1",
+      "resilience-sim-dev-dmz-probe-1",
+      "resilience-sim-dev-global-router-1",
+      "resilience-sim-dev-integration-probe-1",
+      "resilience-sim-dev-unauthorized-probe-1",
+      "resilience-sim-dev-us-app-probe-1",
+      "resilience-sim-dev-us-authorized-probe-1",
+      "resilience-sim-dev-us-data-probe-1",
+      "resilience-sim-dev-us-gateway-1-1",
+      "resilience-sim-dev-us-gmt-app-1",
+      "resilience-sim-dev-us-gmt-db-1",
+      "resilience-sim-dev-us-ledger-app-1",
+      "resilience-sim-dev-us-ledger-db-1",
+      "resilience-sim-dev-us-regional-lb-1",
+      "resilience-sim-dev-us-wire-app-1",
+      "resilience-sim-dev-us-wire-db-1",
+      "resilience-sim-preprod-ca-gmt-app-1",
+      "resilience-sim-preprod-ca-gmt-db-1",
+      "resilience-sim-prod-ca-gmt-app-1",
+      "resilience-sim-prod-ca-gmt-db-1",
+      "resilience-sim-sit-ca-gmt-app-1",
+      "resilience-sim-sit-ca-gmt-db-1",
+      "wbs00401-observability-otel-collector-1",
+      "wbs00401-observability-reference-a-1",
+      "wbs00401-observability-reference-b-1"
+    ],
+    "volumes": [
+      "2675fe006181f1bed9634d3d148f4691ef0330879df2ab3a06ce3bc0229dcda6",
+      "3f89eaee902abd7fa305eb520e85753b9f644556cbe0ce46f797452ef41e97c6",
+      "4c89088d474f02eff302bb600ec944483287fc92424e1833e471dd83c37c34cb",
+      "5f712bc6f469b90f670b6da0d04572f18d165b450fa5acc1a7db4842df4c21a3",
+      "687edbd568be3526b2cd28a6b78fba7ef97a52891a7f91b94d2c744c869a73c2",
+      "6c9f9a9cd893b46fe81160fecc8ef0287a49a002fe36564355bcec62e2065092",
+      "6dc8a469120f7e955412ae3f9ae6a64f333a9a5f515946eb4d76e9aeb50bb8f6",
+      "873e7e70b128bbe365aa0e01767d688935f5f21356e565eb07c45846bdb2a7a6",
+      "918a402630fd565dadd52707d65f200a1d72a82f504c1c451dbf12487a8dca0b",
+      "a57314666d674cb1a003d6aa09ce56005ee847ab8bc61bef87696474da61f1b4",
+      "a8a109a7672949825ab58e1fb6eb0054a6f99748bac1602d212f430c385af79d",
+      "d6f1f2c99ab40584bf01e91bbba12de6dde2dff542bc976d4ff83610e2b04ae7",
+      "payment-sim_postgres-data",
+      "payment-sim_redis-data",
+      "resilience-sim-dev_foundation_data",
+      "resilience-sim-preprod_foundation_data",
+      "resilience-sim-prod_foundation_data",
+      "resilience-sim-sit_foundation_data",
+      "resilience-trivy-cache"
+    ],
+    "networks": [
+      "bridge",
+      "host",
+      "none",
+      "partner-integration-platform_default",
+      "payment-sim_default",
+      "resilience-sim-dev_ca_data",
+      "resilience-sim-dev_ca_gmt_data",
+      "resilience-sim-dev_ca_ledger_data",
+      "resilience-sim-dev_ca_private",
+      "resilience-sim-dev_ca_wire_data",
+      "resilience-sim-dev_customer_dmz",
+      "resilience-sim-dev_integration_dmz",
+      "resilience-sim-dev_us_data",
+      "resilience-sim-dev_us_gmt_data",
+      "resilience-sim-dev_us_ledger_data",
+      "resilience-sim-dev_us_private",
+      "resilience-sim-dev_us_wire_data",
+      "resilience-sim-preprod_ca_gmt_data",
+      "resilience-sim-preprod_ca_private",
+      "resilience-sim-prod_ca_gmt_data",
+      "resilience-sim-prod_ca_private",
+      "resilience-sim-sit_ca_gmt_data",
+      "resilience-sim-sit_ca_private",
+      "wbs00401-observability_app_a",
+      "wbs00401-observability_app_b",
+      "wbs00401-observability_telemetry_a",
+      "wbs00401-observability_telemetry_b"
+    ]
+  },
+  "after": {
+    "containers": [
+      "partner-kafka",
+      "payment-sim-app-1",
+      "payment-sim-migrate-1",
+      "payment-sim-outbox-1",
+      "payment-sim-postgres-1",
+      "payment-sim-redis-1",
+      "payment-sim-worker-1",
+      "resilience-sim-dev-authorized-probe-1",
+      "resilience-sim-dev-ca-app-probe-1",
+      "resilience-sim-dev-ca-authorized-probe-1",
+      "resilience-sim-dev-ca-data-probe-1",
+      "resilience-sim-dev-ca-gateway-1-1",
+      "resilience-sim-dev-ca-gateway-2-1",
+      "resilience-sim-dev-ca-gmt-app-1",
+      "resilience-sim-dev-ca-gmt-db-1",
+      "resilience-sim-dev-ca-ledger-app-1",
+      "resilience-sim-dev-ca-ledger-db-1",
+      "resilience-sim-dev-ca-regional-lb-1",
+      "resilience-sim-dev-ca-wire-app-1",
+      "resilience-sim-dev-ca-wire-db-1",
+      "resilience-sim-dev-dmz-probe-1",
+      "resilience-sim-dev-global-router-1",
+      "resilience-sim-dev-integration-probe-1",
+      "resilience-sim-dev-unauthorized-probe-1",
+      "resilience-sim-dev-us-app-probe-1",
+      "resilience-sim-dev-us-authorized-probe-1",
+      "resilience-sim-dev-us-data-probe-1",
+      "resilience-sim-dev-us-gateway-1-1",
+      "resilience-sim-dev-us-gmt-app-1",
+      "resilience-sim-dev-us-gmt-db-1",
+      "resilience-sim-dev-us-ledger-app-1",
+      "resilience-sim-dev-us-ledger-db-1",
+      "resilience-sim-dev-us-regional-lb-1",
+      "resilience-sim-dev-us-wire-app-1",
+      "resilience-sim-dev-us-wire-db-1",
+      "resilience-sim-preprod-ca-gmt-app-1",
+      "resilience-sim-preprod-ca-gmt-db-1",
+      "resilience-sim-prod-ca-gmt-app-1",
+      "resilience-sim-prod-ca-gmt-db-1",
+      "resilience-sim-sit-ca-gmt-app-1",
+      "resilience-sim-sit-ca-gmt-db-1",
+      "wbs00401-observability-otel-collector-1",
+      "wbs00401-observability-reference-a-1",
+      "wbs00401-observability-reference-b-1"
+    ],
+    "volumes": [
+      "2675fe006181f1bed9634d3d148f4691ef0330879df2ab3a06ce3bc0229dcda6",
+      "3f89eaee902abd7fa305eb520e85753b9f644556cbe0ce46f797452ef41e97c6",
+      "4c89088d474f02eff302bb600ec944483287fc92424e1833e471dd83c37c34cb",
+      "5f712bc6f469b90f670b6da0d04572f18d165b450fa5acc1a7db4842df4c21a3",
+      "687edbd568be3526b2cd28a6b78fba7ef97a52891a7f91b94d2c744c869a73c2",
+      "6c9f9a9cd893b46fe81160fecc8ef0287a49a002fe36564355bcec62e2065092",
+      "6dc8a469120f7e955412ae3f9ae6a64f333a9a5f515946eb4d76e9aeb50bb8f6",
+      "873e7e70b128bbe365aa0e01767d688935f5f21356e565eb07c45846bdb2a7a6",
+      "918a402630fd565dadd52707d65f200a1d72a82f504c1c451dbf12487a8dca0b",
+      "a57314666d674cb1a003d6aa09ce56005ee847ab8bc61bef87696474da61f1b4",
+      "a8a109a7672949825ab58e1fb6eb0054a6f99748bac1602d212f430c385af79d",
+      "d6f1f2c99ab40584bf01e91bbba12de6dde2dff542bc976d4ff83610e2b04ae7",
+      "payment-sim_postgres-data",
+      "payment-sim_redis-data",
+      "resilience-sim-dev_foundation_data",
+      "resilience-sim-preprod_foundation_data",
+      "resilience-sim-prod_foundation_data",
+      "resilience-sim-sit_foundation_data",
+      "resilience-trivy-cache"
+    ],
+    "networks": [
+      "bridge",
+      "host",
+      "none",
+      "partner-integration-platform_default",
+      "payment-sim_default",
+      "resilience-sim-dev_ca_data",
+      "resilience-sim-dev_ca_gmt_data",
+      "resilience-sim-dev_ca_ledger_data",
+      "resilience-sim-dev_ca_private",
+      "resilience-sim-dev_ca_wire_data",
+      "resilience-sim-dev_customer_dmz",
+      "resilience-sim-dev_integration_dmz",
+      "resilience-sim-dev_us_data",
+      "resilience-sim-dev_us_gmt_data",
+      "resilience-sim-dev_us_ledger_data",
+      "resilience-sim-dev_us_private",
+      "resilience-sim-dev_us_wire_data",
+      "resilience-sim-preprod_ca_gmt_data",
+      "resilience-sim-preprod_ca_private",
+      "resilience-sim-prod_ca_gmt_data",
+      "resilience-sim-prod_ca_private",
+      "resilience-sim-sit_ca_gmt_data",
+      "resilience-sim-sit_ca_private",
+      "wbs00401-observability_app_a",
+      "wbs00401-observability_app_b",
+      "wbs00401-observability_telemetry_a",
+      "wbs00401-observability_telemetry_b"
+    ]
+  },
+  "restored": true
+}
+=== WBS-006.05 HARNESS ACCEPTANCE ===
+{
+  "activity": "WBS-006.05",
+  "step": "2.6.3",
+  "status": "PASS",
+  "scenarios_passed": 5,
+  "commitment_attempts": 4,
+  "expected_lock_timeouts": 1,
+  "unique_successful_commitments": 2,
+  "duplicate_debits": 0,
+  "financial_discrepancies": 0,
+  "runtime_cleanup": "PASS",
+  "production_performance_certified": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "independent_security_clearance": false,
+  "security_risk_acceptance": false,
+  "governance_publication_authorized": false
+}
+=== FINAL SOURCE INTEGRITY ===
+09330c5df5c758509925fc2f9821b67c90bb40baf1a97e123209b69a528d14fc  scripts/engineering/postgresql/validate-ledger-concurrency.py
+e83a2eb20a6693c9d3c1823a1a15591f2470e4ea7e0c4f409fb34d14f7aaaef9  scripts/engineering/postgresql/validate-ledger-performance.py
+?? scripts/engineering/postgresql/validate-ledger-concurrency.py
+?? scripts/engineering/postgresql/validate-ledger-performance.py
+PASS: Controlled harness runtime validation completed

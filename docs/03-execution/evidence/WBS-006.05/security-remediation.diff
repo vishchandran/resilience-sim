@@ -1,0 +1,100 @@
+--- before-security-remediation
++++ after-security-remediation
+@@ -694,27 +694,24 @@
+                 committed += 1
+
+             else:
+-                reservation_id = uuid_literal(
+-                    operation["reservation_id"]
+-                )
+-
+-                operation_id = uuid_literal(
+-                    operation["operation_id"]
+-                )
+-
+-                journal_id = uuid_literal(
+-                    operation["journal_id"]
+-                )
+-
+-                event_id = uuid_literal(
+-                    operation["event_id"]
+-                )
++                variables = {
++                    key: str(UUID(operation[key]))
++                    for key in (
++                        "reservation_id",
++                        "operation_id",
++                        "journal_id",
++                        "event_id",
++                    )
++                }
+
+                 state = scalar(
+-                    "SELECT status FROM public.reservations "
+-                    "WHERE reservation_id = "
+-                    + reservation_id
+-                    + ";"
++                    """
++                    SELECT status
++                    FROM public.reservations
++                    WHERE reservation_id =
++                        :'reservation_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 assert state == "ACTIVE", (
+@@ -722,28 +719,37 @@
+                 )
+
+                 journal_count = scalar(
+-                    "SELECT count(*) FROM public.journals "
+-                    "WHERE operation_id = "
+-                    + operation_id
+-                    + " OR journal_id = "
+-                    + journal_id
+-                    + ";"
++                    """
++                    SELECT count(*)
++                    FROM public.journals
++                    WHERE operation_id =
++                        :'operation_id'::uuid
++                    OR journal_id =
++                        :'journal_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 event_count = scalar(
+-                    "SELECT count(*) FROM public.outbox_events "
+-                    "WHERE event_id = "
+-                    + event_id
+-                    + " OR aggregate_id = "
+-                    + journal_id
+-                    + ";"
++                    """
++                    SELECT count(*)
++                    FROM public.outbox_events
++                    WHERE event_id =
++                        :'event_id'::uuid
++                    OR aggregate_id =
++                        :'journal_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 line_count = scalar(
+-                    "SELECT count(*) FROM public.journal_lines "
+-                    "WHERE journal_id = "
+-                    + journal_id
+-                    + ";"
++                    """
++                    SELECT count(*)
++                    FROM public.journal_lines
++                    WHERE journal_id =
++                        :'journal_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 assert int(journal_count) == 0

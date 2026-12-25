@@ -1,0 +1,323 @@
+=== STEP 3.1.2C.6: CONTROLLED FAILURE-PATH REGRESSION ===
+Thu 24 Dec 2026 20:41:04 EST
+PASS: Source integrity: validate-ledger-concurrency.py
+PASS: Source integrity: validate-ledger-performance.py
+PASS: Source integrity: validate-ledger-clearing-comparison.py
+PASS: Source integrity: validate-ledger-cpu-sensitivity.py
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+=== ACTUAL PERFORMANCE FAILURE BRANCH ===
+=== PERFORMANCE TIER: 1 ===
+Customer state: posted= 1000.0000 reserved= 10.0000 available= 990.0000 version= 2
+Persistent PostgreSQL backend PIDs: [167]
+PASS: Database lock holder readiness confirmed
+{"tier": 1, "error": "canceling statement due to lock timeout", "sqlstate": "55P03", "operation_id": "2695ba6b-b0c8-48c5-9f88-57ddc81c7c6c", "error_context": "while locking tuple (0,2) in relation \"accounts\"\nSQL statement \"SELECT account_id\n    FROM public.accounts\n    WHERE account_id IN (\n        p_customer_account, p_clearing_account\n    )\n    ORDER BY account_id\n    FOR UPDATE\"\nPL/pgSQL function public.commit_reserved_funds(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 37 at PERFORM\nPL/pgSQL function pg_temp_2.measure_commitment(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 12 at assignment", "server_function_ms": 581.694, "returned_journal_id": null, "requested_journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287", "journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287", "client_ms": 584.436, "psql_statement_ms": 582.709}
+=== TIER MEASUREMENTS ===
+{
+  "workers": 1,
+  "requests": 1,
+  "successful": 0,
+  "technical_lock_timeouts": 1,
+  "unexpected_errors": 0,
+  "elapsed_seconds": 5.305,
+  "successful_commitments_per_second": 0.0,
+  "client": {
+    "count": 1,
+    "p50_ms": 584.436,
+    "p95_ms": 584.436,
+    "p99_ms": 584.436,
+    "max_ms": 584.436,
+    "mean_ms": 584.436
+  },
+  "psql_statement": {
+    "count": 1,
+    "p50_ms": 582.709,
+    "p95_ms": 582.709,
+    "p99_ms": 582.709,
+    "max_ms": 582.709,
+    "mean_ms": 582.709
+  },
+  "server_function": {
+    "count": 1,
+    "p50_ms": 581.694,
+    "p95_ms": 581.694,
+    "p99_ms": 581.694,
+    "max_ms": 581.694,
+    "mean_ms": 581.694
+  },
+  "resource_sample_count": 4,
+  "database_sample_count": 36,
+  "sampling_errors": [],
+  "highest_sampled_cpu_percent": 21.62,
+  "highest_sampled_memory_percent": 43.23,
+  "maximum_observed_active_workers": 1,
+  "maximum_observed_lock_waiters": 1,
+  "maximum_observed_blocked_workers": 1
+}
+{"tier": 1, "resource_sample": {"timestamp": 1798162874.988299, "cpu_percent": 21.62, "memory_percent": 36.18, "memory": "34.73MiB / 96MiB", "pids": "10"}}
+{"tier": 1, "resource_sample": {"timestamp": 1798162876.9947178, "cpu_percent": 17.63, "memory_percent": 36.76, "memory": "35.29MiB / 96MiB", "pids": "10"}}
+{"tier": 1, "resource_sample": {"timestamp": 1798162879.000432, "cpu_percent": 19.64, "memory_percent": 43.23, "memory": "41.5MiB / 96MiB", "pids": "12"}}
+{"tier": 1, "resource_sample": {"timestamp": 1798162881.023752, "cpu_percent": 0.03, "memory_percent": 33.77, "memory": "32.42MiB / 96MiB", "pids": "8"}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 1, "active_workers": 1, "blocked_workers": 1}}
+{"tier": 1, "database_sample": {"lock_waiters": 1, "active_workers": 1, "blocked_workers": 1}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 1, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+Customer state: posted= 1000.0000 reserved= 10.0000 available= 990.0000 version= 2
+=== FINANCIAL OUTCOME RECONCILIATION ===
+{
+  "workers": 1,
+  "requests": 1,
+  "successful": 0,
+  "technical_lock_timeouts": 1,
+  "unexpected_errors": 0,
+  "elapsed_seconds": 5.305,
+  "successful_commitments_per_second": 0.0,
+  "client": {
+    "count": 1,
+    "p50_ms": 584.436,
+    "p95_ms": 584.436,
+    "p99_ms": 584.436,
+    "max_ms": 584.436,
+    "mean_ms": 584.436
+  },
+  "psql_statement": {
+    "count": 1,
+    "p50_ms": 582.709,
+    "p95_ms": 582.709,
+    "p99_ms": 582.709,
+    "max_ms": 582.709,
+    "mean_ms": 582.709
+  },
+  "server_function": {
+    "count": 1,
+    "p50_ms": 581.694,
+    "p95_ms": 581.694,
+    "p99_ms": 581.694,
+    "max_ms": 581.694,
+    "mean_ms": 581.694
+  },
+  "resource_sample_count": 4,
+  "database_sample_count": 36,
+  "sampling_errors": [],
+  "highest_sampled_cpu_percent": 21.62,
+  "highest_sampled_memory_percent": 43.23,
+  "maximum_observed_active_workers": 1,
+  "maximum_observed_lock_waiters": 1,
+  "maximum_observed_blocked_workers": 1,
+  "financial_reconciliation": "PASS",
+  "active_failed_reservations": 1
+}
+PASS: PERF-1: Financial reconciliation
+PASS: Actual failure-handling branch reconciled
+=== FAILED COMMITMENT CONTROLS ===
+PASS: Failed commitment state: ACTIVE
+PASS: Failed commitment journal_count: 0
+PASS: Failed commitment event_count: 0
+PASS: Failed commitment line_count: 0
+Customer state: posted= 1000.0000 reserved= 10.0000 available= 990.0000 version= 2
+PASS: No financial mutation after lock timeout
+=== RETRY AND IDEMPOTENT REPLAY ===
+Customer state: posted= 990.0000 reserved= 0.0000 available= 990.0000 version= 3
+PASS: Retry successfully committed exactly once
+Customer state: posted= 990.0000 reserved= 0.0000 available= 990.0000 version= 3
+PASS: Idempotent replay caused no duplicate posting
+=== POSITIVE RECORD CONTROLS ===
+PASS: Committed state state: CONSUMED
+PASS: Committed state journal_count: 1
+PASS: Committed state event_count: 1
+PASS: Committed state line_count: 2
+=== ALTERNATE IDENTIFIER CONTROLS ===
+PASS: journal_count: alternate journal_id
+PASS: journal_count: alternate operation_id
+PASS: event_count: alternate event_id
+PASS: event_count: alternate transaction_id
+PASS: Journal UUID is not treated as outbox aggregate UUID
+=== FINAL FINANCIAL RECONCILIATION ===
+PASS: Negative available balances = 0
+PASS: Reservation balance discrepancies = 0
+PASS: Residual active reservations = 0
+PASS: Unbalanced journals = 0
+PASS: Duplicate debit commitments = 0
+PASS: Financial reconciliation passed
+PASS: Commitment journal without two lines = 0
+PASS: Commitment journal without exactly one outbox event = 0
+PASS: Consumed reservation without commitment = 0
+PASS: Released reservation with commitment = 0
+PASS: Orphan commitment outbox event = 0
+PASS: Commitment and outbox reconciliation passed
+PASS: Customer balance versus journal discrepancy = 0
+PASS: Clearing balance versus journal discrepancy = 0
+PASS: Commitment event unexpectedly published = 0
+Final journal, line and event counts: (2, 4, 1)
+PASS: CON-12: Final financial reconciliation
+PASS: Final financial reconciliation
+PASS: Runtime resource limits and continuity
+PASS: Runtime logs captured before cleanup
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.04",
+  "validation": "financial-commitments",
+  "checks_passed": 9,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+PASS: Container, volume and network inventory restored
+=== FINAL REGRESSION SUMMARY ===
+{
+  "activity": "WBS-006.05",
+  "status": "FAILURE_PATH_REGRESSION_PASS",
+  "checks_passed": 19,
+  "checks_failed": 0,
+  "checks": [
+    "Actual failure-handling branch reconciled",
+    "Failed commitment state: ACTIVE",
+    "Failed commitment journal_count: 0",
+    "Failed commitment event_count: 0",
+    "Failed commitment line_count: 0",
+    "No financial mutation after lock timeout",
+    "Retry successfully committed exactly once",
+    "Idempotent replay caused no duplicate posting",
+    "Committed state state: CONSUMED",
+    "Committed state journal_count: 1",
+    "Committed state event_count: 1",
+    "Committed state line_count: 2",
+    "journal_count: alternate journal_id",
+    "journal_count: alternate operation_id",
+    "event_count: alternate event_id",
+    "event_count: alternate transaction_id",
+    "Journal UUID is not treated as outbox aggregate UUID",
+    "Final financial reconciliation",
+    "Container, volume and network inventory restored"
+  ],
+  "performance_source_sha256": "8c82b6bd1e8f880e29e2f2ad556fcecaf822afc05731aefc606b6edd96b68156",
+  "actual_failure_branch_executed": true,
+  "controlled_lock_timeout": {
+    "error": "canceling statement due to lock timeout",
+    "sqlstate": "55P03",
+    "operation_id": "2695ba6b-b0c8-48c5-9f88-57ddc81c7c6c",
+    "error_context": "while locking tuple (0,2) in relation \"accounts\"\nSQL statement \"SELECT account_id\n    FROM public.accounts\n    WHERE account_id IN (\n        p_customer_account, p_clearing_account\n    )\n    ORDER BY account_id\n    FOR UPDATE\"\nPL/pgSQL function public.commit_reserved_funds(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 37 at PERFORM\nPL/pgSQL function pg_temp_2.measure_commitment(uuid,uuid,uuid,uuid,uuid,text,uuid,uuid,text) line 12 at assignment",
+    "server_function_ms": 581.694,
+    "returned_journal_id": null,
+    "requested_journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "client_ms": 584.436,
+    "psql_statement_ms": 582.709
+  },
+  "retry": {
+    "error": null,
+    "sqlstate": "00000",
+    "operation_id": "2695ba6b-b0c8-48c5-9f88-57ddc81c7c6c",
+    "error_context": null,
+    "server_function_ms": 88.857,
+    "returned_journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "requested_journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "client_ms": 90.736,
+    "psql_statement_ms": 90.022
+  },
+  "replay": {
+    "error": null,
+    "sqlstate": "00000",
+    "operation_id": "2695ba6b-b0c8-48c5-9f88-57ddc81c7c6c",
+    "error_context": null,
+    "server_function_ms": 1.077,
+    "returned_journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "requested_journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "journal_id": "2645234f-36ec-41ca-b102-b34b39bb8287",
+    "client_ms": 71.543,
+    "psql_statement_ms": 70.724
+  },
+  "tier_reconciliation": {
+    "workers": 1,
+    "requests": 1,
+    "successful": 0,
+    "technical_lock_timeouts": 1,
+    "unexpected_errors": 0,
+    "elapsed_seconds": 5.305,
+    "successful_commitments_per_second": 0.0,
+    "client": {
+      "count": 1,
+      "p50_ms": 584.436,
+      "p95_ms": 584.436,
+      "p99_ms": 584.436,
+      "max_ms": 584.436,
+      "mean_ms": 584.436
+    },
+    "psql_statement": {
+      "count": 1,
+      "p50_ms": 582.709,
+      "p95_ms": 582.709,
+      "p99_ms": 582.709,
+      "max_ms": 582.709,
+      "mean_ms": 582.709
+    },
+    "server_function": {
+      "count": 1,
+      "p50_ms": 581.694,
+      "p95_ms": 581.694,
+      "p99_ms": 581.694,
+      "max_ms": 581.694,
+      "mean_ms": 581.694
+    },
+    "resource_sample_count": 4,
+    "database_sample_count": 36,
+    "sampling_errors": [],
+    "highest_sampled_cpu_percent": 21.62,
+    "highest_sampled_memory_percent": 43.23,
+    "maximum_observed_active_workers": 1,
+    "maximum_observed_lock_waiters": 1,
+    "maximum_observed_blocked_workers": 1,
+    "financial_reconciliation": "PASS",
+    "active_failed_reservations": 1
+  },
+  "final_financial_reconciliation": "PASS",
+  "runtime_cleanup": "PASS",
+  "full_performance_rerun": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "governance_publication_authorized": false
+}
+=== EVIDENCE CHECKSUMS ===
+6d0df7b4e53c174711976ddf8dd43f8200b3a74493a632282e641281c55c1a89  /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/failure-path-regression.json
+a9705d5bd126e0d4099f13b4e22dedd06d48fc86f46f8244357f84025807ca13  /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/failure-path-postgresql.log
+=== TRACKED FILE INTEGRITY ===
+?? scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+?? scripts/engineering/postgresql/validate-ledger-concurrency.py
+?? scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+?? scripts/engineering/postgresql/validate-ledger-performance.py
+PASS: Step 3.1.2C.6 complete

@@ -1,0 +1,21 @@
+{
+  "activity": "WBS-006.05",
+  "implementation": [
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-concurrency.py",
+      "sha256": "09330c5df5c758509925fc2f9821b67c90bb40baf1a97e123209b69a528d14fc"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-performance.py",
+      "sha256": "8c82b6bd1e8f880e29e2f2ad556fcecaf822afc05731aefc606b6edd96b68156"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-clearing-comparison.py",
+      "sha256": "12b58524562e15872776aa96c94778cc19884d5d53e8c188d941eea21c3ebd98"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py",
+      "sha256": "a78cca27dd2cf3ddf25ae775cd5f363c62123c6ea8241246a5fccabfcfffd82f"
+    }
+  ]
+}

@@ -1,0 +1,1017 @@
+=== STATIC VALIDATION ===
+PASS: Python syntax
+c011178b60dc794b4f06c40a32d8324a079eab9f4e427b94c7e65fdcc329e6df  scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+=== CPU SENSITIVITY RUNTIME VALIDATION ===
+PASS: Validated source integrity
+
+=== CPU SENSITIVITY: SHARED / 0.50 CPU ===
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+{"container": "wbs00605-perf-c2fdfe86b3", "cpu_allocation": 0.25, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+{"container": "wbs00605-perf-c2fdfe86b3", "cpu_allocation": 0.5, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+PASS: Temporary 0.50 CPU allocation
+{
+  "max_connections": 10,
+  "superuser_reserved_connections": 3,
+  "additional_reserved_connections": 0,
+  "ordinary_connection_capacity": 7
+}
+=== PERFORMANCE TIER: 6 ===
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+=== CLEARING DISTRIBUTION ===
+{
+  "scenario": "shared",
+  "workers": 6,
+  "clearing_accounts": 1,
+  "operations_per_worker": 30
+}
+Persistent PostgreSQL backend PIDs: [1583, 1590, 1596, 1603, 1610, 1617]
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3802fc07-c287-44a0-8184-34a7ffe2771e", "error_context": null, "server_function_ms": 54.679, "returned_journal_id": "8ac1356e-45e8-4097-b4db-ed812f93053c", "requested_journal_id": "8ac1356e-45e8-4097-b4db-ed812f93053c", "journal_id": "8ac1356e-45e8-4097-b4db-ed812f93053c", "client_ms": 56.917, "psql_statement_ms": 55.774}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0bfc1169-3e22-4339-9ee0-d79851e38e6b", "error_context": null, "server_function_ms": 110.681, "returned_journal_id": "5f7959ba-cf56-410a-8881-e2be56280d08", "requested_journal_id": "5f7959ba-cf56-410a-8881-e2be56280d08", "journal_id": "5f7959ba-cf56-410a-8881-e2be56280d08", "client_ms": 111.771, "psql_statement_ms": 111.037}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ec20d5a3-5c13-4d00-9170-80f852f8b68f", "error_context": null, "server_function_ms": 9.185, "returned_journal_id": "32de5995-e1b6-4fdb-9dd3-3b72a3874091", "requested_journal_id": "32de5995-e1b6-4fdb-9dd3-3b72a3874091", "journal_id": "32de5995-e1b6-4fdb-9dd3-3b72a3874091", "client_ms": 11.469, "psql_statement_ms": 9.529}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d8edbe8a-9ebb-4aca-b90e-386db3be1556", "error_context": null, "server_function_ms": 65.085, "returned_journal_id": "340df0c7-bac9-4bce-a001-e128e8712b8d", "requested_journal_id": "340df0c7-bac9-4bce-a001-e128e8712b8d", "journal_id": "340df0c7-bac9-4bce-a001-e128e8712b8d", "client_ms": 66.002, "psql_statement_ms": 65.473}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "23fb88eb-f589-40cd-87b9-8a5b31ae9407", "error_context": null, "server_function_ms": 8.024, "returned_journal_id": "d6ad5260-1e8d-4761-bb83-002781c7fdd0", "requested_journal_id": "d6ad5260-1e8d-4761-bb83-002781c7fdd0", "journal_id": "d6ad5260-1e8d-4761-bb83-002781c7fdd0", "client_ms": 9.965, "psql_statement_ms": 8.382}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4db40afa-3af5-4560-99cd-c3f047f4c8d7", "error_context": null, "server_function_ms": 8.279, "returned_journal_id": "e579ef93-f248-4f67-b93e-fe021b02f6b2", "requested_journal_id": "e579ef93-f248-4f67-b93e-fe021b02f6b2", "journal_id": "e579ef93-f248-4f67-b93e-fe021b02f6b2", "client_ms": 10.167, "psql_statement_ms": 8.612}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "bb03ca06-1511-4cc7-8b62-6c7d40105651", "error_context": null, "server_function_ms": 7.455, "returned_journal_id": "8acd7715-9742-4ed4-a3b5-502e96531fda", "requested_journal_id": "8acd7715-9742-4ed4-a3b5-502e96531fda", "journal_id": "8acd7715-9742-4ed4-a3b5-502e96531fda", "client_ms": 8.228, "psql_statement_ms": 7.763}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ec5ad03a-ab4b-40ed-995b-b43dd7710145", "error_context": null, "server_function_ms": 5.11, "returned_journal_id": "3ea6a3bd-273b-41b3-b28a-cfcec11958fc", "requested_journal_id": "3ea6a3bd-273b-41b3-b28a-cfcec11958fc", "journal_id": "3ea6a3bd-273b-41b3-b28a-cfcec11958fc", "client_ms": 5.871, "psql_statement_ms": 5.41}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cc3decdf-da9b-4df8-ae33-3427e027d510", "error_context": null, "server_function_ms": 4.95, "returned_journal_id": "cec86d41-058b-4a43-bb21-bdad29f18b76", "requested_journal_id": "cec86d41-058b-4a43-bb21-bdad29f18b76", "journal_id": "cec86d41-058b-4a43-bb21-bdad29f18b76", "client_ms": 5.73, "psql_statement_ms": 5.295}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e520af30-7d45-48ee-b9cf-fd0c70239845", "error_context": null, "server_function_ms": 58.239, "returned_journal_id": "025ab542-5b03-4aa3-b32c-9318a086042e", "requested_journal_id": "025ab542-5b03-4aa3-b32c-9318a086042e", "journal_id": "025ab542-5b03-4aa3-b32c-9318a086042e", "client_ms": 59.063, "psql_statement_ms": 58.6}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ccf17726-7038-4ee2-898b-a5dd0916d2f7", "error_context": null, "server_function_ms": 5.155, "returned_journal_id": "089d59fc-1314-44bc-be9f-b08fb03551c4", "requested_journal_id": "089d59fc-1314-44bc-be9f-b08fb03551c4", "journal_id": "089d59fc-1314-44bc-be9f-b08fb03551c4", "client_ms": 5.921, "psql_statement_ms": 5.449}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8151e15a-4975-4255-a319-9328e71b0cde", "error_context": null, "server_function_ms": 4.774, "returned_journal_id": "3bed23f7-2bed-4d04-8044-70229dd71c4b", "requested_journal_id": "3bed23f7-2bed-4d04-8044-70229dd71c4b", "journal_id": "3bed23f7-2bed-4d04-8044-70229dd71c4b", "client_ms": 5.459, "psql_statement_ms": 5.045}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "87899372-1c74-4837-b735-68f38ba938d5", "error_context": null, "server_function_ms": 4.834, "returned_journal_id": "02df9f2d-d40d-4579-a652-8cad5bbe4dd7", "requested_journal_id": "02df9f2d-d40d-4579-a652-8cad5bbe4dd7", "journal_id": "02df9f2d-d40d-4579-a652-8cad5bbe4dd7", "client_ms": 5.556, "psql_statement_ms": 5.104}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "36ff9082-3596-479f-837f-1fdfcdd7c9fd", "error_context": null, "server_function_ms": 4.727, "returned_journal_id": "fa0b3d86-f824-495d-8e2e-63bdb408bacb", "requested_journal_id": "fa0b3d86-f824-495d-8e2e-63bdb408bacb", "journal_id": "fa0b3d86-f824-495d-8e2e-63bdb408bacb", "client_ms": 5.44, "psql_statement_ms": 4.988}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "33456e19-2f03-41fb-a483-1a475cf3d4b0", "error_context": null, "server_function_ms": 4.599, "returned_journal_id": "1e5bcade-f743-435f-a9a7-4d22ddd21135", "requested_journal_id": "1e5bcade-f743-435f-a9a7-4d22ddd21135", "journal_id": "1e5bcade-f743-435f-a9a7-4d22ddd21135", "client_ms": 5.311, "psql_statement_ms": 4.886}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "35441fdb-72dd-4568-8667-3bc854501457", "error_context": null, "server_function_ms": 4.676, "returned_journal_id": "29dbf6b9-dd71-4d40-8059-8f6c4950f856", "requested_journal_id": "29dbf6b9-dd71-4d40-8059-8f6c4950f856", "journal_id": "29dbf6b9-dd71-4d40-8059-8f6c4950f856", "client_ms": 5.421, "psql_statement_ms": 4.951}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "98a07127-bcac-45bb-9578-eed3703492d9", "error_context": null, "server_function_ms": 4.618, "returned_journal_id": "deaae34c-a394-4171-92cd-b635b9e78121", "requested_journal_id": "deaae34c-a394-4171-92cd-b635b9e78121", "journal_id": "deaae34c-a394-4171-92cd-b635b9e78121", "client_ms": 5.36, "psql_statement_ms": 4.897}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "bb758536-6715-4b75-ada8-831a16000deb", "error_context": null, "server_function_ms": 4.872, "returned_journal_id": "686a7092-33a1-40d8-8df0-b9b24efb328b", "requested_journal_id": "686a7092-33a1-40d8-8df0-b9b24efb328b", "journal_id": "686a7092-33a1-40d8-8df0-b9b24efb328b", "client_ms": 5.568, "psql_statement_ms": 5.136}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "78268a50-0187-4e27-bab0-ca08910e8328", "error_context": null, "server_function_ms": 57.791, "returned_journal_id": "8e55ad34-7362-4263-9ea8-159babc65ba6", "requested_journal_id": "8e55ad34-7362-4263-9ea8-159babc65ba6", "journal_id": "8e55ad34-7362-4263-9ea8-159babc65ba6", "client_ms": 58.67, "psql_statement_ms": 58.107}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4cb528b5-7285-4cbc-9ac0-73bf2bfc7ade", "error_context": null, "server_function_ms": 4.795, "returned_journal_id": "10910231-a7c4-430c-9287-95cb75b71d41", "requested_journal_id": "10910231-a7c4-430c-9287-95cb75b71d41", "journal_id": "10910231-a7c4-430c-9287-95cb75b71d41", "client_ms": 5.548, "psql_statement_ms": 5.102}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "17519861-9273-4f84-8dff-d73026201797", "error_context": null, "server_function_ms": 4.821, "returned_journal_id": "800d13db-5b80-42aa-8b12-a0bbaa38851f", "requested_journal_id": "800d13db-5b80-42aa-8b12-a0bbaa38851f", "journal_id": "800d13db-5b80-42aa-8b12-a0bbaa38851f", "client_ms": 5.553, "psql_statement_ms": 5.101}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c7510c48-73f8-4ec0-a606-e2af0b15233a", "error_context": null, "server_function_ms": 4.588, "returned_journal_id": "424ef62c-ae68-4386-accd-29e6d3fa06e5", "requested_journal_id": "424ef62c-ae68-4386-accd-29e6d3fa06e5", "journal_id": "424ef62c-ae68-4386-accd-29e6d3fa06e5", "client_ms": 5.457, "psql_statement_ms": 4.894}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "76972cf3-b493-421a-843c-855be126c300", "error_context": null, "server_function_ms": 4.842, "returned_journal_id": "da66898c-dbfe-420d-8335-03a26419f14b", "requested_journal_id": "da66898c-dbfe-420d-8335-03a26419f14b", "journal_id": "da66898c-dbfe-420d-8335-03a26419f14b", "client_ms": 5.539, "psql_statement_ms": 5.12}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "29acb681-3e47-47e0-b02b-43fc171d80e2", "error_context": null, "server_function_ms": 4.996, "returned_journal_id": "3c643ada-e1a6-488c-8df6-b353834fc375", "requested_journal_id": "3c643ada-e1a6-488c-8df6-b353834fc375", "journal_id": "3c643ada-e1a6-488c-8df6-b353834fc375", "client_ms": 5.739, "psql_statement_ms": 5.285}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "45f025af-e65c-48f3-b5b5-06ae3cc9791d", "error_context": null, "server_function_ms": 4.796, "returned_journal_id": "9b2e404f-402e-41bd-8eaa-8a9ec70e8d5c", "requested_journal_id": "9b2e404f-402e-41bd-8eaa-8a9ec70e8d5c", "journal_id": "9b2e404f-402e-41bd-8eaa-8a9ec70e8d5c", "client_ms": 5.554, "psql_statement_ms": 5.095}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1f40df9c-6ae7-4a76-8f4d-ca6e512a4089", "error_context": null, "server_function_ms": 62.31, "returned_journal_id": "2af599da-276c-41e1-858c-f03b106aa6f7", "requested_journal_id": "2af599da-276c-41e1-858c-f03b106aa6f7", "journal_id": "2af599da-276c-41e1-858c-f03b106aa6f7", "client_ms": 63.191, "psql_statement_ms": 62.7}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4620fd4b-d873-496a-a1b9-3149840cc91c", "error_context": null, "server_function_ms": 4.821, "returned_journal_id": "97a5a9a4-3af3-4b34-add8-cf9bda874f83", "requested_journal_id": "97a5a9a4-3af3-4b34-add8-cf9bda874f83", "journal_id": "97a5a9a4-3af3-4b34-add8-cf9bda874f83", "client_ms": 5.685, "psql_statement_ms": 5.155}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d1526afc-f38c-4bd0-87a8-8c6696674a4e", "error_context": null, "server_function_ms": 4.85, "returned_journal_id": "3eac5e3a-2d27-4ab6-9cd6-6f334088a112", "requested_journal_id": "3eac5e3a-2d27-4ab6-9cd6-6f334088a112", "journal_id": "3eac5e3a-2d27-4ab6-9cd6-6f334088a112", "client_ms": 5.55, "psql_statement_ms": 5.123}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "dc013f4a-1317-4036-9ac7-df0b365fd85a", "error_context": null, "server_function_ms": 4.735, "returned_journal_id": "0173230d-16dc-424f-b237-19de2ef8922d", "requested_journal_id": "0173230d-16dc-424f-b237-19de2ef8922d", "journal_id": "0173230d-16dc-424f-b237-19de2ef8922d", "client_ms": 5.45, "psql_statement_ms": 5.012}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b54f8f8c-262e-463b-a071-7254aaf074ad", "error_context": null, "server_function_ms": 4.667, "returned_journal_id": "4538e5e8-6a48-407c-ad86-d5bbf3dcce71", "requested_journal_id": "4538e5e8-6a48-407c-ad86-d5bbf3dcce71", "journal_id": "4538e5e8-6a48-407c-ad86-d5bbf3dcce71", "client_ms": 5.348, "psql_statement_ms": 4.938}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f983fd32-2a94-4a4b-996c-cae5c1cc3747", "error_context": null, "server_function_ms": 160.986, "returned_journal_id": "aa488419-e4b9-4c02-bae2-6457d72a991e", "requested_journal_id": "aa488419-e4b9-4c02-bae2-6457d72a991e", "journal_id": "aa488419-e4b9-4c02-bae2-6457d72a991e", "client_ms": 162.822, "psql_statement_ms": 161.839}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c975bf26-6e81-4a5e-b148-b90759fbc60c", "error_context": null, "server_function_ms": 10.389, "returned_journal_id": "30934391-c2af-448f-be5b-c28ae915b50e", "requested_journal_id": "30934391-c2af-448f-be5b-c28ae915b50e", "journal_id": "30934391-c2af-448f-be5b-c28ae915b50e", "client_ms": 11.694, "psql_statement_ms": 10.805}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "14598aee-ef04-47ac-adb1-a15f2fcce602", "error_context": null, "server_function_ms": 10.281, "returned_journal_id": "1b35506d-760a-4503-8f08-04e47569ca29", "requested_journal_id": "1b35506d-760a-4503-8f08-04e47569ca29", "journal_id": "1b35506d-760a-4503-8f08-04e47569ca29", "client_ms": 11.085, "psql_statement_ms": 10.609}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "522e53c6-00c9-43be-b4bc-4ff9bfb45c77", "error_context": null, "server_function_ms": 64.709, "returned_journal_id": "ac7ffb02-3b1c-4828-acd9-917f19267e5e", "requested_journal_id": "ac7ffb02-3b1c-4828-acd9-917f19267e5e", "journal_id": "ac7ffb02-3b1c-4828-acd9-917f19267e5e", "client_ms": 65.527, "psql_statement_ms": 65.024}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c47248b3-affa-40cf-a0ce-13e1fbdd56ea", "error_context": null, "server_function_ms": 9.013, "returned_journal_id": "e1a6853d-8d29-49dc-ac25-7b55913d4d51", "requested_journal_id": "e1a6853d-8d29-49dc-ac25-7b55913d4d51", "journal_id": "e1a6853d-8d29-49dc-ac25-7b55913d4d51", "client_ms": 9.774, "psql_statement_ms": 9.318}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "6d973009-2ae4-4740-9caa-18583ca82231", "error_context": null, "server_function_ms": 9.865, "returned_journal_id": "85af0b27-4cb9-4679-9032-38bd946b3771", "requested_journal_id": "85af0b27-4cb9-4679-9032-38bd946b3771", "journal_id": "85af0b27-4cb9-4679-9032-38bd946b3771", "client_ms": 10.636, "psql_statement_ms": 10.168}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "647f48b6-473d-4b6f-a51a-99e340331f53", "error_context": null, "server_function_ms": 4.958, "returned_journal_id": "810a46f6-4e9a-4e81-b031-3d615f4d16e1", "requested_journal_id": "810a46f6-4e9a-4e81-b031-3d615f4d16e1", "journal_id": "810a46f6-4e9a-4e81-b031-3d615f4d16e1", "client_ms": 5.769, "psql_statement_ms": 5.29}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "17cb1481-0e16-4799-8952-2c131a74a0df", "error_context": null, "server_function_ms": 5.212, "returned_journal_id": "3cb284d8-7028-4261-b6fb-6dc17a4d0100", "requested_journal_id": "3cb284d8-7028-4261-b6fb-6dc17a4d0100", "journal_id": "3cb284d8-7028-4261-b6fb-6dc17a4d0100", "client_ms": 5.95, "psql_statement_ms": 5.491}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "81c8e0e2-6472-4e0a-8c0b-4b266da40158", "error_context": null, "server_function_ms": 4.851, "returned_journal_id": "5651aa90-580d-4f28-945e-54126854cd1f", "requested_journal_id": "5651aa90-580d-4f28-945e-54126854cd1f", "journal_id": "5651aa90-580d-4f28-945e-54126854cd1f", "client_ms": 5.569, "psql_statement_ms": 5.136}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a2d4626b-04bb-4ffe-8e07-6177a666fe11", "error_context": null, "server_function_ms": 58.475, "returned_journal_id": "aef7a2a5-c9ee-4915-9e81-c742fe95988a", "requested_journal_id": "aef7a2a5-c9ee-4915-9e81-c742fe95988a", "journal_id": "aef7a2a5-c9ee-4915-9e81-c742fe95988a", "client_ms": 59.293, "psql_statement_ms": 58.829}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "76ae7f20-1164-4548-9014-eed5ca2c6a3f", "error_context": null, "server_function_ms": 5.003, "returned_journal_id": "2fbef214-386a-4f8c-a115-76c8c8010c1e", "requested_journal_id": "2fbef214-386a-4f8c-a115-76c8c8010c1e", "journal_id": "2fbef214-386a-4f8c-a115-76c8c8010c1e", "client_ms": 5.77, "psql_statement_ms": 5.297}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5afb1d29-4f84-4433-ba2f-6054d91a785a", "error_context": null, "server_function_ms": 4.753, "returned_journal_id": "67de2ed4-7c18-49a9-b444-37fedc34584a", "requested_journal_id": "67de2ed4-7c18-49a9-b444-37fedc34584a", "journal_id": "67de2ed4-7c18-49a9-b444-37fedc34584a", "client_ms": 5.488, "psql_statement_ms": 5.034}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ccc6a04f-3d7b-4f60-9212-4b4ca4f5c9fc", "error_context": null, "server_function_ms": 4.743, "returned_journal_id": "41554760-4459-4058-81d8-d7fd349139b9", "requested_journal_id": "41554760-4459-4058-81d8-d7fd349139b9", "journal_id": "41554760-4459-4058-81d8-d7fd349139b9", "client_ms": 5.456, "psql_statement_ms": 5.022}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "098866c9-dcd4-4014-bdac-3fd5051f8e8a", "error_context": null, "server_function_ms": 4.656, "returned_journal_id": "8bf79fec-4af4-445a-aa9f-c110ee1834b0", "requested_journal_id": "8bf79fec-4af4-445a-aa9f-c110ee1834b0", "journal_id": "8bf79fec-4af4-445a-aa9f-c110ee1834b0", "client_ms": 5.373, "psql_statement_ms": 4.928}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "342d9c66-6225-4de5-92aa-f8adcec94254", "error_context": null, "server_function_ms": 4.643, "returned_journal_id": "634d6940-1f10-4a0e-9b3c-ebfd9e5bbc62", "requested_journal_id": "634d6940-1f10-4a0e-9b3c-ebfd9e5bbc62", "journal_id": "634d6940-1f10-4a0e-9b3c-ebfd9e5bbc62", "client_ms": 5.443, "psql_statement_ms": 4.949}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2d850ad3-0cc6-48da-863f-22a992aed8b7", "error_context": null, "server_function_ms": 4.485, "returned_journal_id": "10468850-2890-463e-92c4-6621505a817c", "requested_journal_id": "10468850-2890-463e-92c4-6621505a817c", "journal_id": "10468850-2890-463e-92c4-6621505a817c", "client_ms": 5.205, "psql_statement_ms": 4.752}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "fccc2b4f-5a10-4655-b0b4-8ef9ba2b2479", "error_context": null, "server_function_ms": 4.901, "returned_journal_id": "0be0a746-abeb-4eef-91b0-a09306197b11", "requested_journal_id": "0be0a746-abeb-4eef-91b0-a09306197b11", "journal_id": "0be0a746-abeb-4eef-91b0-a09306197b11", "client_ms": 5.596, "psql_statement_ms": 5.177}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "47ad47c0-827a-4d2d-ac07-84ab1780f643", "error_context": null, "server_function_ms": 57.249, "returned_journal_id": "2d24f1b7-7d0d-4160-a9dd-6597acfc2156", "requested_journal_id": "2d24f1b7-7d0d-4160-a9dd-6597acfc2156", "journal_id": "2d24f1b7-7d0d-4160-a9dd-6597acfc2156", "client_ms": 58.098, "psql_statement_ms": 57.61}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d85dfdab-2d9d-412b-95f8-591f47cf38f7", "error_context": null, "server_function_ms": 5.201, "returned_journal_id": "12abdde9-4a02-4e54-a5db-ddae94e5cb62", "requested_journal_id": "12abdde9-4a02-4e54-a5db-ddae94e5cb62", "journal_id": "12abdde9-4a02-4e54-a5db-ddae94e5cb62", "client_ms": 5.996, "psql_statement_ms": 5.485}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "683cb9c4-f0ef-440d-ae1d-f278db157e4a", "error_context": null, "server_function_ms": 4.874, "returned_journal_id": "1827b99f-0ba0-45fa-8ac0-9a5f23a8df53", "requested_journal_id": "1827b99f-0ba0-45fa-8ac0-9a5f23a8df53", "journal_id": "1827b99f-0ba0-45fa-8ac0-9a5f23a8df53", "client_ms": 5.558, "psql_statement_ms": 5.145}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d3aa8998-5ca8-479b-850e-b053751cab51", "error_context": null, "server_function_ms": 4.865, "returned_journal_id": "f0d9534b-e676-48ce-a8d6-3f49dbe70445", "requested_journal_id": "f0d9534b-e676-48ce-a8d6-3f49dbe70445", "journal_id": "f0d9534b-e676-48ce-a8d6-3f49dbe70445", "client_ms": 5.568, "psql_statement_ms": 5.147}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f0ce055a-112f-4bfd-a8a0-b66f7fa78992", "error_context": null, "server_function_ms": 4.803, "returned_journal_id": "3228b326-8e5a-4047-a1a0-3e01da24c05a", "requested_journal_id": "3228b326-8e5a-4047-a1a0-3e01da24c05a", "journal_id": "3228b326-8e5a-4047-a1a0-3e01da24c05a", "client_ms": 5.548, "psql_statement_ms": 5.076}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "38eb86ab-d02f-4efa-91e4-49595c64539b", "error_context": null, "server_function_ms": 4.831, "returned_journal_id": "13fbfb25-c9ca-4c28-a8d5-d561c3c3f343", "requested_journal_id": "13fbfb25-c9ca-4c28-a8d5-d561c3c3f343", "journal_id": "13fbfb25-c9ca-4c28-a8d5-d561c3c3f343", "client_ms": 5.53, "psql_statement_ms": 5.11}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a1cee607-e533-4d9d-a550-3f551b7c85ec", "error_context": null, "server_function_ms": 4.821, "returned_journal_id": "8d39fea3-d437-4a48-ae56-960ea92125ed", "requested_journal_id": "8d39fea3-d437-4a48-ae56-960ea92125ed", "journal_id": "8d39fea3-d437-4a48-ae56-960ea92125ed", "client_ms": 5.582, "psql_statement_ms": 5.097}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3bdac757-4696-4a94-b3c9-35959946cc5e", "error_context": null, "server_function_ms": 4.861, "returned_journal_id": "44aa63f9-8da8-4abe-82e0-b0625de66275", "requested_journal_id": "44aa63f9-8da8-4abe-82e0-b0625de66275", "journal_id": "44aa63f9-8da8-4abe-82e0-b0625de66275", "client_ms": 5.581, "psql_statement_ms": 5.128}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f40c3e6b-0ecc-4de7-8b1c-ef547d530349", "error_context": null, "server_function_ms": 62.658, "returned_journal_id": "fa479394-cfd5-4ac3-a152-5749a37c7772", "requested_journal_id": "fa479394-cfd5-4ac3-a152-5749a37c7772", "journal_id": "fa479394-cfd5-4ac3-a152-5749a37c7772", "client_ms": 63.372, "psql_statement_ms": 62.939}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5972bfe4-da0d-4539-849e-5425fdcc8539", "error_context": null, "server_function_ms": 4.867, "returned_journal_id": "9fb396b1-7677-480a-8ad5-ba5aa5d5e734", "requested_journal_id": "9fb396b1-7677-480a-8ad5-ba5aa5d5e734", "journal_id": "9fb396b1-7677-480a-8ad5-ba5aa5d5e734", "client_ms": 5.607, "psql_statement_ms": 5.146}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4d4d3e7d-e59d-4f47-b331-c6eac6c363a6", "error_context": null, "server_function_ms": 4.737, "returned_journal_id": "4ae45e72-9f1e-4567-b7d9-de932392d1b3", "requested_journal_id": "4ae45e72-9f1e-4567-b7d9-de932392d1b3", "journal_id": "4ae45e72-9f1e-4567-b7d9-de932392d1b3", "client_ms": 5.422, "psql_statement_ms": 5.014}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3513682a-e873-4bad-8253-d34c223760a3", "error_context": null, "server_function_ms": 4.779, "returned_journal_id": "3f814791-a2bf-478f-8940-669e38ede123", "requested_journal_id": "3f814791-a2bf-478f-8940-669e38ede123", "journal_id": "3f814791-a2bf-478f-8940-669e38ede123", "client_ms": 5.494, "psql_statement_ms": 5.062}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "25b3733e-1e98-41d7-9e53-e45a9b5e97c6", "error_context": null, "server_function_ms": 3.673, "returned_journal_id": "d5c98e44-c9aa-4572-b7b6-c0cfe2b598ed", "requested_journal_id": "d5c98e44-c9aa-4572-b7b6-c0cfe2b598ed", "journal_id": "d5c98e44-c9aa-4572-b7b6-c0cfe2b598ed", "client_ms": 4.353, "psql_statement_ms": 3.93}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "140498bd-f274-4f58-bea5-314e2a3b9a8e", "error_context": null, "server_function_ms": 46.695, "returned_journal_id": "5ade7752-4212-4fdd-8f92-f1c85d433cb4", "requested_journal_id": "5ade7752-4212-4fdd-8f92-f1c85d433cb4", "journal_id": "5ade7752-4212-4fdd-8f92-f1c85d433cb4", "client_ms": 48.794, "psql_statement_ms": 47.636}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "29275940-a18f-45b6-a6af-0f5be02e545e", "error_context": null, "server_function_ms": 117.057, "returned_journal_id": "6a465b32-1436-4190-89b1-e024b5ae8a26", "requested_journal_id": "6a465b32-1436-4190-89b1-e024b5ae8a26", "journal_id": "6a465b32-1436-4190-89b1-e024b5ae8a26", "client_ms": 118.123, "psql_statement_ms": 117.454}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2cf3ee21-87fa-47d1-9e97-44cd3c3fae23", "error_context": null, "server_function_ms": 10.585, "returned_journal_id": "4fa70b9b-9863-4129-8b7e-1f161b9f6602", "requested_journal_id": "4fa70b9b-9863-4129-8b7e-1f161b9f6602", "journal_id": "4fa70b9b-9863-4129-8b7e-1f161b9f6602", "client_ms": 11.437, "psql_statement_ms": 10.947}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ade7fcdc-d55e-41c6-b3c2-8759a68bb04f", "error_context": null, "server_function_ms": 64.823, "returned_journal_id": "89abd415-3fa6-4543-b956-1a81d05a3c4d", "requested_journal_id": "89abd415-3fa6-4543-b956-1a81d05a3c4d", "journal_id": "89abd415-3fa6-4543-b956-1a81d05a3c4d", "client_ms": 66.063, "psql_statement_ms": 65.522}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cb960fa2-9940-47c8-82b8-995cf591aabc", "error_context": null, "server_function_ms": 9.103, "returned_journal_id": "162bea72-963c-4fdc-a315-b86b0770a939", "requested_journal_id": "162bea72-963c-4fdc-a315-b86b0770a939", "journal_id": "162bea72-963c-4fdc-a315-b86b0770a939", "client_ms": 10.021, "psql_statement_ms": 9.463}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "50775746-ada8-4976-89d6-30c13fabe2c2", "error_context": null, "server_function_ms": 9.232, "returned_journal_id": "2a534e18-2fa2-4034-a29a-b88f81e2ae61", "requested_journal_id": "2a534e18-2fa2-4034-a29a-b88f81e2ae61", "journal_id": "2a534e18-2fa2-4034-a29a-b88f81e2ae61", "client_ms": 10.002, "psql_statement_ms": 9.556}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "30fcdb34-d465-4166-925d-b0804a3a332e", "error_context": null, "server_function_ms": 8.3, "returned_journal_id": "22ffb743-6653-4122-8090-772041716edd", "requested_journal_id": "22ffb743-6653-4122-8090-772041716edd", "journal_id": "22ffb743-6653-4122-8090-772041716edd", "client_ms": 9.109, "psql_statement_ms": 8.632}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8400b3a4-8c74-4205-8a4c-c996ff031585", "error_context": null, "server_function_ms": 5.041, "returned_journal_id": "d71d374f-0bef-4275-af00-6a1a248d40da", "requested_journal_id": "d71d374f-0bef-4275-af00-6a1a248d40da", "journal_id": "d71d374f-0bef-4275-af00-6a1a248d40da", "client_ms": 5.858, "psql_statement_ms": 5.358}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "197569fb-10bf-4113-9370-a258b275e0d5", "error_context": null, "server_function_ms": 4.987, "returned_journal_id": "521a6453-cbaf-4af0-b31d-356bac88a867", "requested_journal_id": "521a6453-cbaf-4af0-b31d-356bac88a867", "journal_id": "521a6453-cbaf-4af0-b31d-356bac88a867", "client_ms": 5.779, "psql_statement_ms": 5.299}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5116c694-2d8f-4738-9e23-ad1cc8197c92", "error_context": null, "server_function_ms": 57.913, "returned_journal_id": "6cfbe3ad-88a3-439c-bc6c-3572d1a835d7", "requested_journal_id": "6cfbe3ad-88a3-439c-bc6c-3572d1a835d7", "journal_id": "6cfbe3ad-88a3-439c-bc6c-3572d1a835d7", "client_ms": 59.026, "psql_statement_ms": 58.515}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "36a58111-93db-4c3c-b26a-3074afbf93bf", "error_context": null, "server_function_ms": 5.195, "returned_journal_id": "af39058c-0944-498d-8d59-8dbee898d314", "requested_journal_id": "af39058c-0944-498d-8d59-8dbee898d314", "journal_id": "af39058c-0944-498d-8d59-8dbee898d314", "client_ms": 6.004, "psql_statement_ms": 5.488}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d88e8dfc-375f-4fa9-ac3f-4d69b3383f38", "error_context": null, "server_function_ms": 4.801, "returned_journal_id": "313c9b97-818a-43c8-8261-b7451d409fd0", "requested_journal_id": "313c9b97-818a-43c8-8261-b7451d409fd0", "journal_id": "313c9b97-818a-43c8-8261-b7451d409fd0", "client_ms": 5.524, "psql_statement_ms": 5.073}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7ffacf24-1858-49bc-947e-1b1f3ce312b4", "error_context": null, "server_function_ms": 4.822, "returned_journal_id": "258f030e-3152-4b21-a779-9c4bb6a2510c", "requested_journal_id": "258f030e-3152-4b21-a779-9c4bb6a2510c", "journal_id": "258f030e-3152-4b21-a779-9c4bb6a2510c", "client_ms": 5.543, "psql_statement_ms": 5.094}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1f552e05-e087-4d77-8780-042b58229b89", "error_context": null, "server_function_ms": 4.685, "returned_journal_id": "b965d78d-cf21-4f26-8460-674c673c62c5", "requested_journal_id": "b965d78d-cf21-4f26-8460-674c673c62c5", "journal_id": "b965d78d-cf21-4f26-8460-674c673c62c5", "client_ms": 5.415, "psql_statement_ms": 4.968}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4926456e-26c0-4fc5-b3b8-8739cd0abb68", "error_context": null, "server_function_ms": 4.628, "returned_journal_id": "2fa3de52-f05a-4d86-9fb0-80a6ac3e5344", "requested_journal_id": "2fa3de52-f05a-4d86-9fb0-80a6ac3e5344", "journal_id": "2fa3de52-f05a-4d86-9fb0-80a6ac3e5344", "client_ms": 5.318, "psql_statement_ms": 4.892}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "41817909-af76-407e-98db-d645b0768f07", "error_context": null, "server_function_ms": 4.695, "returned_journal_id": "76d1bb1d-2d9e-4bdb-a6c1-8fa924b2941e", "requested_journal_id": "76d1bb1d-2d9e-4bdb-a6c1-8fa924b2941e", "journal_id": "76d1bb1d-2d9e-4bdb-a6c1-8fa924b2941e", "client_ms": 5.415, "psql_statement_ms": 4.977}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "fa248cde-63e9-47af-ba21-eace97940c1b", "error_context": null, "server_function_ms": 4.634, "returned_journal_id": "e75be01b-ecab-4cc1-8d48-c59c0e9244fe", "requested_journal_id": "e75be01b-ecab-4cc1-8d48-c59c0e9244fe", "journal_id": "e75be01b-ecab-4cc1-8d48-c59c0e9244fe", "client_ms": 5.316, "psql_statement_ms": 4.911}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f97ba6bf-e83d-4fab-9a06-fb93fd195531", "error_context": null, "server_function_ms": 4.92, "returned_journal_id": "e55e9913-48a7-4f5f-a89a-844e64656906", "requested_journal_id": "e55e9913-48a7-4f5f-a89a-844e64656906", "journal_id": "e55e9913-48a7-4f5f-a89a-844e64656906", "client_ms": 5.622, "psql_statement_ms": 5.2}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a6359093-89d6-4e33-a682-1e7695f10bc5", "error_context": null, "server_function_ms": 57.589, "returned_journal_id": "cadf637c-a1ed-4840-8089-c1c678304c4b", "requested_journal_id": "cadf637c-a1ed-4840-8089-c1c678304c4b", "journal_id": "cadf637c-a1ed-4840-8089-c1c678304c4b", "client_ms": 58.425, "psql_statement_ms": 57.941}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3bd224d2-ac8e-4b3c-8a1e-badcc4a83644", "error_context": null, "server_function_ms": 4.976, "returned_journal_id": "41d9cd96-269d-4511-a92c-50e10ce147a3", "requested_journal_id": "41d9cd96-269d-4511-a92c-50e10ce147a3", "journal_id": "41d9cd96-269d-4511-a92c-50e10ce147a3", "client_ms": 5.767, "psql_statement_ms": 5.267}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "6622f639-89e4-4128-a790-ee15d6471b8a", "error_context": null, "server_function_ms": 4.731, "returned_journal_id": "61a70fe1-835f-430d-b6f2-e7fd6de32b2c", "requested_journal_id": "61a70fe1-835f-430d-b6f2-e7fd6de32b2c", "journal_id": "61a70fe1-835f-430d-b6f2-e7fd6de32b2c", "client_ms": 5.585, "psql_statement_ms": 5.043}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3b6e0460-02d6-47f5-a4c3-b1ffc46bdc8c", "error_context": null, "server_function_ms": 4.62, "returned_journal_id": "12d1fe3e-9397-4555-b6f6-5804120a0209", "requested_journal_id": "12d1fe3e-9397-4555-b6f6-5804120a0209", "journal_id": "12d1fe3e-9397-4555-b6f6-5804120a0209", "client_ms": 5.385, "psql_statement_ms": 4.893}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "979df4e7-c7c0-4221-b00d-adda59931a98", "error_context": null, "server_function_ms": 4.805, "returned_journal_id": "24820a94-e2f1-433c-9666-f7791fc35931", "requested_journal_id": "24820a94-e2f1-433c-9666-f7791fc35931", "journal_id": "24820a94-e2f1-433c-9666-f7791fc35931", "client_ms": 5.529, "psql_statement_ms": 5.086}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b9589b93-bfb7-4536-9350-334d3c2d43e9", "error_context": null, "server_function_ms": 4.941, "returned_journal_id": "d2f91d00-5eb3-412f-b55e-e53476d48806", "requested_journal_id": "d2f91d00-5eb3-412f-b55e-e53476d48806", "journal_id": "d2f91d00-5eb3-412f-b55e-e53476d48806", "client_ms": 5.709, "psql_statement_ms": 5.265}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "22355906-d85a-4e99-9337-f45d490a2a5b", "error_context": null, "server_function_ms": 4.833, "returned_journal_id": "18d6ac05-9794-4afe-a5fa-36007c233251", "requested_journal_id": "18d6ac05-9794-4afe-a5fa-36007c233251", "journal_id": "18d6ac05-9794-4afe-a5fa-36007c233251", "client_ms": 5.671, "psql_statement_ms": 5.189}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2a332569-a68d-4202-927d-5b86f70d2c9b", "error_context": null, "server_function_ms": 61.809, "returned_journal_id": "3385e7ec-c3b2-446c-9cb7-c473e2a94b5b", "requested_journal_id": "3385e7ec-c3b2-446c-9cb7-c473e2a94b5b", "journal_id": "3385e7ec-c3b2-446c-9cb7-c473e2a94b5b", "client_ms": 62.986, "psql_statement_ms": 62.447}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cc263e89-d868-4ea9-99e7-0261fba8bbdf", "error_context": null, "server_function_ms": 4.577, "returned_journal_id": "ffd50c48-d3ff-4140-8569-95cc4c2ef8d1", "requested_journal_id": "ffd50c48-d3ff-4140-8569-95cc4c2ef8d1", "journal_id": "ffd50c48-d3ff-4140-8569-95cc4c2ef8d1", "client_ms": 5.717, "psql_statement_ms": 4.874}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "accdcce9-497a-4da5-8eb8-0df9065bd1db", "error_context": null, "server_function_ms": 4.879, "returned_journal_id": "01b55044-6a3c-412d-8083-222b4427654a", "requested_journal_id": "01b55044-6a3c-412d-8083-222b4427654a", "journal_id": "01b55044-6a3c-412d-8083-222b4427654a", "client_ms": 5.669, "psql_statement_ms": 5.192}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "dbb02395-cbb4-47ab-bed8-baf1c52cf525", "error_context": null, "server_function_ms": 4.672, "returned_journal_id": "6b2a0327-4aad-4514-b217-4a696371ed8c", "requested_journal_id": "6b2a0327-4aad-4514-b217-4a696371ed8c", "journal_id": "6b2a0327-4aad-4514-b217-4a696371ed8c", "client_ms": 5.477, "psql_statement_ms": 5.029}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ee14039e-9eb7-46b5-bd00-115695b98f7a", "error_context": null, "server_function_ms": 4.637, "returned_journal_id": "8a79a279-081f-4eea-a352-4ad8aa075a33", "requested_journal_id": "8a79a279-081f-4eea-a352-4ad8aa075a33", "journal_id": "8a79a279-081f-4eea-a352-4ad8aa075a33", "client_ms": 5.29, "psql_statement_ms": 4.875}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8cdcc6d5-465c-47a6-892a-d1788b972c51", "error_context": null, "server_function_ms": 145.164, "returned_journal_id": "ea532944-b490-4672-8f7c-ee836215eeb1", "requested_journal_id": "ea532944-b490-4672-8f7c-ee836215eeb1", "journal_id": "ea532944-b490-4672-8f7c-ee836215eeb1", "client_ms": 147.556, "psql_statement_ms": 146.722}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d4764dbd-f983-4e2f-8005-999eb7c23d64", "error_context": null, "server_function_ms": 22.118, "returned_journal_id": "9f9630f9-0b06-49fc-a888-bab8d2d0fa81", "requested_journal_id": "9f9630f9-0b06-49fc-a888-bab8d2d0fa81", "journal_id": "9f9630f9-0b06-49fc-a888-bab8d2d0fa81", "client_ms": 23.127, "psql_statement_ms": 22.523}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "6e267b6f-9696-4b94-9123-94e0279ab51d", "error_context": null, "server_function_ms": 10.48, "returned_journal_id": "6a02ccea-1518-4485-b9ce-a51295fb8406", "requested_journal_id": "6a02ccea-1518-4485-b9ce-a51295fb8406", "journal_id": "6a02ccea-1518-4485-b9ce-a51295fb8406", "client_ms": 11.27, "psql_statement_ms": 10.823}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "281ad003-dd02-441f-8bd4-7d61c7750d5f", "error_context": null, "server_function_ms": 64.927, "returned_journal_id": "59059661-5b61-43ce-b3fb-489d1336d949", "requested_journal_id": "59059661-5b61-43ce-b3fb-489d1336d949", "journal_id": "59059661-5b61-43ce-b3fb-489d1336d949", "client_ms": 65.891, "psql_statement_ms": 65.335}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "71caa104-8662-4ce5-ba0e-d0111fe11343", "error_context": null, "server_function_ms": 8.934, "returned_journal_id": "a5b64727-5fb1-40e5-bf60-ea17a49456d0", "requested_journal_id": "a5b64727-5fb1-40e5-bf60-ea17a49456d0", "journal_id": "a5b64727-5fb1-40e5-bf60-ea17a49456d0", "client_ms": 9.829, "psql_statement_ms": 9.31}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b077a498-abcf-47d4-981e-d1e5d4744343", "error_context": null, "server_function_ms": 9.517, "returned_journal_id": "5afa8e9f-fcf2-40d0-a758-0c3bc351692d", "requested_journal_id": "5afa8e9f-fcf2-40d0-a758-0c3bc351692d", "journal_id": "5afa8e9f-fcf2-40d0-a758-0c3bc351692d", "client_ms": 10.322, "psql_statement_ms": 9.844}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "81f75b4d-069a-464a-9282-d14207c4d98a", "error_context": null, "server_function_ms": 6.56, "returned_journal_id": "ad26bca0-ad7f-4af7-9a04-7cfd14e0b9a2", "requested_journal_id": "ad26bca0-ad7f-4af7-9a04-7cfd14e0b9a2", "journal_id": "ad26bca0-ad7f-4af7-9a04-7cfd14e0b9a2", "client_ms": 7.382, "psql_statement_ms": 6.899}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "087d916c-4a78-4962-96ce-6a4e36898169", "error_context": null, "server_function_ms": 5.134, "returned_journal_id": "7a23fd37-590c-4f91-b41d-9e7297abd838", "requested_journal_id": "7a23fd37-590c-4f91-b41d-9e7297abd838", "journal_id": "7a23fd37-590c-4f91-b41d-9e7297abd838", "client_ms": 5.876, "psql_statement_ms": 5.423}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9fae6f01-fb06-46ed-8840-102a8e43c687", "error_context": null, "server_function_ms": 4.957, "returned_journal_id": "ec178949-2647-4636-8737-e722e31e9243", "requested_journal_id": "ec178949-2647-4636-8737-e722e31e9243", "journal_id": "ec178949-2647-4636-8737-e722e31e9243", "client_ms": 5.711, "psql_statement_ms": 5.268}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9c902775-b1f7-423f-81e1-5b569b598176", "error_context": null, "server_function_ms": 58.253, "returned_journal_id": "5be1b33b-5743-46c5-84ae-b06fb3ca4327", "requested_journal_id": "5be1b33b-5743-46c5-84ae-b06fb3ca4327", "journal_id": "5be1b33b-5743-46c5-84ae-b06fb3ca4327", "client_ms": 59.015, "psql_statement_ms": 58.576}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f98cef2a-2561-461f-85b2-c48aaf4ea969", "error_context": null, "server_function_ms": 5.178, "returned_journal_id": "1d900a0f-a9a2-494a-b898-e2d7bc7d4b48", "requested_journal_id": "1d900a0f-a9a2-494a-b898-e2d7bc7d4b48", "journal_id": "1d900a0f-a9a2-494a-b898-e2d7bc7d4b48", "client_ms": 5.972, "psql_statement_ms": 5.521}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d8b68d94-8c93-4e83-98c0-07dcb8fc3d94", "error_context": null, "server_function_ms": 4.708, "returned_journal_id": "ab1dd3f4-03ed-44e6-ae8e-9000b3c0a62c", "requested_journal_id": "ab1dd3f4-03ed-44e6-ae8e-9000b3c0a62c", "journal_id": "ab1dd3f4-03ed-44e6-ae8e-9000b3c0a62c", "client_ms": 5.426, "psql_statement_ms": 5.003}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "22753116-d91e-4552-b2f2-41143f94d8af", "error_context": null, "server_function_ms": 4.875, "returned_journal_id": "5ecadebb-5d57-4045-b406-a0659f373234", "requested_journal_id": "5ecadebb-5d57-4045-b406-a0659f373234", "journal_id": "5ecadebb-5d57-4045-b406-a0659f373234", "client_ms": 5.609, "psql_statement_ms": 5.159}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "6460bab9-3315-4735-907c-191e951d6cbc", "error_context": null, "server_function_ms": 4.675, "returned_journal_id": "25bdf627-f9e5-4191-a584-f068687d9eda", "requested_journal_id": "25bdf627-f9e5-4191-a584-f068687d9eda", "journal_id": "25bdf627-f9e5-4191-a584-f068687d9eda", "client_ms": 5.364, "psql_statement_ms": 4.952}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5a8cf0f3-3ed3-41c1-be5f-50999d0aa732", "error_context": null, "server_function_ms": 4.558, "returned_journal_id": "9e4eeafb-f0a3-4a01-8e4c-d44142915ac1", "requested_journal_id": "9e4eeafb-f0a3-4a01-8e4c-d44142915ac1", "journal_id": "9e4eeafb-f0a3-4a01-8e4c-d44142915ac1", "client_ms": 5.312, "psql_statement_ms": 4.87}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ea1c8093-56c8-4ebb-84b8-91a2a7164962", "error_context": null, "server_function_ms": 4.653, "returned_journal_id": "fdaa3bb7-9e7f-444b-a005-8b63c00b9fb6", "requested_journal_id": "fdaa3bb7-9e7f-444b-a005-8b63c00b9fb6", "journal_id": "fdaa3bb7-9e7f-444b-a005-8b63c00b9fb6", "client_ms": 5.364, "psql_statement_ms": 4.923}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b3249e03-58ce-4809-b3a9-860ad81d618e", "error_context": null, "server_function_ms": 4.698, "returned_journal_id": "b223b893-4cf4-4058-9f17-e1c844459628", "requested_journal_id": "b223b893-4cf4-4058-9f17-e1c844459628", "journal_id": "b223b893-4cf4-4058-9f17-e1c844459628", "client_ms": 5.493, "psql_statement_ms": 5.021}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3eb32fae-abc8-4c80-8947-6f6b701f8590", "error_context": null, "server_function_ms": 4.767, "returned_journal_id": "cba388b8-897a-426f-a7ba-5af2fda5cc31", "requested_journal_id": "cba388b8-897a-426f-a7ba-5af2fda5cc31", "journal_id": "cba388b8-897a-426f-a7ba-5af2fda5cc31", "client_ms": 5.46, "psql_statement_ms": 5.054}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "429dcffc-50f7-4ca8-a42b-f8c4cc516266", "error_context": null, "server_function_ms": 0.743, "returned_journal_id": "9b4f1c19-c821-43ad-9e8c-3e616a179629", "requested_journal_id": "9b4f1c19-c821-43ad-9e8c-3e616a179629", "journal_id": "9b4f1c19-c821-43ad-9e8c-3e616a179629", "client_ms": 52.217, "psql_statement_ms": 51.697}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0ec3f14b-88eb-4656-9e00-e7e247d9d919", "error_context": null, "server_function_ms": 5.574, "returned_journal_id": "a5505bd2-87e9-4a0d-9c04-14420828960c", "requested_journal_id": "a5505bd2-87e9-4a0d-9c04-14420828960c", "journal_id": "a5505bd2-87e9-4a0d-9c04-14420828960c", "client_ms": 6.418, "psql_statement_ms": 5.88}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b84ff0f2-726d-4a3c-b0c6-5cac5d5e8175", "error_context": null, "server_function_ms": 4.819, "returned_journal_id": "7a454f1b-a9c8-483d-9fb3-3055fcd05632", "requested_journal_id": "7a454f1b-a9c8-483d-9fb3-3055fcd05632", "journal_id": "7a454f1b-a9c8-483d-9fb3-3055fcd05632", "client_ms": 5.57, "psql_statement_ms": 5.091}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0481de36-5830-4c77-93b0-68a67c258f95", "error_context": null, "server_function_ms": 4.757, "returned_journal_id": "93faeacd-5bf2-4911-882c-f1883ed6aa72", "requested_journal_id": "93faeacd-5bf2-4911-882c-f1883ed6aa72", "journal_id": "93faeacd-5bf2-4911-882c-f1883ed6aa72", "client_ms": 5.542, "psql_statement_ms": 5.063}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0da0c27f-6730-413f-bf49-077a03f9d663", "error_context": null, "server_function_ms": 4.641, "returned_journal_id": "5c26dfce-2069-42ea-a01c-fea76015e244", "requested_journal_id": "5c26dfce-2069-42ea-a01c-fea76015e244", "journal_id": "5c26dfce-2069-42ea-a01c-fea76015e244", "client_ms": 5.435, "psql_statement_ms": 4.937}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4e754413-d03b-4572-8a3f-fa6f8d8733d2", "error_context": null, "server_function_ms": 4.895, "returned_journal_id": "0b760866-9db1-4e05-9656-084128f5d459", "requested_journal_id": "0b760866-9db1-4e05-9656-084128f5d459", "journal_id": "0b760866-9db1-4e05-9656-084128f5d459", "client_ms": 5.604, "psql_statement_ms": 5.189}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "44922dd1-7581-4356-ae2a-f0eb7e76877d", "error_context": null, "server_function_ms": 4.906, "returned_journal_id": "28f46d1b-aa15-4963-b01f-5b54bdc27fc8", "requested_journal_id": "28f46d1b-aa15-4963-b01f-5b54bdc27fc8", "journal_id": "28f46d1b-aa15-4963-b01f-5b54bdc27fc8", "client_ms": 5.61, "psql_statement_ms": 5.178}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4cb8f354-d9e2-4bdc-9bda-04f30c3a6005", "error_context": null, "server_function_ms": 4.869, "returned_journal_id": "f7d1d578-b44b-4cf1-9433-1cc63cbcda7b", "requested_journal_id": "f7d1d578-b44b-4cf1-9433-1cc63cbcda7b", "journal_id": "f7d1d578-b44b-4cf1-9433-1cc63cbcda7b", "client_ms": 5.589, "psql_statement_ms": 5.155}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "449beb9b-7e7d-4566-9b16-a3e20f0310bc", "error_context": null, "server_function_ms": 62.54, "returned_journal_id": "e12fce70-3d48-4a68-95c2-2827187cecdd", "requested_journal_id": "e12fce70-3d48-4a68-95c2-2827187cecdd", "journal_id": "e12fce70-3d48-4a68-95c2-2827187cecdd", "client_ms": 63.325, "psql_statement_ms": 62.861}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8c924419-96b0-454f-b469-028c2e73f293", "error_context": null, "server_function_ms": 4.769, "returned_journal_id": "fb08e4be-4e45-4f52-9581-8d0ecfd054b8", "requested_journal_id": "fb08e4be-4e45-4f52-9581-8d0ecfd054b8", "journal_id": "fb08e4be-4e45-4f52-9581-8d0ecfd054b8", "client_ms": 5.551, "psql_statement_ms": 5.082}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3ef7cbf4-be85-4a6f-aaec-85edf642f486", "error_context": null, "server_function_ms": 4.816, "returned_journal_id": "23af2faa-747e-4ed1-88ae-36ebda67f2e1", "requested_journal_id": "23af2faa-747e-4ed1-88ae-36ebda67f2e1", "journal_id": "23af2faa-747e-4ed1-88ae-36ebda67f2e1", "client_ms": 5.533, "psql_statement_ms": 5.098}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cde72882-a2cb-4e4b-8a1f-1d19ef0087c7", "error_context": null, "server_function_ms": 4.67, "returned_journal_id": "87a70b89-59b3-48f4-a703-c429dd047ed6", "requested_journal_id": "87a70b89-59b3-48f4-a703-c429dd047ed6", "journal_id": "87a70b89-59b3-48f4-a703-c429dd047ed6", "client_ms": 5.411, "psql_statement_ms": 4.962}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "737cda0b-1cff-4bfa-a4ee-cfb5c263af71", "error_context": null, "server_function_ms": 38.277, "returned_journal_id": "3b1526db-42a8-44d5-b3dd-80f182b55761", "requested_journal_id": "3b1526db-42a8-44d5-b3dd-80f182b55761", "journal_id": "3b1526db-42a8-44d5-b3dd-80f182b55761", "client_ms": 40.506, "psql_statement_ms": 39.096}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7f24cfee-a0b9-4477-ad44-cfc5a7d05da7", "error_context": null, "server_function_ms": 122.833, "returned_journal_id": "c0b9a572-c597-4743-8cbb-4591062e2217", "requested_journal_id": "c0b9a572-c597-4743-8cbb-4591062e2217", "journal_id": "c0b9a572-c597-4743-8cbb-4591062e2217", "client_ms": 123.988, "psql_statement_ms": 123.261}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "806acf4f-27c7-4925-b665-c995fa788773", "error_context": null, "server_function_ms": 10.789, "returned_journal_id": "5df00045-5ce4-442a-bf18-d603a630d5ba", "requested_journal_id": "5df00045-5ce4-442a-bf18-d603a630d5ba", "journal_id": "5df00045-5ce4-442a-bf18-d603a630d5ba", "client_ms": 11.614, "psql_statement_ms": 11.152}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c7cd3a30-1f94-4581-b07a-2e235b3e50bf", "error_context": null, "server_function_ms": 10.07, "returned_journal_id": "f50964d7-d1d4-4363-bf59-8a48ad7768a3", "requested_journal_id": "f50964d7-d1d4-4363-bf59-8a48ad7768a3", "journal_id": "f50964d7-d1d4-4363-bf59-8a48ad7768a3", "client_ms": 10.828, "psql_statement_ms": 10.39}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a25eb56c-5f8b-4d08-b7c4-ce552eb629ec", "error_context": null, "server_function_ms": 63.941, "returned_journal_id": "4d89d292-492d-46e2-8b9d-50b1f01e89c6", "requested_journal_id": "4d89d292-492d-46e2-8b9d-50b1f01e89c6", "journal_id": "4d89d292-492d-46e2-8b9d-50b1f01e89c6", "client_ms": 65.446, "psql_statement_ms": 64.267}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "775e59e5-c954-4f19-b482-7acc02f23c3f", "error_context": null, "server_function_ms": 7.929, "returned_journal_id": "c183407a-e66c-438c-a3e9-6e1780a2971a", "requested_journal_id": "c183407a-e66c-438c-a3e9-6e1780a2971a", "journal_id": "c183407a-e66c-438c-a3e9-6e1780a2971a", "client_ms": 9.941, "psql_statement_ms": 8.284}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4c170181-2d75-4f73-b9c3-3d98445a4081", "error_context": null, "server_function_ms": 7.865, "returned_journal_id": "8221bec3-e1b3-4fbc-a17d-ac6ca51f9298", "requested_journal_id": "8221bec3-e1b3-4fbc-a17d-ac6ca51f9298", "journal_id": "8221bec3-e1b3-4fbc-a17d-ac6ca51f9298", "client_ms": 9.845, "psql_statement_ms": 8.165}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "fb65c925-5f86-4f4e-b747-31b3736db571", "error_context": null, "server_function_ms": 4.584, "returned_journal_id": "39dd056c-b0a9-4b0a-9a33-7a9396213db5", "requested_journal_id": "39dd056c-b0a9-4b0a-9a33-7a9396213db5", "journal_id": "39dd056c-b0a9-4b0a-9a33-7a9396213db5", "client_ms": 5.905, "psql_statement_ms": 4.918}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7a06f6ed-ace4-4aae-966d-7649b8b523c0", "error_context": null, "server_function_ms": 4.566, "returned_journal_id": "6bf471eb-b30f-4820-85eb-18a89864d67d", "requested_journal_id": "6bf471eb-b30f-4820-85eb-18a89864d67d", "journal_id": "6bf471eb-b30f-4820-85eb-18a89864d67d", "client_ms": 5.775, "psql_statement_ms": 4.88}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "40606602-836e-4031-8f4c-5451aa6553b4", "error_context": null, "server_function_ms": 4.374, "returned_journal_id": "7482c8a6-bcd3-470f-8958-b7251289e35d", "requested_journal_id": "7482c8a6-bcd3-470f-8958-b7251289e35d", "journal_id": "7482c8a6-bcd3-470f-8958-b7251289e35d", "client_ms": 58.677, "psql_statement_ms": 57.669}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ef4fcae9-1b5d-41fb-ab53-bc2793128799", "error_context": null, "server_function_ms": 4.993, "returned_journal_id": "6d10fa99-8c6c-4d12-b7a2-29179fb6b624", "requested_journal_id": "6d10fa99-8c6c-4d12-b7a2-29179fb6b624", "journal_id": "6d10fa99-8c6c-4d12-b7a2-29179fb6b624", "client_ms": 6.24, "psql_statement_ms": 5.337}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "37172708-8f76-4454-bbf1-2228b5f4d682", "error_context": null, "server_function_ms": 4.962, "returned_journal_id": "b28c4bd6-a417-4686-9bcf-57725c3c95be", "requested_journal_id": "b28c4bd6-a417-4686-9bcf-57725c3c95be", "journal_id": "b28c4bd6-a417-4686-9bcf-57725c3c95be", "client_ms": 5.723, "psql_statement_ms": 5.239}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d996c8e3-6444-41c6-be98-df26fd2bda90", "error_context": null, "server_function_ms": 4.786, "returned_journal_id": "acf413be-8c42-432c-8027-e760ac37888c", "requested_journal_id": "acf413be-8c42-432c-8027-e760ac37888c", "journal_id": "acf413be-8c42-432c-8027-e760ac37888c", "client_ms": 5.502, "psql_statement_ms": 5.065}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1cfd0862-ea3f-4dee-b19d-68b041282675", "error_context": null, "server_function_ms": 4.734, "returned_journal_id": "a543ccb6-b44e-41a9-882b-669ffba087f5", "requested_journal_id": "a543ccb6-b44e-41a9-882b-669ffba087f5", "journal_id": "a543ccb6-b44e-41a9-882b-669ffba087f5", "client_ms": 5.456, "psql_statement_ms": 5.028}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9d5ab63c-19f0-404d-9cae-9f2e5d74551c", "error_context": null, "server_function_ms": 4.618, "returned_journal_id": "0a8c00a8-cfbc-48fe-9870-e5487c2c13b4", "requested_journal_id": "0a8c00a8-cfbc-48fe-9870-e5487c2c13b4", "journal_id": "0a8c00a8-cfbc-48fe-9870-e5487c2c13b4", "client_ms": 5.311, "psql_statement_ms": 4.891}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d9749f90-8e55-4f23-8f6e-37e938f9e511", "error_context": null, "server_function_ms": 4.729, "returned_journal_id": "e30df90a-c9c8-4d11-aabf-5a49faf8cdd6", "requested_journal_id": "e30df90a-c9c8-4d11-aabf-5a49faf8cdd6", "journal_id": "e30df90a-c9c8-4d11-aabf-5a49faf8cdd6", "client_ms": 5.448, "psql_statement_ms": 5.0}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5d3f9d5a-c982-4507-90af-8b9a1160dea9", "error_context": null, "server_function_ms": 4.62, "returned_journal_id": "138e96ee-1b2b-4fe3-9cdc-09552acfc8e7", "requested_journal_id": "138e96ee-1b2b-4fe3-9cdc-09552acfc8e7", "journal_id": "138e96ee-1b2b-4fe3-9cdc-09552acfc8e7", "client_ms": 5.288, "psql_statement_ms": 4.883}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c7c47e51-82ae-409d-88a6-07e37cc51bff", "error_context": null, "server_function_ms": 4.897, "returned_journal_id": "997d8fa5-d9ad-47d7-abb9-346d3dc9688b", "requested_journal_id": "997d8fa5-d9ad-47d7-abb9-346d3dc9688b", "journal_id": "997d8fa5-d9ad-47d7-abb9-346d3dc9688b", "client_ms": 5.622, "psql_statement_ms": 5.177}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "30c0e26d-98e0-4c83-9d0d-71edfb5ec8ac", "error_context": null, "server_function_ms": 57.37, "returned_journal_id": "3b7937b7-8760-4de4-9572-00ae1b75b873", "requested_journal_id": "3b7937b7-8760-4de4-9572-00ae1b75b873", "journal_id": "3b7937b7-8760-4de4-9572-00ae1b75b873", "client_ms": 58.294, "psql_statement_ms": 57.789}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "58e5efd7-45d8-453a-842e-0d9959628c61", "error_context": null, "server_function_ms": 4.622, "returned_journal_id": "32d2bb6e-8323-4d21-8a51-2451240d4ebd", "requested_journal_id": "32d2bb6e-8323-4d21-8a51-2451240d4ebd", "journal_id": "32d2bb6e-8323-4d21-8a51-2451240d4ebd", "client_ms": 5.813, "psql_statement_ms": 4.956}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f58acda6-d3d8-4911-902f-36be9afe80bb", "error_context": null, "server_function_ms": 4.298, "returned_journal_id": "0478cfe9-47d9-4ce8-b57e-986fd5b6df63", "requested_journal_id": "0478cfe9-47d9-4ce8-b57e-986fd5b6df63", "journal_id": "0478cfe9-47d9-4ce8-b57e-986fd5b6df63", "client_ms": 5.505, "psql_statement_ms": 4.584}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7bb18adc-9f52-425d-826e-f032f3681879", "error_context": null, "server_function_ms": 4.416, "returned_journal_id": "248d1ac6-853d-425e-b9a0-592179b84b25", "requested_journal_id": "248d1ac6-853d-425e-b9a0-592179b84b25", "journal_id": "248d1ac6-853d-425e-b9a0-592179b84b25", "client_ms": 5.56, "psql_statement_ms": 4.711}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b64906df-315e-4110-9b48-fa32869039c5", "error_context": null, "server_function_ms": 4.81, "returned_journal_id": "e3b33348-d239-423a-a02e-8dbb0c9ee4e4", "requested_journal_id": "e3b33348-d239-423a-a02e-8dbb0c9ee4e4", "journal_id": "e3b33348-d239-423a-a02e-8dbb0c9ee4e4", "client_ms": 5.502, "psql_statement_ms": 5.091}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "945ece55-9bc2-49dd-8c06-5a9b646c1f6d", "error_context": null, "server_function_ms": 4.896, "returned_journal_id": "c6409d31-4c0e-4907-baa4-8ff68bb4fc07", "requested_journal_id": "c6409d31-4c0e-4907-baa4-8ff68bb4fc07", "journal_id": "c6409d31-4c0e-4907-baa4-8ff68bb4fc07", "client_ms": 5.61, "psql_statement_ms": 5.184}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "88bf9e6b-b4dd-4444-bcbd-aca00ee93291", "error_context": null, "server_function_ms": 4.5, "returned_journal_id": "9022c7b6-049e-4b54-9afe-ebe841fc9a6b", "requested_journal_id": "9022c7b6-049e-4b54-9afe-ebe841fc9a6b", "journal_id": "9022c7b6-049e-4b54-9afe-ebe841fc9a6b", "client_ms": 5.679, "psql_statement_ms": 4.778}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7c61b73a-d443-4b01-b2a8-a53b9970d41e", "error_context": null, "server_function_ms": 4.232, "returned_journal_id": "0f7f597e-1fda-4d23-8e9d-fe12d59b33eb", "requested_journal_id": "0f7f597e-1fda-4d23-8e9d-fe12d59b33eb", "journal_id": "0f7f597e-1fda-4d23-8e9d-fe12d59b33eb", "client_ms": 62.583, "psql_statement_ms": 61.575}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f9b6b44f-cf95-407a-b9da-9c9e7b11bef0", "error_context": null, "server_function_ms": 5.207, "returned_journal_id": "3d082cca-1528-4f52-b239-73298105bba4", "requested_journal_id": "3d082cca-1528-4f52-b239-73298105bba4", "journal_id": "3d082cca-1528-4f52-b239-73298105bba4", "client_ms": 6.239, "psql_statement_ms": 5.517}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "43eab56c-152b-418c-9905-6c418b1d290c", "error_context": null, "server_function_ms": 4.869, "returned_journal_id": "b01cc63b-9d3a-4b2c-b554-1a9376ef03df", "requested_journal_id": "b01cc63b-9d3a-4b2c-b554-1a9376ef03df", "journal_id": "b01cc63b-9d3a-4b2c-b554-1a9376ef03df", "client_ms": 5.607, "psql_statement_ms": 5.141}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cea92cf2-246e-4f49-878e-852c1b6bbc01", "error_context": null, "server_function_ms": 4.275, "returned_journal_id": "c077fa73-1174-4d36-bf64-6a2b95a972dd", "requested_journal_id": "c077fa73-1174-4d36-bf64-6a2b95a972dd", "journal_id": "c077fa73-1174-4d36-bf64-6a2b95a972dd", "client_ms": 5.415, "psql_statement_ms": 4.592}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "305f4249-fbec-4357-817e-a1b33a05d39b", "error_context": null, "server_function_ms": 4.277, "returned_journal_id": "f70f404d-19ee-4715-a8de-1ed8d6bb752f", "requested_journal_id": "f70f404d-19ee-4715-a8de-1ed8d6bb752f", "journal_id": "f70f404d-19ee-4715-a8de-1ed8d6bb752f", "client_ms": 5.475, "psql_statement_ms": 4.545}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c3d8ae61-e263-425b-8a65-45cb9b47a12a", "error_context": null, "server_function_ms": 153.231, "returned_journal_id": "50038f6f-045b-4cab-a0a7-f15059c2e7f4", "requested_journal_id": "50038f6f-045b-4cab-a0a7-f15059c2e7f4", "journal_id": "50038f6f-045b-4cab-a0a7-f15059c2e7f4", "client_ms": 155.27, "psql_statement_ms": 154.104}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1801b89c-4fad-4632-bf5d-f1e5e7254559", "error_context": null, "server_function_ms": 16.621, "returned_journal_id": "caeb9367-c733-429b-9085-5a829c90ef42", "requested_journal_id": "caeb9367-c733-429b-9085-5a829c90ef42", "journal_id": "caeb9367-c733-429b-9085-5a829c90ef42", "client_ms": 17.512, "psql_statement_ms": 16.976}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5ca257a8-87f6-4fcb-aa9a-d7fb7f556dcf", "error_context": null, "server_function_ms": 10.357, "returned_journal_id": "9affd7ca-b6bc-4595-b02a-73229f44f654", "requested_journal_id": "9affd7ca-b6bc-4595-b02a-73229f44f654", "journal_id": "9affd7ca-b6bc-4595-b02a-73229f44f654", "client_ms": 11.131, "psql_statement_ms": 10.678}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "84439dba-3488-4df7-95fd-37844eb4705d", "error_context": null, "server_function_ms": 64.903, "returned_journal_id": "6aa58452-78a0-4f61-8ea3-aff8e0ad3cc0", "requested_journal_id": "6aa58452-78a0-4f61-8ea3-aff8e0ad3cc0", "journal_id": "6aa58452-78a0-4f61-8ea3-aff8e0ad3cc0", "client_ms": 65.724, "psql_statement_ms": 65.23}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c5b5cb73-b4bd-4909-8199-079ca8143c34", "error_context": null, "server_function_ms": 9.04, "returned_journal_id": "a6458e72-e09f-4179-9766-bf5973184f82", "requested_journal_id": "a6458e72-e09f-4179-9766-bf5973184f82", "journal_id": "a6458e72-e09f-4179-9766-bf5973184f82", "client_ms": 9.839, "psql_statement_ms": 9.362}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d315d175-5dfa-46b4-8a6c-45029ef80ab0", "error_context": null, "server_function_ms": 9.689, "returned_journal_id": "0032cf74-3c7f-4ff8-8441-fc0e78c476bb", "requested_journal_id": "0032cf74-3c7f-4ff8-8441-fc0e78c476bb", "journal_id": "0032cf74-3c7f-4ff8-8441-fc0e78c476bb", "client_ms": 10.485, "psql_statement_ms": 10.01}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d76ca2f0-4c73-4122-9dbc-ccc6e205420e", "error_context": null, "server_function_ms": 5.743, "returned_journal_id": "62cf1e8d-3a05-48da-b970-46db961a6e39", "requested_journal_id": "62cf1e8d-3a05-48da-b970-46db961a6e39", "journal_id": "62cf1e8d-3a05-48da-b970-46db961a6e39", "client_ms": 6.525, "psql_statement_ms": 6.057}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7658c61e-d2b4-4640-8271-c109d0406b01", "error_context": null, "server_function_ms": 5.198, "returned_journal_id": "4cdb6821-4974-4601-a1c6-3b9a81ef5a47", "requested_journal_id": "4cdb6821-4974-4601-a1c6-3b9a81ef5a47", "journal_id": "4cdb6821-4974-4601-a1c6-3b9a81ef5a47", "client_ms": 5.94, "psql_statement_ms": 5.493}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "bf7598dd-13e5-40fa-83e8-3b49c0757ef1", "error_context": null, "server_function_ms": 4.903, "returned_journal_id": "eb4360e9-98b7-4179-9d5b-7b8bb31d52a1", "requested_journal_id": "eb4360e9-98b7-4179-9d5b-7b8bb31d52a1", "journal_id": "eb4360e9-98b7-4179-9d5b-7b8bb31d52a1", "client_ms": 5.643, "psql_statement_ms": 5.202}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "12073b42-8010-4f19-bdea-6f9c99787985", "error_context": null, "server_function_ms": 58.283, "returned_journal_id": "c0f19ed3-0a68-429a-864b-3ba4e55580a5", "requested_journal_id": "c0f19ed3-0a68-429a-864b-3ba4e55580a5", "journal_id": "c0f19ed3-0a68-429a-864b-3ba4e55580a5", "client_ms": 59.155, "psql_statement_ms": 58.633}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b1fbad58-1db3-4160-aecd-f2dcf8b5f524", "error_context": null, "server_function_ms": 4.996, "returned_journal_id": "e432093e-e9b5-4a9d-aec3-f8a99c47f69f", "requested_journal_id": "e432093e-e9b5-4a9d-aec3-f8a99c47f69f", "journal_id": "e432093e-e9b5-4a9d-aec3-f8a99c47f69f", "client_ms": 5.768, "psql_statement_ms": 5.299}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e6cecf74-e1dc-42df-a51c-4877a2a44efe", "error_context": null, "server_function_ms": 4.838, "returned_journal_id": "69f53e7e-901b-4f85-938a-451565465ef6", "requested_journal_id": "69f53e7e-901b-4f85-938a-451565465ef6", "journal_id": "69f53e7e-901b-4f85-938a-451565465ef6", "client_ms": 5.589, "psql_statement_ms": 5.126}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0ff5ff40-a1b5-46b1-8097-0e03a50f4b01", "error_context": null, "server_function_ms": 4.739, "returned_journal_id": "a018fe11-3d3b-4832-9073-ec2fe940bfcd", "requested_journal_id": "a018fe11-3d3b-4832-9073-ec2fe940bfcd", "journal_id": "a018fe11-3d3b-4832-9073-ec2fe940bfcd", "client_ms": 5.496, "psql_statement_ms": 5.009}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "6556e4bc-145e-4c62-9146-47420dc8fc60", "error_context": null, "server_function_ms": 4.645, "returned_journal_id": "1cdba319-339b-4d3d-afac-9863b2fd43a7", "requested_journal_id": "1cdba319-339b-4d3d-afac-9863b2fd43a7", "journal_id": "1cdba319-339b-4d3d-afac-9863b2fd43a7", "client_ms": 5.326, "psql_statement_ms": 4.905}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4c8a6daf-e8ee-4f65-8e00-1eeca25dad49", "error_context": null, "server_function_ms": 4.58, "returned_journal_id": "0f7b8fc5-f01a-48bd-86af-ea57be19d55d", "requested_journal_id": "0f7b8fc5-f01a-48bd-86af-ea57be19d55d", "journal_id": "0f7b8fc5-f01a-48bd-86af-ea57be19d55d", "client_ms": 5.381, "psql_statement_ms": 4.898}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7dd04b2c-97bb-49e6-85a2-78cd0d5f6813", "error_context": null, "server_function_ms": 4.568, "returned_journal_id": "68de39d9-0b0d-406c-8b10-cedc7ab1240f", "requested_journal_id": "68de39d9-0b0d-406c-8b10-cedc7ab1240f", "journal_id": "68de39d9-0b0d-406c-8b10-cedc7ab1240f", "client_ms": 5.26, "psql_statement_ms": 4.836}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2d43a416-12d0-436f-95ba-5bfbcbf5647c", "error_context": null, "server_function_ms": 4.913, "returned_journal_id": "042674e5-cca3-4f83-8760-94368ee31075", "requested_journal_id": "042674e5-cca3-4f83-8760-94368ee31075", "journal_id": "042674e5-cca3-4f83-8760-94368ee31075", "client_ms": 5.606, "psql_statement_ms": 5.198}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "445cb0cc-e4c0-4d05-9b3d-1be17abc7c59", "error_context": null, "server_function_ms": 57.086, "returned_journal_id": "e986f07b-5e68-48fd-ae4d-fd7dd042e5cc", "requested_journal_id": "e986f07b-5e68-48fd-ae4d-fd7dd042e5cc", "journal_id": "e986f07b-5e68-48fd-ae4d-fd7dd042e5cc", "client_ms": 57.951, "psql_statement_ms": 57.459}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9e7db93a-7a83-41d7-85d5-3d62a5fd6d5b", "error_context": null, "server_function_ms": 5.335, "returned_journal_id": "8358ea7e-caab-4693-a076-1460368b63fd", "requested_journal_id": "8358ea7e-caab-4693-a076-1460368b63fd", "journal_id": "8358ea7e-caab-4693-a076-1460368b63fd", "client_ms": 6.156, "psql_statement_ms": 5.642}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e77ec65a-fec3-4061-a079-59ed5f7eff20", "error_context": null, "server_function_ms": 4.867, "returned_journal_id": "2798b050-d6a9-4aee-bd70-f059f02cc598", "requested_journal_id": "2798b050-d6a9-4aee-bd70-f059f02cc598", "journal_id": "2798b050-d6a9-4aee-bd70-f059f02cc598", "client_ms": 5.59, "psql_statement_ms": 5.156}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "766c73e0-e2f9-4988-8a47-37c1399c1d27", "error_context": null, "server_function_ms": 4.787, "returned_journal_id": "931b805e-1ee5-4523-a1da-7067dd63d959", "requested_journal_id": "931b805e-1ee5-4523-a1da-7067dd63d959", "journal_id": "931b805e-1ee5-4523-a1da-7067dd63d959", "client_ms": 5.486, "psql_statement_ms": 5.058}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3d1b1d69-f6bd-4374-a4df-ecb5545151a6", "error_context": null, "server_function_ms": 4.814, "returned_journal_id": "1336a5fd-8108-407d-8db4-6200046a33b9", "requested_journal_id": "1336a5fd-8108-407d-8db4-6200046a33b9", "journal_id": "1336a5fd-8108-407d-8db4-6200046a33b9", "client_ms": 5.528, "psql_statement_ms": 5.131}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "de8d7b3e-e5ee-497b-a879-ef4ff3c4279c", "error_context": null, "server_function_ms": 4.891, "returned_journal_id": "7f8857bc-a02a-4124-a01d-2398ffab1981", "requested_journal_id": "7f8857bc-a02a-4124-a01d-2398ffab1981", "journal_id": "7f8857bc-a02a-4124-a01d-2398ffab1981", "client_ms": 5.581, "psql_statement_ms": 5.154}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a4a49782-4767-4ae2-b5c4-a3f0af105819", "error_context": null, "server_function_ms": 4.792, "returned_journal_id": "c6871dba-4741-450a-8502-6930e8875cc8", "requested_journal_id": "c6871dba-4741-450a-8502-6930e8875cc8", "journal_id": "c6871dba-4741-450a-8502-6930e8875cc8", "client_ms": 5.58, "psql_statement_ms": 5.07}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5dff6f61-005b-4838-903d-9decbcb61c40", "error_context": null, "server_function_ms": 4.851, "returned_journal_id": "92ac3a46-c050-4871-9e03-a39826a5fae2", "requested_journal_id": "92ac3a46-c050-4871-9e03-a39826a5fae2", "journal_id": "92ac3a46-c050-4871-9e03-a39826a5fae2", "client_ms": 5.574, "psql_statement_ms": 5.122}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "91c20c79-6c50-47b2-ba95-955c1e967a82", "error_context": null, "server_function_ms": 62.654, "returned_journal_id": "9a8201b4-e0f9-4cc9-91a6-478cdfe385bd", "requested_journal_id": "9a8201b4-e0f9-4cc9-91a6-478cdfe385bd", "journal_id": "9a8201b4-e0f9-4cc9-91a6-478cdfe385bd", "client_ms": 63.373, "psql_statement_ms": 62.931}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9c9f7d30-a75e-41fe-a964-62c3b4378878", "error_context": null, "server_function_ms": 4.836, "returned_journal_id": "28ac1ec3-206a-4a72-a126-70106eeb6c34", "requested_journal_id": "28ac1ec3-206a-4a72-a126-70106eeb6c34", "journal_id": "28ac1ec3-206a-4a72-a126-70106eeb6c34", "client_ms": 5.59, "psql_statement_ms": 5.124}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d1874794-77ed-49ea-8529-2dc3c5d5d746", "error_context": null, "server_function_ms": 4.765, "returned_journal_id": "c54a6347-037f-48db-b20e-397eb78c96cb", "requested_journal_id": "c54a6347-037f-48db-b20e-397eb78c96cb", "journal_id": "c54a6347-037f-48db-b20e-397eb78c96cb", "client_ms": 5.473, "psql_statement_ms": 5.034}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9a91cddf-f726-4b63-bca5-96942710898b", "error_context": null, "server_function_ms": 4.646, "returned_journal_id": "9c1d676d-b7e3-4cc0-bd40-0537d43cf57a", "requested_journal_id": "9c1d676d-b7e3-4cc0-bd40-0537d43cf57a", "journal_id": "9c1d676d-b7e3-4cc0-bd40-0537d43cf57a", "client_ms": 5.449, "psql_statement_ms": 4.93}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "189eaaa4-59ee-4719-8d5b-df00017785de", "error_context": null, "server_function_ms": 3.711, "returned_journal_id": "f6eaee84-18de-49ce-bb8c-aa9bbbbac436", "requested_journal_id": "f6eaee84-18de-49ce-bb8c-aa9bbbbac436", "journal_id": "f6eaee84-18de-49ce-bb8c-aa9bbbbac436", "client_ms": 4.428, "psql_statement_ms": 4.004}
+=== TIER MEASUREMENTS ===
+{
+  "workers": 6,
+  "requests": 180,
+  "successful": 180,
+  "technical_lock_timeouts": 0,
+  "unexpected_errors": 0,
+  "elapsed_seconds": 0.57,
+  "successful_commitments_per_second": 315.612,
+  "client": {
+    "count": 180,
+    "p50_ms": 5.643,
+    "p95_ms": 65.724,
+    "p99_ms": 155.27,
+    "max_ms": 162.822,
+    "mean_ms": 18.855
+  },
+  "psql_statement": {
+    "count": 180,
+    "p50_ms": 5.177,
+    "p95_ms": 65.23,
+    "p99_ms": 154.104,
+    "max_ms": 161.839,
+    "mean_ms": 18.295
+  },
+  "server_function": {
+    "count": 180,
+    "p50_ms": 4.874,
+    "p95_ms": 64.823,
+    "p99_ms": 153.231,
+    "max_ms": 160.986,
+    "mean_ms": 17.067
+  },
+  "resource_sample_count": 1,
+  "database_sample_count": 10,
+  "sampling_errors": [],
+  "highest_sampled_cpu_percent": 24.66,
+  "highest_sampled_memory_percent": 58.88,
+  "maximum_observed_active_workers": 6,
+  "maximum_observed_lock_waiters": 5,
+  "maximum_observed_blocked_workers": 5
+}
+{"tier": 6, "resource_sample": {"timestamp": 1798161606.481239, "cpu_percent": 24.66, "memory_percent": 58.88, "memory": "56.52MiB / 96MiB", "pids": "18"}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 0, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 5, "active_workers": 6, "blocked_workers": 5}}
+{"tier": 6, "database_sample": {"lock_waiters": 5, "active_workers": 6, "blocked_workers": 5}}
+{"tier": 6, "database_sample": {"lock_waiters": 4, "active_workers": 5, "blocked_workers": 4}}
+{"tier": 6, "database_sample": {"lock_waiters": 5, "active_workers": 6, "blocked_workers": 5}}
+{"tier": 6, "database_sample": {"lock_waiters": 5, "active_workers": 6, "blocked_workers": 5}}
+{"tier": 6, "database_sample": {"lock_waiters": 4, "active_workers": 5, "blocked_workers": 4}}
+{"tier": 6, "database_sample": {"lock_waiters": 5, "active_workers": 6, "blocked_workers": 4}}
+{"tier": 6, "database_sample": {"lock_waiters": 4, "active_workers": 5, "blocked_workers": 4}}
+{"tier": 6, "database_sample": {"lock_waiters": 4, "active_workers": 5, "blocked_workers": 4}}
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+=== FINANCIAL OUTCOME RECONCILIATION ===
+{
+  "workers": 6,
+  "requests": 180,
+  "successful": 180,
+  "technical_lock_timeouts": 0,
+  "unexpected_errors": 0,
+  "elapsed_seconds": 0.57,
+  "successful_commitments_per_second": 315.612,
+  "client": {
+    "count": 180,
+    "p50_ms": 5.643,
+    "p95_ms": 65.724,
+    "p99_ms": 155.27,
+    "max_ms": 162.822,
+    "mean_ms": 18.855
+  },
+  "psql_statement": {
+    "count": 180,
+    "p50_ms": 5.177,
+    "p95_ms": 65.23,
+    "p99_ms": 154.104,
+    "max_ms": 161.839,
+    "mean_ms": 18.295
+  },
+  "server_function": {
+    "count": 180,
+    "p50_ms": 4.874,
+    "p95_ms": 64.823,
+    "p99_ms": 153.231,
+    "max_ms": 160.986,
+    "mean_ms": 17.067
+  },
+  "resource_sample_count": 1,
+  "database_sample_count": 10,
+  "sampling_errors": [],
+  "highest_sampled_cpu_percent": 24.66,
+  "highest_sampled_memory_percent": 58.88,
+  "maximum_observed_active_workers": 6,
+  "maximum_observed_lock_waiters": 5,
+  "maximum_observed_blocked_workers": 5,
+  "financial_reconciliation": "PASS",
+  "active_failed_reservations": 0
+}
+PASS: PERF-6: Financial reconciliation
+PASS: Negative available balances = 0
+PASS: Reservation balance discrepancies = 0
+PASS: Residual active reservations = 0
+PASS: Unbalanced journals = 0
+PASS: Duplicate debit commitments = 0
+PASS: Financial reconciliation passed
+PASS: Commitment journal without two lines = 0
+PASS: Commitment journal without exactly one outbox event = 0
+PASS: Consumed reservation without commitment = 0
+PASS: Released reservation with commitment = 0
+PASS: Orphan commitment outbox event = 0
+PASS: Commitment and outbox reconciliation passed
+PASS: Customer balance versus journal discrepancy = 0
+PASS: Clearing balance versus journal discrepancy = 0
+PASS: Commitment event unexpectedly published = 0
+Final journal, line and event counts: (186, 372, 180)
+PASS: CON-12: Final financial reconciliation
+=== PERFORMANCE RESULTS ===
+[
+  {
+    "workers": 6,
+    "requests": 180,
+    "successful": 180,
+    "technical_lock_timeouts": 0,
+    "unexpected_errors": 0,
+    "elapsed_seconds": 0.57,
+    "successful_commitments_per_second": 315.612,
+    "client": {
+      "count": 180,
+      "p50_ms": 5.643,
+      "p95_ms": 65.724,
+      "p99_ms": 155.27,
+      "max_ms": 162.822,
+      "mean_ms": 18.855
+    },
+    "psql_statement": {
+      "count": 180,
+      "p50_ms": 5.177,
+      "p95_ms": 65.23,
+      "p99_ms": 154.104,
+      "max_ms": 161.839,
+      "mean_ms": 18.295
+    },
+    "server_function": {
+      "count": 180,
+      "p50_ms": 4.874,
+      "p95_ms": 64.823,
+      "p99_ms": 153.231,
+      "max_ms": 160.986,
+      "mean_ms": 17.067
+    },
+    "resource_sample_count": 1,
+    "database_sample_count": 10,
+    "sampling_errors": [],
+    "highest_sampled_cpu_percent": 24.66,
+    "highest_sampled_memory_percent": 58.88,
+    "maximum_observed_active_workers": 6,
+    "maximum_observed_lock_waiters": 5,
+    "maximum_observed_blocked_workers": 5,
+    "financial_reconciliation": "PASS",
+    "active_failed_reservations": 0,
+    "scenario": "shared",
+    "clearing_accounts": 1,
+    "cpu_counter_delta": {
+      "nr_bursts": 0,
+      "user_usec": 157250,
+      "system_usec": 96509,
+      "throttled_usec": 377425,
+      "usage_usec": 253759,
+      "burst_usec": 0,
+      "nice_usec": 0,
+      "nr_throttled": 5,
+      "nr_periods": 6
+    },
+    "throttled_period_percent": 83.33
+  }
+]
+PASS: Persistent-session performance workload completed
+{"container": "wbs00605-perf-c2fdfe86b3", "cpu_allocation": 0.5, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+{"container": "wbs00605-perf-c2fdfe86b3", "cpu_allocation": 0.25, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+PASS: Original 0.25 CPU restored
+PASS: Runtime resource limits and continuity
+PASS: Temporary runtime resources removed
+=== WBS-006.05 PERFORMANCE SUMMARY ===
+{
+  "activity": "WBS-006.05",
+  "validation": "persistent-session-component-performance",
+  "status": "PASS",
+  "tiers_completed": 1,
+  "successful_commitments": 180,
+  "technical_lock_timeouts": 0,
+  "financial_discrepancies": 0,
+  "runtime_cleanup": "PASS",
+  "production_performance_certified": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "independent_security_clearance": false,
+  "security_risk_acceptance": false,
+  "governance_publication_authorized": false
+}
+PASS: Runtime inventory restored
+
+=== CPU SENSITIVITY: INDEPENDENT / 0.50 CPU ===
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+{"container": "wbs00605-perf-74b726e2f7", "cpu_allocation": 0.25, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+{"container": "wbs00605-perf-74b726e2f7", "cpu_allocation": 0.5, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+PASS: Temporary 0.50 CPU allocation
+{
+  "max_connections": 10,
+  "superuser_reserved_connections": 3,
+  "additional_reserved_connections": 0,
+  "ordinary_connection_capacity": 7
+}
+=== PERFORMANCE TIER: 6 ===
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+Customer state: posted= 1000.0000 reserved= 300.0000 available= 700.0000 version= 31
+=== CLEARING DISTRIBUTION ===
+{
+  "scenario": "independent",
+  "workers": 6,
+  "clearing_accounts": 6,
+  "operations_per_worker": 30
+}
+Persistent PostgreSQL backend PIDs: [1623, 1630, 1637, 1644, 1651, 1658]
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4451ae21-e833-4aa9-9dea-6ed1236e3756", "error_context": null, "server_function_ms": 198.007, "returned_journal_id": "ae7d10d6-74e6-4dcc-9ceb-32abe230990f", "requested_journal_id": "ae7d10d6-74e6-4dcc-9ceb-32abe230990f", "journal_id": "ae7d10d6-74e6-4dcc-9ceb-32abe230990f", "client_ms": 202.171, "psql_statement_ms": 200.634}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "aef1ecb2-3237-4b9e-bdc5-d613ba2f34af", "error_context": null, "server_function_ms": 2.27, "returned_journal_id": "ef22faa9-1c70-4ae4-b276-494f5460b563", "requested_journal_id": "ef22faa9-1c70-4ae4-b276-494f5460b563", "journal_id": "ef22faa9-1c70-4ae4-b276-494f5460b563", "client_ms": 3.819, "psql_statement_ms": 2.905}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "979cffc1-beb1-4a42-9931-cb2bce1c5899", "error_context": null, "server_function_ms": 3.732, "returned_journal_id": "d28b4cc8-bc14-4ff0-988f-646f9c4dae7b", "requested_journal_id": "d28b4cc8-bc14-4ff0-988f-646f9c4dae7b", "journal_id": "d28b4cc8-bc14-4ff0-988f-646f9c4dae7b", "client_ms": 93.091, "psql_statement_ms": 5.396}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2f13320d-2a16-4499-b336-af04ed11dfd7", "error_context": null, "server_function_ms": 2.983, "returned_journal_id": "5758d80f-419c-41b3-817c-0e826aaaf28a", "requested_journal_id": "5758d80f-419c-41b3-817c-0e826aaaf28a", "journal_id": "5758d80f-419c-41b3-817c-0e826aaaf28a", "client_ms": 99.804, "psql_statement_ms": 96.911}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cb78d0c9-f86a-48b5-836b-2d9ead3a0e47", "error_context": null, "server_function_ms": 3.656, "returned_journal_id": "367a518d-3479-4ddf-bbd7-038496764703", "requested_journal_id": "367a518d-3479-4ddf-bbd7-038496764703", "journal_id": "367a518d-3479-4ddf-bbd7-038496764703", "client_ms": 9.609, "psql_statement_ms": 5.455}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8a9f4e4c-4e6d-4488-ad92-4f1d1ba55f63", "error_context": null, "server_function_ms": 3.054, "returned_journal_id": "39af131a-69d9-4840-9e81-a125273edd97", "requested_journal_id": "39af131a-69d9-4840-9e81-a125273edd97", "journal_id": "39af131a-69d9-4840-9e81-a125273edd97", "client_ms": 5.112, "psql_statement_ms": 3.957}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0fd3da46-7a60-4287-8152-62df39862754", "error_context": null, "server_function_ms": 82.513, "returned_journal_id": "83bad5e1-9582-4c22-9651-f44d9b7b2877", "requested_journal_id": "83bad5e1-9582-4c22-9651-f44d9b7b2877", "journal_id": "83bad5e1-9582-4c22-9651-f44d9b7b2877", "client_ms": 87.478, "psql_statement_ms": 84.752}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0298462d-0347-4d78-934a-472259ace864", "error_context": null, "server_function_ms": 1.575, "returned_journal_id": "b8d18636-d471-4cc0-8437-c5dfe42f149c", "requested_journal_id": "b8d18636-d471-4cc0-8437-c5dfe42f149c", "journal_id": "b8d18636-d471-4cc0-8437-c5dfe42f149c", "client_ms": 4.253, "psql_statement_ms": 2.631}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "03675373-40e5-448c-a5a4-a5944a8e0631", "error_context": null, "server_function_ms": 1.519, "returned_journal_id": "3597f691-b382-4e14-816e-87e509b4320a", "requested_journal_id": "3597f691-b382-4e14-816e-87e509b4320a", "journal_id": "3597f691-b382-4e14-816e-87e509b4320a", "client_ms": 94.0, "psql_statement_ms": 88.207}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a985a4e7-0b2d-45b7-8304-cf0b933180f2", "error_context": null, "server_function_ms": 2.444, "returned_journal_id": "832675df-2b1e-4ae9-8b2a-1490a7b852ed", "requested_journal_id": "832675df-2b1e-4ae9-8b2a-1490a7b852ed", "journal_id": "832675df-2b1e-4ae9-8b2a-1490a7b852ed", "client_ms": 6.426, "psql_statement_ms": 3.615}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2546b890-a930-4ea7-9400-0b855d2b8a32", "error_context": null, "server_function_ms": 1.52, "returned_journal_id": "b7d6bb6c-25a6-4ffa-a6a3-5e9bfe9d4d67", "requested_journal_id": "b7d6bb6c-25a6-4ffa-a6a3-5e9bfe9d4d67", "journal_id": "b7d6bb6c-25a6-4ffa-a6a3-5e9bfe9d4d67", "client_ms": 4.929, "psql_statement_ms": 2.456}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f91eefb9-ec0e-4ea2-be76-d51a5db54992", "error_context": null, "server_function_ms": 1.394, "returned_journal_id": "3a8ce5c2-45da-4062-a6a1-015db8f37002", "requested_journal_id": "3a8ce5c2-45da-4062-a6a1-015db8f37002", "journal_id": "3a8ce5c2-45da-4062-a6a1-015db8f37002", "client_ms": 3.45, "psql_statement_ms": 2.285}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c68b7ba1-2734-437c-94b4-7eb1205f305a", "error_context": null, "server_function_ms": 81.09, "returned_journal_id": "2d55f5bf-e3ab-493e-82b5-404327199d6a", "requested_journal_id": "2d55f5bf-e3ab-493e-82b5-404327199d6a", "journal_id": "2d55f5bf-e3ab-493e-82b5-404327199d6a", "client_ms": 87.895, "psql_statement_ms": 86.361}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "61dcef34-0e08-4c16-9fec-23735ca2d640", "error_context": null, "server_function_ms": 1.936, "returned_journal_id": "1d457344-6a8f-4b42-888e-80e56ebeaa06", "requested_journal_id": "1d457344-6a8f-4b42-888e-80e56ebeaa06", "journal_id": "1d457344-6a8f-4b42-888e-80e56ebeaa06", "client_ms": 4.823, "psql_statement_ms": 2.672}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "689ec1c1-bb06-4243-9c6f-5a6d56cfbad8", "error_context": null, "server_function_ms": 1.526, "returned_journal_id": "6dea85c1-1cef-4b57-a714-44f07c83049b", "requested_journal_id": "6dea85c1-1cef-4b57-a714-44f07c83049b", "journal_id": "6dea85c1-1cef-4b57-a714-44f07c83049b", "client_ms": 3.665, "psql_statement_ms": 2.281}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "87cfee1a-5d10-445a-98aa-48650fd57fae", "error_context": null, "server_function_ms": 83.786, "returned_journal_id": "8b493e61-0772-44e7-b918-f8e93632c955", "requested_journal_id": "8b493e61-0772-44e7-b918-f8e93632c955", "journal_id": "8b493e61-0772-44e7-b918-f8e93632c955", "client_ms": 90.75, "psql_statement_ms": 87.577}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "95b709f5-13dc-4af4-b2bd-484db000ce10", "error_context": null, "server_function_ms": 1.556, "returned_journal_id": "20952aea-caed-4f5f-9118-78b100393ff8", "requested_journal_id": "20952aea-caed-4f5f-9118-78b100393ff8", "journal_id": "20952aea-caed-4f5f-9118-78b100393ff8", "client_ms": 4.271, "psql_statement_ms": 2.791}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "63a93472-8855-4040-a70a-af95fffa6c43", "error_context": null, "server_function_ms": 2.038, "returned_journal_id": "fdf87c4d-0ca0-42fb-bc7c-a4ef53fded1d", "requested_journal_id": "fdf87c4d-0ca0-42fb-bc7c-a4ef53fded1d", "journal_id": "fdf87c4d-0ca0-42fb-bc7c-a4ef53fded1d", "client_ms": 4.002, "psql_statement_ms": 2.866}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3101c82d-bb1d-4797-af99-809a69b74f6a", "error_context": null, "server_function_ms": 84.635, "returned_journal_id": "1335acff-66c3-455c-aeb2-a89cf3fdda5e", "requested_journal_id": "1335acff-66c3-455c-aeb2-a89cf3fdda5e", "journal_id": "1335acff-66c3-455c-aeb2-a89cf3fdda5e", "client_ms": 91.437, "psql_statement_ms": 88.58}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e6d09230-7722-4578-b397-6efcf27cfaaa", "error_context": null, "server_function_ms": 1.63, "returned_journal_id": "5335889c-6db3-4960-9b0a-1fbd1c54561a", "requested_journal_id": "5335889c-6db3-4960-9b0a-1fbd1c54561a", "journal_id": "5335889c-6db3-4960-9b0a-1fbd1c54561a", "client_ms": 4.708, "psql_statement_ms": 2.652}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1a9d0828-cc79-4cc6-8dd1-be99d8357790", "error_context": null, "server_function_ms": 1.645, "returned_journal_id": "cad70a3b-0c2a-4c76-83e2-06d4d45125b1", "requested_journal_id": "cad70a3b-0c2a-4c76-83e2-06d4d45125b1", "journal_id": "cad70a3b-0c2a-4c76-83e2-06d4d45125b1", "client_ms": 4.043, "psql_statement_ms": 2.537}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "23ff7bf5-df59-43d7-bce7-ff724934077f", "error_context": null, "server_function_ms": 1.365, "returned_journal_id": "f0998c08-038b-4749-b116-3bf3b7439bb9", "requested_journal_id": "f0998c08-038b-4749-b116-3bf3b7439bb9", "journal_id": "f0998c08-038b-4749-b116-3bf3b7439bb9", "client_ms": 3.312, "psql_statement_ms": 2.026}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1ded6502-2f54-47ee-a327-791033433bb9", "error_context": null, "server_function_ms": 1.16, "returned_journal_id": "175b316d-d71c-4ab8-aeef-0c0593290f62", "requested_journal_id": "175b316d-d71c-4ab8-aeef-0c0593290f62", "journal_id": "175b316d-d71c-4ab8-aeef-0c0593290f62", "client_ms": 3.42, "psql_statement_ms": 1.595}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0501c972-d39c-446c-83df-957e0545b884", "error_context": null, "server_function_ms": 1.113, "returned_journal_id": "f411e8d3-a84f-4b33-88a5-836967fba30c", "requested_journal_id": "f411e8d3-a84f-4b33-88a5-836967fba30c", "journal_id": "f411e8d3-a84f-4b33-88a5-836967fba30c", "client_ms": 2.214, "psql_statement_ms": 1.574}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1a89b892-71de-48d7-90fa-5682bbfcb54a", "error_context": null, "server_function_ms": 1.152, "returned_journal_id": "cf08c602-1d49-4e4c-98d3-27b3668dbbaf", "requested_journal_id": "cf08c602-1d49-4e4c-98d3-27b3668dbbaf", "journal_id": "cf08c602-1d49-4e4c-98d3-27b3668dbbaf", "client_ms": 2.284, "psql_statement_ms": 1.587}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "410a0b46-f113-4282-a901-8954af222445", "error_context": null, "server_function_ms": 74.668, "returned_journal_id": "66e993c9-fa6a-4ea3-9278-fb032ef48e89", "requested_journal_id": "66e993c9-fa6a-4ea3-9278-fb032ef48e89", "journal_id": "66e993c9-fa6a-4ea3-9278-fb032ef48e89", "client_ms": 79.163, "psql_statement_ms": 77.931}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f8f12357-73dc-4f4e-a479-683ad41fa19d", "error_context": null, "server_function_ms": 1.756, "returned_journal_id": "32cf5993-0b0e-4cd3-8d6a-62e48efcc35d", "requested_journal_id": "32cf5993-0b0e-4cd3-8d6a-62e48efcc35d", "journal_id": "32cf5993-0b0e-4cd3-8d6a-62e48efcc35d", "client_ms": 4.899, "psql_statement_ms": 3.303}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8dd27d48-25ad-4789-a684-f0de0ede2d19", "error_context": null, "server_function_ms": 2.205, "returned_journal_id": "959d9ac6-eea9-4b1e-b562-f393642b8db6", "requested_journal_id": "959d9ac6-eea9-4b1e-b562-f393642b8db6", "journal_id": "959d9ac6-eea9-4b1e-b562-f393642b8db6", "client_ms": 5.095, "psql_statement_ms": 3.88}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "410b7067-1e97-401e-9e44-77c285a64c04", "error_context": null, "server_function_ms": 1.231, "returned_journal_id": "cd8af804-9838-415a-836e-ef1f1ec3f226", "requested_journal_id": "cd8af804-9838-415a-836e-ef1f1ec3f226", "journal_id": "cd8af804-9838-415a-836e-ef1f1ec3f226", "client_ms": 2.978, "psql_statement_ms": 2.021}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1c3e5b93-2a91-46e3-9f91-79db3fa2b5a3", "error_context": null, "server_function_ms": 82.116, "returned_journal_id": "e5a284c8-83ea-4f47-a31d-03bc325c7037", "requested_journal_id": "e5a284c8-83ea-4f47-a31d-03bc325c7037", "journal_id": "e5a284c8-83ea-4f47-a31d-03bc325c7037", "client_ms": 88.3, "psql_statement_ms": 85.858}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "fd665919-a5a0-47d2-a044-f1b7e7ebf5ef", "error_context": null, "server_function_ms": 198.239, "returned_journal_id": "bac61068-c6a5-4598-9d63-8f5144002828", "requested_journal_id": "bac61068-c6a5-4598-9d63-8f5144002828", "journal_id": "bac61068-c6a5-4598-9d63-8f5144002828", "client_ms": 201.138, "psql_statement_ms": 199.847}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "832c0b56-c5de-4254-881d-80cc203afa7b", "error_context": null, "server_function_ms": 2.215, "returned_journal_id": "54a5b15d-0efd-4d46-b446-97e205e0c51b", "requested_journal_id": "54a5b15d-0efd-4d46-b446-97e205e0c51b", "journal_id": "54a5b15d-0efd-4d46-b446-97e205e0c51b", "client_ms": 4.352, "psql_statement_ms": 3.184}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "677dc67a-2383-4d82-9848-fdbc6a34363e", "error_context": null, "server_function_ms": 88.178, "returned_journal_id": "1506d222-a175-4241-a811-d3041a008046", "requested_journal_id": "1506d222-a175-4241-a811-d3041a008046", "journal_id": "1506d222-a175-4241-a811-d3041a008046", "client_ms": 90.781, "psql_statement_ms": 89.673}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "68fb243f-2c98-4826-aca9-f6d0ca29522a", "error_context": null, "server_function_ms": 3.294, "returned_journal_id": "52ab68d2-2e94-4c61-a2ac-c63f95419ef3", "requested_journal_id": "52ab68d2-2e94-4c61-a2ac-c63f95419ef3", "journal_id": "52ab68d2-2e94-4c61-a2ac-c63f95419ef3", "client_ms": 6.081, "psql_statement_ms": 4.71}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4b6be182-e1f9-401f-a1a5-26fdfd61b438", "error_context": null, "server_function_ms": 2.468, "returned_journal_id": "51b09cd9-9a7b-4e5e-94bc-10f637b6b657", "requested_journal_id": "51b09cd9-9a7b-4e5e-94bc-10f637b6b657", "journal_id": "51b09cd9-9a7b-4e5e-94bc-10f637b6b657", "client_ms": 100.629, "psql_statement_ms": 99.082}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a1948491-0f23-4dc8-b097-c81606300bcd", "error_context": null, "server_function_ms": 3.53, "returned_journal_id": "d98c5736-a3e4-4f4d-98ca-c49065e9ba27", "requested_journal_id": "d98c5736-a3e4-4f4d-98ca-c49065e9ba27", "journal_id": "d98c5736-a3e4-4f4d-98ca-c49065e9ba27", "client_ms": 6.728, "psql_statement_ms": 4.922}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a5ccbe4b-8b26-46b5-adfb-244a279d837f", "error_context": null, "server_function_ms": 83.767, "returned_journal_id": "4af6418b-fc20-483f-9d20-6ea1a3a4868c", "requested_journal_id": "4af6418b-fc20-483f-9d20-6ea1a3a4868c", "journal_id": "4af6418b-fc20-483f-9d20-6ea1a3a4868c", "client_ms": 88.917, "psql_statement_ms": 86.76}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f4c54c6b-3e19-4a4f-8992-88d87fec34cf", "error_context": null, "server_function_ms": 2.097, "returned_journal_id": "5cd493de-bdc1-4a83-9a15-a65b8fd52da0", "requested_journal_id": "5cd493de-bdc1-4a83-9a15-a65b8fd52da0", "journal_id": "5cd493de-bdc1-4a83-9a15-a65b8fd52da0", "client_ms": 5.462, "psql_statement_ms": 3.34}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "731c32da-10a3-4909-a4d7-d8b8e4513305", "error_context": null, "server_function_ms": 1.492, "returned_journal_id": "e2effadf-8b96-438e-b96c-8df6756a48c8", "requested_journal_id": "e2effadf-8b96-438e-b96c-8df6756a48c8", "journal_id": "e2effadf-8b96-438e-b96c-8df6756a48c8", "client_ms": 3.298, "psql_statement_ms": 2.398}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "42934b44-10b8-43d6-9974-5b19ee9057ad", "error_context": null, "server_function_ms": 89.244, "returned_journal_id": "bd00821c-24b4-4253-bfae-35cbe9b38e42", "requested_journal_id": "bd00821c-24b4-4253-bfae-35cbe9b38e42", "journal_id": "bd00821c-24b4-4253-bfae-35cbe9b38e42", "client_ms": 95.004, "psql_statement_ms": 93.319}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e7a2905b-ea8b-4f1b-b30e-a537324bc341", "error_context": null, "server_function_ms": 2.587, "returned_journal_id": "b5feaf43-5f12-44dd-b83c-e25552e23443", "requested_journal_id": "b5feaf43-5f12-44dd-b83c-e25552e23443", "journal_id": "b5feaf43-5f12-44dd-b83c-e25552e23443", "client_ms": 6.355, "psql_statement_ms": 4.0}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ac6ca205-012e-46fa-b098-4ea896217c53", "error_context": null, "server_function_ms": 1.431, "returned_journal_id": "96e693c7-7b98-4394-879c-161b4dc18f36", "requested_journal_id": "96e693c7-7b98-4394-879c-161b4dc18f36", "journal_id": "96e693c7-7b98-4394-879c-161b4dc18f36", "client_ms": 3.801, "psql_statement_ms": 2.386}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ad21f41a-f454-472a-b951-dccaf5703c44", "error_context": null, "server_function_ms": 84.395, "returned_journal_id": "1770bc50-f244-45c1-a3d0-51c9fa7d1dc8", "requested_journal_id": "1770bc50-f244-45c1-a3d0-51c9fa7d1dc8", "journal_id": "1770bc50-f244-45c1-a3d0-51c9fa7d1dc8", "client_ms": 89.62, "psql_statement_ms": 88.036}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "78635bbd-97ff-4683-8328-f329348897df", "error_context": null, "server_function_ms": 2.136, "returned_journal_id": "308a1b7e-a540-4ffc-865d-51cd7e7f6487", "requested_journal_id": "308a1b7e-a540-4ffc-865d-51cd7e7f6487", "journal_id": "308a1b7e-a540-4ffc-865d-51cd7e7f6487", "client_ms": 5.657, "psql_statement_ms": 3.235}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "92bc08f0-0c81-4a4b-b93f-ad35d657087c", "error_context": null, "server_function_ms": 1.483, "returned_journal_id": "91f7c746-bf68-4b9a-b871-a6470f20eee0", "requested_journal_id": "91f7c746-bf68-4b9a-b871-a6470f20eee0", "journal_id": "91f7c746-bf68-4b9a-b871-a6470f20eee0", "client_ms": 3.569, "psql_statement_ms": 2.2}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "344b6086-1bac-4ab4-af46-b3ce547f00ae", "error_context": null, "server_function_ms": 1.441, "returned_journal_id": "4b7107c8-16ff-457a-9ff4-37a35c9cd62f", "requested_journal_id": "4b7107c8-16ff-457a-9ff4-37a35c9cd62f", "journal_id": "4b7107c8-16ff-457a-9ff4-37a35c9cd62f", "client_ms": 87.918, "psql_statement_ms": 85.577}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9b9dd548-4ea9-49ea-8977-48a33d6813bc", "error_context": null, "server_function_ms": 2.189, "returned_journal_id": "6654ebfd-356f-4adf-80b3-1bf5ab903bcb", "requested_journal_id": "6654ebfd-356f-4adf-80b3-1bf5ab903bcb", "journal_id": "6654ebfd-356f-4adf-80b3-1bf5ab903bcb", "client_ms": 5.16, "psql_statement_ms": 3.216}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9cffbf9a-1a1e-4aa0-8f42-d624295180db", "error_context": null, "server_function_ms": 1.951, "returned_journal_id": "ddc4ed62-0841-42be-a877-03f43af6b289", "requested_journal_id": "ddc4ed62-0841-42be-a877-03f43af6b289", "journal_id": "ddc4ed62-0841-42be-a877-03f43af6b289", "client_ms": 3.948, "psql_statement_ms": 2.815}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9345b8d6-84f3-4eef-99ae-e1928a7f28b9", "error_context": null, "server_function_ms": 1.734, "returned_journal_id": "fdb8c842-98d5-4cf2-b978-b0fc49d2dc20", "requested_journal_id": "fdb8c842-98d5-4cf2-b978-b0fc49d2dc20", "journal_id": "fdb8c842-98d5-4cf2-b978-b0fc49d2dc20", "client_ms": 89.328, "psql_statement_ms": 85.144}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "6bb68d87-6486-49b5-ae7f-d4bebdc25afe", "error_context": null, "server_function_ms": 2.557, "returned_journal_id": "fe7f3926-d374-4c53-a584-4a9358872869", "requested_journal_id": "fe7f3926-d374-4c53-a584-4a9358872869", "journal_id": "fe7f3926-d374-4c53-a584-4a9358872869", "client_ms": 7.562, "psql_statement_ms": 4.171}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "58f4a948-8865-4d4f-9d4e-d07f0ff7285e", "error_context": null, "server_function_ms": 1.612, "returned_journal_id": "8e41e6c7-cd61-42dd-8066-26bd5d20db13", "requested_journal_id": "8e41e6c7-cd61-42dd-8066-26bd5d20db13", "journal_id": "8e41e6c7-cd61-42dd-8066-26bd5d20db13", "client_ms": 3.343, "psql_statement_ms": 2.279}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4123430d-ea95-4259-91f7-fe40fc5f6232", "error_context": null, "server_function_ms": 1.516, "returned_journal_id": "31cf0865-53d8-4261-87e9-d1e37ab98563", "requested_journal_id": "31cf0865-53d8-4261-87e9-d1e37ab98563", "journal_id": "31cf0865-53d8-4261-87e9-d1e37ab98563", "client_ms": 3.191, "psql_statement_ms": 2.238}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "11c627f2-0d64-4ff7-9387-6d66b1600560", "error_context": null, "server_function_ms": 1.541, "returned_journal_id": "d33d56b3-1e3e-4319-96fa-144cc834f0b6", "requested_journal_id": "d33d56b3-1e3e-4319-96fa-144cc834f0b6", "journal_id": "d33d56b3-1e3e-4319-96fa-144cc834f0b6", "client_ms": 3.047, "psql_statement_ms": 2.099}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3279c1b3-75cf-4b2f-a07e-3991b2472a84", "error_context": null, "server_function_ms": 1.197, "returned_journal_id": "fbefe648-dd93-4128-8b56-b468ec101292", "requested_journal_id": "fbefe648-dd93-4128-8b56-b468ec101292", "journal_id": "fbefe648-dd93-4128-8b56-b468ec101292", "client_ms": 3.221, "psql_statement_ms": 1.653}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "54abfe25-fdc9-4c32-af5f-ecb156d38d5a", "error_context": null, "server_function_ms": 2.289, "returned_journal_id": "3a61c1b6-4f21-4639-b1a2-d1b858fde52a", "requested_journal_id": "3a61c1b6-4f21-4639-b1a2-d1b858fde52a", "journal_id": "3a61c1b6-4f21-4639-b1a2-d1b858fde52a", "client_ms": 82.147, "psql_statement_ms": 4.688}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9b58ec05-d346-45b6-99c4-4df94ed31026", "error_context": null, "server_function_ms": 1.872, "returned_journal_id": "a150fc60-e032-40a5-80ee-a0a9f7d4221b", "requested_journal_id": "a150fc60-e032-40a5-80ee-a0a9f7d4221b", "journal_id": "a150fc60-e032-40a5-80ee-a0a9f7d4221b", "client_ms": 4.102, "psql_statement_ms": 2.825}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "639db672-9720-42dd-9976-62471052bb2f", "error_context": null, "server_function_ms": 1.613, "returned_journal_id": "64e57076-bea7-4a51-a4a7-37e6366a7574", "requested_journal_id": "64e57076-bea7-4a51-a4a7-37e6366a7574", "journal_id": "64e57076-bea7-4a51-a4a7-37e6366a7574", "client_ms": 3.847, "psql_statement_ms": 2.44}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4bffc60c-5bfe-4487-9519-47a2d54700fa", "error_context": null, "server_function_ms": 1.499, "returned_journal_id": "c10d8cc4-b12d-432f-821c-96395200563f", "requested_journal_id": "c10d8cc4-b12d-432f-821c-96395200563f", "journal_id": "c10d8cc4-b12d-432f-821c-96395200563f", "client_ms": 3.677, "psql_statement_ms": 2.534}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8805ca3c-3288-4df3-98c8-0aedb5e96013", "error_context": null, "server_function_ms": 82.67, "returned_journal_id": "b6af7b60-2fbf-4cee-8441-790fc85b9ce9", "requested_journal_id": "b6af7b60-2fbf-4cee-8441-790fc85b9ce9", "journal_id": "b6af7b60-2fbf-4cee-8441-790fc85b9ce9", "client_ms": 89.23, "psql_statement_ms": 87.269}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e93e5dff-56dd-4552-acc9-806ceee85d9a", "error_context": null, "server_function_ms": 1.973, "returned_journal_id": "19553ee4-72b5-4c7e-972b-5ade7fbd4100", "requested_journal_id": "19553ee4-72b5-4c7e-972b-5ade7fbd4100", "journal_id": "19553ee4-72b5-4c7e-972b-5ade7fbd4100", "client_ms": 5.987, "psql_statement_ms": 3.599}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "56ec0e91-e5fb-4a36-a058-073ffc463268", "error_context": null, "server_function_ms": 101.551, "returned_journal_id": "685f33f7-aaef-41f3-b622-6909280d307f", "requested_journal_id": "685f33f7-aaef-41f3-b622-6909280d307f", "journal_id": "685f33f7-aaef-41f3-b622-6909280d307f", "client_ms": 103.431, "psql_statement_ms": 102.355}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "77b55ecb-370e-4f6f-b44b-037561fd673b", "error_context": null, "server_function_ms": 1.696, "returned_journal_id": "16842435-93d7-411c-bfbf-ade0ff69d12f", "requested_journal_id": "16842435-93d7-411c-bfbf-ade0ff69d12f", "journal_id": "16842435-93d7-411c-bfbf-ade0ff69d12f", "client_ms": 2.591, "psql_statement_ms": 2.029}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9461b146-2634-42a2-828c-a196756ea073", "error_context": null, "server_function_ms": 1.657, "returned_journal_id": "65efb843-6124-4161-b4ee-e9443782eaa6", "requested_journal_id": "65efb843-6124-4161-b4ee-e9443782eaa6", "journal_id": "65efb843-6124-4161-b4ee-e9443782eaa6", "client_ms": 2.507, "psql_statement_ms": 2.028}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "99e14b86-e795-47b9-93d1-e4e8090c6a99", "error_context": null, "server_function_ms": 1.482, "returned_journal_id": "68cf3bb6-64ea-4989-b621-8dbd3b166522", "requested_journal_id": "68cf3bb6-64ea-4989-b621-8dbd3b166522", "journal_id": "68cf3bb6-64ea-4989-b621-8dbd3b166522", "client_ms": 88.917, "psql_statement_ms": 88.191}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c4f54ff6-883c-4a3d-84bb-c0cb3bea090b", "error_context": null, "server_function_ms": 2.642, "returned_journal_id": "d4bb6a84-1efe-47a0-adf1-07dfafa86c4a", "requested_journal_id": "d4bb6a84-1efe-47a0-adf1-07dfafa86c4a", "journal_id": "d4bb6a84-1efe-47a0-adf1-07dfafa86c4a", "client_ms": 5.128, "psql_statement_ms": 3.731}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "dba7f343-131c-45e7-9142-460158928bee", "error_context": null, "server_function_ms": 91.301, "returned_journal_id": "496069e2-9196-456c-b7ea-2aa9274f05ba", "requested_journal_id": "496069e2-9196-456c-b7ea-2aa9274f05ba", "journal_id": "496069e2-9196-456c-b7ea-2aa9274f05ba", "client_ms": 93.246, "psql_statement_ms": 92.319}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "31923384-f3a9-4909-85c0-569413e770e3", "error_context": null, "server_function_ms": 1.734, "returned_journal_id": "5502eae5-4fcf-445f-a825-93a790bf56b7", "requested_journal_id": "5502eae5-4fcf-445f-a825-93a790bf56b7", "journal_id": "5502eae5-4fcf-445f-a825-93a790bf56b7", "client_ms": 4.966, "psql_statement_ms": 3.21}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2c37a977-7861-4edb-bd45-defe0e60a8b5", "error_context": null, "server_function_ms": 1.447, "returned_journal_id": "9d3cbaf2-b003-4320-b371-031abf96d848", "requested_journal_id": "9d3cbaf2-b003-4320-b371-031abf96d848", "journal_id": "9d3cbaf2-b003-4320-b371-031abf96d848", "client_ms": 97.576, "psql_statement_ms": 95.115}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "65fe3541-deaf-448f-bd68-f1ee1759d0f7", "error_context": null, "server_function_ms": 2.476, "returned_journal_id": "26d2c543-7f79-49e3-bf52-51e5ebaa5293", "requested_journal_id": "26d2c543-7f79-49e3-bf52-51e5ebaa5293", "journal_id": "26d2c543-7f79-49e3-bf52-51e5ebaa5293", "client_ms": 9.142, "psql_statement_ms": 4.703}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "302bec32-df60-4429-a032-f60eff82bf5e", "error_context": null, "server_function_ms": 84.651, "returned_journal_id": "5a6c9771-9b2b-4868-a19d-5e3a7d66f478", "requested_journal_id": "5a6c9771-9b2b-4868-a19d-5e3a7d66f478", "journal_id": "5a6c9771-9b2b-4868-a19d-5e3a7d66f478", "client_ms": 90.172, "psql_statement_ms": 87.645}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "390af31e-28e8-4d8d-959f-d6aa714c2ed9", "error_context": null, "server_function_ms": 2.209, "returned_journal_id": "340d0d1d-02cf-4596-a7ad-3fccffc5473c", "requested_journal_id": "340d0d1d-02cf-4596-a7ad-3fccffc5473c", "journal_id": "340d0d1d-02cf-4596-a7ad-3fccffc5473c", "client_ms": 6.506, "psql_statement_ms": 3.583}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7cdc39aa-56f6-4b05-babc-47b570e71f1d", "error_context": null, "server_function_ms": 1.466, "returned_journal_id": "d9b2e1f2-8543-47fb-87bf-0ee31190cf30", "requested_journal_id": "d9b2e1f2-8543-47fb-87bf-0ee31190cf30", "journal_id": "d9b2e1f2-8543-47fb-87bf-0ee31190cf30", "client_ms": 4.59, "psql_statement_ms": 2.919}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4e26806a-661d-43aa-929c-1fbe9ed4c17b", "error_context": null, "server_function_ms": 88.63, "returned_journal_id": "74cfbcd1-4773-4b49-803b-c3910a7dec5f", "requested_journal_id": "74cfbcd1-4773-4b49-803b-c3910a7dec5f", "journal_id": "74cfbcd1-4773-4b49-803b-c3910a7dec5f", "client_ms": 92.931, "psql_statement_ms": 91.465}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "586b07ba-4b80-4797-ad0d-b1c7c66fd079", "error_context": null, "server_function_ms": 2.03, "returned_journal_id": "eeb98b99-50d0-43a5-9aed-ea9cb8bf7ba5", "requested_journal_id": "eeb98b99-50d0-43a5-9aed-ea9cb8bf7ba5", "journal_id": "eeb98b99-50d0-43a5-9aed-ea9cb8bf7ba5", "client_ms": 5.249, "psql_statement_ms": 2.785}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0cb04134-084f-413a-a9b3-28fa9118a647", "error_context": null, "server_function_ms": 1.608, "returned_journal_id": "42066143-5c6a-4d42-881e-f78bcf2e0c30", "requested_journal_id": "42066143-5c6a-4d42-881e-f78bcf2e0c30", "journal_id": "42066143-5c6a-4d42-881e-f78bcf2e0c30", "client_ms": 4.287, "psql_statement_ms": 3.096}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "34e8201b-8298-41ca-a2d5-36e1b9e05ee2", "error_context": null, "server_function_ms": 1.406, "returned_journal_id": "8de2cedf-7db1-4cfb-b292-fabc7d4e3b39", "requested_journal_id": "8de2cedf-7db1-4cfb-b292-fabc7d4e3b39", "journal_id": "8de2cedf-7db1-4cfb-b292-fabc7d4e3b39", "client_ms": 88.508, "psql_statement_ms": 87.137}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2f992051-c300-4c66-85fa-99fa69b42524", "error_context": null, "server_function_ms": 2.036, "returned_journal_id": "009ca7df-a00b-43a9-9596-c08fe488b676", "requested_journal_id": "009ca7df-a00b-43a9-9596-c08fe488b676", "journal_id": "009ca7df-a00b-43a9-9596-c08fe488b676", "client_ms": 5.487, "psql_statement_ms": 3.254}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cf07b6c5-5689-4059-a4d1-dd606d3c19cd", "error_context": null, "server_function_ms": 1.402, "returned_journal_id": "4a01b721-e296-4726-8e61-5a693f37deca", "requested_journal_id": "4a01b721-e296-4726-8e61-5a693f37deca", "journal_id": "4a01b721-e296-4726-8e61-5a693f37deca", "client_ms": 3.405, "psql_statement_ms": 2.256}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e4228720-37bb-4a92-9bd8-11f8068766de", "error_context": null, "server_function_ms": 2.068, "returned_journal_id": "721760b1-84a3-4735-b553-c096195c3d1b", "requested_journal_id": "721760b1-84a3-4735-b553-c096195c3d1b", "journal_id": "721760b1-84a3-4735-b553-c096195c3d1b", "client_ms": 88.454, "psql_statement_ms": 86.319}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "23558c49-29db-4e29-b498-5321565e67bb", "error_context": null, "server_function_ms": 2.488, "returned_journal_id": "5618430b-6364-405b-886e-ae91c7e1659c", "requested_journal_id": "5618430b-6364-405b-886e-ae91c7e1659c", "journal_id": "5618430b-6364-405b-886e-ae91c7e1659c", "client_ms": 6.2, "psql_statement_ms": 3.757}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9e22ac41-b104-4fc9-b004-71d1f7caa617", "error_context": null, "server_function_ms": 1.482, "returned_journal_id": "fa4a9508-d237-4716-9236-8fc7342c85b9", "requested_journal_id": "fa4a9508-d237-4716-9236-8fc7342c85b9", "journal_id": "fa4a9508-d237-4716-9236-8fc7342c85b9", "client_ms": 3.639, "psql_statement_ms": 2.367}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1a589743-ba23-43ef-b594-93b08dc35c34", "error_context": null, "server_function_ms": 1.77, "returned_journal_id": "7f00f07f-2047-49ae-9a04-0a2b25c5af58", "requested_journal_id": "7f00f07f-2047-49ae-9a04-0a2b25c5af58", "journal_id": "7f00f07f-2047-49ae-9a04-0a2b25c5af58", "client_ms": 3.494, "psql_statement_ms": 2.481}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "57e4507c-0b43-4581-a9dc-954672f29906", "error_context": null, "server_function_ms": 3.3, "returned_journal_id": "b8e9252e-7f7b-485f-b767-ef6d23ca8698", "requested_journal_id": "b8e9252e-7f7b-485f-b767-ef6d23ca8698", "journal_id": "b8e9252e-7f7b-485f-b767-ef6d23ca8698", "client_ms": 91.925, "psql_statement_ms": 6.925}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0b112572-ad8c-47f9-aa1c-7dd6a2315d3c", "error_context": null, "server_function_ms": 1.627, "returned_journal_id": "48197ebc-b94b-4077-94ba-c3d0a5d47601", "requested_journal_id": "48197ebc-b94b-4077-94ba-c3d0a5d47601", "journal_id": "48197ebc-b94b-4077-94ba-c3d0a5d47601", "client_ms": 3.804, "psql_statement_ms": 2.429}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f5f677a6-6151-484b-b7a2-6c0a22656dd5", "error_context": null, "server_function_ms": 1.661, "returned_journal_id": "b56b5a35-4d05-4326-9004-26e3474f5e0c", "requested_journal_id": "b56b5a35-4d05-4326-9004-26e3474f5e0c", "journal_id": "b56b5a35-4d05-4326-9004-26e3474f5e0c", "client_ms": 91.938, "psql_statement_ms": 86.852}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "208c2655-37c3-4559-9421-8c8284e70623", "error_context": null, "server_function_ms": 1.635, "returned_journal_id": "8a0a3131-3e7c-485f-ae3d-1647c9a4c030", "requested_journal_id": "8a0a3131-3e7c-485f-ae3d-1647c9a4c030", "journal_id": "8a0a3131-3e7c-485f-ae3d-1647c9a4c030", "client_ms": 4.377, "psql_statement_ms": 2.808}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "428ad83b-a279-43f1-bc9b-3c3a55d2000f", "error_context": null, "server_function_ms": 1.471, "returned_journal_id": "57415d1d-91d2-409e-a44b-f4b2c3146caa", "requested_journal_id": "57415d1d-91d2-409e-a44b-f4b2c3146caa", "journal_id": "57415d1d-91d2-409e-a44b-f4b2c3146caa", "client_ms": 3.61, "psql_statement_ms": 2.365}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "79e5eeeb-e3f9-40a6-9c51-3e28ff398155", "error_context": null, "server_function_ms": 1.505, "returned_journal_id": "7c400f9e-f30a-4b27-a1bf-651ca15c7893", "requested_journal_id": "7c400f9e-f30a-4b27-a1bf-651ca15c7893", "journal_id": "7c400f9e-f30a-4b27-a1bf-651ca15c7893", "client_ms": 4.773, "psql_statement_ms": 2.407}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "7f3f8e72-d96a-48a5-b7a1-e06b747bcce0", "error_context": null, "server_function_ms": 4.008, "returned_journal_id": "49a6b546-a345-4b87-9227-c47cc019b739", "requested_journal_id": "49a6b546-a345-4b87-9227-c47cc019b739", "journal_id": "49a6b546-a345-4b87-9227-c47cc019b739", "client_ms": 91.721, "psql_statement_ms": 7.938}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "df59f0e7-da71-4aea-8832-6955d816e2f1", "error_context": null, "server_function_ms": 1.719, "returned_journal_id": "68b59543-b63e-429e-842c-6dd2c0a4cfd7", "requested_journal_id": "68b59543-b63e-429e-842c-6dd2c0a4cfd7", "journal_id": "68b59543-b63e-429e-842c-6dd2c0a4cfd7", "client_ms": 4.444, "psql_statement_ms": 2.679}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f97c2e81-2440-4371-bc2b-dde705a02de2", "error_context": null, "server_function_ms": 196.91, "returned_journal_id": "23efa386-5035-4ee0-9b73-3861d90ca24e", "requested_journal_id": "23efa386-5035-4ee0-9b73-3861d90ca24e", "journal_id": "23efa386-5035-4ee0-9b73-3861d90ca24e", "client_ms": 200.163, "psql_statement_ms": 198.68}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "25739e86-6d50-4014-9261-7bed50dc0bfc", "error_context": null, "server_function_ms": 3.399, "returned_journal_id": "ad97f57f-e567-4954-8323-94d90eaeea5c", "requested_journal_id": "ad97f57f-e567-4954-8323-94d90eaeea5c", "journal_id": "ad97f57f-e567-4954-8323-94d90eaeea5c", "client_ms": 5.142, "psql_statement_ms": 4.051}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ac13d03e-adc7-46a6-b83f-c2fa39234128", "error_context": null, "server_function_ms": 87.732, "returned_journal_id": "89585867-e50d-4cd6-a356-b35c2d99fbc2", "requested_journal_id": "89585867-e50d-4cd6-a356-b35c2d99fbc2", "journal_id": "89585867-e50d-4cd6-a356-b35c2d99fbc2", "client_ms": 89.816, "psql_statement_ms": 88.813}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "799602a7-0732-478f-adb5-f5818332b039", "error_context": null, "server_function_ms": 2.903, "returned_journal_id": "a2eceda3-25d1-42a2-affb-610c740e9db2", "requested_journal_id": "a2eceda3-25d1-42a2-affb-610c740e9db2", "journal_id": "a2eceda3-25d1-42a2-affb-610c740e9db2", "client_ms": 5.817, "psql_statement_ms": 4.435}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8de40f67-4417-4dc5-a341-581f71286fc3", "error_context": null, "server_function_ms": 99.948, "returned_journal_id": "d6f0ffb0-a9cb-4e36-8975-af289e0e2fe7", "requested_journal_id": "d6f0ffb0-a9cb-4e36-8975-af289e0e2fe7", "journal_id": "d6f0ffb0-a9cb-4e36-8975-af289e0e2fe7", "client_ms": 104.022, "psql_statement_ms": 101.896}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f54689b7-1cb7-4586-ba41-3e35751af448", "error_context": null, "server_function_ms": 3.224, "returned_journal_id": "0b8b2267-fc9a-4746-9cb9-7867b201ab9c", "requested_journal_id": "0b8b2267-fc9a-4746-9cb9-7867b201ab9c", "journal_id": "0b8b2267-fc9a-4746-9cb9-7867b201ab9c", "client_ms": 7.022, "psql_statement_ms": 5.763}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c1bc3846-a0bb-4d94-b7d5-9c50625796f3", "error_context": null, "server_function_ms": 1.54, "returned_journal_id": "465bf131-83d8-4c25-9198-b9a7e995e496", "requested_journal_id": "465bf131-83d8-4c25-9198-b9a7e995e496", "journal_id": "465bf131-83d8-4c25-9198-b9a7e995e496", "client_ms": 84.97, "psql_statement_ms": 81.014}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "1b6feb34-dc7e-4751-bdc1-f4dfc5744647", "error_context": null, "server_function_ms": 2.724, "returned_journal_id": "d0d930e8-a2f1-4421-af06-3278e6d8b70e", "requested_journal_id": "d0d930e8-a2f1-4421-af06-3278e6d8b70e", "journal_id": "d0d930e8-a2f1-4421-af06-3278e6d8b70e", "client_ms": 5.927, "psql_statement_ms": 4.015}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "455f5e0b-107b-46ea-91d7-aa3dc7be8a23", "error_context": null, "server_function_ms": 1.515, "returned_journal_id": "0ca6e4ab-b372-4182-8292-f30e15f6e124", "requested_journal_id": "0ca6e4ab-b372-4182-8292-f30e15f6e124", "journal_id": "0ca6e4ab-b372-4182-8292-f30e15f6e124", "client_ms": 3.565, "psql_statement_ms": 2.413}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cc069cb8-351c-4b37-8ade-f0a7538fb7bb", "error_context": null, "server_function_ms": 1.65, "returned_journal_id": "ac4db4dd-40b8-4f1d-94db-6a197dae2830", "requested_journal_id": "ac4db4dd-40b8-4f1d-94db-6a197dae2830", "journal_id": "ac4db4dd-40b8-4f1d-94db-6a197dae2830", "client_ms": 93.005, "psql_statement_ms": 89.513}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "dde60942-f43e-4c4e-a453-8b9bda14e3ef", "error_context": null, "server_function_ms": 2.672, "returned_journal_id": "848a4ccc-01bd-49ab-9521-89f84160b1d6", "requested_journal_id": "848a4ccc-01bd-49ab-9521-89f84160b1d6", "journal_id": "848a4ccc-01bd-49ab-9521-89f84160b1d6", "client_ms": 6.897, "psql_statement_ms": 4.205}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "3231934d-cf93-4edb-87b5-4479e074ac48", "error_context": null, "server_function_ms": 2.031, "returned_journal_id": "5af0ec06-e3e9-4ab7-aedb-dc7aa57d7010", "requested_journal_id": "5af0ec06-e3e9-4ab7-aedb-dc7aa57d7010", "journal_id": "5af0ec06-e3e9-4ab7-aedb-dc7aa57d7010", "client_ms": 5.347, "psql_statement_ms": 3.258}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d7295d8a-42ab-4f2e-8eb8-f7fe63417ead", "error_context": null, "server_function_ms": 84.731, "returned_journal_id": "5acafa54-2931-423f-87c3-a0e4e7aefea5", "requested_journal_id": "5acafa54-2931-423f-87c3-a0e4e7aefea5", "journal_id": "5acafa54-2931-423f-87c3-a0e4e7aefea5", "client_ms": 90.861, "psql_statement_ms": 88.934}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8a83a794-24e4-4e3e-a338-b9a1c0022582", "error_context": null, "server_function_ms": 1.926, "returned_journal_id": "3baff3b7-1a31-42b4-9de9-378209546eb8", "requested_journal_id": "3baff3b7-1a31-42b4-9de9-378209546eb8", "journal_id": "3baff3b7-1a31-42b4-9de9-378209546eb8", "client_ms": 5.648, "psql_statement_ms": 3.344}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "cf340750-8958-455b-a2eb-2d25fdae8af4", "error_context": null, "server_function_ms": 89.942, "returned_journal_id": "77e9e7b3-fd19-48be-99f0-8d75d105c555", "requested_journal_id": "77e9e7b3-fd19-48be-99f0-8d75d105c555", "journal_id": "77e9e7b3-fd19-48be-99f0-8d75d105c555", "client_ms": 94.19, "psql_statement_ms": 92.797}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d0dbc8ab-a7db-4892-b4a9-3c4260f2777b", "error_context": null, "server_function_ms": 2.096, "returned_journal_id": "372de49f-9971-4875-a562-28c3af194c48", "requested_journal_id": "372de49f-9971-4875-a562-28c3af194c48", "journal_id": "372de49f-9971-4875-a562-28c3af194c48", "client_ms": 4.782, "psql_statement_ms": 2.92}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c04acde7-2c28-4fd7-8b28-221bdf1ff373", "error_context": null, "server_function_ms": 1.528, "returned_journal_id": "f6c50493-821d-4913-a605-6dbf12983a7d", "requested_journal_id": "f6c50493-821d-4913-a605-6dbf12983a7d", "journal_id": "f6c50493-821d-4913-a605-6dbf12983a7d", "client_ms": 3.582, "psql_statement_ms": 2.581}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "292cf933-d4ce-4927-8644-49f060cf631e", "error_context": null, "server_function_ms": 84.625, "returned_journal_id": "3f31c2be-8828-45aa-8315-f64030c05444", "requested_journal_id": "3f31c2be-8828-45aa-8315-f64030c05444", "journal_id": "3f31c2be-8828-45aa-8315-f64030c05444", "client_ms": 92.572, "psql_statement_ms": 91.194}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "aba4fda3-6a21-4a47-9a9a-d12aa1eb0b15", "error_context": null, "server_function_ms": 1.817, "returned_journal_id": "13fba144-9251-4426-a170-e63a670221a0", "requested_journal_id": "13fba144-9251-4426-a170-e63a670221a0", "journal_id": "13fba144-9251-4426-a170-e63a670221a0", "client_ms": 4.362, "psql_statement_ms": 2.874}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c861048e-9cb9-42c2-893a-0c1f2419bae4", "error_context": null, "server_function_ms": 1.81, "returned_journal_id": "13274775-d2df-47c0-9ab9-7c92da1d37b5", "requested_journal_id": "13274775-d2df-47c0-9ab9-7c92da1d37b5", "journal_id": "13274775-d2df-47c0-9ab9-7c92da1d37b5", "client_ms": 4.763, "psql_statement_ms": 2.827}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9a6c430f-47c4-4388-993b-a9cae20e177a", "error_context": null, "server_function_ms": 1.873, "returned_journal_id": "53dfb7f3-2df6-45fe-80e1-171975bc38f6", "requested_journal_id": "53dfb7f3-2df6-45fe-80e1-171975bc38f6", "journal_id": "53dfb7f3-2df6-45fe-80e1-171975bc38f6", "client_ms": 88.772, "psql_statement_ms": 5.174}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8025df40-471e-4bb9-bd31-5f7e4af88c73", "error_context": null, "server_function_ms": 1.965, "returned_journal_id": "4fa439e3-b35c-4e22-a2f9-488ffecdded1", "requested_journal_id": "4fa439e3-b35c-4e22-a2f9-488ffecdded1", "journal_id": "4fa439e3-b35c-4e22-a2f9-488ffecdded1", "client_ms": 4.7, "psql_statement_ms": 3.362}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d2c29813-c8b1-45ee-a3fc-234c813b060c", "error_context": null, "server_function_ms": 1.619, "returned_journal_id": "cf940f60-16e0-450d-b13c-040cb98449b2", "requested_journal_id": "cf940f60-16e0-450d-b13c-040cb98449b2", "journal_id": "cf940f60-16e0-450d-b13c-040cb98449b2", "client_ms": 3.972, "psql_statement_ms": 2.728}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f41507d4-2047-4738-ae21-63b21c5e4784", "error_context": null, "server_function_ms": 85.634, "returned_journal_id": "ac56c875-d335-42b4-b21e-e7b71a40e1f3", "requested_journal_id": "ac56c875-d335-42b4-b21e-e7b71a40e1f3", "journal_id": "ac56c875-d335-42b4-b21e-e7b71a40e1f3", "client_ms": 91.895, "psql_statement_ms": 89.291}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e8d09bc2-2427-4712-9b8f-a3e118face55", "error_context": null, "server_function_ms": 1.967, "returned_journal_id": "c0bbd056-4516-4b0d-9e82-61684f5391c9", "requested_journal_id": "c0bbd056-4516-4b0d-9e82-61684f5391c9", "journal_id": "c0bbd056-4516-4b0d-9e82-61684f5391c9", "client_ms": 5.563, "psql_statement_ms": 2.977}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "76337645-1be7-4eee-8475-9a73ea183fb1", "error_context": null, "server_function_ms": 1.411, "returned_journal_id": "1eab7aa3-ec96-4879-aa18-2b3a76457be4", "requested_journal_id": "1eab7aa3-ec96-4879-aa18-2b3a76457be4", "journal_id": "1eab7aa3-ec96-4879-aa18-2b3a76457be4", "client_ms": 2.903, "psql_statement_ms": 2.013}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0846af46-0cf6-41a5-b9b6-f97f743dc506", "error_context": null, "server_function_ms": 1.372, "returned_journal_id": "16484356-332e-490c-a6d1-3c0e91ff5a33", "requested_journal_id": "16484356-332e-490c-a6d1-3c0e91ff5a33", "journal_id": "16484356-332e-490c-a6d1-3c0e91ff5a33", "client_ms": 2.758, "psql_statement_ms": 1.959}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "614c9cc0-7e52-44f4-84b6-8c69bd85df46", "error_context": null, "server_function_ms": 1.343, "returned_journal_id": "7410e572-3833-4bc4-941e-5ba9fbf74c73", "requested_journal_id": "7410e572-3833-4bc4-941e-5ba9fbf74c73", "journal_id": "7410e572-3833-4bc4-941e-5ba9fbf74c73", "client_ms": 2.877, "psql_statement_ms": 1.895}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0aeed1e4-ed79-4486-bbea-bab818a169b4", "error_context": null, "server_function_ms": 1.106, "returned_journal_id": "71f3507c-0803-4c28-87ed-ff343af29198", "requested_journal_id": "71f3507c-0803-4c28-87ed-ff343af29198", "journal_id": "71f3507c-0803-4c28-87ed-ff343af29198", "client_ms": 2.216, "psql_statement_ms": 1.513}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ca18ea37-8f62-4cb2-b3ff-d5292ade38a3", "error_context": null, "server_function_ms": 1.118, "returned_journal_id": "bfd2121e-fdd9-4889-a7c5-5db81eb011ad", "requested_journal_id": "bfd2121e-fdd9-4889-a7c5-5db81eb011ad", "journal_id": "bfd2121e-fdd9-4889-a7c5-5db81eb011ad", "client_ms": 2.283, "psql_statement_ms": 1.562}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0ccd4da3-f228-482c-88dd-cdc7b37e20f6", "error_context": null, "server_function_ms": 97.025, "returned_journal_id": "7eefc0f3-dad6-4ad5-b3be-464f29cc7ac2", "requested_journal_id": "7eefc0f3-dad6-4ad5-b3be-464f29cc7ac2", "journal_id": "7eefc0f3-dad6-4ad5-b3be-464f29cc7ac2", "client_ms": 101.072, "psql_statement_ms": 99.806}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9b2fcec5-bbe0-4072-b33a-27c37d324e3b", "error_context": null, "server_function_ms": 97.341, "returned_journal_id": "fd5b44a2-e4ed-4127-9306-e7ec43700f8c", "requested_journal_id": "fd5b44a2-e4ed-4127-9306-e7ec43700f8c", "journal_id": "fd5b44a2-e4ed-4127-9306-e7ec43700f8c", "client_ms": 99.086, "psql_statement_ms": 98.052}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8d8b7b62-abb9-470d-82e1-4c97b1fabfb9", "error_context": null, "server_function_ms": 2.145, "returned_journal_id": "fd5281fe-b7a1-4a4a-8af8-3b900e9746b3", "requested_journal_id": "fd5281fe-b7a1-4a4a-8af8-3b900e9746b3", "journal_id": "fd5281fe-b7a1-4a4a-8af8-3b900e9746b3", "client_ms": 3.621, "psql_statement_ms": 2.778}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "91e7aee3-2147-42ef-8dfc-aac799b19357", "error_context": null, "server_function_ms": 1.665, "returned_journal_id": "e895560b-61b7-48d1-8242-031a53502428", "requested_journal_id": "e895560b-61b7-48d1-8242-031a53502428", "journal_id": "e895560b-61b7-48d1-8242-031a53502428", "client_ms": 90.637, "psql_statement_ms": 89.484}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9eea5d31-b7c5-47f9-b90a-f313e7e76f1b", "error_context": null, "server_function_ms": 3.007, "returned_journal_id": "28134c3b-224a-41df-8fe9-eede4ae45965", "requested_journal_id": "28134c3b-224a-41df-8fe9-eede4ae45965", "journal_id": "28134c3b-224a-41df-8fe9-eede4ae45965", "client_ms": 6.467, "psql_statement_ms": 4.514}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4e1e6a86-faf6-4315-8719-dde1809c1873", "error_context": null, "server_function_ms": 100.897, "returned_journal_id": "8077fc7d-a8e3-4a00-ad6f-b7191b18e731", "requested_journal_id": "8077fc7d-a8e3-4a00-ad6f-b7191b18e731", "journal_id": "8077fc7d-a8e3-4a00-ad6f-b7191b18e731", "client_ms": 104.363, "psql_statement_ms": 102.76}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "33262826-1b3d-400c-befb-6a742c73ae30", "error_context": null, "server_function_ms": 1.689, "returned_journal_id": "12183942-91f3-4093-9b06-1ccef86fd66e", "requested_journal_id": "12183942-91f3-4093-9b06-1ccef86fd66e", "journal_id": "12183942-91f3-4093-9b06-1ccef86fd66e", "client_ms": 4.755, "psql_statement_ms": 3.26}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ca8a60d9-ebe0-4857-9e54-b6b29eb0bfd4", "error_context": null, "server_function_ms": 83.997, "returned_journal_id": "7488c2a3-5ff8-45d2-bcba-eda4a60c2774", "requested_journal_id": "7488c2a3-5ff8-45d2-bcba-eda4a60c2774", "journal_id": "7488c2a3-5ff8-45d2-bcba-eda4a60c2774", "client_ms": 88.155, "psql_statement_ms": 86.32}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f90fc107-19fc-4e11-a83a-742aea29905d", "error_context": null, "server_function_ms": 1.843, "returned_journal_id": "779ac2dc-4ca9-477c-b31f-dd9c2908c1fe", "requested_journal_id": "779ac2dc-4ca9-477c-b31f-dd9c2908c1fe", "journal_id": "779ac2dc-4ca9-477c-b31f-dd9c2908c1fe", "client_ms": 6.681, "psql_statement_ms": 3.513}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "53b88bba-e7fe-4b9a-ba69-5805bc2a1c23", "error_context": null, "server_function_ms": 1.719, "returned_journal_id": "2d49ff20-2306-4217-9aec-e6ef53e2a2c6", "requested_journal_id": "2d49ff20-2306-4217-9aec-e6ef53e2a2c6", "journal_id": "2d49ff20-2306-4217-9aec-e6ef53e2a2c6", "client_ms": 3.456, "psql_statement_ms": 2.401}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "fbf45d21-4592-4266-bfe7-c78ed8f3f3fc", "error_context": null, "server_function_ms": 90.206, "returned_journal_id": "f8e5d7eb-6ab8-489c-b5ff-39f2054ed9fe", "requested_journal_id": "f8e5d7eb-6ab8-489c-b5ff-39f2054ed9fe", "journal_id": "f8e5d7eb-6ab8-489c-b5ff-39f2054ed9fe", "client_ms": 94.143, "psql_statement_ms": 92.019}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "12ed45f3-6199-4e8c-a8c6-8b1432510a0b", "error_context": null, "server_function_ms": 2.088, "returned_journal_id": "3a369cb4-a269-4d44-84c2-30b2aab372e5", "requested_journal_id": "3a369cb4-a269-4d44-84c2-30b2aab372e5", "journal_id": "3a369cb4-a269-4d44-84c2-30b2aab372e5", "client_ms": 5.351, "psql_statement_ms": 3.226}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "99c921d1-b8a0-4129-b78a-b236ccd70320", "error_context": null, "server_function_ms": 1.634, "returned_journal_id": "2cb61081-8d6d-47ff-a220-c1f8e8f1e426", "requested_journal_id": "2cb61081-8d6d-47ff-a220-c1f8e8f1e426", "journal_id": "2cb61081-8d6d-47ff-a220-c1f8e8f1e426", "client_ms": 4.576, "psql_statement_ms": 3.325}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9aa88a9e-8ec8-4f8e-bc44-5898e7c19bf9", "error_context": null, "server_function_ms": 85.696, "returned_journal_id": "079361de-39f0-49b8-b7b6-1a3420386133", "requested_journal_id": "079361de-39f0-49b8-b7b6-1a3420386133", "journal_id": "079361de-39f0-49b8-b7b6-1a3420386133", "client_ms": 90.2, "psql_statement_ms": 87.905}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "804dfeb2-8a5d-40b0-aa8a-b7572c1eee46", "error_context": null, "server_function_ms": 1.965, "returned_journal_id": "3bdfa879-5f53-4f43-896a-be274ba5fa8d", "requested_journal_id": "3bdfa879-5f53-4f43-896a-be274ba5fa8d", "journal_id": "3bdfa879-5f53-4f43-896a-be274ba5fa8d", "client_ms": 5.267, "psql_statement_ms": 3.388}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4f995ccc-71e5-4913-afe3-91a3a1e9e6ff", "error_context": null, "server_function_ms": 1.806, "returned_journal_id": "1416d6d7-a446-419c-b1b9-a216785e0885", "requested_journal_id": "1416d6d7-a446-419c-b1b9-a216785e0885", "journal_id": "1416d6d7-a446-419c-b1b9-a216785e0885", "client_ms": 3.751, "psql_statement_ms": 2.588}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "49ad88eb-709c-4b67-9aa8-296f3584e735", "error_context": null, "server_function_ms": 1.499, "returned_journal_id": "493bd7cc-1506-4257-9f94-839e349bb2de", "requested_journal_id": "493bd7cc-1506-4257-9f94-839e349bb2de", "journal_id": "493bd7cc-1506-4257-9f94-839e349bb2de", "client_ms": 87.528, "psql_statement_ms": 85.918}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8608b58d-4017-4e07-8595-1fe1c18e8f8a", "error_context": null, "server_function_ms": 1.953, "returned_journal_id": "d85f7f46-e534-43a0-8ace-d0580d694716", "requested_journal_id": "d85f7f46-e534-43a0-8ace-d0580d694716", "journal_id": "d85f7f46-e534-43a0-8ace-d0580d694716", "client_ms": 5.815, "psql_statement_ms": 3.852}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "dedeaf70-d855-419b-a1fa-f2c46e2d793e", "error_context": null, "server_function_ms": 1.717, "returned_journal_id": "f24936b5-1c7a-481c-a717-7b893d6d0c0c", "requested_journal_id": "f24936b5-1c7a-481c-a717-7b893d6d0c0c", "journal_id": "f24936b5-1c7a-481c-a717-7b893d6d0c0c", "client_ms": 3.824, "psql_statement_ms": 2.657}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0e1e128b-821a-4533-863f-4346bc1ac306", "error_context": null, "server_function_ms": 84.76, "returned_journal_id": "b6711abb-6183-4059-b59d-a67a54c67273", "requested_journal_id": "b6711abb-6183-4059-b59d-a67a54c67273", "journal_id": "b6711abb-6183-4059-b59d-a67a54c67273", "client_ms": 94.34, "psql_statement_ms": 90.879}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ac2b48a6-8c24-4e35-bf5b-82f7ce35d4ff", "error_context": null, "server_function_ms": 1.729, "returned_journal_id": "ce36cb5c-7f86-4085-9835-fe5f90e69e22", "requested_journal_id": "ce36cb5c-7f86-4085-9835-fe5f90e69e22", "journal_id": "ce36cb5c-7f86-4085-9835-fe5f90e69e22", "client_ms": 4.702, "psql_statement_ms": 3.077}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "36ee9073-92d5-49fc-84e4-61f65ed20f14", "error_context": null, "server_function_ms": 88.713, "returned_journal_id": "af0e038c-42a2-466d-a643-2a640c6c63e7", "requested_journal_id": "af0e038c-42a2-466d-a643-2a640c6c63e7", "journal_id": "af0e038c-42a2-466d-a643-2a640c6c63e7", "client_ms": 93.253, "psql_statement_ms": 91.286}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "bdea21ea-27fe-4a60-ae06-4dc4cdd30d3a", "error_context": null, "server_function_ms": 1.679, "returned_journal_id": "1c1175a3-52e2-4c40-918d-f977d5db9aeb", "requested_journal_id": "1c1175a3-52e2-4c40-918d-f977d5db9aeb", "journal_id": "1c1175a3-52e2-4c40-918d-f977d5db9aeb", "client_ms": 4.928, "psql_statement_ms": 2.883}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5dcb5912-07fc-4ada-97d7-5b9f1550ccdf", "error_context": null, "server_function_ms": 1.428, "returned_journal_id": "cc3f463b-1ca1-46e7-ae4e-4a8ce2d22b20", "requested_journal_id": "cc3f463b-1ca1-46e7-ae4e-4a8ce2d22b20", "journal_id": "cc3f463b-1ca1-46e7-ae4e-4a8ce2d22b20", "client_ms": 4.0, "psql_statement_ms": 2.895}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "092a2e0d-3311-45d0-9ddf-a255be963ebd", "error_context": null, "server_function_ms": 1.908, "returned_journal_id": "12d501c0-8704-49b5-bdc1-de94b3a4ffd0", "requested_journal_id": "12d501c0-8704-49b5-bdc1-de94b3a4ffd0", "journal_id": "12d501c0-8704-49b5-bdc1-de94b3a4ffd0", "client_ms": 87.272, "psql_statement_ms": 84.04}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "487564d6-8e8f-4681-80c4-1e6cf1e10518", "error_context": null, "server_function_ms": 2.775, "returned_journal_id": "78b826c2-2e58-4af8-a940-b9d3585751a6", "requested_journal_id": "78b826c2-2e58-4af8-a940-b9d3585751a6", "journal_id": "78b826c2-2e58-4af8-a940-b9d3585751a6", "client_ms": 8.298, "psql_statement_ms": 5.559}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "118345e1-629a-4604-84f6-2e51a81aeb9d", "error_context": null, "server_function_ms": 1.453, "returned_journal_id": "5b9058ff-43d4-4eba-8fc7-9be05c337d9c", "requested_journal_id": "5b9058ff-43d4-4eba-8fc7-9be05c337d9c", "journal_id": "5b9058ff-43d4-4eba-8fc7-9be05c337d9c", "client_ms": 3.358, "psql_statement_ms": 2.201}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "a481f23e-5fc4-495d-990c-0e73884d00ad", "error_context": null, "server_function_ms": 1.353, "returned_journal_id": "94b3ef7d-4622-4fab-8184-a2395c8a3645", "requested_journal_id": "94b3ef7d-4622-4fab-8184-a2395c8a3645", "journal_id": "94b3ef7d-4622-4fab-8184-a2395c8a3645", "client_ms": 2.83, "psql_statement_ms": 1.962}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "9ddae605-c3d5-4497-9a17-0417152a9a84", "error_context": null, "server_function_ms": 1.361, "returned_journal_id": "6f27f8a9-f713-49c6-97bb-f7261854a93f", "requested_journal_id": "6f27f8a9-f713-49c6-97bb-f7261854a93f", "journal_id": "6f27f8a9-f713-49c6-97bb-f7261854a93f", "client_ms": 2.742, "psql_statement_ms": 1.908}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "2318a43c-02a7-4866-8f63-387315341103", "error_context": null, "server_function_ms": 1.316, "returned_journal_id": "13477a38-fef5-45d2-976f-3e30d99d5baf", "requested_journal_id": "13477a38-fef5-45d2-976f-3e30d99d5baf", "journal_id": "13477a38-fef5-45d2-976f-3e30d99d5baf", "client_ms": 2.476, "psql_statement_ms": 1.776}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "ef791972-bd2e-40db-9888-14a4547f0778", "error_context": null, "server_function_ms": 96.657, "returned_journal_id": "64d5ce3f-28f3-4c1d-8ae6-5a594e352e1c", "requested_journal_id": "64d5ce3f-28f3-4c1d-8ae6-5a594e352e1c", "journal_id": "64d5ce3f-28f3-4c1d-8ae6-5a594e352e1c", "client_ms": 99.371, "psql_statement_ms": 98.236}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "856ca3d2-027e-4947-a9d1-226bec4613b2", "error_context": null, "server_function_ms": 2.222, "returned_journal_id": "4392df0f-ce4e-4673-8b0e-01bc1e67d81f", "requested_journal_id": "4392df0f-ce4e-4673-8b0e-01bc1e67d81f", "journal_id": "4392df0f-ce4e-4673-8b0e-01bc1e67d81f", "client_ms": 98.49, "psql_statement_ms": 97.025}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b9ae0670-7d42-489b-86da-fa609ab91ed2", "error_context": null, "server_function_ms": 2.218, "returned_journal_id": "2bd75370-a909-43cd-a56a-0e9835874fd9", "requested_journal_id": "2bd75370-a909-43cd-a56a-0e9835874fd9", "journal_id": "2bd75370-a909-43cd-a56a-0e9835874fd9", "client_ms": 4.609, "psql_statement_ms": 3.216}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "46dba067-ea35-4b3e-9910-9a2df7885360", "error_context": null, "server_function_ms": 2.432, "returned_journal_id": "a863f352-4e58-4ad1-b211-620fac4e5d25", "requested_journal_id": "a863f352-4e58-4ad1-b211-620fac4e5d25", "journal_id": "a863f352-4e58-4ad1-b211-620fac4e5d25", "client_ms": 90.641, "psql_statement_ms": 89.269}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "174a943e-6d8e-48cd-a63c-843a9cc51750", "error_context": null, "server_function_ms": 3.383, "returned_journal_id": "353f353d-e580-418c-8f5e-1e7d6b610212", "requested_journal_id": "353f353d-e580-418c-8f5e-1e7d6b610212", "journal_id": "353f353d-e580-418c-8f5e-1e7d6b610212", "client_ms": 6.364, "psql_statement_ms": 5.196}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "836924df-a188-4115-8681-c8dac81fdf8b", "error_context": null, "server_function_ms": 4.34, "returned_journal_id": "d2b7a3d5-53f5-4e2e-ae13-300bbdcda96f", "requested_journal_id": "d2b7a3d5-53f5-4e2e-ae13-300bbdcda96f", "journal_id": "d2b7a3d5-53f5-4e2e-ae13-300bbdcda96f", "client_ms": 104.061, "psql_statement_ms": 102.47}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c7dbe5b7-3ee0-4e13-8f0a-4d835a4b2bf6", "error_context": null, "server_function_ms": 1.755, "returned_journal_id": "5a668fec-b21e-41ea-b91b-925b9259908f", "requested_journal_id": "5a668fec-b21e-41ea-b91b-925b9259908f", "journal_id": "5a668fec-b21e-41ea-b91b-925b9259908f", "client_ms": 5.642, "psql_statement_ms": 3.766}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4b8aa87e-b411-41b8-9eb1-e7fdfac96c3a", "error_context": null, "server_function_ms": 1.74, "returned_journal_id": "e5bc5168-f730-4614-8a34-f6b1ee7f405d", "requested_journal_id": "e5bc5168-f730-4614-8a34-f6b1ee7f405d", "journal_id": "e5bc5168-f730-4614-8a34-f6b1ee7f405d", "client_ms": 3.508, "psql_statement_ms": 2.458}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "50098545-1be6-4f04-ad36-e4d1e6843d9d", "error_context": null, "server_function_ms": 1.422, "returned_journal_id": "1c97ade2-6b7b-4da3-9af1-2b56578beb96", "requested_journal_id": "1c97ade2-6b7b-4da3-9af1-2b56578beb96", "journal_id": "1c97ade2-6b7b-4da3-9af1-2b56578beb96", "client_ms": 83.179, "psql_statement_ms": 81.007}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5bdd8690-b1a3-4d56-ac8e-2de7a7042cfd", "error_context": null, "server_function_ms": 2.594, "returned_journal_id": "c5548d2e-53ce-4f83-9b16-9430824b3d08", "requested_journal_id": "c5548d2e-53ce-4f83-9b16-9430824b3d08", "journal_id": "c5548d2e-53ce-4f83-9b16-9430824b3d08", "client_ms": 6.705, "psql_statement_ms": 4.556}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "eb4f540a-2bb6-4ac6-a3bc-6c9e9f285877", "error_context": null, "server_function_ms": 1.449, "returned_journal_id": "706c6199-fe24-4de3-8a3d-0d5068d5ea94", "requested_journal_id": "706c6199-fe24-4de3-8a3d-0d5068d5ea94", "journal_id": "706c6199-fe24-4de3-8a3d-0d5068d5ea94", "client_ms": 3.782, "psql_statement_ms": 2.618}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "c5ab9b8c-ae01-408e-bd1e-3fce6a0977fc", "error_context": null, "server_function_ms": 1.575, "returned_journal_id": "ea090263-29c8-4e01-95eb-82a497c5dcf9", "requested_journal_id": "ea090263-29c8-4e01-95eb-82a497c5dcf9", "journal_id": "ea090263-29c8-4e01-95eb-82a497c5dcf9", "client_ms": 3.932, "psql_statement_ms": 2.277}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8a1787ed-9e6f-4eac-86da-6e7ea5b8f33a", "error_context": null, "server_function_ms": 85.705, "returned_journal_id": "8ef0d00d-13c0-4e5e-8d8d-4fd8bbc98a5d", "requested_journal_id": "8ef0d00d-13c0-4e5e-8d8d-4fd8bbc98a5d", "journal_id": "8ef0d00d-13c0-4e5e-8d8d-4fd8bbc98a5d", "client_ms": 89.88, "psql_statement_ms": 88.587}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "b65c4059-eee4-4ff0-8892-f679d9136aa6", "error_context": null, "server_function_ms": 2.887, "returned_journal_id": "c2867b2f-a33b-4de0-8d4f-72914f272dc9", "requested_journal_id": "c2867b2f-a33b-4de0-8d4f-72914f272dc9", "journal_id": "c2867b2f-a33b-4de0-8d4f-72914f272dc9", "client_ms": 6.055, "psql_statement_ms": 4.589}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4d80ac62-bb2a-46b1-8468-fb0c1f4e35c0", "error_context": null, "server_function_ms": 1.655, "returned_journal_id": "65718c7c-b77f-4e53-a93c-f714e7b28355", "requested_journal_id": "65718c7c-b77f-4e53-a93c-f714e7b28355", "journal_id": "65718c7c-b77f-4e53-a93c-f714e7b28355", "client_ms": 4.402, "psql_statement_ms": 2.811}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "8960d669-d685-47bc-9cef-66abf0c2a23b", "error_context": null, "server_function_ms": 1.385, "returned_journal_id": "05c84519-fee8-4f59-84bf-fe87e0552322", "requested_journal_id": "05c84519-fee8-4f59-84bf-fe87e0552322", "journal_id": "05c84519-fee8-4f59-84bf-fe87e0552322", "client_ms": 87.471, "psql_statement_ms": 84.029}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "5e56fbb8-2228-4ad9-8915-9c6443440c36", "error_context": null, "server_function_ms": 3.4, "returned_journal_id": "25965666-b8a6-4c4b-b03e-d056e1994a40", "requested_journal_id": "25965666-b8a6-4c4b-b03e-d056e1994a40", "journal_id": "25965666-b8a6-4c4b-b03e-d056e1994a40", "client_ms": 6.032, "psql_statement_ms": 4.566}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e42d1a91-5375-49a8-9505-c760b045a80c", "error_context": null, "server_function_ms": 1.482, "returned_journal_id": "473ca41a-735c-424a-8568-828b339f74e6", "requested_journal_id": "473ca41a-735c-424a-8568-828b339f74e6", "journal_id": "473ca41a-735c-424a-8568-828b339f74e6", "client_ms": 3.517, "psql_statement_ms": 2.473}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "bf63df5c-1a51-465a-b800-d88d208e010b", "error_context": null, "server_function_ms": 88.628, "returned_journal_id": "9f51a94c-5d9a-4a24-b432-3f86b5bb0298", "requested_journal_id": "9f51a94c-5d9a-4a24-b432-3f86b5bb0298", "journal_id": "9f51a94c-5d9a-4a24-b432-3f86b5bb0298", "client_ms": 93.029, "psql_statement_ms": 91.234}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "12b5c01b-7f17-4b38-bb37-d6a9dac29495", "error_context": null, "server_function_ms": 1.858, "returned_journal_id": "54a0687f-80df-444d-aa68-9d96fc26ef30", "requested_journal_id": "54a0687f-80df-444d-aa68-9d96fc26ef30", "journal_id": "54a0687f-80df-444d-aa68-9d96fc26ef30", "client_ms": 4.516, "psql_statement_ms": 2.853}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0eb0a806-da23-4177-b1f1-60f9814fa5c4", "error_context": null, "server_function_ms": 2.05, "returned_journal_id": "dfeb4baa-a930-43b0-9423-c2ae38a308a1", "requested_journal_id": "dfeb4baa-a930-43b0-9423-c2ae38a308a1", "journal_id": "dfeb4baa-a930-43b0-9423-c2ae38a308a1", "client_ms": 4.29, "psql_statement_ms": 3.208}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d65c0c2c-68d9-43ca-8b9d-969817fd91c1", "error_context": null, "server_function_ms": 1.594, "returned_journal_id": "c4bb852f-1e31-42a6-bcc2-f08cb260c3b1", "requested_journal_id": "c4bb852f-1e31-42a6-bcc2-f08cb260c3b1", "journal_id": "c4bb852f-1e31-42a6-bcc2-f08cb260c3b1", "client_ms": 3.637, "psql_statement_ms": 2.313}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "e536f88e-bf98-4471-9ae5-2fcb52f465fb", "error_context": null, "server_function_ms": 1.125, "returned_journal_id": "3050b7a2-0063-4fbf-9ba5-c6976b7c8df3", "requested_journal_id": "3050b7a2-0063-4fbf-9ba5-c6976b7c8df3", "journal_id": "3050b7a2-0063-4fbf-9ba5-c6976b7c8df3", "client_ms": 87.56, "psql_statement_ms": 85.254}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "4c081f30-cabf-4f72-9137-6ba9897586e2", "error_context": null, "server_function_ms": 1.691, "returned_journal_id": "bfd5c190-1d27-40a0-a1c2-10d3b731d7a1", "requested_journal_id": "bfd5c190-1d27-40a0-a1c2-10d3b731d7a1", "journal_id": "bfd5c190-1d27-40a0-a1c2-10d3b731d7a1", "client_ms": 4.983, "psql_statement_ms": 3.154}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "64d23695-7c26-4c3f-9d4f-037331dc884c", "error_context": null, "server_function_ms": 1.588, "returned_journal_id": "5cf76bfa-0e10-4737-87ba-beaee0861f2c", "requested_journal_id": "5cf76bfa-0e10-4737-87ba-beaee0861f2c", "journal_id": "5cf76bfa-0e10-4737-87ba-beaee0861f2c", "client_ms": 4.323, "psql_statement_ms": 3.128}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "de151cbe-2131-49c0-89cd-bd059dde06d6", "error_context": null, "server_function_ms": 2.145, "returned_journal_id": "ea750709-0efe-4bfe-b520-49c334b556dd", "requested_journal_id": "ea750709-0efe-4bfe-b520-49c334b556dd", "journal_id": "ea750709-0efe-4bfe-b520-49c334b556dd", "client_ms": 90.226, "psql_statement_ms": 4.947}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "f3dfd0ec-39e9-462e-943d-f80c97ccb5d7", "error_context": null, "server_function_ms": 1.954, "returned_journal_id": "854332b1-aa6a-42d7-a062-cab4db18fb2d", "requested_journal_id": "854332b1-aa6a-42d7-a062-cab4db18fb2d", "journal_id": "854332b1-aa6a-42d7-a062-cab4db18fb2d", "client_ms": 4.842, "psql_statement_ms": 3.344}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "947aa4f7-5113-46a4-9d60-33f2c2fc0fa8", "error_context": null, "server_function_ms": 1.6, "returned_journal_id": "d8e084a2-483c-4a2e-bcaf-915421f838ad", "requested_journal_id": "d8e084a2-483c-4a2e-bcaf-915421f838ad", "journal_id": "d8e084a2-483c-4a2e-bcaf-915421f838ad", "client_ms": 3.706, "psql_statement_ms": 2.451}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "d57286d5-2494-4e5a-9976-fa067c8dab6f", "error_context": null, "server_function_ms": 84.839, "returned_journal_id": "985a24fd-266c-40be-950f-b06bdf943ca7", "requested_journal_id": "985a24fd-266c-40be-950f-b06bdf943ca7", "journal_id": "985a24fd-266c-40be-950f-b06bdf943ca7", "client_ms": 89.837, "psql_statement_ms": 87.698}
+{"tier": 6, "error": null, "sqlstate": "00000", "operation_id": "0d958c9c-5b66-40f9-b28b-3b27b4e0f231", "error_context": null, "server_function_ms": 2.573, "returned_journal_id": "010c06a6-e83e-4d95-b580-0d95c37ec4aa", "requested_journal_id": "010c06a6-e83e-4d95-b580-0d95c37ec4aa", "journal_id": "010c06a6-e83e-4d95-b580-0d95c37ec4aa", "client_ms": 6.831, "psql_statement_ms": 4.106}
+=== TIER MEASUREMENTS ===
+{
+  "workers": 6,
+  "requests": 180,
+  "successful": 180,
+  "technical_lock_timeouts": 0,
+  "unexpected_errors": 0,
+  "elapsed_seconds": 1.124,
+  "successful_commitments_per_second": 160.099,
+  "client": {
+    "count": 180,
+    "p50_ms": 5.487,
+    "p95_ms": 99.804,
+    "p99_ms": 201.138,
+    "max_ms": 202.171,
+    "mean_ms": 36.99
+  },
+  "psql_statement": {
+    "count": 180,
+    "p50_ms": 3.513,
+    "p95_ms": 98.236,
+    "p99_ms": 199.847,
+    "max_ms": 200.634,
+    "mean_ms": 32.506
+  },
+  "server_function": {
+    "count": 180,
+    "p50_ms": 1.953,
+    "p95_ms": 91.301,
+    "p99_ms": 198.007,
+    "max_ms": 198.239,
+    "mean_ms": 20.967
+  },
+  "resource_sample_count": 1,
+  "database_sample_count": 14,
+  "sampling_errors": [],
+  "highest_sampled_cpu_percent": 41.62,
+  "highest_sampled_memory_percent": 58.85,
+  "maximum_observed_active_workers": 6,
+  "maximum_observed_lock_waiters": 0,
+  "maximum_observed_blocked_workers": 0
+}
+{"tier": 6, "resource_sample": {"timestamp": 1798161683.524888, "cpu_percent": 41.62, "memory_percent": 58.85, "memory": "56.5MiB / 96MiB", "pids": "18"}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 6, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 4, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 4, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 4, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 5, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 3, "blocked_workers": 0}}
+{"tier": 6, "database_sample": {"lock_waiters": 0, "active_workers": 4, "blocked_workers": 0}}
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+Customer state: posted= 700.0000 reserved= 0.0000 available= 700.0000 version= 61
+{"clearing_account": "9935de3f-25c7-4b3c-99f9-e013bd4de5d2", "balance": "300.0000"}
+{"clearing_account": "66389bb9-dafa-48e3-b17c-134e8e39c4ce", "balance": "300.0000"}
+{"clearing_account": "976a95f1-ecd4-4f27-8cf3-287017fd0970", "balance": "300.0000"}
+{"clearing_account": "24dd7dad-ad40-4273-ab8a-ef0258a4bf43", "balance": "300.0000"}
+{"clearing_account": "b8f86f59-89db-4439-a190-f0665804de7f", "balance": "300.0000"}
+{"clearing_account": "e3b127d4-0b66-4de1-b5fd-60989bb87afa", "balance": "300.0000"}
+=== FINANCIAL OUTCOME RECONCILIATION ===
+{
+  "workers": 6,
+  "requests": 180,
+  "successful": 180,
+  "technical_lock_timeouts": 0,
+  "unexpected_errors": 0,
+  "elapsed_seconds": 1.124,
+  "successful_commitments_per_second": 160.099,
+  "client": {
+    "count": 180,
+    "p50_ms": 5.487,
+    "p95_ms": 99.804,
+    "p99_ms": 201.138,
+    "max_ms": 202.171,
+    "mean_ms": 36.99
+  },
+  "psql_statement": {
+    "count": 180,
+    "p50_ms": 3.513,
+    "p95_ms": 98.236,
+    "p99_ms": 199.847,
+    "max_ms": 200.634,
+    "mean_ms": 32.506
+  },
+  "server_function": {
+    "count": 180,
+    "p50_ms": 1.953,
+    "p95_ms": 91.301,
+    "p99_ms": 198.007,
+    "max_ms": 198.239,
+    "mean_ms": 20.967
+  },
+  "resource_sample_count": 1,
+  "database_sample_count": 14,
+  "sampling_errors": [],
+  "highest_sampled_cpu_percent": 41.62,
+  "highest_sampled_memory_percent": 58.85,
+  "maximum_observed_active_workers": 6,
+  "maximum_observed_lock_waiters": 0,
+  "maximum_observed_blocked_workers": 0,
+  "financial_reconciliation": "PASS",
+  "active_failed_reservations": 0
+}
+PASS: PERF-6: Financial reconciliation
+PASS: Negative available balances = 0
+PASS: Reservation balance discrepancies = 0
+PASS: Residual active reservations = 0
+PASS: Unbalanced journals = 0
+PASS: Duplicate debit commitments = 0
+PASS: Financial reconciliation passed
+PASS: Commitment journal without two lines = 0
+PASS: Commitment journal without exactly one outbox event = 0
+PASS: Consumed reservation without commitment = 0
+PASS: Released reservation with commitment = 0
+PASS: Orphan commitment outbox event = 0
+PASS: Commitment and outbox reconciliation passed
+PASS: Customer balance versus journal discrepancy = 0
+PASS: Clearing balance versus journal discrepancy = 0
+PASS: Commitment event unexpectedly published = 0
+Final journal, line and event counts: (186, 372, 180)
+PASS: CON-12: Final financial reconciliation
+=== PERFORMANCE RESULTS ===
+[
+  {
+    "workers": 6,
+    "requests": 180,
+    "successful": 180,
+    "technical_lock_timeouts": 0,
+    "unexpected_errors": 0,
+    "elapsed_seconds": 1.124,
+    "successful_commitments_per_second": 160.099,
+    "client": {
+      "count": 180,
+      "p50_ms": 5.487,
+      "p95_ms": 99.804,
+      "p99_ms": 201.138,
+      "max_ms": 202.171,
+      "mean_ms": 36.99
+    },
+    "psql_statement": {
+      "count": 180,
+      "p50_ms": 3.513,
+      "p95_ms": 98.236,
+      "p99_ms": 199.847,
+      "max_ms": 200.634,
+      "mean_ms": 32.506
+    },
+    "server_function": {
+      "count": 180,
+      "p50_ms": 1.953,
+      "p95_ms": 91.301,
+      "p99_ms": 198.007,
+      "max_ms": 198.239,
+      "mean_ms": 20.967
+    },
+    "resource_sample_count": 1,
+    "database_sample_count": 14,
+    "sampling_errors": [],
+    "highest_sampled_cpu_percent": 41.62,
+    "highest_sampled_memory_percent": 58.85,
+    "maximum_observed_active_workers": 6,
+    "maximum_observed_lock_waiters": 0,
+    "maximum_observed_blocked_workers": 0,
+    "financial_reconciliation": "PASS",
+    "active_failed_reservations": 0,
+    "scenario": "independent",
+    "clearing_accounts": 6,
+    "cpu_counter_delta": {
+      "nr_bursts": 0,
+      "user_usec": 269051,
+      "system_usec": 166528,
+      "throttled_usec": 2484537,
+      "usage_usec": 435579,
+      "burst_usec": 0,
+      "nice_usec": 0,
+      "nr_throttled": 9,
+      "nr_periods": 9
+    },
+    "throttled_period_percent": 100.0
+  }
+]
+PASS: Persistent-session performance workload completed
+{"container": "wbs00605-perf-74b726e2f7", "cpu_allocation": 0.5, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+{"container": "wbs00605-perf-74b726e2f7", "cpu_allocation": 0.25, "memory_mib": 96.0, "network_mode": "none", "restart_count": 0, "oom_killed": false}
+PASS: Original 0.25 CPU restored
+PASS: Runtime resource limits and continuity
+PASS: Temporary runtime resources removed
+=== WBS-006.05 PERFORMANCE SUMMARY ===
+{
+  "activity": "WBS-006.05",
+  "validation": "persistent-session-component-performance",
+  "status": "PASS",
+  "tiers_completed": 1,
+  "successful_commitments": 180,
+  "technical_lock_timeouts": 0,
+  "financial_discrepancies": 0,
+  "runtime_cleanup": "PASS",
+  "production_performance_certified": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "independent_security_clearance": false,
+  "security_risk_acceptance": false,
+  "governance_publication_authorized": false
+}
+PASS: Runtime inventory restored
+Runtime inventory restored: True
+PASS: Validated source integrity
+=== CPU SENSITIVITY ACCEPTANCE ===
+{
+  "activity": "WBS-006.05",
+  "step": "2.6.6",
+  "status": "PASS",
+  "total_successful_commitments": 360,
+  "financial_discrepancies": 0,
+  "technical_lock_timeouts": 0,
+  "results": {
+    "shared": {
+      "workers": 6,
+      "requests": 180,
+      "successful": 180,
+      "technical_lock_timeouts": 0,
+      "unexpected_errors": 0,
+      "elapsed_seconds": 0.57,
+      "successful_commitments_per_second": 315.612,
+      "client": {
+        "count": 180,
+        "p50_ms": 5.643,
+        "p95_ms": 65.724,
+        "p99_ms": 155.27,
+        "max_ms": 162.822,
+        "mean_ms": 18.855
+      },
+      "psql_statement": {
+        "count": 180,
+        "p50_ms": 5.177,
+        "p95_ms": 65.23,
+        "p99_ms": 154.104,
+        "max_ms": 161.839,
+        "mean_ms": 18.295
+      },
+      "server_function": {
+        "count": 180,
+        "p50_ms": 4.874,
+        "p95_ms": 64.823,
+        "p99_ms": 153.231,
+        "max_ms": 160.986,
+        "mean_ms": 17.067
+      },
+      "resource_sample_count": 1,
+      "database_sample_count": 10,
+      "sampling_errors": [],
+      "highest_sampled_cpu_percent": 24.66,
+      "highest_sampled_memory_percent": 58.88,
+      "maximum_observed_active_workers": 6,
+      "maximum_observed_lock_waiters": 5,
+      "maximum_observed_blocked_workers": 5,
+      "financial_reconciliation": "PASS",
+      "active_failed_reservations": 0,
+      "scenario": "shared",
+      "clearing_accounts": 1,
+      "cpu_counter_delta": {
+        "nr_bursts": 0,
+        "user_usec": 157250,
+        "system_usec": 96509,
+        "throttled_usec": 377425,
+        "usage_usec": 253759,
+        "burst_usec": 0,
+        "nice_usec": 0,
+        "nr_throttled": 5,
+        "nr_periods": 6
+      },
+      "throttled_period_percent": 83.33,
+      "cpu_allocation": 0.5,
+      "memory_mib": 96,
+      "baseline_025_cpu": {
+        "tps": 69.527,
+        "p95_ms": 197.397,
+        "p99_ms": 486.377,
+        "throttled_period_percent": 100.0,
+        "blocked_workers": 5
+      },
+      "throughput_improvement_percent": 353.94,
+      "p95_reduction_percent": 66.7,
+      "p99_reduction_percent": 68.08
+    },
+    "independent": {
+      "workers": 6,
+      "requests": 180,
+      "successful": 180,
+      "technical_lock_timeouts": 0,
+      "unexpected_errors": 0,
+      "elapsed_seconds": 1.124,
+      "successful_commitments_per_second": 160.099,
+      "client": {
+        "count": 180,
+        "p50_ms": 5.487,
+        "p95_ms": 99.804,
+        "p99_ms": 201.138,
+        "max_ms": 202.171,
+        "mean_ms": 36.99
+      },
+      "psql_statement": {
+        "count": 180,
+        "p50_ms": 3.513,
+        "p95_ms": 98.236,
+        "p99_ms": 199.847,
+        "max_ms": 200.634,
+        "mean_ms": 32.506
+      },
+      "server_function": {
+        "count": 180,
+        "p50_ms": 1.953,
+        "p95_ms": 91.301,
+        "p99_ms": 198.007,
+        "max_ms": 198.239,
+        "mean_ms": 20.967
+      },
+      "resource_sample_count": 1,
+      "database_sample_count": 14,
+      "sampling_errors": [],
+      "highest_sampled_cpu_percent": 41.62,
+      "highest_sampled_memory_percent": 58.85,
+      "maximum_observed_active_workers": 6,
+      "maximum_observed_lock_waiters": 0,
+      "maximum_observed_blocked_workers": 0,
+      "financial_reconciliation": "PASS",
+      "active_failed_reservations": 0,
+      "scenario": "independent",
+      "clearing_accounts": 6,
+      "cpu_counter_delta": {
+        "nr_bursts": 0,
+        "user_usec": 269051,
+        "system_usec": 166528,
+        "throttled_usec": 2484537,
+        "usage_usec": 435579,
+        "burst_usec": 0,
+        "nice_usec": 0,
+        "nr_throttled": 9,
+        "nr_periods": 9
+      },
+      "throttled_period_percent": 100.0,
+      "cpu_allocation": 0.5,
+      "memory_mib": 96,
+      "baseline_025_cpu": {
+        "tps": 43.982,
+        "p95_ms": 287.472,
+        "p99_ms": 588.204,
+        "throttled_period_percent": 100.0,
+        "blocked_workers": 0
+      },
+      "throughput_improvement_percent": 264.01,
+      "p95_reduction_percent": 65.28,
+      "p99_reduction_percent": 65.8
+    }
+  },
+  "independent_vs_shared_at_050_cpu": {
+    "throughput_change_percent": -49.27,
+    "p95_reduction_percent": -51.85
+  },
+  "runtime_cleanup": "PASS",
+  "original_cpu_allocation_restored": true,
+  "permanent_resource_change_authorized": false,
+  "architecture_change_authorized": false,
+  "production_performance_certified": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "independent_security_clearance": false,
+  "security_risk_acceptance": false,
+  "governance_publication_authorized": false
+}
+=== FINAL SOURCE INTEGRITY ===
+09330c5df5c758509925fc2f9821b67c90bb40baf1a97e123209b69a528d14fc  scripts/engineering/postgresql/validate-ledger-concurrency.py
+e83a2eb20a6693c9d3c1823a1a15591f2470e4ea7e0c4f409fb34d14f7aaaef9  scripts/engineering/postgresql/validate-ledger-performance.py
+93fb4c8a44e28b3a1ab96bc13e4f1c1973310d029fafcf3625a0a9b7ce585ec9  scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+c011178b60dc794b4f06c40a32d8324a079eab9f4e427b94c7e65fdcc329e6df  scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+?? scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+?? scripts/engineering/postgresql/validate-ledger-concurrency.py
+?? scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+?? scripts/engineering/postgresql/validate-ledger-performance.py

@@ -1,0 +1,44 @@
+{
+  "activity": "WBS-006.05",
+  "status": "DEPENDENT_INTEGRITY_RECONCILED",
+  "implementation": [
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-concurrency.py",
+      "sha256": "09330c5df5c758509925fc2f9821b67c90bb40baf1a97e123209b69a528d14fc"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-performance.py",
+      "sha256": "d717043fd729c0570da50787dabf23f7c5d0feb92d4d5ce581dff6ffe0947602"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-clearing-comparison.py",
+      "sha256": "b28459e38160ad7b8352ad906621bee13ef818feda2d8b09313ed56fe8e76d17"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py",
+      "sha256": "fe9177f6f032aaaaa4a7df2348a6628de3ebb5f1943f521373a0e542191f2e07"
+    }
+  ],
+  "changes": [
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-clearing-comparison.py",
+      "previous_sha256": "93fb4c8a44e28b3a1ab96bc13e4f1c1973310d029fafcf3625a0a9b7ce585ec9",
+      "current_sha256": "b28459e38160ad7b8352ad906621bee13ef818feda2d8b09313ed56fe8e76d17",
+      "change_type": "checksum_reference_only"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py",
+      "previous_sha256": "c011178b60dc794b4f06c40a32d8324a079eab9f4e427b94c7e65fdcc329e6df",
+      "current_sha256": "fe9177f6f032aaaaa4a7df2348a6628de3ebb5f1943f521373a0e542191f2e07",
+      "change_type": "checksum_reference_only"
+    }
+  ],
+  "historical_performance_source_sha256": "e83a2eb20a6693c9d3c1823a1a15591f2470e4ea7e0c4f409fb34d14f7aaaef9",
+  "current_performance_source_sha256": "d717043fd729c0570da50787dabf23f7c5d0feb92d4d5ce581dff6ffe0947602",
+  "historical_evidence_rewritten": false,
+  "workload_logic_changed": false,
+  "runtime_regression": "PENDING",
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "governance_publication_authorized": false
+}

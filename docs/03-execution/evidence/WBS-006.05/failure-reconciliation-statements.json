@@ -1,0 +1,18 @@
+{
+  "activity": "WBS-006.05",
+  "performance_source_sha256": "8c82b6bd1e8f880e29e2f2ad556fcecaf822afc05731aefc606b6edd96b68156",
+  "historical_performance_sha256": "e83a2eb20a6693c9d3c1823a1a15591f2470e4ea7e0c4f409fb34d14f7aaaef9",
+  "statements": {
+    "state": "\n                    SELECT status\n                    FROM public.reservations\n                    WHERE reservation_id =\n                        :'reservation_id'::uuid;\n                    ",
+    "journal_count": "\n                    SELECT count(*)\n                    FROM public.journals\n                    WHERE operation_id =\n                        :'operation_id'::uuid\n                    OR journal_id =\n                        :'journal_id'::uuid;\n                    ",
+    "event_count": "\n                    SELECT count(*)\n                    FROM public.outbox_events\n                    WHERE event_id =\n                        :'event_id'::uuid\n                    OR aggregate_id =\n                        :'transaction_id'::uuid;\n                    ",
+    "line_count": "\n                    SELECT count(*)\n                    FROM public.journal_lines\n                    WHERE journal_id =\n                        :'journal_id'::uuid;\n                    "
+  },
+  "expected_failed_commitment_results": {
+    "state": "ACTIVE",
+    "journal_count": "0",
+    "event_count": "0",
+    "line_count": "0"
+  },
+  "runtime_validation": "PENDING"
+}

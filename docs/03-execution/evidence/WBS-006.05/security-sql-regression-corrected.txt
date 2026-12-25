@@ -1,0 +1,153 @@
+=== STEP 3.1.2C.3B: CORRECTED RUNTIME REGRESSION ===
+Thu 24 Dec 2026 20:39:16 EST
+PASS: Source integrity: validate-ledger-concurrency.py
+PASS: Source integrity: validate-ledger-performance.py
+PASS: Source integrity: validate-ledger-clearing-comparison.py
+PASS: Source integrity: validate-ledger-cpu-sensitivity.py
+PASS: Exact isolated PostgreSQL image verified
+PASS: PostgreSQL readiness
+PASS: Ledger migrations and permission policy applied
+=== ACTUAL LEDGER SCHEMA VALIDATION ===
+PASS: absent_identifier_state
+PASS: absent_identifier_journal_count 0
+PASS: absent_identifier_event_count 0
+PASS: absent_identifier_line_count 0
+=== UUID VALIDATION CONTROLS ===
+PASS: invalid_uuid_rejected REJECTED
+PASS: invalid_uuid_rejected REJECTED
+PASS: invalid_uuid_rejected REJECTED
+PASS: invalid_uuid_rejected REJECTED
+PASS: invalid_uuid_rejected REJECTED
+=== DATABASE PARAMETER CAST CONTROL ===
+PASS: database_invalid_uuid_rejected REJECTED
+=== ACTUAL SCHEMA QUERY COMPATIBILITY ===
+PASS: query_compatibility_state
+PASS: query_compatibility_journal_count 0
+PASS: query_compatibility_event_count 0
+PASS: query_compatibility_line_count 0
+PASS: Corrected statements execute against actual schema
+PASS: Runtime resource limits and continuity
+PASS: Runtime logs captured before cleanup
+PASS: Temporary runtime resources removed
+=== ACCEPTANCE SUMMARY ===
+{
+  "activity": "WBS-006.04",
+  "validation": "financial-commitments",
+  "checks_passed": 5,
+  "status": "PASS",
+  "publication_authorized": false,
+  "deployment_authorized": false
+}
+PASS: Container and volume inventory restored
+=== REGRESSION SUMMARY ===
+{
+  "activity": "WBS-006.05",
+  "status": "SQL_SCHEMA_REGRESSION_PASS",
+  "fixture_type": "actual migrated ledger schema",
+  "provisioning": "existing commitment harness",
+  "checks_passed": 14,
+  "checks_failed": 0,
+  "results": [
+    {
+      "test": "absent_identifier_state",
+      "actual": "",
+      "expected": "",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_identifier_journal_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_identifier_event_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_identifier_line_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "database_invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_state",
+      "actual": "",
+      "expected": "",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_journal_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_event_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_line_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    }
+  ],
+  "runtime_cleanup": "PASS",
+  "full_performance_rerun": false,
+  "actual_lock_timeout_retested": false,
+  "complete_failure_branch_retested": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "governance_publication_authorized": false
+}
+=== EVIDENCE INTEGRITY ===
+71e11f4ba402bf55194f80913426db399548dc2c3e4de2739113e4b76f0ab77c  /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/security-sql-schema-regression.json
+e2b0076ce851287e4268f97804ac6751013f8b9582840a8a99e4c6e9c7bd4b57  /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/security-regression-postgresql.log
+=== TRACKED FILE INTEGRITY ===
+=== REPOSITORY STATUS ===
+?? scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+?? scripts/engineering/postgresql/validate-ledger-concurrency.py
+?? scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+?? scripts/engineering/postgresql/validate-ledger-performance.py
+PASS: Corrected runtime regression complete
