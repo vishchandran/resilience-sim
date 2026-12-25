@@ -1,0 +1,12 @@
+{
+  "assessment_time": "2026-12-24T21:34:46.220272-05:00",
+  "query": {
+    "package": {
+      "ecosystem": "PyPI",
+      "name": "packaging"
+    },
+    "version": "26.4"
+  },
+  "response": {},
+  "source": "https://api.osv.dev/v1/query"
+}

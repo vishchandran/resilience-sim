@@ -1,0 +1,139 @@
+{
+  "acceptance_document_sha256": "e12fb7a22a6d1b526530b28e22ba80f4ee15e1e5abd0d270d9b759bea1ef818a",
+  "activity": "WBS-007.01",
+  "actual_effort": "OWNER_CONFIRMATION_REQUIRED",
+  "api_operations_mapped": 9,
+  "ci_workflow": {
+    "additional_jobs": 0,
+    "additional_steps": 1,
+    "hosted_execution": "PENDING",
+    "path": ".github/workflows/engineering-ci.yml",
+    "sha256": "e9b16604a0783166b2804602ec087b55d1c6385ecb6a8de970582b62115911ac"
+  },
+  "evidence": [
+    {
+      "file": "corrected-contract-results.xml",
+      "home_path_normalized": false,
+      "original_sha256": "b37715f9f3932f22f3e5ee9693d723a4ba957539653fe344d1b1ed0dd2ca7860",
+      "repository_sha256": "b37715f9f3932f22f3e5ee9693d723a4ba957539653fe344d1b1ed0dd2ca7860"
+    },
+    {
+      "file": "step-2.4c-r-corrected-traceability.txt",
+      "home_path_normalized": false,
+      "original_sha256": "a4dfdde89d17d42838e29222bc987426a6a84ff7519f88dced6e83adfa781d0c",
+      "repository_sha256": "a4dfdde89d17d42838e29222bc987426a6a84ff7519f88dced6e83adfa781d0c"
+    },
+    {
+      "file": "contract-dependency-resolution.json",
+      "home_path_normalized": false,
+      "original_sha256": "84ff2de2ad0279d40750b6f075793d79b4a0972cee6c6b2fb6474c6c0282750f",
+      "repository_sha256": "84ff2de2ad0279d40750b6f075793d79b4a0972cee6c6b2fb6474c6c0282750f"
+    },
+    {
+      "file": "local-security-validation.json",
+      "home_path_normalized": false,
+      "original_sha256": "c0ae7b0035a3b3a7b2d68d4c0150b2e6cbbbf9358aa0c3de21502078527abdf2",
+      "repository_sha256": "c0ae7b0035a3b3a7b2d68d4c0150b2e6cbbbf9358aa0c3de21502078527abdf2"
+    },
+    {
+      "file": "combined-contract-dependency-audit.json",
+      "home_path_normalized": false,
+      "original_sha256": "1224390d8b13e3eb993185d20dc18a80cdaf14c063d85b437c04f8e449cbfbff",
+      "repository_sha256": "1224390d8b13e3eb993185d20dc18a80cdaf14c063d85b437c04f8e449cbfbff"
+    },
+    {
+      "file": "contract-source-security.json",
+      "home_path_normalized": false,
+      "original_sha256": "ae624b80b7ee76171c23866595b1abf37a72d13ec677ce4bafc6a40e770f98c1",
+      "repository_sha256": "ae624b80b7ee76171c23866595b1abf37a72d13ec677ce4bafc6a40e770f98c1"
+    },
+    {
+      "file": "packaging-osv-verification.json",
+      "home_path_normalized": false,
+      "original_sha256": "a5f0c40bfcd2cf09562169482de6cb0cc2124f9f7993104a09e5b82ef14b39ad",
+      "repository_sha256": "a5f0c40bfcd2cf09562169482de6cb0cc2124f9f7993104a09e5b82ef14b39ad"
+    },
+    {
+      "file": "ci-integration-validation.json",
+      "home_path_normalized": false,
+      "original_sha256": "06bde223380dbe6cde806aa0baa2aaddeb9c3b7a80a8b676e5fe244583e54017",
+      "repository_sha256": "06bde223380dbe6cde806aa0baa2aaddeb9c3b7a80a8b676e5fe244583e54017"
+    },
+    {
+      "file": "final-local-contract-results.xml",
+      "home_path_normalized": false,
+      "original_sha256": "b11bcccf1b7d7bec8850e6537560b0f8dd2ec9fe87529daf8bb2e1bff870415e",
+      "repository_sha256": "b11bcccf1b7d7bec8850e6537560b0f8dd2ec9fe87529daf8bb2e1bff870415e"
+    }
+  ],
+  "final_local_regression": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 649,
+    "skipped": 0,
+    "total": 649
+  },
+  "governance_closure": "PENDING",
+  "hosted_ci": "PENDING",
+  "implementation_checksums": [
+    {
+      "path": "contracts/banking/v1/README.md",
+      "sha256": "ca0648a671c706b236523903ee29204b54b4d3118af662a107af557a8ceb3e4c"
+    },
+    {
+      "path": "contracts/banking/v1/error-catalogue.json",
+      "sha256": "cedf3cecbde916546bca7e890097fce5a5ff6021362df91ba6b6d5bcfd2f383c"
+    },
+    {
+      "path": "contracts/banking/v1/openapi.json",
+      "sha256": "e76bb81a07b2ece3f711fe1303cd6cc4eceebbbbcded0232186cee6891a800aa"
+    },
+    {
+      "path": "contracts/banking/v1/requirements-traceability.json",
+      "sha256": "fa375c64a8a2e46eebbe261e2cf413d194a524c10433b32b3d8c0c6656710510"
+    },
+    {
+      "path": "contracts/banking/v1/security-lifecycle-controls.json",
+      "sha256": "ff04e8b6d44eadf84bc7f64cc50ab25315523ff3542ce6d6502272d181ca4529"
+    },
+    {
+      "path": "tests/contracts/dependencies/requirements.in",
+      "sha256": "3b6f1ef55965758501afe14b5ffaed73b22e24b470025e7f6e34b37cc7740505"
+    },
+    {
+      "path": "tests/contracts/dependencies/requirements.txt",
+      "sha256": "d17fca887abc4584a34184dd743a2dcd7dc7d5386d295c8126045f5e5793985b"
+    },
+    {
+      "path": "tests/contracts/test_banking_contract.py",
+      "sha256": "87d2025037c5566197d3b1ae352ab625f1326fc65f53f1089ef8956e60180bd8"
+    },
+    {
+      "path": "tests/contracts/test_banking_payloads.py",
+      "sha256": "a9f6e17efd30ecc2d31c0c4c425841b2be6615aaac87325be68c54b56bdb6398"
+    }
+  ],
+  "local_security": {
+    "dependency_coverage": 25,
+    "independent_osv_coverage": 1,
+    "low_classification": "B101 pytest assertions",
+    "pip_audit_coverage": 24,
+    "reported_vulnerabilities": 0,
+    "source_high": 0,
+    "source_low": 72,
+    "source_medium": 0,
+    "status": "PASS",
+    "unresolved_coverage_gaps": 0
+  },
+  "regression": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 649,
+    "skipped": 0,
+    "total": 649
+  },
+  "repository_merge": "PENDING",
+  "requirements_mapped": 16,
+  "security_lifecycle_controls_mapped": 22,
+  "status": "LOCAL_ENGINEERING_ACCEPTANCE_COMPLETE"
+}
