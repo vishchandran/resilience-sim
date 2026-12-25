@@ -562,7 +562,7 @@ jobs:
           docker run --rm --network none \
             -v "$PWD:/repo:ro" \
             "$IMAGE" git /repo \
-            --log-opts="--all" --redact=100 --exit-code=1
+            --log-opts="${GITHUB_SHA}" --redact=100 --exit-code=1
 
           docker run --rm --network none \
             -v "$PWD:/repo:ro" \
