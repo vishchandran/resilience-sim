@@ -1,0 +1,34 @@
+{
+  "activity": "WBS-007.01",
+  "assessment_time": "2026-12-24T21:34:47.897431-05:00",
+  "dependency_security": {
+    "audit_tool_omission_cause": "PENDING_INSPECTION_REVIEW",
+    "combined_coverage": 25,
+    "combined_report_sha256": "1224390d8b13e3eb993185d20dc18a80cdaf14c063d85b437c04f8e449cbfbff",
+    "independent_osv_coverage": 1,
+    "locked_packages": 25,
+    "pip_audit_coverage": 24,
+    "reported_vulnerabilities": 0,
+    "unresolved_coverage_gaps": 0
+  },
+  "governance_modified": false,
+  "hosted_ci": "PENDING",
+  "regression": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 649,
+    "report_sha256": "b11bcccf1b7d7bec8850e6537560b0f8dd2ec9fe87529daf8bb2e1bff870415e",
+    "skipped": 0,
+    "total": 649
+  },
+  "source_security": {
+    "classification": "B101 pytest assertions",
+    "high": 0,
+    "low": 72,
+    "medium": 0,
+    "report_sha256": "ae624b80b7ee76171c23866595b1abf37a72d13ec677ce4bafc6a40e770f98c1",
+    "scope": "tests/contracts",
+    "suppression_added": false
+  },
+  "workflow_sha256": "e9b16604a0783166b2804602ec087b55d1c6385ecb6a8de970582b62115911ac"
+}

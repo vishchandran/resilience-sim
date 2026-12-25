@@ -1,0 +1,1133 @@
+{
+  "acceptance_limitations": [
+    "Contract validation is not runtime security acceptance.",
+    "Financial arithmetic and posting integrity require runtime tests.",
+    "Durable idempotency and quote consumption require runtime tests.",
+    "GMT and Wire integrated processing remains downstream.",
+    "LIFE-M1 is not released by this artifact.",
+    "Formal governance closure requires Program Owner authorization."
+  ],
+  "artifact_id": "WBS-007.01-REQUIREMENTS-TRACEABILITY",
+  "contract_sha256": "e76bb81a07b2ece3f711fe1303cd6cc4eceebbbbcded0232186cee6891a800aa",
+  "existing_authentication": {
+    "new_authentication_implementation": false,
+    "owner": "ciam",
+    "routes": [
+      "/auth/customer/login",
+      "/auth/customer/refresh",
+      "/auth/customer/logout"
+    ],
+    "status": "EXISTING_INTERFACE_REFERENCED"
+  },
+  "governance_authority": false,
+  "regression_evidence": {
+    "errors": 0,
+    "failed": 0,
+    "junit_sha256": "b37715f9f3932f22f3e5ee9693d723a4ba957539653fe344d1b1ed0dd2ca7860",
+    "passed": 649,
+    "scope": "Contract and schema validation only",
+    "skipped": 0,
+    "tests": 649
+  },
+  "requirements": [
+    {
+      "api_operations": [],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0001",
+        "requirement_id": "FR-C01",
+        "requirement_text": "Customer login and logout",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C01",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-003.01;WBS-007.03"
+      },
+      "contract_evidence_status": "EXISTING_CIAM_CONTRACT_REFERENCED",
+      "outstanding_acceptance": "Customer login, refresh and logout integration",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Customer login and logout",
+          "requirement_id": "FR-C01",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C01",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C01",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-001",
+        "BC-SEC-005",
+        "BC-SEC-006"
+      ],
+      "traceability_id": "TR-0001"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0002",
+        "requirement_id": "FR-C02",
+        "requirement_text": "View accounts and balances",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C02",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.02;WBS-007.03"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "Account ownership and actual ledger balances",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "View accounts and balances",
+          "requirement_id": "FR-C02",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C02",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C02",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-002",
+        "BC-SEC-003",
+        "BC-FIN-001"
+      ],
+      "traceability_id": "TR-0002"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0003",
+        "requirement_id": "FR-C03",
+        "requirement_text": "Initiate Global Money Transfer",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C03",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.04;WBS-010.01;WBS-010.02"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "GMT runtime processing and financial acceptance",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Initiate Global Money Transfer",
+          "requirement_id": "FR-C03",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C03",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C03",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-FIN-002",
+        "BC-FIN-003",
+        "BC-FIN-004",
+        "BC-FIN-005",
+        "BC-FIN-006",
+        "BC-FIN-007"
+      ],
+      "traceability_id": "TR-0003"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0004",
+        "requirement_id": "FR-C04",
+        "requirement_text": "Initiate International Wire Payment",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C04",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.04;WBS-011.01;WBS-011.02"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "Wire runtime processing and financial acceptance",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Initiate International Wire Payment",
+          "requirement_id": "FR-C04",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C04",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C04",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-FIN-002",
+        "BC-FIN-003",
+        "BC-FIN-004",
+        "BC-FIN-005",
+        "BC-FIN-006",
+        "BC-FIN-007"
+      ],
+      "traceability_id": "TR-0004"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0005",
+        "requirement_id": "FR-C05",
+        "requirement_text": "Payment validation and confirmation",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C05",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.04;WBS-010.01;WBS-011.01"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "Quote binding, expiry and explicit confirmation",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Payment validation and confirmation",
+          "requirement_id": "FR-C05",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C05",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C05",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-007",
+        "BC-FIN-003",
+        "BC-FIN-005"
+      ],
+      "traceability_id": "TR-0005"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0006",
+        "requirement_id": "FR-C06",
+        "requirement_text": "View transaction status",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C06",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.04;WBS-012.03"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "Authoritative payment lifecycle status",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "View transaction status",
+          "requirement_id": "FR-C06",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C06",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C06",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-FIN-006",
+        "BC-FIN-008",
+        "BC-FIN-009"
+      ],
+      "traceability_id": "TR-0006"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0007",
+        "requirement_id": "FR-C07",
+        "requirement_text": "View transaction history",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C07",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.02;WBS-012.03"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "Ledger posting and product history integration",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "View transaction history",
+          "requirement_id": "FR-C07",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C07",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C07",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-002",
+        "BC-FIN-010",
+        "BC-FIN-011"
+      ],
+      "traceability_id": "TR-0007"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.3",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0008",
+        "requirement_id": "FR-C08",
+        "requirement_text": "Customer-visible failure, degradation and recovery",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-FR-C08",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.04;WBS-010.04;WBS-012.03"
+      },
+      "contract_evidence_status": "CONTRACT_VALIDATED",
+      "outstanding_acceptance": "Failure, degradation and recovery journeys",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Customer-visible failure, degradation and recovery",
+          "requirement_id": "FR-C08",
+          "status": "Not Run",
+          "test_id": "PLAN-FR-C08",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-007.05"
+        }
+      ],
+      "requirement_id": "FR-C08",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-FIN-008",
+        "BC-RES-001",
+        "BC-RES-002",
+        "BC-RES-003"
+      ],
+      "traceability_id": "TR-0008"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.9",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0199",
+        "requirement_id": "NFR-SE03",
+        "requirement_text": "Prevent customers from accessing other customers' accounts and transactions.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-SE03",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.02;WBS-017.01"
+      },
+      "contract_evidence_status": "CONTROL_DEFINED",
+      "outstanding_acceptance": "Cross-customer isolation and authorization",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Prevent customers from accessing other customers' accounts and transactions.",
+          "requirement_id": "NFR-SE03",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-SE03",
+          "test_strategy_ref": "PLN-004 \u00a78",
+          "wbs_id": "WBS-031.03"
+        }
+      ],
+      "requirement_id": "NFR-SE03",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-001",
+        "BC-SEC-002",
+        "BC-SEC-003"
+      ],
+      "traceability_id": "TR-0199"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.9",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0200",
+        "requirement_id": "NFR-SE04",
+        "requirement_text": "Enforce authorization at the backend, not just the UI.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-SE04",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-017.01;WBS-016.04"
+      },
+      "contract_evidence_status": "CONTROL_DEFINED",
+      "outstanding_acceptance": "Backend authentication and authorization",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Enforce authorization at the backend, not just the UI.",
+          "requirement_id": "NFR-SE04",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-SE04",
+          "test_strategy_ref": "PLN-004 \u00a78",
+          "wbs_id": "WBS-031.03"
+        }
+      ],
+      "requirement_id": "NFR-SE04",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-001",
+        "BC-SEC-002",
+        "BC-SEC-004"
+      ],
+      "traceability_id": "TR-0200"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.9",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0201",
+        "requirement_id": "NFR-SE05",
+        "requirement_text": "Encrypt sensitive communications in transit.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-SE05",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-003.02;WBS-017.01"
+      },
+      "contract_evidence_status": "CONTROL_DEFINED",
+      "outstanding_acceptance": "TLS and internal mTLS enforcement",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Encrypt sensitive communications in transit.",
+          "requirement_id": "NFR-SE05",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-SE05",
+          "test_strategy_ref": "PLN-004 \u00a78",
+          "wbs_id": "WBS-031.03"
+        }
+      ],
+      "requirement_id": "NFR-SE05",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-004"
+      ],
+      "traceability_id": "TR-0201"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.9",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0204",
+        "requirement_id": "NFR-SE08",
+        "requirement_text": "Use synthetic customer and financial data exclusively.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-SE08",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-018.02"
+      },
+      "contract_evidence_status": "SYNTHETIC_FIXTURES_USED",
+      "outstanding_acceptance": "Synthetic data enforcement across environments",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Use synthetic customer and financial data exclusively.",
+          "requirement_id": "NFR-SE08",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-SE08",
+          "test_strategy_ref": "PLN-004 \u00a78",
+          "wbs_id": "WBS-031.03"
+        }
+      ],
+      "requirement_id": "NFR-SE08",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-008"
+      ],
+      "traceability_id": "TR-0204"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.9",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0205",
+        "requirement_id": "NFR-SE09",
+        "requirement_text": "Validate API inputs and protect against common application vulnerabilities.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-SE09",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.01;WBS-010.01;WBS-011.01"
+      },
+      "contract_evidence_status": "SCHEMA_VALIDATION_PASSED",
+      "outstanding_acceptance": "Runtime input validation and injection protection",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Validate API inputs and protect against common application vulnerabilities.",
+          "requirement_id": "NFR-SE09",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-SE09",
+          "test_strategy_ref": "PLN-004 \u00a78",
+          "wbs_id": "WBS-031.03"
+        }
+      ],
+      "requirement_id": "NFR-SE09",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-007",
+        "BC-SEC-008"
+      ],
+      "traceability_id": "TR-0205"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.9",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0208",
+        "requirement_id": "NFR-SE12",
+        "requirement_text": "Prevent sensitive information from appearing in logs, metrics and traces.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-SE12",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-014.03"
+      },
+      "contract_evidence_status": "CONTROL_DEFINED",
+      "outstanding_acceptance": "Sensitive data exclusion from telemetry",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Prevent sensitive information from appearing in logs, metrics and traces.",
+          "requirement_id": "NFR-SE12",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-SE12",
+          "test_strategy_ref": "PLN-004 \u00a78",
+          "wbs_id": "WBS-031.03"
+        }
+      ],
+      "requirement_id": "NFR-SE12",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-SEC-008",
+        "BC-RES-002"
+      ],
+      "traceability_id": "TR-0208"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountBalance",
+          "path": "/api/v1/accounts/{account_id}/balance"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getAccountPostingHistory",
+          "path": "/api/v1/accounts/{account_id}/transactions"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        },
+        {
+          "method": "GET",
+          "operation_id": "listCustomerAccounts",
+          "path": "/api/v1/accounts"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.10",
+        "business_objective": "BO01",
+        "evidence_ref": "",
+        "id": "TR-0236",
+        "requirement_id": "NFR-MA01",
+        "requirement_text": "Maintain clear separation between application, domain and infrastructure layers.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-NFR-MA01",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-001.01;WBS-007.01"
+      },
+      "contract_evidence_status": "ARCHITECTURAL_BOUNDARY_DEFINED",
+      "outstanding_acceptance": "Application, domain and infrastructure separation",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Maintain clear separation between application, domain and infrastructure layers.",
+          "requirement_id": "NFR-MA01",
+          "status": "Not Run",
+          "test_id": "PLAN-NFR-MA01",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-033.02"
+        }
+      ],
+      "requirement_id": "NFR-MA01",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [],
+      "traceability_id": "TR-0236"
+    },
+    {
+      "api_operations": [
+        {
+          "method": "POST",
+          "operation_id": "createGMTQuote",
+          "path": "/api/v1/gmt/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitGMTPayment",
+          "path": "/api/v1/gmt/transfers"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getGMTPaymentStatus",
+          "path": "/api/v1/gmt/transfers/{payment_id}"
+        },
+        {
+          "method": "POST",
+          "operation_id": "createWireQuote",
+          "path": "/api/v1/wire/quotes"
+        },
+        {
+          "method": "POST",
+          "operation_id": "submitWirePayment",
+          "path": "/api/v1/wire/payments"
+        },
+        {
+          "method": "GET",
+          "operation_id": "getWirePaymentStatus",
+          "path": "/api/v1/wire/payments/{payment_id}"
+        }
+      ],
+      "authoritative_traceability_record": {
+        "architecture_ref": "PLN-003 \u00a72.12",
+        "business_objective": "BO06",
+        "evidence_ref": "",
+        "id": "TR-0323",
+        "requirement_id": "AC01",
+        "requirement_text": "Both GMT and International Wire journeys are fully functional end to end.",
+        "review_status": "Mapped \u2014 planned coverage; execution evidence pending",
+        "test_id": "PLAN-AC01",
+        "validation_status": "Not Run",
+        "wbs_id": "WBS-007.04;WBS-010.03;WBS-011.04"
+      },
+      "contract_evidence_status": "DOWNSTREAM_ACCEPTANCE_REQUIRED",
+      "outstanding_acceptance": "Integrated GMT and Wire end-to-end acceptance",
+      "planned_acceptance_checks": [
+        {
+          "evidence_ref": "",
+          "expected": "Both GMT and International Wire journeys are fully functional end to end.",
+          "requirement_id": "AC01",
+          "status": "Not Run",
+          "test_id": "PLAN-AC01",
+          "test_strategy_ref": "PLN-004 \u00a72, 7",
+          "wbs_id": "WBS-032.01"
+        }
+      ],
+      "requirement_id": "AC01",
+      "runtime_acceptance_status": "NOT_EXECUTED_BY_WBS_007_01",
+      "security_lifecycle_controls": [
+        "BC-FIN-004",
+        "BC-FIN-005",
+        "BC-FIN-006",
+        "BC-FIN-007",
+        "BC-FIN-008",
+        "BC-FIN-009"
+      ],
+      "traceability_id": "TR-0323"
+    }
+  ],
+  "scope": "Banking API contract engineering evidence",
+  "source_register_checksums": {
+    "docs/00-program-governance/registers/planned-checks.csv": "1c2c9ac3f5d4c07baeb223ccd7210bad35c24e23b10de51da7d840b2e028dc8e",
+    "docs/00-program-governance/registers/traceability.csv": "7496b924bffe26a2aed416affabb1128f448666be1d0c5c1ae1b48275d7a7ca2",
+    "docs/00-program-governance/registers/wbs.csv": "61caef056979f57c0f4da807020888bee37854509543dab1d64b31a0f327662f"
+  },
+  "wbs_scope": {
+    "acceptance_condition": "Retain reviewed evidence of Define banking API contracts and errors",
+    "accountable": "WS03",
+    "activity": "Define banking API contracts and errors",
+    "activity_type": "Activity",
+    "actual_end": "",
+    "actual_hours": "",
+    "actual_start": "",
+    "baseline_end": "2026-12-25",
+    "baseline_hours": "3",
+    "baseline_start": "2026-12-25",
+    "change_ref": "",
+    "completion_pct": "0",
+    "critical_path": "",
+    "deliverable": "Define banking API contracts and errors",
+    "duration_work_hours": "3",
+    "finish_work_hour": "77",
+    "forecast_end": "2026-12-25",
+    "forecast_start": "2026-12-25",
+    "free_float_hours": "",
+    "id": "WBS-007.01",
+    "parent_id": "WBS-007",
+    "phase": "Execution",
+    "predecessors": "WBS-003.04;WBS-006.05",
+    "remaining_hours": "3",
+    "requirement_refs": "FR-C02",
+    "resource_predecessor": "WBS-006.05",
+    "schedule_note": "Fixed resource sequence; technical float is not usable schedule buffer without resequencing; resource-constrained float not established",
+    "start_work_hour": "74",
+    "status": "Planned",
+    "successors": "WBS-007.02",
+    "team": "WS03",
+    "technical_float_hours": "0.0",
+    "technical_predecessors": "WBS-003.04;WBS-006.05",
+    "total_float_hours": "",
+    "workstream": "WS03"
+  }
+}

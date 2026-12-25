@@ -208,6 +208,20 @@ jobs:
         run: |
           "$RUNNER_TEMP/gateway-venv/bin/python" -m pytest tests/unit/api-gateway -q -W error::DeprecationWarning
 
+      - name: Validate banking API contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/wbs007-contract-venv"
+          CONTRACT_PY="$RUNNER_TEMP/wbs007-contract-venv/bin/python"
+          "$CONTRACT_PY" -m pip --isolated install \
+            --index-url https://pypi.org/simple \
+            --require-hashes \
+            --only-binary=:all: \
+            -r tests/contracts/dependencies/requirements.txt
+          "$CONTRACT_PY" -m pip check
+          "$CONTRACT_PY" -m pytest -q tests/contracts
+
   source-security:
     name: Source Security
     runs-on: ubuntu-latest

@@ -1,0 +1,26 @@
+{
+  "activity": "WBS-007.01",
+  "additional_jobs": 0,
+  "additional_steps": 1,
+  "dependency_lock_sha256": "d17fca887abc4584a34184dd743a2dcd7dc7d5386d295c8126045f5e5793985b",
+  "existing_jobs": [
+    "compose-validation",
+    "container-security",
+    "dependency-security",
+    "repository-integrity",
+    "script-validation",
+    "sec004-hosted-acceptance",
+    "secret-security",
+    "source-security",
+    "unit-tests"
+  ],
+  "existing_workflow_semantics_unchanged": true,
+  "hosted_execution": "PENDING",
+  "job": "unit-tests",
+  "original_workflow_sha256": "d2db635991a53d65c6c8bba5d407eef388181a7fec929986df8ecc02a6836182",
+  "shell_syntax_validation": "PASS",
+  "step": "Validate banking API contracts",
+  "updated_workflow_sha256": "e9b16604a0783166b2804602ec087b55d1c6385ecb6a8de970582b62115911ac",
+  "workflow": ".github/workflows/engineering-ci.yml",
+  "yaml_validation": "PASS"
+}
