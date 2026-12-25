@@ -1,0 +1,142 @@
+[
+  {
+    "file": "acceptance-preflight-corrected.txt",
+    "sha256": "64d4c854f3e54466bae1ab51a10151db229ce93842277162e39018b187347b92"
+  },
+  {
+    "file": "acceptance-summary.json",
+    "sha256": "ffaeb013bac3ac4b67230603378d5930e21593b3fe70fa3a0e9028075520bb40"
+  },
+  {
+    "file": "clearing-comparison-validation.txt",
+    "sha256": "2baac00d1d9756f07cb7a943da9cc4cd3a522f0fbed91ae02470410d8b69924a"
+  },
+  {
+    "file": "cpu-sensitivity-validation.txt",
+    "sha256": "3761c10615a3fb78a22806c1bc973bbb66d3d12a610d9fe505e7378856e48b4e"
+  },
+  {
+    "file": "dependent-integrity-reconciliation.txt",
+    "sha256": "6b807d53b4003422e1acb93b7ac58b24651964d3906504b719cbcb714b472310"
+  },
+  {
+    "file": "evidence-normalization.json",
+    "sha256": "f3245c7b633e2488ebac3a4561f697568e805957aa86bcd5d898e0712cc69287"
+  },
+  {
+    "file": "failure-path-regression.json",
+    "sha256": "6d0df7b4e53c174711976ddf8dd43f8200b3a74493a632282e641281c55c1a89"
+  },
+  {
+    "file": "failure-path-regression.txt",
+    "sha256": "5d565b2bd27a5db0792ee71f9b4adbdce6600306c8e5e10e363c7a1c0e66744c"
+  },
+  {
+    "file": "failure-reconciliation-statements-before-outbox-correction.json",
+    "sha256": "9c95712ce15098402c1a7c20daedf9d4e8335b54b482a551f4643d491d07eb27"
+  },
+  {
+    "file": "failure-reconciliation-statements.json",
+    "sha256": "f3b4ac151873056d5af4efaefbe6ed2d283819a9dbdf8c6f1c76229aa5e6d07f"
+  },
+  {
+    "file": "final-security-baseline-bandit.json",
+    "sha256": "ff64b710142bd76a75f635b3357bfe9688201c2d8b6126579e72aa22255e39d4"
+  },
+  {
+    "file": "final-source-bandit.json",
+    "sha256": "8d4a03f0455e69a391d9cb8083d74107b72d59f494dd2f87fa1d5d09055f0f90"
+  },
+  {
+    "file": "final-source-security-summary.json",
+    "sha256": "a6504e9185248683456d44cb11648e8c08ba129d3fae1dbf7f70145e04c91460"
+  },
+  {
+    "file": "final-source-security.txt",
+    "sha256": "dd1a6865a2c6bf3204025fdf4dd64b2da4a15bd5f63a9786b1ab56d515f7cbfe"
+  },
+  {
+    "file": "harness-runtime-validation.txt",
+    "sha256": "653bf2049de77eb689c3751ac665647c872c6e2673f27bde7912a20f9fa45420"
+  },
+  {
+    "file": "implementation-checksums.json",
+    "sha256": "b1621436d4f656f63ffcb54c226804d8b3181a1ca10959a6c3705fa333f82758"
+  },
+  {
+    "file": "implementation-reconciliation-before-outbox-correction.json",
+    "sha256": "fc188f060cf2d09ee6cd4fb9b5406068f1cab10365faeae2b9a7fefa6df09020"
+  },
+  {
+    "file": "implementation-reconciliation.json",
+    "sha256": "b85d4fc6b0288e7b3b0c7235f9a4252da132340bbaa29ec569fc452454bd5e3b"
+  },
+  {
+    "file": "inherited-security-investigation.txt",
+    "sha256": "e03847bc9aaba95f7a883169caff6d13cf2748d28df2baa0e647a933cf44e5cc"
+  },
+  {
+    "file": "outbox-reconciliation-correction.txt",
+    "sha256": "2abae88203b6c25de92628f1f70d3a6b8e4460bf87197240fd12dc6830b71fc1"
+  },
+  {
+    "file": "performance-baseline.json",
+    "sha256": "836a07c3ca34eccc3e90d7a6d88060e5d2930b2be0f994c2e633f73d1fedbe69"
+  },
+  {
+    "file": "performance-remediation-bandit.json",
+    "sha256": "e7468e1a5e16c1fc859a5c48607302dd57808334ef1eb827f558da9b15f73098"
+  },
+  {
+    "file": "rca-consolidation.txt",
+    "sha256": "fc19f33c646645fcab3e474adc6b9993749a8665099c4e98a9372442711fc0e5"
+  },
+  {
+    "file": "root-cause-analysis-before-consolidation.md",
+    "sha256": "3ce9108540c53ec97a8e4bf698f067e33ffaa9e294404705f386c61bb4f09beb"
+  },
+  {
+    "file": "root-cause-analysis.md",
+    "sha256": "5197470ff6a561d7553ab3ceed50ab57e39f897ed745cf1c399f5f0bab4c13a0"
+  },
+  {
+    "file": "runtime-inventory-investigation.txt",
+    "sha256": "b6683520a9c6e84f6974a10c5cc905c23d0f23b5a823f24e8449f09be90ca143"
+  },
+  {
+    "file": "scoped-security-acceptance.txt",
+    "sha256": "acf258ff1c45ae7aa3451fce5e8def46bdc80ae9abeb679599361db889850d26"
+  },
+  {
+    "file": "security-remediation-implementation.txt",
+    "sha256": "5711b6f551bca69366d61ea71808732546c190e230e7e667c655ca46d9faf99b"
+  },
+  {
+    "file": "security-remediation.diff",
+    "sha256": "0a98e7e4d59f092b16298b7685e344ded3c3ddb05f8645be9e3f653e2144fe4a"
+  },
+  {
+    "file": "security-sql-regression-corrected.txt",
+    "sha256": "41d70cbb5c1397b71b847f5894910be4847ff5772d591723c70bcfafd40b9a98"
+  },
+  {
+    "file": "security-sql-regression-initial-failure.txt",
+    "sha256": "b8c1eec78125f173cef68664461a900fa7ea69d8b627bf1cf1e84c1b726db215"
+  },
+  {
+    "file": "security-sql-schema-regression.json",
+    "sha256": "71e11f4ba402bf55194f80913426db399548dc2c3e4de2739113e4b76f0ab77c"
+  },
+  {
+    "file": "six-worker-characterization.txt",
+    "sha256": "7e153eb9f5cba0b8dc93bdff65f76c5a7d9302aa403908fae28868099ee63cc5"
+  },
+  {
+    "file": "step-2.6.4-performance.txt",
+    "sha256": "a1968284cd7f7b365921f29ddd63bc32891a29b44b443ebbb88d068aaad8fbd3"
+  },
+  {
+    "file": "targeted-bandit.json",
+    "sha256": "0920ec9b44c16e67f0a478b63f5932dba037b448c9a305c3cac156dd60e7c45a"
+  }
+]

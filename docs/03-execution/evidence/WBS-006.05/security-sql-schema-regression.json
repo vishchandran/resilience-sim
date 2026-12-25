@@ -1,0 +1,101 @@
+{
+  "activity": "WBS-006.05",
+  "status": "SQL_SCHEMA_REGRESSION_PASS",
+  "fixture_type": "actual migrated ledger schema",
+  "provisioning": "existing commitment harness",
+  "checks_passed": 14,
+  "checks_failed": 0,
+  "results": [
+    {
+      "test": "absent_identifier_state",
+      "actual": "",
+      "expected": "",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_identifier_journal_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_identifier_event_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_identifier_line_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "database_invalid_uuid_rejected",
+      "actual": "REJECTED",
+      "expected": "REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_state",
+      "actual": "",
+      "expected": "",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_journal_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_event_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "test": "query_compatibility_line_count",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    }
+  ],
+  "runtime_cleanup": "PASS",
+  "full_performance_rerun": false,
+  "actual_lock_timeout_retested": false,
+  "complete_failure_branch_retested": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "governance_publication_authorized": false
+}

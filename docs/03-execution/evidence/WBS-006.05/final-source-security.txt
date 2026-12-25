@@ -1,0 +1,77 @@
+=== STEP 3.1.2D: FINAL SOURCE SECURITY VALIDATION ===
+Thu 24 Dec 2026 20:42:00 EST
+No broken requirements found.
+__main__.py 1.9.4
+  python version = 3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]
+PASS: Final runtime regression evidence
+PASS: Source integrity: validate-ledger-concurrency.py
+PASS: Source integrity: validate-ledger-performance.py
+PASS: Source integrity: validate-ledger-clearing-comparison.py
+PASS: Source integrity: validate-ledger-cpu-sensitivity.py
+Baseline Python files: 70
+Current Python files: 74
+PASS: Exact historical source reconstructed
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/final-security-baseline-bandit.json
+
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/final-source-bandit.json
+
+=== BASELINE SECURITY METRICS ===
+{
+  "CONFIDENCE.HIGH": 362,
+  "CONFIDENCE.LOW": 0,
+  "CONFIDENCE.MEDIUM": 1,
+  "CONFIDENCE.UNDEFINED": 0,
+  "SEVERITY.HIGH": 0,
+  "SEVERITY.LOW": 362,
+  "SEVERITY.MEDIUM": 1,
+  "SEVERITY.UNDEFINED": 0,
+  "loc": 11129,
+  "nosec": 0,
+  "skipped_tests": 1
+}
+=== CURRENT SECURITY METRICS ===
+{
+  "CONFIDENCE.HIGH": 487,
+  "CONFIDENCE.LOW": 0,
+  "CONFIDENCE.MEDIUM": 1,
+  "CONFIDENCE.UNDEFINED": 0,
+  "SEVERITY.HIGH": 0,
+  "SEVERITY.LOW": 487,
+  "SEVERITY.MEDIUM": 1,
+  "SEVERITY.UNDEFINED": 0,
+  "loc": 13175,
+  "nosec": 0,
+  "skipped_tests": 1
+}
+=== INTRODUCED FINDINGS ===
+12 scripts/engineering/postgresql/validate-ledger-clearing-comparison.py B101 LOW HIGH Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+1 scripts/engineering/postgresql/validate-ledger-clearing-comparison.py B404 LOW HIGH Consider possible security implications associated with the subprocess module.
+2 scripts/engineering/postgresql/validate-ledger-clearing-comparison.py B603 LOW HIGH subprocess call - check for execution of untrusted input.
+1 scripts/engineering/postgresql/validate-ledger-clearing-comparison.py B607 LOW HIGH Starting a process with a partial executable path
+46 scripts/engineering/postgresql/validate-ledger-concurrency.py B101 LOW HIGH Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+1 scripts/engineering/postgresql/validate-ledger-concurrency.py B404 LOW HIGH Consider possible security implications associated with the subprocess module.
+1 scripts/engineering/postgresql/validate-ledger-concurrency.py B603 LOW HIGH subprocess call - check for execution of untrusted input.
+1 scripts/engineering/postgresql/validate-ledger-concurrency.py B607 LOW HIGH Starting a process with a partial executable path
+16 scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py B101 LOW HIGH Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+1 scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py B404 LOW HIGH Consider possible security implications associated with the subprocess module.
+2 scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py B603 LOW HIGH subprocess call - check for execution of untrusted input.
+2 scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py B607 LOW HIGH Starting a process with a partial executable path
+34 scripts/engineering/postgresql/validate-ledger-performance.py B101 LOW HIGH Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+1 scripts/engineering/postgresql/validate-ledger-performance.py B404 LOW HIGH Consider possible security implications associated with the subprocess module.
+2 scripts/engineering/postgresql/validate-ledger-performance.py B603 LOW HIGH subprocess call - check for execution of untrusted input.
+2 scripts/engineering/postgresql/validate-ledger-performance.py B607 LOW HIGH Starting a process with a partial executable path
+Traceback (most recent call last):
+  File "<stdin>", line 207, in <module>
+AssertionError

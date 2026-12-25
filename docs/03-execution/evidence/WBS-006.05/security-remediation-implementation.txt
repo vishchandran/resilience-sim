@@ -1,0 +1,149 @@
+=== STEP 3.1.2B.2: TARGETED SECURITY REMEDIATION ===
+Thu 24 Dec 2026 20:34:59 EST
+PASS: Original implementation preserved
+PASS: Only validate_tier modified
+PASS: Timed workload and surrounding logic unchanged
+PASS: Parameter binding and financial assertions preserved
+PASS: No scanner suppressions introduced
+=== IMPLEMENTATION DIFF ===
+--- before-security-remediation
++++ after-security-remediation
+@@ -694,27 +694,24 @@
+                 committed += 1
+
+             else:
+-                reservation_id = uuid_literal(
+-                    operation["reservation_id"]
+-                )
+-
+-                operation_id = uuid_literal(
+-                    operation["operation_id"]
+-                )
+-
+-                journal_id = uuid_literal(
+-                    operation["journal_id"]
+-                )
+-
+-                event_id = uuid_literal(
+-                    operation["event_id"]
+-                )
++                variables = {
++                    key: str(UUID(operation[key]))
++                    for key in (
++                        "reservation_id",
++                        "operation_id",
++                        "journal_id",
++                        "event_id",
++                    )
++                }
+
+                 state = scalar(
+-                    "SELECT status FROM public.reservations "
+-                    "WHERE reservation_id = "
+-                    + reservation_id
+-                    + ";"
++                    """
++                    SELECT status
++                    FROM public.reservations
++                    WHERE reservation_id =
++                        :'reservation_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 assert state == "ACTIVE", (
+@@ -722,28 +719,37 @@
+                 )
+
+                 journal_count = scalar(
+-                    "SELECT count(*) FROM public.journals "
+-                    "WHERE operation_id = "
+-                    + operation_id
+-                    + " OR journal_id = "
+-                    + journal_id
+-                    + ";"
++                    """
++                    SELECT count(*)
++                    FROM public.journals
++                    WHERE operation_id =
++                        :'operation_id'::uuid
++                    OR journal_id =
++                        :'journal_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 event_count = scalar(
+-                    "SELECT count(*) FROM public.outbox_events "
+-                    "WHERE event_id = "
+-                    + event_id
+-                    + " OR aggregate_id = "
+-                    + journal_id
+-                    + ";"
++                    """
++                    SELECT count(*)
++                    FROM public.outbox_events
++                    WHERE event_id =
++                        :'event_id'::uuid
++                    OR aggregate_id =
++                        :'journal_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 line_count = scalar(
+-                    "SELECT count(*) FROM public.journal_lines "
+-                    "WHERE journal_id = "
+-                    + journal_id
+-                    + ";"
++                    """
++                    SELECT count(*)
++                    FROM public.journal_lines
++                    WHERE journal_id =
++                        :'journal_id'::uuid;
++                    """,
++                    variables,
+                 )
+
+                 assert int(journal_count) == 0
+
+=== IMPLEMENTATION CHECKSUMS ===
+Before: e83a2eb20a6693c9d3c1823a1a15591f2470e4ea7e0c4f409fb34d14f7aaaef9
+After:  d717043fd729c0570da50787dabf23f7c5d0feb92d4d5ce581dff6ffe0947602
+PASS: Targeted security remediation implemented
+=== TARGETED SECURITY RESCAN ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /Users/vishnuchandran/.resilience-sim/evidence/WBS-006.05/performance-remediation-bandit.json
+{
+  "CONFIDENCE.HIGH": 39,
+  "CONFIDENCE.LOW": 0,
+  "CONFIDENCE.MEDIUM": 0,
+  "CONFIDENCE.UNDEFINED": 0,
+  "SEVERITY.HIGH": 0,
+  "SEVERITY.LOW": 39,
+  "SEVERITY.MEDIUM": 0,
+  "SEVERITY.UNDEFINED": 0,
+  "loc": 734,
+  "nosec": 0,
+  "skipped_tests": 0
+}
+PASS: All four B608 findings eliminated
+PASS: Zero medium and high findings
+=== IMPLEMENTATION INTEGRITY ===
+93fb4c8a44e28b3a1ab96bc13e4f1c1973310d029fafcf3625a0a9b7ce585ec9  scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+70ef629649cf9d31d91b669111fd6f490ce6288275695f36f24114a6df394a02  scripts/engineering/postgresql/validate-ledger-commitments.py
+09330c5df5c758509925fc2f9821b67c90bb40baf1a97e123209b69a528d14fc  scripts/engineering/postgresql/validate-ledger-concurrency.py
+c011178b60dc794b4f06c40a32d8324a079eab9f4e427b94c7e65fdcc329e6df  scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+d717043fd729c0570da50787dabf23f7c5d0feb92d4d5ce581dff6ffe0947602  scripts/engineering/postgresql/validate-ledger-performance.py
+cfa200d3a14b820000fcc1386f98a332621654ecc5f48c251ed716f8e292ff6c  scripts/engineering/postgresql/validate-ledger-postings.py
+a659ef3d365f575e1c1b92673e06eb1b9e6e4bc0979aac593ddcdd771f7b18b5  scripts/engineering/postgresql/validate-ledger-reservations.py
+=== TRACKED FILE CHANGE CHECK ===
+=== REPOSITORY STATUS ===
+?? scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+?? scripts/engineering/postgresql/validate-ledger-concurrency.py
+?? scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+?? scripts/engineering/postgresql/validate-ledger-performance.py
+PASS: Targeted remediation and static validation complete

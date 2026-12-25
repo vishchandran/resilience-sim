@@ -1,0 +1,11 @@
+=== STEP 3.1.2C.3: SQL REGRESSION ===
+Thu 24 Dec 2026 20:36:19 EST
+PASS: Source integrity: validate-ledger-concurrency.py
+PASS: Source integrity: validate-ledger-performance.py
+PASS: Source integrity: validate-ledger-clearing-comparison.py
+PASS: Source integrity: validate-ledger-cpu-sensitivity.py
+=== ISOLATED RUNTIME PROVISIONING ===
+PASS: Container and volume inventory restored
+Traceback (most recent call last):
+  File "<stdin>", line 135, in <module>
+RuntimeError: PostgreSQL readiness timeout

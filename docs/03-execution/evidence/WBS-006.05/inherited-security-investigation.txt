@@ -1,0 +1,115 @@
+=== STEP 3.1.2D.1: INHERITED SECURITY FINDING ===
+Thu 24 Dec 2026 20:42:32 EST
+4e28923 docs: establish WBS-004.03 interim acceptance and telemetry recovery evidence
+PASS: Current implementation integrity
+=== HISTORICAL FINDING ===
+{
+  "code": "33     try:\n34         with urllib.request.urlopen(req, timeout=5) as response:\n35             status = response.status\n",
+  "col_offset": 13,
+  "end_col_offset": 51,
+  "filename": "./docs/03-execution/evidence/WBS-004.03/traffic.py",
+  "issue_confidence": "HIGH",
+  "issue_cwe": {
+    "id": 22,
+    "link": "https://cwe.mitre.org/data/definitions/22.html"
+  },
+  "issue_severity": "MEDIUM",
+  "issue_text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+  "line_number": 34,
+  "line_range": [
+    34
+  ],
+  "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen",
+  "test_id": "B310",
+  "test_name": "blacklist"
+}
+=== CURRENT FINDING ===
+{
+  "code": "33     try:\n34         with urllib.request.urlopen(req, timeout=5) as response:\n35             status = response.status\n",
+  "col_offset": 13,
+  "end_col_offset": 51,
+  "filename": "./docs/03-execution/evidence/WBS-004.03/traffic.py",
+  "issue_confidence": "HIGH",
+  "issue_cwe": {
+    "id": 22,
+    "link": "https://cwe.mitre.org/data/definitions/22.html"
+  },
+  "issue_severity": "MEDIUM",
+  "issue_text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+  "line_number": 34,
+  "line_range": [
+    34
+  ],
+  "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen",
+  "test_id": "B310",
+  "test_name": "blacklist"
+}
+PASS: Finding is inherited and unchanged
+PASS: Affected source unchanged from baseline
+=== AFFECTED SOURCE CONTEXT ===
+   0009: phase = sys.argv[1]
+   0010: count = int(sys.argv[2])
+   0011: region = os.environ["SERVICE_REGION"]
+   0012:
+   0013: address = {
+   0014:     "ca": "172.30.240.10",
+   0015:     "us": "172.30.241.10",
+   0016: }[region]
+   0017:
+   0018: def request(index):
+   0019:     trace_id = uuid.uuid4().hex
+   0020:     parent_id = uuid.uuid4().hex[:16]
+   0021:
+   0022:     req = urllib.request.Request(
+   0023:         f"http://{address}:8080/",
+   0024:         headers={
+   0025:             "traceparent": f"00-{trace_id}-{parent_id}-01",
+   0026:         },
+   0027:     )
+   0028:
+   0029:     start = time.monotonic()
+   0030:     status = None
+   0031:     error = None
+   0032:
+   0033:     try:
+>> 0034:         with urllib.request.urlopen(req, timeout=5) as response:
+   0035:             status = response.status
+   0036:             response.read()
+   0037:     except Exception as exc:
+   0038:         error = str(exc)
+   0039:
+   0040:     return {
+   0041:         "phase": phase,
+   0042:         "region": region,
+   0043:         "index": index,
+   0044:         "trace_id": trace_id,
+   0045:         "status": status,
+   0046:         "error": error,
+   0047:         "duration_ms": round(
+   0048:             (time.monotonic() - start) * 1000, 3
+   0049:         ),
+   0050:     }
+   0051:
+   0052: with concurrent.futures.ThreadPoolExecutor(
+   0053:     max_workers=4
+   0054: ) as executor:
+   0055:     for result in executor.map(request, range(count)):
+   0056:         print(json.dumps(result), flush=True)
+=== SOURCE HISTORY ===
+=== WBS-006.05 FINDINGS ===
+B101 LOW 108
+B404 LOW 4
+B603 LOW 7
+B607 LOW 6
+PASS: Zero WBS-006.05 MEDIUM or HIGH findings
+PASS: Zero WBS-006.05 B608 findings
+=== SECURITY REPORT INTEGRITY ===
+ff64b710142bd76a75f635b3357bfe9688201c2d8b6126579e72aa22255e39d4 final-security-baseline-bandit.json
+8d4a03f0455e69a391d9cb8083d74107b72d59f494dd2f87fa1d5d09055f0f90 final-source-bandit.json
+PASS: Inherited finding investigation complete
+DISPOSITION: PENDING REVIEW
+=== TRACKED FILE INTEGRITY ===
+?? scripts/engineering/postgresql/validate-ledger-clearing-comparison.py
+?? scripts/engineering/postgresql/validate-ledger-concurrency.py
+?? scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py
+?? scripts/engineering/postgresql/validate-ledger-performance.py

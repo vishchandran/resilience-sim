@@ -1,0 +1,102 @@
+{
+  "activity": "WBS-006.05",
+  "status": "SCOPED_SOURCE_SECURITY_PASS",
+  "recorded_at_utc": "2026-12-25T01:43:18.034900+00:00",
+  "owner_disposition_approved": true,
+  "baseline_commit": "12411c3e6bae46b2a6f7be228e2cb5d063f69654",
+  "scanner": "Bandit 1.9.4",
+  "baseline_metrics": {
+    "CONFIDENCE.HIGH": 362,
+    "CONFIDENCE.LOW": 0,
+    "CONFIDENCE.MEDIUM": 1,
+    "CONFIDENCE.UNDEFINED": 0,
+    "SEVERITY.HIGH": 0,
+    "SEVERITY.LOW": 362,
+    "SEVERITY.MEDIUM": 1,
+    "SEVERITY.UNDEFINED": 0,
+    "loc": 11129,
+    "nosec": 0,
+    "skipped_tests": 1
+  },
+  "current_metrics": {
+    "CONFIDENCE.HIGH": 487,
+    "CONFIDENCE.LOW": 0,
+    "CONFIDENCE.MEDIUM": 1,
+    "CONFIDENCE.UNDEFINED": 0,
+    "SEVERITY.HIGH": 0,
+    "SEVERITY.LOW": 487,
+    "SEVERITY.MEDIUM": 1,
+    "SEVERITY.UNDEFINED": 0,
+    "loc": 13175,
+    "nosec": 0,
+    "skipped_tests": 1
+  },
+  "scoped_findings": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 125,
+    "by_rule": {
+      "B404": 4,
+      "B101": 108,
+      "B603": 7,
+      "B607": 6
+    }
+  },
+  "original_b608_findings": 4,
+  "remaining_scoped_b608_findings": 0,
+  "new_scanner_suppressions": 0,
+  "removed_baseline_findings": 0,
+  "runtime_regression": "PASS",
+  "repository_wide_zero_medium_gate": false,
+  "inherited_finding": {
+    "originating_activity": "WBS-004.03",
+    "rule": "B310",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "file": "docs/03-execution/evidence/WBS-004.03/traffic.py",
+    "line": 34,
+    "status": "OPEN",
+    "source_changed_by_wbs00605": false,
+    "historical_evidence_preserved": true,
+    "false_positive_confirmed": false,
+    "required_action": "Assess redirect and proxy behaviour; remediate reusable executable test code within WBS-004.03 while preserving historical evidence.",
+    "governance_registration": "PENDING"
+  },
+  "low_finding_controls": {
+    "B101": "Assertions are intentional test controls; validation must run without Python optimization.",
+    "B404": "Subprocess use supports local test orchestration.",
+    "B603": "Argument-list execution without shell expansion; retain trusted test inputs.",
+    "B607": "Local executable resolution depends on a trusted engineering PATH."
+  },
+  "implementation": [
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-concurrency.py",
+      "sha256": "09330c5df5c758509925fc2f9821b67c90bb40baf1a97e123209b69a528d14fc"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-performance.py",
+      "sha256": "8c82b6bd1e8f880e29e2f2ad556fcecaf822afc05731aefc606b6edd96b68156"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-clearing-comparison.py",
+      "sha256": "12b58524562e15872776aa96c94778cc19884d5d53e8c188d941eea21c3ebd98"
+    },
+    {
+      "path": "scripts/engineering/postgresql/validate-ledger-cpu-sensitivity.py",
+      "sha256": "a78cca27dd2cf3ddf25ae775cd5f363c62123c6ea8241246a5fccabfcfffd82f"
+    }
+  ],
+  "evidence_checksums": {
+    "final-security-baseline-bandit.json": "ff64b710142bd76a75f635b3357bfe9688201c2d8b6126579e72aa22255e39d4",
+    "final-source-bandit.json": "8d4a03f0455e69a391d9cb8083d74107b72d59f494dd2f87fa1d5d09055f0f90",
+    "failure-path-regression.json": "6d0df7b4e53c174711976ddf8dd43f8200b3a74493a632282e641281c55c1a89",
+    "implementation-reconciliation.json": "b85d4fc6b0288e7b3b0c7235f9a4252da132340bbaa29ec569fc452454bd5e3b",
+    "performance-baseline.json": "836a07c3ca34eccc3e90d7a6d88060e5d2930b2be0f994c2e633f73d1fedbe69"
+  },
+  "security_risk_accepted": false,
+  "independent_image_security_clearance": false,
+  "mandatory_security_gate_waived": false,
+  "publication_authorized": false,
+  "deployment_authorized": false,
+  "governance_publication_authorized": false
+}
