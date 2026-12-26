@@ -83,6 +83,9 @@ do
     bash "$SCRIPTS/issue-certificate.sh" "$IDENTITY"
 done <<< "$IDENTITIES"
 
+EXPECTED_IDENTITIES="$(printf '%s\n' "$IDENTITIES" | awk 'NF {n++} END {print n+0}')"
+test "$EXPECTED_IDENTITIES" -eq 7
+
 ROOT_CA="$PKI/trust/root-ca.crt"
 ISSUER="$PKI/trust/issuing-ca.crt"
 
@@ -131,17 +134,31 @@ pass PKI-04 "All instance hostnames"
 
 while IFS= read -r ID
 do
-    for PURPOSE in sslclient sslserver
-    do
+    USAGE="$(node -e '
+      const p = require("./config/pki/issuance-policy.json");
+      const i = p.identities.filter(x => x.id === process.argv[1]);
+      if (i.length !== 1) process.exit(1);
+      console.log(i[0].usage);
+    ' "$ID")"
+
+    if [[ "$USAGE" == *clientAuth* ]]; then
         "$OPENSSL" verify -x509_strict \
             -CAfile "$ROOT_CA" \
             -untrusted "$ISSUER" \
-            -purpose "$PURPOSE" \
+            -purpose sslclient \
             "$PKI/instances/$ID/instance.crt"
-    done
+    fi
+
+    if [[ "$USAGE" == *serverAuth* ]]; then
+        "$OPENSSL" verify -x509_strict \
+            -CAfile "$ROOT_CA" \
+            -untrusted "$ISSUER" \
+            -purpose sslserver \
+            "$PKI/instances/$ID/instance.crt"
+    fi
 done <<< "$IDENTITIES"
 
-pass PKI-05 "Client and server purposes"
+pass PKI-05 "Policy-authorized client and server purposes"
 
 while IFS= read -r ID
 do
@@ -160,7 +177,7 @@ pass PKI-06 "All certificate/key pairs and readiness"
     done
 } > "$WORK/key-hashes.txt"
 
-test "$(sort -u "$WORK/key-hashes.txt" | wc -l | tr -d ' ')" = "4"
+test "$(sort -u "$WORK/key-hashes.txt" | wc -l | tr -d ' ')" = "$EXPECTED_IDENTITIES"
 
 {
     for FILE in \
@@ -172,19 +189,20 @@ test "$(sort -u "$WORK/key-hashes.txt" | wc -l | tr -d ' ')" = "4"
     done
 } > "$WORK/serials.txt"
 
-test "$(sort -u "$WORK/serials.txt" | wc -l | tr -d ' ')" = "6"
+test "$(sort -u "$WORK/serials.txt" | wc -l | tr -d ' ')" = "$((EXPECTED_IDENTITIES + 2))"
 
-pass PKI-07 "Four unique instance keys and six unique serials"
+pass PKI-07 "Seven unique instance keys and nine unique serials"
 
-python3 - "$PKI" <<'PY'
+python3 - "$PKI" "$EXPECTED_IDENTITIES" <<'PY'
 import pathlib
 import stat
 import sys
 
 root = pathlib.Path(sys.argv[1])
+expected = int(sys.argv[2])
 
 keys = list(root.rglob("*.key"))
-assert len(keys) == 6
+assert len(keys) == expected + 2
 
 for key in keys:
     assert not key.is_symlink()
@@ -339,7 +357,16 @@ reject PKI-21 "Non-CA instance cannot issue trusted certificates" \
     -untrusted "$WORK/invalid-chain.crt" \
     "$WORK/invalid-subordinate.crt"
 
-test "$(wc -l < "$PKI/audit/signing.log" | tr -d ' ')" = "5"
+CUSTOMER_IDENTITY="customer-01.ca.dev.resilience.internal"
+CUSTOMER_CERT="$PKI/instances/$CUSTOMER_IDENTITY/instance.crt"
+
+reject PKI-23 "Customer server-only certificate rejected for client authentication" \
+    "$OPENSSL" verify -x509_strict \
+    -CAfile "$ROOT_CA" \
+    -untrusted "$ISSUER" \
+    -purpose sslclient "$CUSTOMER_CERT"
+
+test "$(wc -l < "$PKI/audit/signing.log" | tr -d ' ')" = "$((EXPECTED_IDENTITIES + 1))"
 
 REPLACEMENT_SERIAL="$("$OPENSSL" x509 \
     -in "$WORK/replacement.crt" -noout -serial)"
@@ -355,7 +382,42 @@ test "$BEFORE" = "$AFTER"
 
 pass PKI-22 "Existing validation PKI material preserved"
 
-test "$COUNT" -eq 22
 
-echo "PASS: All 22 PKI validation scenarios completed."
+INGRESS_IDENTITY="ingress-01.ca.dev.resilience.internal"
+FRONTEND_IDENTITY="frontend-01.ca.dev.resilience.internal"
+
+INGRESS_CERT="$PKI/instances/$INGRESS_IDENTITY/instance.crt"
+FRONTEND_CERT="$PKI/instances/$FRONTEND_IDENTITY/instance.crt"
+
+"$OPENSSL" verify -x509_strict \
+    -CAfile "$ROOT_CA" \
+    -untrusted "$ISSUER" \
+    -purpose sslclient "$INGRESS_CERT"
+
+pass PKI-24 "Internal ingress client authentication accepted"
+
+reject PKI-25 "Client-only ingress rejected for server authentication" \
+    "$OPENSSL" verify -x509_strict \
+    -CAfile "$ROOT_CA" \
+    -untrusted "$ISSUER" \
+    -purpose sslserver "$INGRESS_CERT"
+
+"$OPENSSL" verify -x509_strict \
+    -CAfile "$ROOT_CA" \
+    -untrusted "$ISSUER" \
+    -purpose sslserver \
+    -verify_hostname "$FRONTEND_IDENTITY" \
+    "$FRONTEND_CERT"
+
+pass PKI-26 "Frontend server authentication accepted"
+
+reject PKI-27 "Server-only frontend rejected for client authentication" \
+    "$OPENSSL" verify -x509_strict \
+    -CAfile "$ROOT_CA" \
+    -untrusted "$ISSUER" \
+    -purpose sslclient "$FRONTEND_CERT"
+
+test "$COUNT" -eq 27
+
+echo "PASS: All 27 PKI validation scenarios completed."
 echo "PASS: Disposable PKI cleanup scheduled on exit."

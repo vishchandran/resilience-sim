@@ -1,0 +1,72 @@
+{
+  "activity": "WBS-007.03",
+  "engineering_implementation": "COMPLETE",
+  "local_validation": "PASS",
+  "hosted_ci": "PENDING",
+  "repository_acceptance": "PENDING",
+  "tests": {
+    "frontend": {
+      "passed": 134,
+      "total": 134
+    },
+    "banking_contracts": {
+      "passed": 649,
+      "total": 649
+    },
+    "pki": {
+      "passed": 27,
+      "total": 27
+    },
+    "transport": {
+      "passed": 15,
+      "total": 15
+    },
+    "authenticated_ingress": {
+      "passed": 24,
+      "total": 24
+    }
+  },
+  "ciam_graceful_shutdown": "PASS",
+  "ciam_recovery": "PASS",
+  "owner_visual_acceptance": "PASS",
+  "live_browser_journeys": "DEFERRED_WBS-007.05",
+  "gateway_capacity": {
+    "observed_memory_mib": 57,
+    "limit_mib": 64,
+    "headroom_mib": 7,
+    "oom_incident": "RECOVERED_RESIDUAL_OPEN",
+    "root_cause": "NOT_CONCLUSIVELY_ESTABLISHED"
+  },
+  "capacity_certification": "NOT_ESTABLISHED",
+  "baseline_effort_hours": 4,
+  "actual_effort_hours": null,
+  "image_publication": "HOLD",
+  "life_m1": "HOLD",
+  "b104_correction": {
+    "finding": "B104",
+    "severity": "MEDIUM",
+    "source": "services/ciam/application/customer_startup.py",
+    "remediation": "Externalized listener address into explicit deployment configuration",
+    "security_suppressions_added": 0,
+    "bandit_version": "1.9.4",
+    "bandit_scan_command": "python -m bandit -r services infra scripts tests -ll",
+    "local_bandit": {
+      "lines_scanned": 19683,
+      "high": 0,
+      "medium": 0,
+      "low": 818,
+      "result": "PASS"
+    },
+    "previous_ciam_image": "sha256:86fe0af7d4dae724f5c25ebb235f58512d298f83501f950011ce506c3ef206d9",
+    "corrected_ciam_image": "sha256:1c859e28f21cd7fbd173469ce80c8fb4186fe55c25250dccca5baf56fa1dd09e",
+    "corrected_image_reported_vulnerabilities": 0,
+    "authenticated_regression": "24/24 PASS",
+    "resource_allocation_changes": false,
+    "gateway_observed_memory_mib": 60.71,
+    "gateway_memory_limit_mib": 64,
+    "gateway_capacity_concern": "OPEN",
+    "hosted_ci_revalidation": "PENDING",
+    "image_publication": "HOLD",
+    "life_m1": "HOLD"
+  }
+}

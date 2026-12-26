@@ -1,0 +1,59 @@
+{
+  "frontend": {
+    "image": "sha256:ffc2f4d053606b2522e563fafd856f0b00f8a9bc3d7601c9b167a7ff638577fa",
+    "reported_findings": 0,
+    "report": "frontend-trivy.json"
+  },
+  "ciam": {
+    "image": "sha256:1c859e28f21cd7fbd173469ce80c8fb4186fe55c25250dccca5baf56fa1dd09e",
+    "reported_findings": 0,
+    "report": "ciam-trivy.json"
+  },
+  "gateway": {
+    "image": "sha256:6f36448fe23b854ff661fba2f2ddbe8199855390c204dbf63c4b13e9510db4a8",
+    "reported_findings": 0,
+    "report": "gateway-trivy.json"
+  },
+  "ingress": {
+    "image": "sha256:1acea45aa08e6f44b0b0af4d2d7b1fec0aaf5e74e3d597f9224d8cf4e8d230a8",
+    "reported_findings": 0,
+    "report": "ingress-patched-trivy.json"
+  },
+  "npm": {
+    "reported_findings": 0
+  },
+  "publication": "HOLD",
+  "assessment_scope": "WBS-007.03 assessed images and npm",
+  "risk_acceptance": "NONE",
+  "security_exception": "NONE",
+  "inherited_security_reconciliation": "OPEN",
+  "permanent_scoped_pki_model": "NOT_APPROVED",
+  "assessment_limit": "Reported findings within scanner coverage at assessment time",
+  "b104_correction": {
+    "finding": "B104",
+    "severity": "MEDIUM",
+    "source": "services/ciam/application/customer_startup.py",
+    "remediation": "Externalized listener address into explicit deployment configuration",
+    "security_suppressions_added": 0,
+    "bandit_version": "1.9.4",
+    "bandit_scan_command": "python -m bandit -r services infra scripts tests -ll",
+    "local_bandit": {
+      "lines_scanned": 19683,
+      "high": 0,
+      "medium": 0,
+      "low": 818,
+      "result": "PASS"
+    },
+    "previous_ciam_image": "sha256:86fe0af7d4dae724f5c25ebb235f58512d298f83501f950011ce506c3ef206d9",
+    "corrected_ciam_image": "sha256:1c859e28f21cd7fbd173469ce80c8fb4186fe55c25250dccca5baf56fa1dd09e",
+    "corrected_image_reported_vulnerabilities": 0,
+    "authenticated_regression": "24/24 PASS",
+    "resource_allocation_changes": false,
+    "gateway_observed_memory_mib": 60.71,
+    "gateway_memory_limit_mib": 64,
+    "gateway_capacity_concern": "OPEN",
+    "hosted_ci_revalidation": "PENDING",
+    "image_publication": "HOLD",
+    "life_m1": "HOLD"
+  }
+}
