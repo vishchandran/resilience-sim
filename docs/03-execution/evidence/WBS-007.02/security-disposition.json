@@ -1,0 +1,38 @@
+{
+  "activity": "WBS-007.02",
+  "recorded_at": "2026-12-25T20:39:54.118955-05:00",
+  "approval_source": "Explicit Program Owner approval in execution chat",
+  "rca_017_corrective_implementation_accepted": true,
+  "source_findings": [
+    {
+      "id": "B104",
+      "component": "api-gateway",
+      "disposition": "ASSESSED_DESIGN_RELATED",
+      "rationale": "Intentional container listener; mandatory TLS, non-root runtime and network boundaries."
+    },
+    {
+      "id": "B104",
+      "component": "account-ledger",
+      "disposition": "ASSESSED_DESIGN_RELATED",
+      "rationale": "Intentional container listener; mandatory mTLS, non-root runtime and network boundaries."
+    },
+    {
+      "id": "B310",
+      "component": "build-tooling",
+      "disposition": "OPEN_PARALLEL_REMEDIATION",
+      "assigned_to": "SEC-004",
+      "residual": "Redirect destination validation"
+    }
+  ],
+  "inherited_bootstrap_wheel": {
+    "status": "OPEN",
+    "assigned_to": "SEC-004",
+    "version": "25.0.1",
+    "installed_package_remediation_complete": true,
+    "inherited_archive_remediation_complete": false
+  },
+  "security_exception_granted": false,
+  "image_publication_authorized": false,
+  "life_m1_status": "HOLD",
+  "governance_publication_authorized": false
+}

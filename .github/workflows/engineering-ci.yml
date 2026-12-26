@@ -222,6 +222,60 @@ jobs:
           "$CONTRACT_PY" -m pip check
           "$CONTRACT_PY" -m pytest -q tests/contracts
 
+      - name: Verify shared banking security source parity
+        run: |
+          set -euo pipefail
+          for file in \
+            authentication.py \
+            domain/identity.py \
+            infrastructure/jwks.py \
+            infrastructure/transport.py \
+            secure_startup.py
+          do
+            cmp "services/ledger/application/$file" \
+                "services/api-gateway/application/$file"
+            echo "PASS: Shared source parity: $file"
+          done
+
+      - name: Install isolated ledger dependencies
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/ledger-venv"
+          PY="$RUNNER_TEMP/ledger-venv/bin/python"
+
+          "$PY" -m pip --isolated install \
+            --index-url https://pypi.org/simple \
+            --require-hashes --only-binary=:all: \
+            -r infra/build/python/dependencies/requirements.txt
+
+          "$PY" -m pip --isolated install \
+            --index-url https://pypi.org/simple \
+            --require-hashes --only-binary=:all: \
+            -r services/ledger/requirements.txt \
+            -r tests/dependencies/requirements.txt
+
+          "$PY" -m pip check
+
+      - name: Execute ledger banking regression
+        run: |
+          set -euo pipefail
+          CONTRACT_PY="$RUNNER_TEMP/wbs007-contract-venv/bin/python"
+          CONTRACT_SITE=$("$CONTRACT_PY" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+
+          PYTHONPATH="services/ledger:$CONTRACT_SITE" \
+            "$RUNNER_TEMP/ledger-venv/bin/python" \
+            -m pytest tests/unit/ledger -q
+
+      - name: Execute gateway banking regression
+        run: |
+          set -euo pipefail
+          CONTRACT_PY="$RUNNER_TEMP/wbs007-contract-venv/bin/python"
+          CONTRACT_SITE=$("$CONTRACT_PY" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+
+          PYTHONPATH="services/api-gateway:$CONTRACT_SITE" \
+            "$RUNNER_TEMP/gateway-venv/bin/python" \
+            -m pytest tests/unit/gateway -q
+
   source-security:
     name: Source Security
     runs-on: ubuntu-latest
@@ -332,6 +386,10 @@ jobs:
         if: steps.impact.outputs.scope == 'full'
         run: bash scripts/engineering/build-service.sh api-gateway ci-security
 
+      - name: Build Account Ledger
+        if: steps.impact.outputs.scope == 'full'
+        run: bash scripts/engineering/build-service.sh ledger ci-security
+
       - name: Build managed PostgreSQL image
         if: steps.impact.outputs.scope == 'full'
         run: |
@@ -405,6 +463,35 @@ jobs:
           grep -F "GATEWAY_CIAM_ORIGIN" "$RUNNER_TEMP/gateway-configuration.txt"
 
           echo "PASS: Mandatory gateway configuration enforced"
+
+      - name: Verify hardened banking runtime identities
+        if: steps.impact.outputs.scope == 'full'
+        run: |
+          set -euo pipefail
+
+          for component in api-gateway account-ledger
+          do
+            IMAGE="resilience-sim/$component:ci-security"
+
+            test "$(docker image inspect "$IMAGE" --format '{{.Architecture}}')" = "arm64"
+            test "$(docker image inspect "$IMAGE" --format '{{.Config.User}}')" = "10001:10001"
+
+            docker run --rm --network none --read-only \
+              --cap-drop ALL \
+              --security-opt no-new-privileges \
+              --entrypoint python "$IMAGE" \
+              -c 'import importlib.util; import fastapi, jwt, cryptography; assert importlib.util.find_spec("pip") is None'
+
+            echo "PASS: Hardened runtime identity: $component"
+          done
+
+          docker run --rm --network none --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --memory 96m \
+            --entrypoint python \
+            resilience-sim/account-ledger:ci-security \
+            -c 'import sqlalchemy, psycopg; print("PASS: Ledger runtime dependencies")'
 
       - name: Execute CIAM integration regression
         if: steps.impact.outputs.scope == 'full'
@@ -485,7 +572,7 @@ jobs:
 
           cp "$CACHE/snapshot.json" "$RUNNER_TEMP/security-database-snapshot.json"
 
-          for image in reference-service python-runtime validation-probe ciam postgresql api-gateway
+          for image in reference-service python-runtime validation-probe ciam postgresql api-gateway account-ledger
           do
             echo "Scanning $image"
 
@@ -536,6 +623,7 @@ jobs:
             ${{ runner.temp }}/ciam.json
             ${{ runner.temp }}/postgresql.json
             ${{ runner.temp }}/api-gateway.json
+            ${{ runner.temp }}/account-ledger.json
             ${{ runner.temp }}/gateway-interoperability.txt
             ${{ runner.temp }}/tls-boundaries.txt
             ${{ runner.temp }}/gateway-configuration.txt
