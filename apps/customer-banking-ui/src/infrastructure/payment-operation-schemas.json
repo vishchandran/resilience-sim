@@ -1,0 +1,2232 @@
+{
+  "GMT.quote": {
+    "400": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 400
+                  },
+                  "code": {
+                    "const": "MALFORMED_REQUEST"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:malformed-request"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "401": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REJECTED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-rejected"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REQUIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-required"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "403": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 403
+                  },
+                  "code": {
+                    "const": "ACCESS_DENIED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:access-denied"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "404": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 404
+                  },
+                  "code": {
+                    "const": "RESOURCE_NOT_FOUND"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:resource-not-found"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "409": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "ACCOUNT_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:account-unavailable"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "422": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 422
+                  },
+                  "code": {
+                    "const": "VALIDATION_FAILED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:validation-failed"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "429": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 429
+                  },
+                  "code": {
+                    "const": "RATE_LIMIT_EXCEEDED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:rate-limit-exceeded"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "500": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 500
+                  },
+                  "code": {
+                    "const": "INTERNAL_ERROR"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:internal-error"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "503": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "SERVICE_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:service-unavailable"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "504": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 504
+                  },
+                  "code": {
+                    "const": "UPSTREAM_TIMEOUT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:upstream-timeout"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "201": {
+      "media": "application/json",
+      "schema": {
+        "$ref": "#/$defs/PaymentQuote"
+      }
+    }
+  },
+  "GMT.submit": {
+    "400": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 400
+                  },
+                  "code": {
+                    "const": "MALFORMED_REQUEST"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:malformed-request"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "401": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REJECTED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-rejected"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REQUIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-required"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "403": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 403
+                  },
+                  "code": {
+                    "const": "ACCESS_DENIED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:access-denied"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "404": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 404
+                  },
+                  "code": {
+                    "const": "RESOURCE_NOT_FOUND"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:resource-not-found"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "409": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "ACCOUNT_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:account-unavailable"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "IDEMPOTENCY_CONFLICT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:idempotency-conflict"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "INSUFFICIENT_FUNDS"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:insufficient-funds"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "INVALID_TRANSACTION_STATE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:invalid-transaction-state"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "QUOTE_EXPIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:quote-expired"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "422": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 422
+                  },
+                  "code": {
+                    "const": "VALIDATION_FAILED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:validation-failed"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "429": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 429
+                  },
+                  "code": {
+                    "const": "RATE_LIMIT_EXCEEDED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:rate-limit-exceeded"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "500": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 500
+                  },
+                  "code": {
+                    "const": "INTERNAL_ERROR"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:internal-error"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "503": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "OUTCOME_UNCERTAIN"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:outcome-uncertain"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "SERVICE_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:service-unavailable"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "504": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 504
+                  },
+                  "code": {
+                    "const": "UPSTREAM_TIMEOUT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:upstream-timeout"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "202": {
+      "media": "application/json",
+      "schema": {
+        "$ref": "#/$defs/PaymentAcceptance"
+      }
+    }
+  },
+  "GMT.status": {
+    "400": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 400
+                  },
+                  "code": {
+                    "const": "MALFORMED_REQUEST"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:malformed-request"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "401": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REJECTED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-rejected"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REQUIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-required"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "403": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 403
+                  },
+                  "code": {
+                    "const": "ACCESS_DENIED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:access-denied"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "404": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 404
+                  },
+                  "code": {
+                    "const": "RESOURCE_NOT_FOUND"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:resource-not-found"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "422": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 422
+                  },
+                  "code": {
+                    "const": "VALIDATION_FAILED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:validation-failed"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "429": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 429
+                  },
+                  "code": {
+                    "const": "RATE_LIMIT_EXCEEDED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:rate-limit-exceeded"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "500": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 500
+                  },
+                  "code": {
+                    "const": "INTERNAL_ERROR"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:internal-error"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "503": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "SERVICE_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:service-unavailable"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "504": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 504
+                  },
+                  "code": {
+                    "const": "UPSTREAM_TIMEOUT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:upstream-timeout"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "200": {
+      "media": "application/json",
+      "schema": {
+        "$ref": "#/$defs/PaymentStatusResponse"
+      }
+    }
+  },
+  "WIRE.quote": {
+    "400": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 400
+                  },
+                  "code": {
+                    "const": "MALFORMED_REQUEST"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:malformed-request"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "401": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REJECTED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-rejected"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REQUIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-required"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "403": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 403
+                  },
+                  "code": {
+                    "const": "ACCESS_DENIED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:access-denied"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "404": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 404
+                  },
+                  "code": {
+                    "const": "RESOURCE_NOT_FOUND"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:resource-not-found"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "409": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "ACCOUNT_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:account-unavailable"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "422": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 422
+                  },
+                  "code": {
+                    "const": "VALIDATION_FAILED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:validation-failed"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "429": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 429
+                  },
+                  "code": {
+                    "const": "RATE_LIMIT_EXCEEDED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:rate-limit-exceeded"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "500": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 500
+                  },
+                  "code": {
+                    "const": "INTERNAL_ERROR"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:internal-error"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "503": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "SERVICE_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:service-unavailable"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "504": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 504
+                  },
+                  "code": {
+                    "const": "UPSTREAM_TIMEOUT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:upstream-timeout"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "201": {
+      "media": "application/json",
+      "schema": {
+        "$ref": "#/$defs/PaymentQuote"
+      }
+    }
+  },
+  "WIRE.submit": {
+    "400": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 400
+                  },
+                  "code": {
+                    "const": "MALFORMED_REQUEST"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:malformed-request"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "401": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REJECTED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-rejected"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REQUIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-required"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "403": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 403
+                  },
+                  "code": {
+                    "const": "ACCESS_DENIED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:access-denied"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "404": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 404
+                  },
+                  "code": {
+                    "const": "RESOURCE_NOT_FOUND"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:resource-not-found"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "409": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "ACCOUNT_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:account-unavailable"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "IDEMPOTENCY_CONFLICT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:idempotency-conflict"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "INSUFFICIENT_FUNDS"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:insufficient-funds"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "INVALID_TRANSACTION_STATE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:invalid-transaction-state"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 409
+                  },
+                  "code": {
+                    "const": "QUOTE_EXPIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:quote-expired"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "422": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 422
+                  },
+                  "code": {
+                    "const": "VALIDATION_FAILED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:validation-failed"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "429": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 429
+                  },
+                  "code": {
+                    "const": "RATE_LIMIT_EXCEEDED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:rate-limit-exceeded"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "500": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 500
+                  },
+                  "code": {
+                    "const": "INTERNAL_ERROR"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:internal-error"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "503": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "OUTCOME_UNCERTAIN"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:outcome-uncertain"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "SERVICE_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:service-unavailable"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "504": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 504
+                  },
+                  "code": {
+                    "const": "UPSTREAM_TIMEOUT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:upstream-timeout"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "202": {
+      "media": "application/json",
+      "schema": {
+        "$ref": "#/$defs/PaymentAcceptance"
+      }
+    }
+  },
+  "WIRE.status": {
+    "400": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 400
+                  },
+                  "code": {
+                    "const": "MALFORMED_REQUEST"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:malformed-request"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "401": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REJECTED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-rejected"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 401
+                  },
+                  "code": {
+                    "const": "AUTHENTICATION_REQUIRED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:authentication-required"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "403": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 403
+                  },
+                  "code": {
+                    "const": "ACCESS_DENIED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:access-denied"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "404": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 404
+                  },
+                  "code": {
+                    "const": "RESOURCE_NOT_FOUND"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:resource-not-found"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "422": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 422
+                  },
+                  "code": {
+                    "const": "VALIDATION_FAILED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:validation-failed"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "429": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 429
+                  },
+                  "code": {
+                    "const": "RATE_LIMIT_EXCEEDED"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:rate-limit-exceeded"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "500": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 500
+                  },
+                  "code": {
+                    "const": "INTERNAL_ERROR"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:internal-error"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "503": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 503
+                  },
+                  "code": {
+                    "const": "SERVICE_UNAVAILABLE"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:service-unavailable"
+                  },
+                  "retryable": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "504": {
+      "media": "application/problem+json",
+      "schema": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/Problem"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": 504
+                  },
+                  "code": {
+                    "const": "UPSTREAM_TIMEOUT"
+                  },
+                  "type": {
+                    "const": "urn:resilience-sim:problem:upstream-timeout"
+                  },
+                  "retryable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "200": {
+      "media": "application/json",
+      "schema": {
+        "$ref": "#/$defs/PaymentStatusResponse"
+      }
+    }
+  }
+}

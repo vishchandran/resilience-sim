@@ -1,0 +1,74 @@
+{
+  "activity": "WBS-007.04",
+  "validation_date": "2026-12-26",
+  "engineering_acceptance": "PROVISIONAL",
+  "frontend": {
+    "passed": 266,
+    "total": 266
+  },
+  "banking_contracts": {
+    "passed": 649,
+    "total": 649
+  },
+  "browser_scenarios": {
+    "passed": 10,
+    "total": 10
+  },
+  "combined_functional_checks": {
+    "passed": 925,
+    "total": 925
+  },
+  "browser_results": [
+    {
+      "scenario": "gmt-normal-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "gmt-uncertain-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "gmt-rejected-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "gmt-throttled-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "gmt-normal-mobile",
+      "result": "PASS"
+    },
+    {
+      "scenario": "wire-normal-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "wire-uncertain-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "wire-rejected-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "wire-throttled-desktop",
+      "result": "PASS"
+    },
+    {
+      "scenario": "wire-normal-mobile",
+      "result": "PASS"
+    }
+  ],
+  "monetary_display_corrections": 6,
+  "monetary_formatting_observations": 0,
+  "documented_screenshots": 22,
+  "manual_final_walkthrough": "OWNER_ELECTED_TO_SKIP",
+  "candidate_image_id": "sha256:3d2111447b9d7f11849331065e98ac405180aefd1b212da80fe39df760a506e2",
+  "candidate_deployment": "NOT_DEPLOYED",
+  "payment_activation_default": "DISABLED",
+  "live_payment_execution": "NOT_PERFORMED",
+  "hosted_ci": "PENDING",
+  "owner_engineering_closure": "PENDING",
+  "lifecycle_milestone": "LIFE-M1 HOLD"
+}

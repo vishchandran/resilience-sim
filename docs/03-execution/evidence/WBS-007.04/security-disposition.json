@@ -1,0 +1,20 @@
+{
+  "activity": "WBS-007.04",
+  "candidate_image_id": "sha256:3d2111447b9d7f11849331065e98ac405180aefd1b212da80fe39df760a506e2",
+  "container_vulnerabilities_reported": 0,
+  "dependency_vulnerabilities_reported": 0,
+  "assessment": "PASS",
+  "assessment_scope": "LOCAL_CANDIDATE",
+  "vulnerability_database": "CACHED",
+  "image_publication": "NOT_AUTHORIZED",
+  "risk_acceptance": "NONE",
+  "security_exemptions": "NONE",
+  "retained_runtime": "UNCHANGED",
+  "parallel_security_monitoring": "CONTINUES",
+  "limitations": [
+    "Scanner results are bounded by database coverage.",
+    "No live payment backend execution was performed.",
+    "Full-stack capacity and resilience are not certified.",
+    "Inherited gateway capacity investigation remains open."
+  ]
+}
