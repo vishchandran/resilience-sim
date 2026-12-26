@@ -1,0 +1,364 @@
+.banking-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.banking-header {
+  background: #ffffff;
+  border-bottom: 1px solid #dbe3ec;
+  padding: 18px clamp(16px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #173451;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #173451;
+  color: #ffffff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brand-subtitle {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.login-layout,
+.account-layout {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+}
+
+.login-card,
+.account-card {
+  width: min(100%, 420px);
+  padding: clamp(20px, 5vw, 36px);
+  border-radius: 16px;
+  border: 1px solid #dbe3ec;
+  background: #ffffff;
+  box-shadow: 0 8px 28px #1734510a;
+}
+
+.eyebrow {
+  color: #39775f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+h1 {
+  color: #173451;
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 14px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  color: #1e293b;
+  background: #ffffff;
+  margin-bottom: 8px;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #173451;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.secondary-button {
+  color: #173451;
+  background: #edf2f7;
+  border: 1px solid #cbd5e1;
+}
+
+.error-message {
+  padding: 12px;
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.security-note,
+.session-status {
+  color: #39775f;
+  font-size: 13px;
+}
+
+.security-note {
+  text-align: center;
+  margin-top: 24px;
+}
+
+footer {
+  padding: 20px 16px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.dashboard-layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.banking-navigation,
+.dashboard-panel {
+  background: #ffffff;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.banking-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.navigation-label {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.navigation-active {
+  padding: 12px;
+  border-radius: 8px;
+  background: #e3edf6;
+  color: #173451;
+  font-weight: 600;
+}
+
+.banking-navigation button {
+  background: #ffffff;
+  color: #475569;
+  text-align: left;
+}
+
+.dashboard-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-heading h1 {
+  margin: 0;
+}
+
+.dashboard-panel h2 {
+  font-size: 18px;
+  color: #173451;
+  margin: 0 0 16px;
+}
+
+.dashboard-panel select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  color: #173451;
+  background: #ffffff;
+  font: inherit;
+}
+
+select:focus-visible {
+  outline: 3px solid #528ac1;
+  outline-offset: 3px;
+}
+
+.account-status {
+  color: #475569;
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.balance-panel {
+  background: #173451;
+  color: #ffffff;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-label {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 0 0 6px;
+}
+
+.available-balance {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+.balance-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid #45617c;
+  padding-top: 20px;
+}
+
+.balance-timestamp {
+  color: #64748b;
+  font-size: 12px;
+  margin: 0;
+}
+
+.transaction-heading,
+.transaction-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.transaction-heading {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.transaction-heading > :last-child,
+.transaction-row > :last-child {
+  text-align: right;
+}
+
+.transaction-row {
+  border-top: 1px solid #e2e8f0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.transaction-row time {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.credit-amount,
+.debit-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.credit-amount {
+  color: #39775f;
+}
+
+.debit-amount {
+  color: #334155;
+}
+
+.pagination-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .dashboard-content {
+    width: 100%;
+  }
+
+  .banking-navigation {
+    order: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .navigation-label {
+    display: none;
+  }
+
+  .navigation-active,
+  .banking-navigation button {
+    text-align: center;
+    padding: 12px 6px;
+  }
+
+  .balance-breakdown {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-panel {
+    padding: 16px;
+  }
+}

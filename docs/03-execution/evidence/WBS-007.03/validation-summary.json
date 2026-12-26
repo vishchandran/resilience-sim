@@ -1,0 +1,45 @@
+{
+  "activity": "WBS-007.03",
+  "engineering_implementation": "COMPLETE",
+  "local_validation": "PASS",
+  "hosted_ci": "PENDING",
+  "repository_acceptance": "PENDING",
+  "tests": {
+    "frontend": {
+      "passed": 134,
+      "total": 134
+    },
+    "banking_contracts": {
+      "passed": 649,
+      "total": 649
+    },
+    "pki": {
+      "passed": 27,
+      "total": 27
+    },
+    "transport": {
+      "passed": 15,
+      "total": 15
+    },
+    "authenticated_ingress": {
+      "passed": 24,
+      "total": 24
+    }
+  },
+  "ciam_graceful_shutdown": "PASS",
+  "ciam_recovery": "PASS",
+  "owner_visual_acceptance": "PASS",
+  "live_browser_journeys": "DEFERRED_WBS-007.05",
+  "gateway_capacity": {
+    "observed_memory_mib": 57,
+    "limit_mib": 64,
+    "headroom_mib": 7,
+    "oom_incident": "RECOVERED_RESIDUAL_OPEN",
+    "root_cause": "NOT_CONCLUSIVELY_ESTABLISHED"
+  },
+  "capacity_certification": "NOT_ESTABLISHED",
+  "baseline_effort_hours": 4,
+  "actual_effort_hours": null,
+  "image_publication": "HOLD",
+  "life_m1": "HOLD"
+}

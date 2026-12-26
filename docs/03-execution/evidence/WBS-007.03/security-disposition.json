@@ -1,0 +1,32 @@
+{
+  "frontend": {
+    "image": "sha256:ffc2f4d053606b2522e563fafd856f0b00f8a9bc3d7601c9b167a7ff638577fa",
+    "reported_findings": 0,
+    "report": "frontend-trivy.json"
+  },
+  "ciam": {
+    "image": "sha256:86fe0af7d4dae724f5c25ebb235f58512d298f83501f950011ce506c3ef206d9",
+    "reported_findings": 0,
+    "report": "ciam-trivy.json"
+  },
+  "gateway": {
+    "image": "sha256:6f36448fe23b854ff661fba2f2ddbe8199855390c204dbf63c4b13e9510db4a8",
+    "reported_findings": 0,
+    "report": "gateway-trivy.json"
+  },
+  "ingress": {
+    "image": "sha256:1acea45aa08e6f44b0b0af4d2d7b1fec0aaf5e74e3d597f9224d8cf4e8d230a8",
+    "reported_findings": 0,
+    "report": "ingress-patched-trivy.json"
+  },
+  "npm": {
+    "reported_findings": 0
+  },
+  "publication": "HOLD",
+  "assessment_scope": "WBS-007.03 assessed images and npm",
+  "risk_acceptance": "NONE",
+  "security_exception": "NONE",
+  "inherited_security_reconciliation": "OPEN",
+  "permanent_scoped_pki_model": "NOT_APPROVED",
+  "assessment_limit": "Reported findings within scanner coverage at assessment time"
+}

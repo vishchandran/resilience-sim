@@ -1,0 +1,145 @@
+{
+  "AccountList": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["accounts"],
+    "properties": {
+      "accounts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Account"
+        }
+      }
+    }
+  },
+  "Account": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["account_id", "currency", "status"],
+    "properties": {
+      "account_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "currency": {
+        "$ref": "#/components/schemas/Currency"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["ACTIVE", "BLOCKED", "CLOSED"]
+      }
+    }
+  },
+  "Currency": {
+    "type": "string",
+    "pattern": "^[A-Z]{3}$"
+  },
+  "Balance": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "account_id",
+      "currency",
+      "posted_balance",
+      "reserved_balance",
+      "available_balance",
+      "as_of"
+    ],
+    "properties": {
+      "account_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "currency": {
+        "$ref": "#/components/schemas/Currency"
+      },
+      "posted_balance": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "reserved_balance": {
+        "$ref": "#/components/schemas/NonNegativeMoney"
+      },
+      "available_balance": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "as_of": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "description": "Consistent authoritative ledger snapshot. available_balance = posted_balance - reserved_balance."
+  },
+  "Money": {
+    "type": "string",
+    "pattern": "^-?(0|[1-9][0-9]{0,15})\\.[0-9]{4}$",
+    "description": "Exact decimal representation aligned with ledger NUMERIC(20,4). Never use binary floating point."
+  },
+  "NonNegativeMoney": {
+    "type": "string",
+    "pattern": "^(0|[1-9][0-9]{0,15})\\.[0-9]{4}$"
+  },
+  "PostingHistory": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["postings", "next_cursor"],
+    "properties": {
+      "postings": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Posting"
+        }
+      },
+      "next_cursor": {
+        "type": ["string", "null"],
+        "maxLength": 512
+      }
+    },
+    "description": "Customer-owned postings in deterministic order. Cursor is opaque and bound to the authenticated customer and account. Posting history is not settlement status."
+  },
+  "Posting": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "journal_id",
+      "direction",
+      "amount",
+      "currency",
+      "posted_at",
+      "posting_id"
+    ],
+    "properties": {
+      "journal_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "transaction_id": {
+        "type": ["string", "null"],
+        "format": "uuid"
+      },
+      "direction": {
+        "type": "string",
+        "enum": ["DEBIT", "CREDIT"]
+      },
+      "amount": {
+        "$ref": "#/components/schemas/PositiveMoney"
+      },
+      "currency": {
+        "$ref": "#/components/schemas/Currency"
+      },
+      "posted_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "posting_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "description": "Stable opaque identifier for an individual ledger posting, derived from its authoritative journal-line identity."
+      }
+    }
+  },
+  "PositiveMoney": {
+    "type": "string",
+    "pattern": "^(?:[1-9][0-9]{0,15}\\.[0-9]{4}|0\\.(?!0000)[0-9]{4})$"
+  }
+}

@@ -32,6 +32,24 @@
       "service": "gmt",
       "region": "ca",
       "usage": "serverAuth,clientAuth"
+    },
+    {
+      "id": "customer-01.ca.dev.resilience.internal",
+      "service": "customer-ui",
+      "region": "ca",
+      "usage": "serverAuth"
+    },
+    {
+      "id": "ingress-01.ca.dev.resilience.internal",
+      "service": "customer-ingress",
+      "region": "ca",
+      "usage": "clientAuth"
+    },
+    {
+      "id": "frontend-01.ca.dev.resilience.internal",
+      "service": "customer-ui",
+      "region": "ca",
+      "usage": "serverAuth"
     }
   ]
 }
