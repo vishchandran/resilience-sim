@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Beneficiary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "account_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      },
+      "required": [
+        "name",
+        "account_reference",
+        "country"
+      ]
+    },
+    "Currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "ExchangeRate": {
+      "type": "string",
+      "pattern": "^(?:[1-9][0-9]{0,11}\\.[0-9]{8}|0\\.(?!00000000)[0-9]{8})$",
+      "description": "Target currency units per source currency unit"
+    },
+    "GMTQuoteRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_account_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "source_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "target_currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "beneficiary": {
+          "$ref": "#/$defs/Beneficiary"
+        },
+        "payment_purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        }
+      },
+      "required": [
+        "source_account_id",
+        "source_amount",
+        "target_currency",
+        "beneficiary",
+        "payment_purpose"
+      ]
+    },
+    "NonNegativeMoney": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,15})\\.[0-9]{4}$"
+    },
+    "PaymentAcceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "const": "PENDING",
+          "description": "Historical status at durable acceptance"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "payment_id",
+        "status",
+        "accepted_at"
+      ],
+      "description": "Immutable acceptance receipt. PENDING represents the payment state at acceptance, not its current state. Identical accepted retries return this original receipt."
+    },
+    "PaymentConfirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "confirmed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "quote_id",
+        "confirmed"
+      ]
+    },
+    "PaymentQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "source_account_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "source_currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "target_currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "source_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "target_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "exchange_rate": {
+          "$ref": "#/$defs/ExchangeRate"
+        },
+        "fee_amount": {
+          "$ref": "#/$defs/NonNegativeMoney"
+        },
+        "total_debit_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "quote_id",
+        "source_account_id",
+        "source_currency",
+        "target_currency",
+        "source_amount",
+        "target_amount",
+        "exchange_rate",
+        "fee_amount",
+        "total_debit_amount",
+        "created_at",
+        "expires_at"
+      ],
+      "description": "Immutable customer-bound quotation. Source amount and fees are denominated in source currency. Total debit equals source amount plus fees. Target amount follows approved currency-specific rounding. Expiry must be later than creation."
+    },
+    "PaymentStatus": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "SUCCESSFUL",
+        "REJECTED",
+        "FAILED"
+      ]
+    },
+    "PaymentStatusResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "quote_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "$ref": "#/$defs/PaymentStatus"
+        },
+        "source_account_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "source_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "source_currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "target_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "target_currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "payment_id",
+        "quote_id",
+        "status",
+        "source_account_id",
+        "source_amount",
+        "source_currency",
+        "target_amount",
+        "target_currency",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "PositiveMoney": {
+      "type": "string",
+      "pattern": "^(?:[1-9][0-9]{0,15}\\.[0-9]{4}|0\\.(?!0000)[0-9]{4})$"
+    },
+    "Problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "code",
+        "correlation_id",
+        "retryable"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 400,
+          "maximum": 599
+        },
+        "detail": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "ACCESS_DENIED",
+            "ACCOUNT_UNAVAILABLE",
+            "AUTHENTICATION_REJECTED",
+            "AUTHENTICATION_REQUIRED",
+            "IDEMPOTENCY_CONFLICT",
+            "INSUFFICIENT_FUNDS",
+            "INTERNAL_ERROR",
+            "INVALID_TRANSACTION_STATE",
+            "MALFORMED_REQUEST",
+            "OUTCOME_UNCERTAIN",
+            "QUOTE_EXPIRED",
+            "RATE_LIMIT_EXCEEDED",
+            "RESOURCE_NOT_FOUND",
+            "SERVICE_UNAVAILABLE",
+            "UPSTREAM_TIMEOUT",
+            "VALIDATION_FAILED"
+          ]
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "WireBeneficiary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "account_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "bank_identifier": {
+          "type": "string",
+          "pattern": "^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "name",
+        "account_reference",
+        "country",
+        "bank_identifier",
+        "address"
+      ]
+    },
+    "WireQuoteRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_account_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "source_amount": {
+          "$ref": "#/$defs/PositiveMoney"
+        },
+        "target_currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "beneficiary": {
+          "$ref": "#/$defs/WireBeneficiary"
+        },
+        "payment_purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        }
+      },
+      "required": [
+        "source_account_id",
+        "source_amount",
+        "target_currency",
+        "beneficiary",
+        "payment_purpose"
+      ]
+    }
+  }
+}

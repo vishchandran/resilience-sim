@@ -7,10 +7,12 @@ import {
   type Posting,
 } from '../domain/accounts'
 import { formatMoney } from './money'
+import type { PaymentKind } from '../domain/payments'
 
 interface DashboardProps {
   banking: BankingPort
   onSessionExpired: () => void
+  onOpenPayment?: (kind: PaymentKind, accounts: Account[]) => void
 }
 
 function message(error: unknown): string {
@@ -29,7 +31,11 @@ function message(error: unknown): string {
   return 'Account information is temporarily unavailable.'
 }
 
-export function AccountDashboard({ banking, onSessionExpired }: DashboardProps) {
+export function AccountDashboard({
+  banking,
+  onSessionExpired,
+  onOpenPayment,
+}: DashboardProps) {
   const [accounts, setAccounts] = useState<Account[]>([])
   const [selected, setSelected] = useState('')
   const [balance, setBalance] = useState<AccountBalance | null>(null)
@@ -236,11 +242,23 @@ export function AccountDashboard({ banking, onSessionExpired }: DashboardProps) 
           Accounts
         </span>
 
-        <button disabled title="Available in a future release">
+        <button
+          type="button"
+          disabled={!onOpenPayment || !accounts.some(
+            account => account.status === 'ACTIVE'
+          )}
+          onClick={() => onOpenPayment?.('GMT', accounts)}
+        >
           GMT
         </button>
 
-        <button disabled title="Available in a future release">
+        <button
+          type="button"
+          disabled={!onOpenPayment || !accounts.some(
+            account => account.status === 'ACTIVE'
+          )}
+          onClick={() => onOpenPayment?.('WIRE', accounts)}
+        >
           Wire
         </button>
       </nav>
