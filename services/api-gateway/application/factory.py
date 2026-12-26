@@ -8,7 +8,17 @@ from application.infrastructure.jwks import JWKSCache
 from application.infrastructure.transport import JWKSFetcher
 
 
-def create_app(fetch=None):
+from .api.banking_routes import build_banking_router
+from .ledger_configuration import configure_ledger_transport
+
+
+_UNSET = object()
+
+
+def create_app(fetch=None, ledger_transport=_UNSET):
+    if ledger_transport is _UNSET:
+        ledger_transport = configure_ledger_transport()
+
     if fetch is None:
         fetch = JWKSFetcher(
             origin=os.environ["GATEWAY_CIAM_ORIGIN"],
@@ -27,6 +37,12 @@ def create_app(fetch=None):
 
     application.include_router(
         build_router(authentication, keys)
+    )
+
+    application.include_router(
+        build_banking_router(
+            authentication, ledger_transport
+        )
     )
 
     return application

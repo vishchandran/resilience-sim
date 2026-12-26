@@ -1,0 +1,43 @@
+{
+  "activity": "WBS-007.02",
+  "status": "LOCAL_ENGINEERING_VALIDATION_COMPLETE",
+  "automated_regression": {
+    "contracts": 649,
+    "ledger": 472,
+    "original_gateway": 39,
+    "banking_gateway": 243,
+    "total_passed": 1403,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "financial_validation": {
+    "container_checks": 17,
+    "history_checks": 25,
+    "journals": 5,
+    "entries": 10,
+    "atomic_commitments": 4,
+    "total_debits_cad": "1352.0000",
+    "total_credits_cad": "1352.0000",
+    "discrepancy_cad": "0.0000"
+  },
+  "image_assessment": {
+    "ledger": {
+      "image_id": "sha256:1e4ed542c395fa1fdda7a5431a2a8e54a6cf37e4a922b945635265bd5c47ee24",
+      "reported_vulnerabilities": 0
+    },
+    "gateway": {
+      "image_id": "sha256:6f36448fe23b854ff661fba2f2ddbe8199855390c204dbf63c4b13e9510db4a8",
+      "reported_vulnerabilities": 0
+    }
+  },
+  "local_evidence_inventory": {
+    "verified_artifacts": 21,
+    "raw_evidence_published": false
+  },
+  "hosted_ci": "PENDING",
+  "actual_effort_hours": null,
+  "integrated_capacity_certified": false,
+  "publication_authorized": false,
+  "life_m1_status": "HOLD"
+}
