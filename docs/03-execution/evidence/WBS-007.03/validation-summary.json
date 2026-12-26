@@ -41,5 +41,32 @@
   "baseline_effort_hours": 4,
   "actual_effort_hours": null,
   "image_publication": "HOLD",
-  "life_m1": "HOLD"
+  "life_m1": "HOLD",
+  "b104_correction": {
+    "finding": "B104",
+    "severity": "MEDIUM",
+    "source": "services/ciam/application/customer_startup.py",
+    "remediation": "Externalized listener address into explicit deployment configuration",
+    "security_suppressions_added": 0,
+    "bandit_version": "1.9.4",
+    "bandit_scan_command": "python -m bandit -r services infra scripts tests -ll",
+    "local_bandit": {
+      "lines_scanned": 19683,
+      "high": 0,
+      "medium": 0,
+      "low": 818,
+      "result": "PASS"
+    },
+    "previous_ciam_image": "sha256:86fe0af7d4dae724f5c25ebb235f58512d298f83501f950011ce506c3ef206d9",
+    "corrected_ciam_image": "sha256:1c859e28f21cd7fbd173469ce80c8fb4186fe55c25250dccca5baf56fa1dd09e",
+    "corrected_image_reported_vulnerabilities": 0,
+    "authenticated_regression": "24/24 PASS",
+    "resource_allocation_changes": false,
+    "gateway_observed_memory_mib": 60.71,
+    "gateway_memory_limit_mib": 64,
+    "gateway_capacity_concern": "OPEN",
+    "hosted_ci_revalidation": "PENDING",
+    "image_publication": "HOLD",
+    "life_m1": "HOLD"
+  }
 }

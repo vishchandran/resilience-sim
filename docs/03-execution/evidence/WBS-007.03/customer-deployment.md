@@ -36,7 +36,7 @@ to loopback in the validation environment.
 | Account Ledger | 96 MiB | 0.50 |
 | CIAM database | 96 MiB | 0.25 |
 | Ledger database | 96 MiB | 0.25 |
-| Total | 512 MiB | 2.25 |
+| Total | 512 MiB | 2.50 |
 
 No existing resource allocations were increased.
 

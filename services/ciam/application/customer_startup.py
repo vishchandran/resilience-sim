@@ -69,7 +69,7 @@ class CoordinatedServer(uvicorn.Server):
 def build_server(application, port, routes, mutual_tls):
     options = {
         "app": restrict_routes(application, routes),
-        "host": "0.0.0.0",
+        "host": os.environ["CIAM_BIND_HOST"],
         "port": port,
         "lifespan": "off",
         "access_log": False,

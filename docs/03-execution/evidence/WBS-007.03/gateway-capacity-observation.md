@@ -56,3 +56,17 @@ capacity certification or proof of sustained headroom.
 
 No standalone RCA identifier is assigned by this record.
 No risk acceptance or governance closure is implied.
+
+
+### Corrective CIAM deployment observation — December 26
+
+Following the B104 correction, the authenticated HTTPS
+regression passed 24/24.
+
+- Gateway observed memory: 60.71 MiB / 64 MiB.
+- Observed utilization: 94.86%.
+- Remaining headroom: 3.29 MiB.
+- No resource allocation changes.
+- This observation is not a capacity certification.
+- Existing capacity concern remains open for reconciliation.
+- LIFE-M1 remains HOLD.
