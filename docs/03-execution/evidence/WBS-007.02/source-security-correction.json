@@ -1,0 +1,19 @@
+{
+  "initial_hosted_run": 51878969859,
+  "initial_hosted_job": 160393578896,
+  "finding": "B310",
+  "severity": "MEDIUM",
+  "correction": "Explicit HTTPS-only artifact downloader",
+  "redirects_allowed": false,
+  "sha256_verification_retained": true,
+  "downloader_checks_passed": 15,
+  "downloader_checks_total": 15,
+  "fresh_download": "PASS",
+  "cached_download": "PASS",
+  "local_bandit_version": "1.9.2",
+  "local_source_security": "PASS",
+  "hosted_source_security": "PENDING",
+  "new_security_suppression": false,
+  "security_exception": false,
+  "image_publication_authorized": false
+}

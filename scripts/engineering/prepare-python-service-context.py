@@ -6,13 +6,50 @@ import hashlib
 import json
 import re
 import shutil
-import urllib.request
+import http.client
+import ssl
+from urllib.parse import urlsplit
 
 from pathlib import Path
 
 
 def sha256(content):
     return hashlib.sha256(content).hexdigest()
+
+
+
+def download_wheel(url):
+    """Download only from the approved HTTPS artifact host."""
+    parsed = urlsplit(url)
+
+    if (
+        parsed.scheme != "https"
+        or parsed.netloc != "files.pythonhosted.org"
+        or not parsed.path.startswith("/")
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise ValueError("Unapproved build tooling URL")
+
+    connection = http.client.HTTPSConnection(
+        "files.pythonhosted.org",
+        port=443,
+        timeout=60,
+        context=ssl.create_default_context(),
+    )
+
+    try:
+        connection.request("GET", parsed.path)
+        response = connection.getresponse()
+
+        if response.status != 200:
+            raise ValueError(
+                "Build tooling download rejected"
+            )
+
+        return response.read()
+    finally:
+        connection.close()
 
 
 def prepare(root, component, destination, cache):
@@ -52,11 +89,7 @@ def prepare(root, component, destination, cache):
     if wheel.exists():
         content = wheel.read_bytes()
     else:
-        with urllib.request.urlopen(
-            lock["url"],
-            timeout=60,
-        ) as response:
-            content = response.read()
+        content = download_wheel(lock["url"])
 
     if not (sha256(content) == lock['sha256']):
         raise ValueError('Build tooling integrity verification failed')

@@ -147,3 +147,29 @@ LIFE-M1 remains HOLD.
 
 This RCA does not certify integrated platform capacity,
 production readiness or completion of SEC-004.
+
+## Hosted source-security corrective validation
+
+PR #90 initial hosted Engineering CI run 51878969859
+failed Source Security due to Bandit B310 in the shared
+Python build-context downloader.
+
+Corrective implementation replaced the generic URL opener
+with an explicit HTTPS connection to files.pythonhosted.org,
+default TLS certificate verification and rejection of
+redirects and non-success responses.
+
+Existing wheel SHA-256 verification and dependency pins
+remain unchanged.
+
+Local corrective validation:
+- Downloader security checks: 15/15 passed.
+- Fresh download and cached wheel retrieval: passed.
+- Repository-wide Bandit 1.9.2: passed.
+- No new scanner suppression or security exception.
+
+Hosted Bandit 1.9.4 acceptance remains pending.
+
+The inherited ensurepip bootstrap wheel remains assigned
+to SEC-004. Image publication restrictions remain in force.
+No separate RCA is required for this corrective iteration.
