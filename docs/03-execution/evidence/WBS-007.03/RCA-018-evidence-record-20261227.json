@@ -1,0 +1,23 @@
+{
+  "rca_id": "RCA-018",
+  "engineering_issue_id": "ISS-022",
+  "github_issue": 95,
+  "github_issue_url": "https://github.com/vishchandran/resilience-sim/issues/95",
+  "originating_wbs": "WBS-007.03",
+  "reporting_date": "2026-12-27",
+  "decision": "DEC-036",
+  "status": "Open",
+  "original_evidence_filename": "RCA-018-gateway-oom-capacity.md",
+  "original_evidence_sha256": "f3d8dd0335d252c9d98db432e884ea0436f10fe9652ef702daf974fc52be8991",
+  "original_manifest_verified": true,
+  "original_evidence_retained_locally": true,
+  "additional_actual_hours": 4,
+  "root_cause_confirmed": false,
+  "integrated_capacity_accepted": false,
+  "resume_from": "Step 9D.4",
+  "held_pull_request": 87,
+  "resource_increase_authorized": false,
+  "risk_acceptance_authorized": false,
+  "security_exception_authorized": false,
+  "closure_authorized": false
+}
