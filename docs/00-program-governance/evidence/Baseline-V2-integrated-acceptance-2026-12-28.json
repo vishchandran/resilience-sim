@@ -1,0 +1,58 @@
+{
+  "exercise": "Baseline V2 consolidated integrated acceptance",
+  "date": "2026-12-28",
+  "result": "TECHNICAL_CHECKS_PASS",
+  "integrated_baseline_acceptance": "PENDING",
+  "formal_requirement_acceptance": false,
+  "publication_status": "Pending explicit final approval",
+  "wbs_records": 278,
+  "traceability_records": 1119,
+  "detailed_effort_hours": 685.5,
+  "historical_wbs_actual_hours_dec27": 56.066667,
+  "historical_non_wbs_actual_hours_dec27": 25.5,
+  "historical_total_actual_hours_dec27": 81.566667,
+  "source_v2_detailed_actual_hours": 56.5,
+  "actual_reconciliation_delta_hours": 0.433333,
+  "approved_v2_remaining_hours": 596.5,
+  "mechanically_derived_source_remaining_hours": 596.5,
+  "remaining_reconciliation_delta_hours": 1.5,
+  "release_roadmap": [
+    {
+      "release": "R1",
+      "scope": "GMT + Foundational Resilience",
+      "date": "2027-02-26",
+      "gate": "R1-G3"
+    },
+    {
+      "release": "R2",
+      "scope": "Wire + Distributed Resilience",
+      "date": "2027-03-31",
+      "gate": "R2-G3"
+    },
+    {
+      "release": "R3",
+      "scope": "Enterprise + Cyber Resilience",
+      "date": "2027-04-29",
+      "gate": "R3-G3"
+    },
+    {
+      "release": "G4",
+      "scope": "Program Closure",
+      "date": "2027-04-30",
+      "gate": "G4"
+    }
+  ],
+  "approved_funding_envelope": "326312.29",
+  "funding_approval_ref": "DEC-V2-003",
+  "capacity_recovery_monitoring": true,
+  "automation_regression_95_tests_repeated": false,
+  "publication_disposition": {
+    "approval_date": "2026-12-28",
+    "authority": "Program Owner",
+    "status": "APPROVED_FOR_CONTROLLED_PUBLICATION",
+    "hosted_ci": "PENDING",
+    "merge": "PENDING",
+    "production_authorization": false,
+    "program_closure_authorization": false
+  }
+}

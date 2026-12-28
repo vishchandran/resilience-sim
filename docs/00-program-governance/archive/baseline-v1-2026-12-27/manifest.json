@@ -1,0 +1,10 @@
+{
+  "archived_on": "2026-12-28",
+  "source_commit": "14a0172724431eaac06a8d62fcbfd37faa100853",
+  "automation_checkpoint": "eed9715d4f97f1d15bb31fe92042a495cfede05",
+  "preserved_records": [
+    "dependencies.csv",
+    "planned-checks.csv",
+    "stage-gates.csv"
+  ]
+}

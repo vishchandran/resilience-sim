@@ -1,0 +1,18 @@
+id,metric,value,unit,basis,status,owner,approval_ref
+PROJ-V2-001,Raw source effort including roll-ups,1298,hours,Approved source,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-002,Detailed V2 baseline effort,685.5,hours,244 detailed records,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-003,Historical WBS actual effort,56.066667,hours,Dec 27 historical control,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-004,Approved V1 base budget,233000.00,CAD,FIN-1 through FIN-3,Reconciled,Program Owner,V1 financial baseline
+PROJ-V2-005,Modeled V2 baseline delivery cost,274907.92,CAD,Baseline multiplied by V1 rate,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-006,Modeled V2 baseline cost variance,41907.92,CAD,V2 baseline less V1 base,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-007,Historical non-WBS actual effort,25.5,hours,Dec 27 historical control,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-008,Total historical actual effort,81.566667,hours,WBS plus non-WBS actual,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-009,Approved remaining effort,596.5,hours,Dec 28 owner decision,Reconciled,Program Owner,Dec 28 effort approval
+PROJ-V2-010,Modeled actual cost,32710.90,CAD,Actual multiplied by V1 rate,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-011,Modeled remaining cost,239216.01,CAD,ETC multiplied by V1 rate,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-012,Forecast base cost,271926.91,CAD,Actual plus ETC cost,Reconciled,Program Owner,Calculated reconciliation
+PROJ-V2-013,Approved V1 contingency,46600.00,CAD,FIN-4,Reconciled,Program Owner,V1 financial baseline
+PROJ-V2-014,Approved V1 funding envelope,279600.00,CAD,Base plus reserve,Reconciled,Program Owner,V1 financial baseline
+PROJ-V2-015,Approved V2 contingency reserve,54385.38,CAD,20 percent of forecast base cost at V2 approval,Approved,Program Owner,December 28 Program Owner V2 funding approval
+PROJ-V2-016,Approved V2 funding envelope,326312.29,CAD,Forecast base cost plus approved contingency reserve,Approved,Program Owner,December 28 Program Owner V2 funding approval
+PROJ-V2-017,Approved V2 funding envelope variance,46712.29,CAD,Approved V2 envelope less approved V1 envelope,Approved,Program Owner,December 28 Program Owner V2 funding approval

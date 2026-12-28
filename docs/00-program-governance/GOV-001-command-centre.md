@@ -1,14 +1,18 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Executive Command Centre V2
-**Reporting snapshot:** 2026-12-27
+**Reporting snapshot:** 2026-12-28
 **Generated view — do not edit manually.**
 
 ## 01 — Executive Summary
 ![Executive summary](assets/exec-summary.svg)
 ![Overall program timeline](assets/exec-timeline.svg)
 **Current phase:** 03 — Execution
-**Next gate:** G3 — Execution closure
+**Next gate:** R1-G3 — Release 1 production authorization
 
+**Capacity exposure — illustrative scenario:** 712h gross weekday capacity; 115.5h gross headroom at baseline approval. 80.5h cumulative capacity shortfall through February. Release baseline dates remain unchanged. Additional working hours are not authorized. Recovery and transition feasibility remain open.
+**Release milestone exposure — not approved forecasts:** R1-G3: 2027-02-26 to 2027-03-12; R1-EXIT: 2027-02-26 to 2027-03-15; R2-G3/EXIT: 2027-03-31 to 2027-04-08; R3-EXIT: 2027-04-29 to 2027-04-30. The scenario excludes holidays and future non-WBS effort and assumes HOLD resolution for simulation purposes only.
+**Baseline V2 reconciliation:** 278 WBS records and 1,119 traceability records are active. Calculations use detailed activities only (685.5h); 34 roll-up rows are retained but excluded from totals. Formal requirement acceptance remains pending release-gate evidence. Modeled V2 funding is approved; release capacity exposure remains under review.
+**December 27 historical controls:** 56.0667h WBS actual + 25.5h non-WBS actual = 81.5667h total at the December 27 checkpoint. Historical execution records are authoritative. V2 remaining effort at approval: 596.5h.
 **LIFE-M1 — Foundation ready: HOLD.** foundation acceptance remains outstanding. Conditional sequencing authorization for independent WBS-006 activities only; DEC-025 / EXC-010.; Dec 27: authoritative blocked status aligned with existing HOLD disposition; foundation acceptance outstanding; ISS-016, ISS-017 and ISS-018 remain open; baseline and forecast dates unchanged
 
 ## 02 — Delivery & Schedule Performance
@@ -19,21 +23,34 @@
 ### Key milestones
 | Milestone / gate | Baseline | Forecast | Actual | Status |
 | --- | --- | --- | --- | --- |
-| G1 — Initiation authorization | 2026-12-08 | 2026-12-08 | 2026-12-08 | Complete |
-| Requirements and architecture approved | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
-| Integrated plan and traceability review | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
-| Governance exception closure and G2 readiness | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
-| G2 — Planning baseline approval | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
-| Foundation ready | 2026-12-22 | 2026-12-22 | — | HOLD |
-| Banking platform ready | 2027-01-14 | 2027-01-14 | — | Planned |
-| Observability ready | 2027-01-27 | 2027-01-27 | — | Planned |
-| Resilience and cybersecurity ready | 2027-02-24 | 2027-02-24 | — | Planned |
-| Integrated acceptance | 2027-03-15 | 2027-03-15 | — | Planned |
-| G3 — Pre-Production authorization | 2027-03-15 | 2027-03-15 | — | Planned |
-| Production authorization | 2027-03-17 | 2027-03-17 | — | Planned |
-| Warranty authorization | 2027-03-19 | 2027-03-19 | — | Planned |
-| Production and Warranty complete | 2027-04-06 | 2027-04-06 | — | Planned |
-| G6 — Program closure approval | 2027-04-06 | 2027-04-06 | — | Planned |
+| LIFE-G1 — G1 — Initiation authorization | 2026-12-08 | 2026-12-08 | 2026-12-08 | Complete |
+| PLAN-1 — Requirements and architecture approved | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
+| PLAN-2 — Integrated plan and traceability review | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
+| PLAN-3 — Governance exception closure and G2 readiness | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
+| LIFE-G2 — G2 — Planning baseline approval | 2026-12-14 | 2026-12-14 | 2026-12-14 | Complete |
+| LIFE-M1 — Foundation ready | 2027-01-08 | 2027-01-08 | — | HOLD |
+| R1-DOC-138 — SIT completion report and sign-off | 2027-02-09 | 2027-02-09 | — | Planned |
+| R1-DOC-139 — Performance and capacity report and sign-off | 2027-02-09 | 2027-02-09 | — | Planned |
+| R1-DOC-140 — Resilience and cyber test completion sign-off | 2027-02-10 | 2027-02-10 | — | Planned |
+| R1-DOC-141 — UAT OAT financial reconciliation and regression sign-offs | 2027-02-10 | 2027-02-10 | — | Planned |
+| R1-DOC-142 — Requirements architecture traceability and release evidence sign-off | 2027-02-10 | 2027-02-10 | — | Planned |
+| R2-DOC-253 — SIT completion report and sign-off | 2027-02-23 | 2027-02-23 | — | Planned |
+| R2-DOC-254 — Performance and capacity report and sign-off | 2027-02-23 | 2027-02-23 | — | Planned |
+| R2-DOC-255 — Resilience and cyber test completion sign-off | 2027-02-23 | 2027-02-23 | — | Planned |
+| R2-DOC-256 — UAT OAT financial reconciliation and regression sign-offs | 2027-02-23 | 2027-02-23 | — | Planned |
+| R2-DOC-257 — Requirements architecture traceability and release evidence sign-off | 2027-02-23 | 2027-02-23 | — | Planned |
+| R1-KT-SIGN — Operational transition and handover; formal KT and reverse KT sign-off; residual risks and readiness acceptance | 2027-02-25 | 2027-02-25 | — | Planned |
+| R1-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-02-26 | 2027-02-26 | — | Planned |
+| R3-DOC-368 — SIT completion report and sign-off | 2027-03-22 | 2027-03-22 | — | Planned |
+| R3-DOC-369 — Performance and capacity report and sign-off | 2027-03-22 | 2027-03-22 | — | Planned |
+| R3-DOC-370 — Resilience and cyber test completion sign-off | 2027-03-22 | 2027-03-22 | — | Planned |
+| R3-DOC-371 — UAT OAT financial reconciliation and regression sign-offs | 2027-03-22 | 2027-03-22 | — | Planned |
+| R3-DOC-372 — Requirements architecture traceability and release evidence sign-off | 2027-03-22 | 2027-03-22 | — | Planned |
+| R2-KT-SIGN — Operational transition and handover; formal KT and reverse KT sign-off; residual risks and readiness acceptance | 2027-03-30 | 2027-03-30 | — | Planned |
+| R2-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-03-31 | 2027-03-31 | — | Planned |
+| R3-KT-SIGN — Operational transition and handover; formal KT and reverse KT sign-off; residual risks and readiness acceptance | 2027-04-28 | 2027-04-28 | — | Planned |
+| R3-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-04-29 | 2027-04-29 | — | Planned |
+| LIFE-G4 — G4 — Consolidated project closure approval | 2027-04-30 | 2027-04-30 | — | Planned |
 
 [Detailed Gantt](assets/work-package-schedule.svg) · [WBS tracker](wbs-execution.csv)
 
@@ -69,7 +86,7 @@ Management checkpoints are review dates, not revised baseline commitments or con
 
 | Required date | Dependency | Sequence | Successor activity | Qualification |
 | --- | --- | --- | --- | --- |
-| 2027-01-14 | DEP-0080 | WBS-004.03 → WBS-014.01 | Instrument payment spans and correlation IDs | DEP-0080 requires WBS-004.03 completion before WBS-014.01. Accelerated delivery may bring dependency exposure forward. Calendar interval is not usable schedule float. LIFE-M1 remains on HOLD. |
+| 2027-01-11 | DEP-0080 | WBS-004.03 → WBS-014.01 | Instrument payment spans and correlation IDs | DEP-0080 requires WBS-004.03 completion before WBS-014.01. Accelerated delivery may bring dependency exposure forward. Calendar interval is not usable schedule float. LIFE-M1 remains on HOLD. Original dependency exposure: 2027-01-14. Current successor baseline: 2027-01-11. Direct dependency restored; technical acceptance remains outstanding. |
 
 [Approved decisions](registers/decisions.csv) · [Dependencies](registers/dependencies.csv) · [Engineering issues](engineering-issues-register.md)
 
@@ -89,7 +106,9 @@ Management checkpoints are review dates, not revised baseline commitments or con
 | ISS-003 | Docker network address pool exhaustion | WS02 | Explicit IPAM validated across 92 allocations. Deployment preflight and negative tests passed. Adaptive validation 93/93. RCA closure review pending. | 2026-12-15 |
 
 ### Pending decisions
-No pending decisions recorded.
+| ID | Decision | Authority | Due |
+| --- | --- | --- | --- |
+| DEC-V2-001 | Resolve V2 release capacity exposure | Program Owner | 2026-12-29 |
 
 [Exceptions](registers/exceptions.csv) · [All governance registers](registers/)
 
@@ -98,31 +117,34 @@ No pending decisions recorded.
 | ID | Activity | Forecast finish | Remaining h |
 | --- | --- | --- | --- |
 | WBS-008.01 | Implement mandatory AML and enhanced screening | 2026-12-29 | 4 |
-| WBS-008.02 | Implement shared fraud profile and stale handling | 2026-12-30 | 4 |
+| WBS-008.02 | Implement shared fraud profile and stale handling | 2026-12-29 | 4 |
 | WBS-008.03 | Implement FX quotes expiry and reconfirmation | 2026-12-30 | 4 |
-| WBS-008.04 | Test screening bypass rules and cross-product flags | 2026-12-31 | 3 |
-| WBS-009.01 | Implement client idempotency and payload conflict checks | 2026-12-31 | 3 |
-| WBS-009.02 | Implement transactional outbox and durable submission intent | 2027-01-01 | 4 |
-| WBS-009.03 | Implement inbox deduplication and consumer acknowledgement | 2027-01-01 | 4 |
-| WBS-009.04 | Test crash replay and duplicate prevention | 2027-01-01 | 3 |
+| WBS-008.04 | Test screening bypass rules and cross-product flags | 2026-12-30 | 3 |
+| WBS-009.01 | Implement client idempotency and payload conflict checks | 2026-12-30 | 3 |
+| WBS-009.02 | Implement transactional outbox and durable submission intent | 2026-12-30 | 4 |
+| WBS-009.03 | Implement inbox deduplication and consumer acknowledgement | 2026-12-31 | 4 |
+| WBS-009.04 | Test crash replay and duplicate prevention | 2026-12-31 | 3 |
+| WBS-010.01 | Implement GMT validation and screening orchestration | 2026-12-31 | 4 |
+| WBS-010.02 | Integrate FX reservation and ledger commitment | 2027-01-04 | 4 |
+| WBS-010.03 | Implement GMT network adapter and durable acceptance | 2027-01-04 | 4 |
+| WBS-010.04 | Implement pending unknown and confirmed failure handling | 2027-01-04 | 4 |
+| WBS-010.05 | Test GMT normal degraded and compensation paths | 2027-01-05 | 3 |
 
 ### Blocked or overdue
 | ID | Activity | Forecast finish | Status |
 | --- | --- | --- | --- |
-| WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2026-12-21 | Blocked |
-| WBS-004.03 | Verify telemetry correlation and resource limits | 2026-12-21 | Blocked |
-| LIFE-M1 | Foundation ready | 2026-12-22 | HOLD |
+| LIFE-M1 | Foundation ready | 2027-01-08 | HOLD |
+| WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 2027-01-08 | Blocked |
+| WBS-004.03 | Verify telemetry correlation and resource limits | 2027-01-08 | Blocked |
 
 ## 06 — Lifecycle & Governance Assurance
 ![Governance assurance](assets/exec-assurance.svg)
 | Gate | Target | Actual | Status |
 | --- | --- | --- | --- |
-| G1 — Initiation authorization | 2026-12-08 | 2026-12-08 | Complete |
-| G2 — Planning baseline approval | 2026-12-14 | 2026-12-14 | Complete |
-| G3 — Pre-Production authorization | 2027-03-15 | — | Planned |
-| Production authorization | 2027-03-17 | — | Planned |
-| Warranty authorization | 2027-03-19 | — | Planned |
-| G6 — Program closure approval | 2027-04-06 | — | Planned |
+| R1-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-02-26 | — | Planned |
+| R2-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-03-31 | — | Planned |
+| R3-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-04-29 | — | Planned |
+| LIFE-G4 — G4 — Consolidated project closure approval | 2027-04-30 | — | Planned |
 **Formal G2 authorization:** Approved
 
 [Artifact register](registers/artifacts.csv) · [Traceability register](registers/traceability.csv)
@@ -157,47 +179,14 @@ Expand the relevant section for supporting governance information. Executive met
 
 ### Recently completed activities
 
-| ID | Activity | Forecast finish | Remaining h | Status |
-| --- | --- | --- | --- | --- |
-| WBS-004.01 | Configure OTel SDK and collector | 2026-12-18 | 0 | Complete |
-| WBS-005 | ARM64 and resource feasibility benchmarks | 2026-12-22 | Pending | Complete |
-| WBS-005.01 | Measure idle and peak container memory | 2026-12-22 | 0 | Complete |
-| WBS-005.02 | Benchmark ARM64 CPU and storage | 2026-12-22 | 0 | Complete |
-| WBS-005.03 | Tune resource limits and document feasibility | 2026-12-22 | 0 | Complete |
-| WBS-006 | Service schemas and ledger reservation atomicity | 2026-12-25 | Pending | Complete |
-| WBS-006.01 | Define service-owned schemas and migrations | 2026-12-23 | 0 | Complete |
-| WBS-006.02 | Implement ledger accounts and balanced postings | 2026-12-23 | 0 | Complete |
-| WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 0 | Complete |
-| WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 0 | Complete |
-| WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 0 | Complete |
-| WBS-007 | Customer journeys and API contracts | 2026-12-29 | Pending | Complete |
-| WBS-007.01 | Define banking API contracts and errors | 2026-12-25 | 0 | Complete |
-| WBS-007.02 | Implement balance and history APIs | 2026-12-25 | 0 | Complete |
-| WBS-007.03 | Build customer login and account UI | 2026-12-28 | 0 | Complete |
-| WBS-007.04 | Build GMT and Wire submission and status UI | 2026-12-28 | 0 | Complete |
-| WBS-007.05 | Validate customer journeys | 2026-12-29 | 0 | Complete |
+No activities recorded for this reporting period.
 
 ### Technical sequencing sensitivity
 
 | ID | Activity | Technical float h |
 | --- | --- | --- |
-| WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 3.0 |
-| WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
-| WBS-008.01 | Implement mandatory AML and enhanced screening | 0.0 |
-| WBS-008.02 | Implement shared fraud profile and stale handling | 0.0 |
-| WBS-008.03 | Implement FX quotes expiry and reconfirmation | 0.0 |
-| WBS-008.04 | Test screening bypass rules and cross-product flags | 0.0 |
-| WBS-010.01 | Implement GMT validation and screening orchestration | 0.0 |
-| WBS-010.02 | Integrate FX reservation and ledger commitment | 0.0 |
-| WBS-010.03 | Implement GMT network adapter and durable acceptance | 0.0 |
-| WBS-010.04 | Implement pending unknown and confirmed failure handling | 0.0 |
-| WBS-010.05 | Test GMT normal degraded and compensation paths | 0.0 |
-| WBS-011.01 | Implement Wire validation screening and reservation | 0.0 |
-| WBS-011.02 | Implement durable bank acknowledgement and async submission | 0.0 |
-| WBS-011.03 | Implement synthetic SWIFT windows and network adapter | 0.0 |
-| WBS-011.04 | Implement settlement accounting and confirmed failure handling | 0.0 |
 
-Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
+Baseline human allocations are recorded in [daily capacity](registers/daily-capacity.csv); they are not a resource-feasible schedule. Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
 Cost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. Modeled consumption is derived automatically from recorded actual hours using the blended base-budget allocation rate. It does not represent actual expenditure.
 
@@ -212,11 +201,11 @@ Criticality and usable resource float remain pending validation; no inferred cri
 
 ### Effort-buffer calculations
 
-**Completed WBS activity savings (WBS-only):** 6.85 hours.
+**Completed WBS activity savings (WBS-only):** 0 hours.
 
 **Projected open activity overrun:** 0 hours.
 
-**Projected WBS-only available buffer:** 6.85 hours.
+**Projected WBS-only available buffer:** 0 hours.
 
 **Projected unabsorbed overrun:** 0 hours.
 
@@ -232,12 +221,14 @@ Criticality and usable resource float remain pending validation; no inferred cri
 | ID | Assumption | Validation |
 | --- | --- | --- |
 | ASM-001 | 40 hours per week baseline capacity | PLN-001 capacity planning |
-| ASM-002 | Indicative schedule through 2027-04-13; minimum fourteen-day Warranty | Bottom-up WBS estimation |
 | ASM-003 | Local Docker resources can support the architecture | Incremental benchmarking |
+| ASM-004 | Selected technology stack requires no additional licensing expenditure | License verification |
 
 ### Decisions requiring attention
 
-No outstanding decision requests recorded.
+| ID | Decision | Status |
+| --- | --- | --- |
+| DEC-V2-001 | Resolve V2 release capacity exposure | Pending |
 
 ### Governance items due or overdue
 
@@ -246,7 +237,10 @@ No outstanding decision requests recorded.
 | ISS-002 | Python runtime and build dependency vulnerabilities | 2026-12-15 | WS02 |
 | ISS-003 | Docker network address pool exhaustion | 2026-12-15 | WS02 |
 
-No upcoming items with assigned due dates.
+| ID | Item | Due | Owner |
+| --- | --- | --- | --- |
+| ASM-V2-001 | Detailed V2 effort of 685.5h can be delivered by the available human capacity through 2027-04-30 | 2026-12-29 | Program Owner |
+| DEC-V2-001 | Resolve V2 release capacity exposure | 2026-12-29 | Pending |
 
 </details>
 
@@ -257,14 +251,16 @@ No upcoming items with assigned due dates.
 
 | Artifact | Version | Status |
 | --- | --- | --- |
-| [INI-001 — Program Charter](../../docs/01-initiation/INI-001-program-charter.md) | 1.0 | Approved |
-| [INI-002 — Opportunity & Feasibility Assessment](../../docs/01-initiation/INI-002-opportunity-feasibility-assessment.md) | 1.0 | Approved |
-| [PLN-001 — Integrated Program Plan](../../docs/02-planning/PLN-001-integrated-program-plan.md) | 1.0 | Approved |
-| [PLN-002 — Requirements Specification](../../docs/02-planning/PLN-002-requirements-specification.md) | 1.3 | Approved |
-| [PLN-003 — Architecture & Design](../../docs/02-planning/PLN-003-architecture-and-design.md) | 1.1 | Approved |
-| [PLN-004 — Integrated Test Strategy](../../docs/02-planning/PLN-004-integrated-test-strategy.md) | 1.2 | Approved |
-| [PLN-005 — TPMO Exception Register](../../docs/02-planning/PLN-005-tpmo-exception-register.md) | 1.0 | Approved |
+| [INI-001 — Program Charter](../../docs/01-initiation/INI-001-program-charter.md) | 2.0 | Approved |
+| [INI-002 — Opportunity & Feasibility Assessment](../../docs/01-initiation/INI-002-opportunity-feasibility-assessment.md) | 2.0 | Approved |
+| [PLN-001 — Integrated Program Plan](../../docs/02-planning/PLN-001-integrated-program-plan.md) | 2.0 | Approved |
+| [PLN-002 — Requirements Specification](../../docs/02-planning/PLN-002-requirements-specification.md) | 2.0 | Approved |
+| [PLN-003 — Architecture & Design](../../docs/02-planning/PLN-003-architecture-and-design.md) | 2.0 | Approved |
+| [PLN-004 — Integrated Test Strategy](../../docs/02-planning/PLN-004-integrated-test-strategy.md) | 2.0 | Approved |
+| [PLN-005 — TPMO Exception Register](../../docs/02-planning/PLN-005-tpmo-exception-register.md) | 2.0 | Approved |
 | [GOV-001 — Governance Command Centre](../../docs/00-program-governance/GOV-001-command-centre.md) | 2.0 | Approved |
+| [BASE-V2-WBS — Baseline V2 WBS monthly releases](../../docs/00-program-governance/baselines/v2/Baseline-V2-WBS-monthly-releases.csv) | 2.0 | Approved source |
+| [BASE-V2-TRACE — Baseline V2 traceability](../../docs/00-program-governance/baselines/v2/Baseline-V2-traceability-final.csv) | 2.0 | Approved source |
 
 ### G2 acceptance criteria
 
@@ -308,11 +304,9 @@ Baseline established; detailed coverage verification required.
 
 Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure.
 
-Resource-constrained float is not established; technical-only float requires resequencing to use. Warranty includes a minimum 14 calendar days.
+Resource-constrained float is not established; technical-only float requires resequencing to use. Each release requires at least 14 calendar days of operational transition before G3 authorization.
 
 Critical path and resource-constrained float: pending validation.
-
-Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
 Cost curve uses proportional planned human effort allocation of the existing base budget; it is not a vendor payment forecast. Modeled consumption is derived automatically from recorded actual hours using the blended base-budget allocation rate. It does not represent actual expenditure.
 
@@ -323,6 +317,7 @@ Criticality and usable resource float remain pending validation; no inferred cri
 - [Artifacts](registers/artifacts.csv)
 - [Assumptions](registers/assumptions.csv)
 - [Changes](registers/changes.csv)
+- [daily-tasks](registers/daily-tasks.csv)
 - [Decisions](registers/decisions.csv)
 - [Dependencies](registers/dependencies.csv)
 - [Wbs](registers/wbs.csv)
@@ -331,10 +326,11 @@ Criticality and usable resource float remain pending validation; no inferred cri
 - [Risks](registers/risks.csv)
 - [Stage Gates](registers/stage-gates.csv)
 - [Traceability](registers/traceability.csv)
+- [financial-projection](registers/financial-projection.csv)
+- [baseline-v2-reconciliation](registers/baseline-v2-reconciliation.csv)
 - [contingency](registers/contingency.csv)
 - [cost-tracker](registers/cost-tracker.csv)
 - [daily-capacity](registers/daily-capacity.csv)
-- [daily-tasks](registers/daily-tasks.csv)
 - [financial-baseline](registers/financial-baseline.csv)
 - [machine-workload](registers/machine-workload.csv)
 - [planned-checks](registers/planned-checks.csv)

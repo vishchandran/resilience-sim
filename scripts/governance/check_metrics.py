@@ -135,7 +135,76 @@ base_cost = sum(
     if r["id"] in ("FIN-1", "FIN-2", "FIN-3")
 )
 
-rate = base_cost / baseline
+if program.get("baseline_version") == "V2":
+    from decimal import Decimal
+
+    historical = program["calculation_policy"][
+        "historical_financial_basis"
+    ]
+
+    historical_hours = Decimal(
+        str(historical["baseline_effort_hours"])
+    )
+    historical_budget = Decimal(
+        historical["modeled_base_budget"]
+    )
+
+    assert historical_hours == Decimal("581")
+    assert historical_budget == Decimal("233000")
+    assert Decimal(str(base_cost)) == historical_budget
+
+    rate = float(historical_budget / historical_hours)
+
+    approved = program["approved_v2_financial_baseline"]
+
+    projection = {
+        row["id"]: row
+        for row in load("financial-projection.csv")
+    }
+
+    approved_envelope = Decimal(
+        approved["approved_funding_envelope"]
+    )
+    approved_reserve = Decimal(
+        approved["contingency_reserve"]
+    )
+    approval_forecast = Decimal(
+        approved["forecast_base_cost_at_approval"]
+    )
+
+    assert approved_envelope == (
+        approval_forecast + approved_reserve
+    )
+
+    assert approved_reserve == (
+        approval_forecast * Decimal("0.20")
+    ).quantize(Decimal("0.01"))
+
+    assert projection["PROJ-V2-016"]["status"] == "Approved"
+
+    assert Decimal(
+        projection["PROJ-V2-016"]["value"]
+    ) == approved_envelope
+
+    assert Decimal(
+        projection["PROJ-V2-015"]["value"]
+    ) == approved_reserve
+
+    assert program["funding_approval_status"] == "Approved"
+
+    base_cost = float(
+        approved["baseline_delivery_cost"]
+    )
+
+    expected_baseline_cost = (
+        Decimal(str(baseline))
+        * historical_budget / historical_hours
+    ).quantize(Decimal("0.01"))
+
+    assert Decimal(str(base_cost)) == expected_baseline_cost
+
+else:
+    rate = base_cost / baseline
 forecast_cost = forecast * rate
 forecast_saving = base_cost - forecast_cost
 
@@ -156,6 +225,19 @@ check_card(
     "Forecast base saving",
     money(forecast_saving)
 )
+
+if program.get("baseline_version") == "V2":
+    check_card(
+        "exec-budget.svg",
+        "Approved funding",
+        money(float(approved_envelope))
+    )
+    check_card(
+        "exec-budget.svg",
+        "Modeled baseline cost",
+        money(base_cost)
+    )
+    print("PASS: Approved V2 funding independently reconciled")
 
 print("\nPASS: Executive metrics reconcile to source registers")
 print(f"Baseline: {baseline:g}h")

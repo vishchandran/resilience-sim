@@ -36,6 +36,14 @@ def render(ctx):
     remaining_non_wbs = ctx["program_remaining_non_wbs_effort"]
     earned = ctx["earned_effort"]
     base = ctx["base_cost"]
+    is_v2 = program.get("baseline_version") == "V2"
+    approved_funding = (
+        float(program["approved_v2_financial_baseline"][
+            "approved_funding_envelope"
+        ])
+        if is_v2 else
+        base + ctx["reserve"]
+    )
     spent = ctx["spent"]
     reserve = ctx["reserve"]
     drawn = ctx["drawn"]
@@ -98,6 +106,45 @@ def render(ctx):
     ]
 
     reporting_notes = []
+
+    if program.get("baseline_version") == "V2":
+        assessment = program["schedule_capacity_assessment"]
+
+        reporting_notes.append(
+            "**Capacity exposure — illustrative scenario:** "
+            f'{assessment["gross_capacity_hours"]:g}h gross weekday capacity; '
+            f'{assessment["gross_headroom_hours"]:g}h gross headroom '
+            "at baseline approval. "
+            f'{assessment["february_cumulative_shortfall_hours"]:g}h '
+            "cumulative capacity shortfall through February. "
+            "Release baseline dates remain unchanged. "
+            "Additional working hours are not authorized. "
+            "Recovery and transition feasibility remain open."
+        )
+
+        reporting_notes.append(
+            "**Release milestone exposure — not approved forecasts:** "
+            + "; ".join(
+                f'{m["id"]}: {m["baseline"]} to {m["scenario"]}'
+                for m in assessment["milestones"]
+                if m["baseline"] != m["scenario"]
+            )
+            + ". The scenario excludes holidays and future non-WBS effort "
+            "and assumes HOLD resolution for simulation purposes only."
+        )
+
+        reporting_notes.append(
+            "**Baseline V2 reconciliation:** 278 WBS records and 1,119 traceability records are active. "
+            "Calculations use detailed activities only (685.5h); 34 roll-up rows are retained but excluded "
+            "from totals. Formal requirement acceptance remains pending release-gate evidence. "
+            "Modeled V2 funding is approved; release capacity exposure remains under review."
+        )
+        reporting_notes.append(
+            "**December 27 historical controls:** 56.0667h WBS actual + 25.5h non-WBS actual = "
+            "81.5667h total at the December 27 checkpoint. "
+            "Historical execution records are authoritative. "
+            "V2 remaining effort at approval: 596.5h."
+        )
 
     for r in held_events:
         hold_note = r["schedule_note"].split("HOLD:", 1)[1].strip()
@@ -164,7 +211,14 @@ def render(ctx):
     }.get(rag, SLATE)
 
     closure = next(
-        (r for r in events if r["id"] == "LIFE-G6"), None
+        (
+            r for r in events
+            if r["id"] == (
+                "LIFE-G4"
+                if program.get("baseline_version") == "V2"
+                else "LIFE-G6"
+            )
+        ), None
     )
     baseline_end = (
         closure["baseline_end"] if closure else
@@ -183,7 +237,10 @@ def render(ctx):
         ("Overall health", rag, rag_color),
         ("Earned completion", f"{earned/hours:.2%}", NAVY),
         ("Baseline closure", baseline_end, NAVY),
-        ("Forecast closure", forecast_end, NAVY),
+        (
+            "Retained forecast" if is_v2 else "Forecast closure",
+            forecast_end, NAVY
+        ),
         ("Net earned effort variance", signed(balance),
          GREEN if balance >= 0 else RED),
         ("Forecast base saving", money(saving),
@@ -191,183 +248,266 @@ def render(ctx):
     ], f"Reporting date: {asof} | "
        f"Closure variance: {variance:+d} calendar days")
 
-    # Calendar-proportional lifecycle timeline.
-    phase_rows = []
-    for phase in program["lifecycle"]:
-        rows = [
-            r for r in leaves
-            if r["phase"] == phase["name"]
-            and r["baseline_start"] and r["forecast_start"]
+
+    if is_v2:
+        lookup = {r["id"]: r for r in wbs}
+        roadmap = program["release_roadmap"]
+        timeline_start = min(
+            date.fromisoformat(r["baseline_start"])
+            for r in leaves if r["baseline_start"]
+        )
+        timeline_end = date.fromisoformat(
+            lookup["LIFE-G4"]["baseline_end"]
+        )
+        span_days = max(1, (timeline_end-timeline_start).days)
+        left, right = 215, 650
+
+        def rx(value):
+            d = date.fromisoformat(value)
+            return left + (right-left)*(d-timeline_start).days/span_days
+
+        e = [
+            txt(20, 32, "Release delivery roadmap", 22, NAVY, 700),
+            txt(20, 55, "Approved baseline targets", 13, SLATE)
         ]
-        if rows:
-            phase_rows.append((phase, rows))
 
-    all_dates = [
-        date.fromisoformat(r[k])
-        for r in leaves
-        for k in ("baseline_start", "baseline_end",
-                  "forecast_start", "forecast_end",
-                  "actual_start", "actual_end")
-        if r.get(k)
-    ]
+        month = timeline_start.replace(day=1)
+        while month <= timeline_end:
+            xx = rx(str(max(month, timeline_start)))
+            e.extend([
+                txt(xx, 83, month.strftime("%b"), 12, SLATE),
+                f'<line x1="{xx}" y1="92" x2="{xx}" y2="425" stroke="{LIGHT}"/>'
+            ])
+            month = (month.replace(day=28)+timedelta(days=4)).replace(day=1)
 
-    start = min(all_dates + [asof])
-    end = max(all_dates + [asof]) + timedelta(days=1)
-    span = max(1, (end-start).days)
+        for i, (release, suffix) in enumerate(
+            (("R1", ""), ("R2", "-R2"), ("R3", "-R3"))
+        ):
+            y = 110 + i*105
+            transition = [
+                lookup[f"WBS-033.{n:02d}{suffix}"]
+                for n in range(1, 6)
+            ]
+            transition_start = min(r["baseline_start"] for r in transition)
+            kt = lookup[f"{release}-KT-SIGN"]["baseline_end"]
+            gate = lookup[f"{release}-G3"]["baseline_end"]
+            exit_date = lookup[f"WBS-035.02{suffix}"]["baseline_end"]
+            label = {
+                "R1": "GMT + Foundation",
+                "R2": "Wire + Distributed",
+                "R3": "Enterprise + Cyber"
+            }[release]
 
-    left, right = 205, 675
-    top = 110
-    row_height = 104
-    bottom = top + len(phase_rows)*row_height
+            e.extend([
+                txt(20,y,release+" — "+label,14,NAVY,700),
+                txt(20,y+20,"Transition: "+transition_start,11,SLATE),
+                txt(20,y+36,"KT sign-off: "+kt,11,SLATE),
+                txt(20,y+52,"G3: "+gate,11,SLATE),
+                txt(20,y+68,"Exit: "+exit_date,11,SLATE),
+                rect(rx(transition_start),y+12,
+                     max(2,rx(kt)-rx(transition_start)),
+                     12,BLUE,"none",3)
+            ])
 
-    def x(d):
-        if isinstance(d, str):
-            d = date.fromisoformat(d)
-        return left + (right-left)*(d-start).days/span
+            gx = rx(gate)
+            ex = rx(exit_date)
 
-    e = [
-        txt(20, 32, "Overall program timeline", 22, NAVY, 700),
-        txt(20, 55,
-            f"{start:%d %b %Y} to "
-            f"{end-timedelta(days=1):%d %b %Y}",
-            13, SLATE)
-    ]
+            e.extend([
+                f'<path d="M{gx} {y+31} l6 6 -6 6 -6 -6 Z" fill="{NAVY}"/>',
+                f'<circle cx="{ex}" cy="{y+60}" r="5" fill="none" stroke="{SLATE}" stroke-width="2"/>'
+            ])
 
-    # Alternating phase backgrounds.
-    for i in range(len(phase_rows)):
-        y = top+i*row_height
-        e.append(rect(
-            12, y-8, 676, row_height,
-            WHITE if i%2==0 else "#F1F5F9",
-            "none", 0
-        ))
+        closure_date = lookup["LIFE-G4"]["baseline_end"]
+        gx = rx(closure_date)
 
-    # Include the first partial month.
-    month = start.replace(day=1)
-    while month < end:
-        xx = x(max(month,start))
         e.extend([
-            f'<line x1="{xx}" y1="95" x2="{xx}" '
-            f'y2="{bottom-8}" stroke="{LIGHT}"/>',
-            txt(xx, 86, month.strftime("%b"), 12, SLATE)
-        ])
-        month = (
-            month.replace(day=28)+timedelta(days=4)
-        ).replace(day=1)
-
-    # Draw reporting marker behind the bars.
-    xx = x(asof)
-    e.append(
-        f'<line x1="{xx}" y1="95" x2="{xx}" '
-        f'y2="{bottom}" stroke="{BLUE}" '
-        'stroke-width="1.5" stroke-dasharray="4 4"/>'
-    )
-
-    for i, (phase, rows) in enumerate(phase_rows):
-        y = top+i*row_height
-
-        bs = min(r["baseline_start"] for r in rows)
-        be = max(r["baseline_end"] for r in rows)
-        fs = min(r["forecast_start"] for r in rows)
-        fe = max(r["forecast_end"] for r in rows)
-
-        starts = [
-            r["actual_start"] for r in rows
-            if r["actual_start"]
-        ]
-        ends = [
-            r["actual_end"] for r in rows
-            if r["actual_end"]
-        ]
-
-        if phase["name"] == "Planning":
-            g1 = next(
-                (r for r in events if r["id"]=="LIFE-G1"),
-                None
-            )
-            if g1:
-                bs = g1["baseline_end"]
-                fs = g1["forecast_end"]
-
-        color = {
-            "Closed": GREEN,
-            "Active": BLUE
-        }.get(phase["status"], SLATE)
-
-        # All dates stay outside the chart area.
-        e.extend([
-            txt(20,y+12,phase["name"],15,NAVY,700),
-            txt(20,y+30,phase["status"],12,color),
-            txt(20,y+48,
-                date.fromisoformat(fs).strftime("%d %b %Y"),
-                11,SLATE),
-            txt(20,y+63,
-                "to "+date.fromisoformat(fe).strftime("%d %b %Y"),
-                11,SLATE)
+            txt(20,435,"G4 — Program Closure",15,NAVY,700),
+            txt(20,455,closure_date,12,SLATE),
+            f'<path d="M{gx} 425 l7 7 -7 7 -7 -7 Z" fill="{NAVY}"/>',
+            txt(20,490,"Blue: transition window | Diamond: authorization",12,SLATE),
+            txt(20,508,"Circle: planned production exit",12,SLATE),
+            txt(20,532,"Baseline dates retained; capacity feasibility remains open.",12,SLATE)
         ])
 
-        def lane(a,b,yy,h,c):
-            finish = date.fromisoformat(b)+timedelta(days=1)
+        save("exec-timeline.svg",700,550,e,"Release delivery roadmap")
+    else:
+        # Calendar-proportional lifecycle timeline.
+        phase_rows = []
+        for phase in program["lifecycle"]:
+            rows = [
+                r for r in leaves
+                if r["phase"] == phase["name"]
+                and r["baseline_start"] and r["forecast_start"]
+            ]
+            if rows:
+                phase_rows.append((phase, rows))
+
+        all_dates = [
+            date.fromisoformat(r[k])
+            for r in leaves
+            for k in ("baseline_start", "baseline_end",
+                      "forecast_start", "forecast_end",
+                      "actual_start", "actual_end")
+            if r.get(k)
+        ]
+
+        start = min(all_dates + [asof])
+        end = max(all_dates + [asof]) + timedelta(days=1)
+        span = max(1, (end-start).days)
+
+        left, right = 205, 675
+        top = 110
+        row_height = 104
+        bottom = top + len(phase_rows)*row_height
+
+        def x(d):
+            if isinstance(d, str):
+                d = date.fromisoformat(d)
+            return left + (right-left)*(d-start).days/span
+
+        e = [
+            txt(20, 32, "Overall program timeline", 22, NAVY, 700),
+            txt(20, 55,
+                f"{start:%d %b %Y} to "
+                f"{end-timedelta(days=1):%d %b %Y}",
+                13, SLATE)
+        ]
+
+        # Alternating phase backgrounds.
+        for i in range(len(phase_rows)):
+            y = top+i*row_height
             e.append(rect(
-                x(a), yy, max(2,x(finish)-x(a)),
-                h,c,"none",2
+                12, y-8, 676, row_height,
+                WHITE if i%2==0 else "#F1F5F9",
+                "none", 0
             ))
 
-        # Dedicated lanes with vertical separation.
-        lane(bs,be,y+4,7,SLATE)
-        lane(fs,fe,y+23,12,color)
+        # Include the first partial month.
+        month = start.replace(day=1)
+        while month < end:
+            xx = x(max(month,start))
+            e.extend([
+                f'<line x1="{xx}" y1="95" x2="{xx}" '
+                f'y2="{bottom-8}" stroke="{LIGHT}"/>',
+                txt(xx, 86, month.strftime("%b"), 12, SLATE)
+            ])
+            month = (
+                month.replace(day=28)+timedelta(days=4)
+            ).replace(day=1)
 
-        if starts:
-            actual_end = (
-                max(ends) if ends else str(asof)
-            )
-            lane(min(starts),actual_end,y+46,7,GREEN)
+        # Draw reporting marker behind the bars.
+        xx = x(asof)
+        e.append(
+            f'<line x1="{xx}" y1="95" x2="{xx}" '
+            f'y2="{bottom}" stroke="{BLUE}" '
+            'stroke-width="1.5" stroke-dasharray="4 4"/>'
+        )
 
-        # Dedicated gate lane below all schedule bars.
-        for r in rows:
-            if r["activity_type"] == "Gate":
-                gx = x(r["forecast_end"])
-                gy = y+76
-                gate = r["id"].replace("LIFE-","")
-                e.append(
-                    f'<path d="M{gx} {gy-5} '
-                    'l5 5 -5 5 -5 -5 Z" '
-                    f'fill="{NAVY}"/>'
+        for i, (phase, rows) in enumerate(phase_rows):
+            y = top+i*row_height
+
+            bs = min(r["baseline_start"] for r in rows)
+            be = max(r["baseline_end"] for r in rows)
+            fs = min(r["forecast_start"] for r in rows)
+            fe = max(r["forecast_end"] for r in rows)
+
+            starts = [
+                r["actual_start"] for r in rows
+                if r["actual_start"]
+            ]
+            ends = [
+                r["actual_end"] for r in rows
+                if r["actual_end"]
+            ]
+
+            if phase["name"] == "Planning":
+                g1 = next(
+                    (r for r in events if r["id"]=="LIFE-G1"),
+                    None
                 )
-                anchor = "end" if gx>630 else "start"
-                offset = -10 if gx>630 else 10
-                e.append(txt(
-                    gx+offset,gy+4,gate,
-                    11,NAVY,700,anchor
+                if g1:
+                    bs = g1["baseline_end"]
+                    fs = g1["forecast_end"]
+
+            color = {
+                "Closed": GREEN,
+                "Active": BLUE
+            }.get(phase["status"], SLATE)
+
+            # All dates stay outside the chart area.
+            e.extend([
+                txt(20,y+12,phase["name"],15,NAVY,700),
+                txt(20,y+30,phase["status"],12,color),
+                txt(20,y+48,
+                    date.fromisoformat(fs).strftime("%d %b %Y"),
+                    11,SLATE),
+                txt(20,y+63,
+                    "to "+date.fromisoformat(fe).strftime("%d %b %Y"),
+                    11,SLATE)
+            ])
+
+            def lane(a,b,yy,h,c):
+                finish = date.fromisoformat(b)+timedelta(days=1)
+                e.append(rect(
+                    x(a), yy, max(2,x(finish)-x(a)),
+                    h,c,"none",2
                 ))
 
-    e.extend([
-        txt(max(120,min(580,xx)),bottom+23,
-            f"We are here: {asof:%d %b %Y}",
-            13,BLUE,700,"middle")
-    ])
+            # Dedicated lanes with vertical separation.
+            lane(bs,be,y+4,7,SLATE)
+            lane(fs,fe,y+23,12,color)
 
-    # Explicit legend with separate visual samples.
-    legend_y = bottom+48
-    for i,(label,c) in enumerate([
-        ("Baseline",SLATE),
-        ("Forecast",BLUE),
-        ("Actual",GREEN)
-    ]):
-        lx = 20+i*170
+            if starts:
+                actual_end = (
+                    max(ends) if ends else str(asof)
+                )
+                lane(min(starts),actual_end,y+46,7,GREEN)
+
+            # Dedicated gate lane below all schedule bars.
+            for r in rows:
+                if r["activity_type"] == "Gate":
+                    gx = x(r["forecast_end"])
+                    gy = y+76
+                    gate = r["id"].replace("LIFE-","")
+                    e.append(
+                        f'<path d="M{gx} {gy-5} '
+                        'l5 5 -5 5 -5 -5 Z" '
+                        f'fill="{NAVY}"/>'
+                    )
+                    anchor = "end" if gx>630 else "start"
+                    offset = -10 if gx>630 else 10
+                    e.append(txt(
+                        gx+offset,gy+4,gate,
+                        11,NAVY,700,anchor
+                    ))
+
         e.extend([
-            rect(lx,legend_y,25,8,c,"none",2),
-            txt(lx+33,legend_y+9,label,12,SLATE)
+            txt(max(120,min(580,xx)),bottom+23,
+                f"We are here: {asof:%d %b %Y}",
+                13,BLUE,700,"middle")
         ])
 
-    e.append(txt(
-        20,bottom+85,
-        "Diamonds: stage gates | Dates shown: forecast",
-        12,SLATE
-    ))
+        # Explicit legend with separate visual samples.
+        legend_y = bottom+48
+        for i,(label,c) in enumerate([
+            ("Baseline",SLATE),
+            ("Forecast",BLUE),
+            ("Actual",GREEN)
+        ]):
+            lx = 20+i*170
+            e.extend([
+                rect(lx,legend_y,25,8,c,"none",2),
+                txt(lx+33,legend_y+9,label,12,SLATE)
+            ])
 
-    save("exec-timeline.svg",700,bottom+105,e,
-         "Integrated program timeline")
+        e.append(txt(
+            20,bottom+85,
+            "Diamonds: stage gates | Dates shown: forecast",
+            12,SLATE
+        ))
+
+        save("exec-timeline.svg",700,bottom+105,e,
+             "Integrated program timeline")
 
     # 02 — Delivery and schedule.
     cards("exec-effort", "Integrated effort performance", [
@@ -408,10 +548,16 @@ def render(ctx):
 
     # 03 — Financial performance.
     cards("exec-budget", "Budget and forecast (CAD)", [
-        ("Approved funding", money(base+reserve), NAVY),
-        ("Base budget", money(base), NAVY),
+        ("Approved funding", money(approved_funding), NAVY),
+        (
+            "Modeled baseline cost" if is_v2 else "Base budget",
+            money(base), NAVY
+        ),
         ("Modeled consumption", money(spent), BLUE),
-        ("Remaining base", money(base-spent), NAVY),
+        (
+            "Baseline cost balance" if is_v2 else "Remaining base",
+            money(base-spent), NAVY
+        ),
         ("Forecast base cost", money(forecast), BLUE),
         ("Forecast saving", money(saving),
          GREEN if saving >= 0 else RED),
@@ -443,7 +589,7 @@ def render(ctx):
     origin = min(set(alloc)|set(consumption)|{asof})-timedelta(days=1)
     finish = max(set(alloc)|set(consumption)|{asof})
     days = max(1,(finish-origin).days)
-    upper = max(base+reserve, forecast, spent, 1)
+    upper = max(approved_funding, base, forecast, spent, 1)
     l,r,t,b = 85,630,65,260
 
     def cx(d):
@@ -490,6 +636,42 @@ def render(ctx):
         txt(20,335,"Forecast distributed over remaining planned human capacity.",12,SLATE)
     ])
     save("exec-cost-trend.svg",660,352,e,"Cumulative cost trend")
+
+    # Reconcile active dependencies with retained historical controls.
+    # Active records take precedence for current dependency reporting.
+    # Preserve historical metadata without passing duplicate IDs.
+    attention_data = dict(data)
+    historical_dependencies = {
+        r["id"]: r
+        for r in program.get("retained_management_dependencies", ())
+    }
+    active_dependency_ids = {
+        r["id"] for r in data["dependencies"]
+    }
+    attention_data["dependencies"] = []
+
+    for dependency in data["dependencies"]:
+        row = dict(dependency)
+        historical = historical_dependencies.get(row["id"])
+
+        if historical:
+            for field in ("predecessor", "successor"):
+                if row[field] != historical[field]:
+                    raise ValueError(
+                        "Conflicting dependency identity: " + row["id"]
+                    )
+
+            row = {**historical, **row}
+            row["resolution"] = (
+                historical["resolution"] + " " + row["resolution"]
+            )
+
+        attention_data["dependencies"].append(row)
+
+    unmatched_retained_dependencies = [
+        r for ident, r in historical_dependencies.items()
+        if ident not in active_dependency_ids
+    ]
 
     # 04 — Management attention.
     risks = sorted(
@@ -550,18 +732,121 @@ def render(ctx):
         [r for r in events if r["activity_type"]=="Gate"],
         key=lambda r:r["baseline_end"]
     )
-    cards("exec-assurance", "Governance assurance", [
-        ("Approved artifacts", f"{approved}/{len(data['artifacts'])}", GREEN),
-        ("Completed gates",
-         f"{sum(r['status']=='Complete' for r in gates)}/{len(gates)}",
-         BLUE),
-        ("Traceability baseline",
-         "Established" if program["traceability_baselined"] else "Pending",
-         NAVY),
-        ("Execution authorization",
-         "Authorized" if program["execution_authorized"] else "Pending",
-         NAVY)
-    ], "Traceability baseline does not establish verified test coverage.")
+
+    if is_v2:
+        gate_records = {r["id"]: r for r in data["stage-gates"]}
+        lookup = {r["id"]: r for r in wbs}
+
+        def accepted(record):
+            return (
+                record["status"] in ("Approved", "Accepted", "Complete")
+                and bool(record.get("approval_date"))
+                and bool(record.get("evidence"))
+                and "pending" not in record["evidence"].lower()
+            )
+
+        def criteria_state(release, codes):
+            records = [
+                gate_records[f"{release}-G3-C{code:02d}"]
+                for code in codes
+            ]
+            if all(accepted(r) for r in records):
+                return "Accepted"
+            if any(
+                accepted(r) or r["status"] == "In Progress"
+                for r in records
+            ):
+                return "In progress"
+            return "Planned"
+
+        dimensions = [
+            "Engineering",
+            "Quality and resilience",
+            "Information security",
+            "Operational readiness",
+            "Production authorization",
+            "Production exit"
+        ]
+
+        release_states = {}
+
+        for release, suffix in (
+            ("R1", ""), ("R2", "-R2"), ("R3", "-R3")
+        ):
+            engineering = criteria_state(release, (1,2))
+            if release == "R1" and engineering == "Planned":
+                if any(num(r,"actual_hours") > 0 for r in activities):
+                    engineering = "In progress"
+
+            auth = gate_records[f"{release}-G3-AUTH"]
+            exit_row = lookup[f"WBS-035.02{suffix}"]
+
+            release_states[release] = [
+                engineering,
+                criteria_state(release, (3,5,6)),
+                criteria_state(release, (4,)),
+                criteria_state(release, (7,8)),
+                "Accepted" if accepted(auth) else "Planned",
+                "Pending evidence review"
+                if exit_row["status"] == "Complete"
+                else "In progress"
+                if exit_row["status"] == "In Progress"
+                else "Planned"
+            ]
+
+        e = [txt(20,32,"Release assurance",22,NAVY,700)]
+
+        for j, release in enumerate(("R1","R2","R3")):
+            e.append(txt(330+j*135,70,release,15,NAVY,700,"middle"))
+
+        for i, dimension in enumerate(dimensions):
+            y = 90+i*48
+            e.append(rect(
+                12,y-5,636,44,
+                WHITE if i%2==0 else "#F1F5F9","none",0
+            ))
+            e.append(txt(20,y+20,dimension,14,NAVY))
+
+            for j, release in enumerate(("R1","R2","R3")):
+                xx = 330+j*135
+                state = release_states[release][i]
+                color = GREEN if state=="Accepted" else (
+                    AMBER if state!="Planned" else SLATE
+                )
+                e.append(
+                    f'<circle cx="{xx}" cy="{y+8}" r="5" '
+                    f'fill="{color if state!="Planned" else "none"}" '
+                    f'stroke="{color}" stroke-width="2"/>'
+                )
+                e.append(txt(
+                    xx,y+28,
+                    "Evidence review" if state=="Pending evidence review" else state,
+                    10,color,400,"middle"
+                ))
+
+        e.extend([
+            txt(20,405,"G4 closure: "+
+                ("Accepted" if accepted(gate_records["G4-V2-AUTH"])
+                 else "Pending"),14,NAVY,700),
+            txt(20,428,f"Approved artifacts: {approved}/{len(data['artifacts'])}",12,SLATE),
+            txt(20,449,"Formal requirement acceptance requires release evidence.",12,SLATE),
+            txt(20,468,"Engineering progress is not production authorization.",12,SLATE)
+        ])
+
+        save("exec-assurance.svg",660,490,e,"Release assurance")
+    else:
+        cards("exec-assurance", "Governance assurance", [
+            ("Approved artifacts", f"{approved}/{len(data['artifacts'])}", GREEN),
+            ("Completed gates",
+             f"{sum(r['status']=='Complete' for r in gates)}/{len(gates)}",
+             BLUE),
+            ("Traceability baseline",
+             "Established" if program["traceability_baselined"] else "Pending",
+             NAVY),
+            ("Execution authorization",
+             "Authorized" if program["execution_authorized"] else "Pending",
+             NAVY)
+        ], "Traceability baseline does not establish verified test coverage.")
 
     def value(v):
         return v or "Not assigned"
@@ -590,7 +875,7 @@ def render(ctx):
         "",
         "### Key milestones",
         table(["Milestone / gate","Baseline","Forecast","Actual","Status"],[
-            (r["activity"],r["baseline_end"],r["forecast_end"],
+            (f"{r['id']} — {r['activity']}" if is_v2 else r["activity"],r["baseline_end"],r["forecast_end"],
              r["actual_end"] or "—",display_status(r))
             for r in sorted(events,key=lambda r:r["baseline_end"])
         ]),
@@ -606,7 +891,7 @@ def render(ctx):
         f"**Financial health:** {ctx['health']}",
         "",
         "## 04 — Management Attention",
-        *render_attention(data, ctx["engineering_issues"], asof, table),
+        *render_attention(attention_data, ctx["engineering_issues"], asof, table, retained_dependencies=unmatched_retained_dependencies),
         "### Priority risks",
         section_table(["ID","Risk","Owner","Mitigation","Due"],[
             (r["id"],r["description"],value(r["owner"]),
@@ -644,7 +929,7 @@ def render(ctx):
         "## 06 — Lifecycle & Governance Assurance",
         image("exec-assurance","Governance assurance"),
         table(["Gate","Target","Actual","Status"],[
-            (r["activity"],r["forecast_end"],r["actual_end"] or "—",
+            (f"{r['id']} — {r['activity']}" if is_v2 else r["activity"],r["forecast_end"],r["actual_end"] or "—",
              display_status(r)) for r in gates
         ]),
         f"**Formal G2 authorization:** {ctx['authorization_status']}",

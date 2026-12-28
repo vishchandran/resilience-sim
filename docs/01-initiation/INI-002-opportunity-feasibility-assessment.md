@@ -1,4 +1,8 @@
 # Enterprise Resilience Simulation Program
+
+<!-- BASELINE-V2-PRECEDENCE -->
+> **Baseline V2 — Active delivery baseline.** See [Baseline V2 — Financial and feasibility reconciliation](#baseline-v2--financial-and-feasibility-reconciliation). The approved V2 amendment takes precedence over superseded V1 dates, financial estimates, single-release sequencing and standalone Warranty or G5/G6 provisions. Original mandatory requirements, technical controls and historical approval records remain retained. Integrated publication acceptance is pending.
+
 ## Opportunity & Feasibility Assessment
 
 | Document Control | Details |
@@ -858,3 +862,156 @@ The essential local development environment has been verified. Full application-
 ---
 
 *Enterprise Resilience Simulation Program | INI-002 | Version 1.0*
+
+## Baseline V2 feasibility reconciliation — 2026-12-28
+
+Baseline V2 is the approved delivery source for the release roadmap: R1 GMT + Foundational Resilience on February 26, 2027; R2 Wire + Distributed Resilience on March 31, 2027; R3 Enterprise + Cyber Resilience on April 29, 2027; and G4 Program Closure on April 30, 2027.
+
+The approved source artifacts contain 278 WBS records and 1,119 traceability records. Their 34 roll-up rows are retained but excluded from detailed effort calculations to avoid double-counting; the reconciled detailed delivery effort is 685.5 hours. The December 27 historical control is 56.066667 hours of WBS actual effort, 25.5 hours of non-WBS actual effort and 81.566667 hours total. The V2 source detailed actual fields total 56.5 hours; the +0.433333-hour reconciliation delta is disclosed, not silently substituted. This is a schedule model, not confirmation of available owner capacity.
+
+The registered V1 funding baseline is CAD 233,000. Applying its modeled blended rate to the detailed V2 effort indicates CAD 274,932, leaving an indicative CAD 41,932 funding gap. No incremental capacity or funding is assumed. The gap remains escalated for Program Owner approval; under DEC-039, this open exposure does not change the formally approved overall GREEN health or imply risk acceptance.
+
+Engineering completion, including component or release work-package completion, is not formal requirement acceptance. Formal acceptance requires the applicable release evidence, cumulative regression, mandatory security controls, financial reconciliation, UAT/OAT, production validation, cleanup and operational handover at the release G3/G4 gates.
+
+## Baseline V2 — Approved modeled financial baseline
+
+Program Owner approval: December 28, 2026 (DEC-V2-003).
+
+| Financial control | Approved value |
+|---|---:|
+| Detailed delivery baseline | 685.5h |
+| Remaining effort at approval | 596.5h |
+| Historical actual effort | 81.566667h |
+| Forecast effort at approval | 678.066667h |
+| Historical V1 funding envelope | CAD 279,600.00 |
+| V2 modeled baseline delivery cost | CAD 274,907.92 |
+| Forecast base cost at approval | CAD 271,926.91 |
+| Approved contingency reserve | CAD 54,385.38 |
+| Approved V2 funding envelope | CAD 326,312.29 |
+| Funding increase against V1 | CAD 46,712.29 |
+
+The approved envelope uses the forecast base cost at approval
+plus a 20% contingency reserve. The existing V1 blended
+modeling rate is retained. Historical financial records remain
+unchanged.
+
+This is modeled simulation-program funding, not authorization
+of actual cash expenditure. Release baseline dates remain
+unchanged. Capacity recovery is monitored independently of
+funding approval. No additional working hours are authorized.
+
+## Baseline V2 — Financial and feasibility reconciliation
+
+### Simulation financial model
+
+The simulation financial model is hypothetical and effort-based.
+It is not actual payroll, procurement expenditure, enterprise
+implementation cost or realized business benefit.
+
+The historical V1 modeled delivery budget of CAD 233,000
+and 581-hour baseline establish the retained hourly rate.
+
+Modeled hourly rate = 233,000 / 581.
+
+The rate is retained at full calculation precision; displayed
+financial values are rounded to cents.
+
+### Approved financial position
+
+| Financial measure | CAD |
+|---|---:|
+| Historical V1 modeled delivery budget | 233,000.00 |
+| Historical V1 contingency | 46,600.00 |
+| Historical V1 funding envelope | 279,600.00 |
+| V2 modeled baseline delivery cost | 274,907.92 |
+| Modeled consumption at approval | 32,710.90 |
+| Modeled remaining delivery cost | 239,216.01 |
+| Forecast base cost at approval | 271,926.91 |
+| Approved contingency reserve | 54,385.38 |
+| Approved V2 funding envelope | 326,312.29 |
+| Funding increase from V1 | 46,712.29 |
+| Forecast saving against modeled V2 baseline | 2,981.01 |
+| Reserve utilized | 0.00 |
+
+The V2 contingency reserve is 20% of the forecast base cost
+at approval, rounded to cents. It is not automatically drawn
+when forecast effort changes.
+
+The modeled baseline delivery cost and approved funding
+envelope are distinct financial measures.
+
+### Calculation methodology
+
+| Measure | Formula |
+|---|---|
+| Modeled consumption | Recorded actual hours × historical hourly rate |
+| Remaining cost | Remaining approved hours × historical hourly rate |
+| Forecast base cost | Modeled consumption + remaining cost |
+| Baseline cost | Approved baseline hours × historical hourly rate |
+| Forecast saving | Baseline cost − forecast base cost |
+| Approved funding | Forecast base cost at approval + approved reserve |
+| Reserve available | Approved reserve − explicitly authorized utilization |
+
+### Enterprise reference benefits
+
+Enterprise reference benefits are illustrative and separate
+from simulation economics. They are not realized savings.
+
+The original hypothetical annual benefit categories are
+retained except for the separately modeled CAD 30,000
+cybersecurity benefit, which is excluded from the V2 benefit
+total. Cybersecurity scope and mandatory controls are retained.
+
+| Annual enterprise reference benefit | CAD |
+|---|---:|
+| Retained transaction revenue | 4,680 |
+| Incident response efficiency | 60,000 |
+| SLA penalty avoidance | 24,000 |
+| Customer compensation avoidance | 22,500 |
+| Investigation and reconciliation efficiency | 22,320 |
+| Total hypothetical annual gross benefit | 133,500 |
+
+| Release | Illustrative incremental annual gross benefit |
+|---|---:|
+| R1 | 57,000 |
+| R2 | 45,411 |
+| R3 | 31,089 |
+| Total | 133,500 |
+
+Release benefit allocations are illustrative, not validated
+benefit commitments. Benefits accrue only after the applicable
+capabilities are released and adopted.
+
+Benefit calculations must distinguish prevented revenue loss,
+cash avoidance and released operational capacity. Transaction
+principal is not treated as lost revenue.
+
+Enterprise investment, operating costs, adoption assumptions,
+partial-year benefit realization and the evaluation horizon
+must be independently established before an enterprise ROI
+or payback conclusion is accepted.
+
+### Simulation operating feasibility
+
+Existing local hardware, Docker and open-source components
+remain the simulation delivery basis. No additional mandatory
+hosting or licensing purchase has been identified.
+
+Incremental electricity and other operating costs are not
+quantified. Illustrative maintenance of two hours per month
+is an unvalidated operating assumption, not approved scope.
+
+The optimistic weekday capacity scenario provides 712 gross
+hours against 596.5 remaining hours. Gross headroom of 115.5
+hours does not establish release feasibility.
+
+The cumulative capacity shortfall through February is 80.5
+hours under that scenario. Holidays, future non-WBS effort,
+unresolved HOLDs and transition feasibility limit the result.
+
+No additional working hours or revised release dates have
+been authorized.
+
+Earlier single-release, standalone Warranty and superseded
+financial estimates are historical reference material and
+must not be used as the active V2 financial baseline.

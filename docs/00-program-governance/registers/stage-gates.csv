@@ -9,7 +9,39 @@ G2-C06,G2,Architecture validation strategy integrated,PLN-004 EV-001–020 plann
 G2-C07,G2,Integrated delivery and L2 investment baseline,PLN-001,Program Owner,,Complete,2026-12-14,Program Owner,Acceptance condition
 G2-C08,G2,Integrated test strategy approval,PLN-004 v1.2; owner approval recorded in planning review,Program Owner,,Complete,2026-12-14,Program Owner,Acceptance condition
 G2-C09,G2,Formal Execution authorization,G2 decision,Program Owner,,Approved,2026-12-14,Program Owner,Authorization
-G3-C01,G3,Execution closure,,Program Owner,,Not started,,Program Owner,Gate placeholder
-G4-C01,G4,Production readiness,,Program Owner,,Not started,,Program Owner,Gate placeholder
-G5-C01,G5,Production validation and Warranty entry,,Program Owner,,Not started,,Program Owner,Gate placeholder
-G6-C01,G6,Warranty closure,,Program Owner,,Not started,,Program Owner,Gate placeholder
+R1-G3-C01,R1-G3,Applicable mandatory requirements and release scope accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C02,R1-G3,"Architecture, interfaces and integrated SIT evidence accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C03,R1-G3,Cumulative regression and resilience evidence accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C04,R1-G3,Mandatory security clearance and cyber assurance accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C05,R1-G3,Performance and capacity acceptance evidence approved,Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C06,R1-G3,"UAT, OAT and financial reconciliation sign-offs accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C07,R1-G3,"Operational transition, KT, reverse KT and rollback readiness accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-C08,R1-G3,Release evidence package and all mandatory sign-offs accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-02-26,Planned,,Program Owner,Acceptance condition
+R1-G3-AUTH,R1-G3,Explicit Program Owner GO for production,Pending all mandatory release acceptance conditions,Program Owner,2027-02-26,Pending,,Program Owner,Authorization
+R2-G3-C01,R2-G3,Applicable mandatory requirements and release scope accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C02,R2-G3,"Architecture, interfaces and integrated SIT evidence accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C03,R2-G3,Cumulative regression and resilience evidence accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C04,R2-G3,Mandatory security clearance and cyber assurance accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C05,R2-G3,Performance and capacity acceptance evidence approved,Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C06,R2-G3,"UAT, OAT and financial reconciliation sign-offs accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C07,R2-G3,"Operational transition, KT, reverse KT and rollback readiness accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-C08,R2-G3,Release evidence package and all mandatory sign-offs accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-03-31,Planned,,Program Owner,Acceptance condition
+R2-G3-AUTH,R2-G3,Explicit Program Owner GO for production,Pending all mandatory release acceptance conditions,Program Owner,2027-03-31,Pending,,Program Owner,Authorization
+R3-G3-C01,R3-G3,Applicable mandatory requirements and release scope accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C02,R3-G3,"Architecture, interfaces and integrated SIT evidence accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C03,R3-G3,Cumulative regression and resilience evidence accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C04,R3-G3,Mandatory security clearance and cyber assurance accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C05,R3-G3,Performance and capacity acceptance evidence approved,Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C06,R3-G3,"UAT, OAT and financial reconciliation sign-offs accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C07,R3-G3,"Operational transition, KT, reverse KT and rollback readiness accepted",Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-C08,R3-G3,Release evidence package and all mandatory sign-offs accepted,Required evidence pending; no formal acceptance claimed,Program Owner,2027-04-29,Planned,,Program Owner,Acceptance condition
+R3-G3-AUTH,R3-G3,Explicit Program Owner GO for production,Pending all mandatory release acceptance conditions,Program Owner,2027-04-29,Pending,,Program Owner,Authorization
+G4-V2-C01,G4,All three release production exits formally accepted,Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C02,G4,All applicable mandatory requirements formally validated,Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C03,G4,All 19 resilience scenarios and required formal executions accepted,Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C04,G4,"Independent technical, business and financial recovery evidence accepted",Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C05,G4,Mandatory security clearance and cybersecurity recovery assurance accepted,Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C06,G4,"Financial integrity, reconciliation and unresolved outcomes reconciled",Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C07,G4,"Operational ownership, handover and permissible residual risks accepted",Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-C08,G4,"Final governance, evidence archive and lessons learned accepted",Required closure evidence pending,Program Owner,2027-04-30,Planned,,Program Owner,Acceptance condition
+G4-V2-AUTH,G4,Explicit Program Owner consolidated program closure approval,Pending all mandatory closure conditions,Program Owner,2027-04-30,Pending,,Program Owner,Authorization

@@ -34,11 +34,18 @@ def cell(value):
     )
 
 
-def collect(data, engineering, asof):
+def collect(data, engineering, asof, retained_dependencies=()):
     """Select approved controls linked to unresolved source records."""
 
     wbs = {r["id"]: r for r in data["wbs"]}
     deps = {r["id"]: r for r in data["dependencies"]}
+
+    for retained in retained_dependencies:
+        if retained["id"] in deps:
+            raise ValueError(
+                "Duplicate retained dependency: " + retained["id"]
+            )
+        deps[retained["id"]] = retained
 
     issues = {
         r["ID"]: r for r in engineering
@@ -183,11 +190,21 @@ def collect(data, engineering, asof):
                 ))
 
             exposures.append((
-                dep["required_date"],
+                dep.get(
+                    "current_successor_baseline_start",
+                    dep["required_date"]
+                ),
                 ref,
                 dep["predecessor"] + " → " + dep["successor"],
                 succ["activity"],
-                row["rationale"]
+                row["rationale"] + (
+                    " Original dependency exposure: "
+                    + dep["original_required_date"]
+                    + ". Current successor baseline: "
+                    + dep["current_successor_baseline_start"]
+                    + ". Direct dependency restored; technical acceptance remains outstanding."
+                    if "original_required_date" in dep else ""
+                )
             ))
 
     return {
@@ -197,8 +214,12 @@ def collect(data, engineering, asof):
     }
 
 
-def render_attention(data, engineering, asof, table):
-    result = collect(data, engineering, asof)
+def render_attention(
+    data, engineering, asof, table, retained_dependencies=()
+):
+    result = collect(
+        data, engineering, asof, retained_dependencies
+    )
 
     def rows(items):
         return [tuple(cell(v) for v in item) for item in items]

@@ -1,0 +1,5 @@
+id,gate,criterion,evidence,owner,due_date,status,approval_date,authority,record_type
+G3-C01,G3,Execution closure,,Program Owner,,Not started,,Program Owner,Gate placeholder
+G4-C01,G4,Production readiness,,Program Owner,,Not started,,Program Owner,Gate placeholder
+G5-C01,G5,Production validation and Warranty entry,,Program Owner,,Not started,,Program Owner,Gate placeholder
+G6-C01,G6,Warranty closure,,Program Owner,,Not started,,Program Owner,Gate placeholder
