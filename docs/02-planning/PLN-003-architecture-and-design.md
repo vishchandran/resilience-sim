@@ -5179,3 +5179,9 @@ Historical v0.2 approval above is not current publication evidence. CON-01 consi
 ##### SSC-19 feasibility disposition — December 13, 2026
 
 Program Owner accepted standard GitHub-hosted runners for the simulation. Runner-wide egress enforcement is not established. Use pinned dependencies/actions, network-disabled build/test steps where feasible, separate publishing permissions, independent artifact verification and no production credentials in build jobs. No self-hosted runner or additional cloud infrastructure. Validate isolation and release controls in WBS-025.05 and EV-018; AR-017 remains at current score 20 until evidence supports reassessment.
+
+### Baseline V2 architecture implementation alignment — 2026-12-28
+
+The architecture remains aligned to the approved V2 release sequence: GMT and foundational resilience in R1, Wire and distributed resilience in R2, and enterprise/cyber resilience in R3. Existing service ownership, identity boundaries, financial posting lifecycle, unknown-outcome handling, cumulative regression and mandatory security controls remain unchanged. V2 WBS activation changes delivery sequencing and traceability coverage; it does not authorize a design waiver or treat component completion as formal architecture or requirement acceptance.
+
+Release-specific G3 evidence must demonstrate the applicable architecture, security, recovery, financial reconciliation, production validation and cleanup controls before authorization. Unvalidated capacity remains an explicit architecture delivery risk, not an assumed platform capability.

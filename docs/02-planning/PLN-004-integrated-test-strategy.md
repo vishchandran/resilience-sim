@@ -202,3 +202,9 @@ Planned checks only; no execution evidence claimed. WBS forecast windows define 
 | EV-018 | DevOps / Security | WBS-025.01;WBS-025.03;WBS-025.04;WBS-030.11 | Untrusted release blocked; independent verification and suspension demonstrated |
 | EV-019 | Database / Security | WBS-024.05;WBS-030.10 | Trusted restoration and acknowledged transaction reconstruction reconcile |
 | EV-020 | Security / Recovery | WBS-024.04;WBS-026.04;WBS-030.09 | Independent security monitoring and clearance; unknown readiness blocks recovery |
+
+## Baseline V2 integrated acceptance implementation — 2026-12-28
+
+The V2 test plan is release-gated and cumulative. R1, R2 and R3 each require applicable SIT, resilience, security, performance/capacity, UAT, OAT, financial reconciliation, traceability and regression evidence; later releases repeat prior applicable coverage rather than replacing it. G3 authorization is release-specific and G4 requires consolidated closure evidence.
+
+The test catalogue retains mandatory controls, original requirements, production validation, simulation-tool cleanup and operational handover. Engineering/component test success is evidence input only; it does not constitute formal requirement acceptance. Formal acceptance is recorded only after independent evidence and the authorized release gate review.

@@ -7,3 +7,5 @@ PLN-003,Architecture & Design,1.1,02,Program Owner,2026-12-14,Approved,docs/02-p
 PLN-004,Integrated Test Strategy,1.2,02,Program Owner,2026-12-13,Approved,docs/02-planning/PLN-004-integrated-test-strategy.md
 PLN-005,TPMO Exception Register,1.0,02,Program Owner,2026-12-10,Approved,docs/02-planning/PLN-005-tpmo-exception-register.md
 GOV-001,Governance Command Centre,2.0,00,Program Owner,2026-12-14,Approved,docs/00-program-governance/GOV-001-command-centre.md
+BASE-V2-WBS,Baseline V2 WBS monthly releases,2.0,02,Program Owner,2026-12-28,Approved source,docs/00-program-governance/baselines/v2/Baseline-V2-WBS-monthly-releases.csv
+BASE-V2-TRACE,Baseline V2 traceability,2.0,02,Program Owner,2026-12-28,Approved source,docs/00-program-governance/baselines/v2/Baseline-V2-traceability-final.csv

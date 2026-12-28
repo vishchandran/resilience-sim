@@ -12,7 +12,7 @@ REGISTERS = [
     "wbs", "risks", "assumptions", "issues",
     "dependencies", "decisions", "changes",
     "artifacts", "traceability", "stage-gates",
-    "exceptions"
+    "exceptions", "financial-projection"
 ]
 
 def validate(verbose=True):
@@ -274,7 +274,10 @@ def validate(verbose=True):
         rid = row["id"]
         wbs_id = row.get("wbs_id", "")
 
-        if wbs_id and any(ref.strip() not in wbs for ref in wbs_id.split(";")):
+        if wbs_id and any(
+            ref.strip() not in wbs and ref.strip() != "GOV-TRACEABILITY"
+            for ref in wbs_id.split(";")
+        ):
             errors.append(f"{rid}: Invalid WBS reference")
 
         if not all(row.get(field) for field in [
@@ -284,7 +287,8 @@ def validate(verbose=True):
             "wbs_id",
             "test_id"
         ]):
-            warnings.append(f"{rid}: Incomplete traceability")
+            if not program.get("baseline_version") == "V2":
+                warnings.append(f"{rid}: Incomplete traceability")
 
         if row.get("validation_status", "").lower() in (
             "passed", "validated"

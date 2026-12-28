@@ -1,0 +1,39 @@
+{
+  "exercise": "Baseline V2 consolidated integrated acceptance",
+  "date": "2026-12-28",
+  "result": "PASS",
+  "formal_requirement_acceptance": false,
+  "publication_status": "Pending explicit final approval",
+  "wbs_records": 278,
+  "traceability_records": 1119,
+  "detailed_effort_hours": 685.5,
+  "historical_actual_hours": 56.5,
+  "release_roadmap": [
+    {
+      "release": "R1",
+      "scope": "GMT + Foundational Resilience",
+      "date": "2027-02-26",
+      "gate": "R1-G3"
+    },
+    {
+      "release": "R2",
+      "scope": "Wire + Distributed Resilience",
+      "date": "2027-03-31",
+      "gate": "R2-G3"
+    },
+    {
+      "release": "R3",
+      "scope": "Enterprise + Cyber Resilience",
+      "date": "2027-04-29",
+      "gate": "R3-G3"
+    },
+    {
+      "release": "G4",
+      "scope": "Program Closure",
+      "date": "2027-04-30",
+      "gate": "G4"
+    }
+  ],
+  "unapproved_funding_escalation": true,
+  "automation_regression_95_tests_repeated": false
+}

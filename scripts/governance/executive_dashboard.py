@@ -99,6 +99,14 @@ def render(ctx):
 
     reporting_notes = []
 
+    if program.get("baseline_version") == "V2":
+        reporting_notes.append(
+            "**Baseline V2 reconciliation:** 278 WBS records and 1,119 traceability records are active. "
+            "Calculations use detailed activities only (685.5h); 34 roll-up rows are retained but excluded "
+            "from totals. Formal requirement acceptance remains pending release-gate evidence. "
+            "Capacity/funding exposure is unapproved and escalated in `registers/financial-projection.csv`."
+        )
+
     for r in held_events:
         hold_note = r["schedule_note"].split("HOLD:", 1)[1].strip()
         reporting_notes.append(

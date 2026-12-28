@@ -646,15 +646,18 @@ print(f"Source records: {sum(map(len, data.values()))}")
 
 # GOV001 LIVE EXTENSION
 
-extra = ["daily-tasks","daily-capacity","financial-baseline","cost-tracker","contingency","planned-checks","machine-workload"]
+extra = ["daily-tasks","daily-capacity","financial-baseline","financial-projection","cost-tracker","contingency","planned-checks","machine-workload"]
 for n in extra: data[n]=load(n)
 base_cost=sum(float(r["amount"]) for r in data["financial-baseline"] if r["id"] in ("FIN-1","FIN-2","FIN-3"))
 reserve=46600
 baseline_effort = sum(
-    float(r["baseline_hours"] or 0) for r in data["wbs"]
+    float(r["baseline_hours"] or 0)
+    for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"])
 )
-actual_effort = sum(
-    float(r["actual_hours"] or 0) for r in data["daily-tasks"]
+actual_effort = (
+    sum(float(r["actual_hours"] or 0) for r in delivery_rows)
+    if program.get("baseline_version") == "V2" else
+    sum(float(r["actual_hours"] or 0) for r in data["daily-tasks"])
 )
 modeled_rate = base_cost / baseline_effort if baseline_effort else 0
 
@@ -693,8 +696,8 @@ spent = sum(
 )
 drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
 _require_condition((0 <= drawn <= reserve), None)
-hours=sum(float(r["baseline_hours"] or 0) for r in data["wbs"])
-remaining=sum(float(r["remaining_hours"] or 0) for r in data["wbs"])
+hours=sum(float(r["baseline_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
+remaining=sum(float(r["remaining_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
 non_wbs_remaining = sum(
     float(r["remaining_hours"] or 0)
     for r in data["daily-tasks"]
@@ -704,6 +707,8 @@ non_wbs_remaining = sum(
 md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g}h; actual: {actual_effort:g}h; remaining WBS: {remaining:g}h; remaining non-WBS: {non_wbs_remaining:g}h; forecast: {actual_effort+remaining+non_wbs_remaining:g}h.", "", f"Base budget: ${base_cost:,.0f}; modeled consumption: ${spent:,.0f}; remaining: ${base_cost-spent:,.0f}. Central reserve retained: ${reserve-drawn:,.0f}.", "", f"Modeled blended rate: ${modeled_rate:,.2f}/h; forecast base cost: ${(actual_effort+remaining+non_wbs_remaining)*modeled_rate:,.0f}; forecast saving: ${base_cost-(actual_effort+remaining+non_wbs_remaining)*modeled_rate:,.0f}.", "", "![Program financial performance](assets/cost-burndown.svg)", "", "### Daily tasks", "", table(["Date","Task","WBS","Status"],[(r["date"],r["task"],r["wbs_id"],r["status"]) for r in sorted(data["daily-tasks"],key=lambda r:r["date"],reverse=True)[:10]]) if data["daily-tasks"] else "No execution tasks recorded; G2 pending.", "", "### Additional registers", ""]
 for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
 md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
+if program.get("baseline_version") == "V2":
+    md2 += ["", "### Baseline V2 reconciliation", "", "Calculations use detailed WBS activities only; roll-up rows are retained but excluded from totals to prevent double-counting. Formal requirement acceptance remains pending release-gate evidence. See [V2 financial projection](registers/financial-projection.csv) for the unapproved funding/capacity escalation."]
 with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
 points=[(0,base_cost)]; running=base_cost
 for d in sorted({r["date"] for r in data["cost-tracker"]}):

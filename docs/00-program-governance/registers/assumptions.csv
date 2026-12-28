@@ -6,3 +6,5 @@ ASM-004,Selected technology stack requires no additional licensing expenditure,A
 ASM-005,Synthetic payment dependencies represent required failure scenarios,Reduced scenario validity,Integrated test design,Program Owner,,Open,
 ASM-006,Hypothetical financial benefits support the simulated business case,Reduced projected ROI,L2 financial assessment,Program Owner,,Open,
 ASM-007,Logical regional isolation supports intended resilience experiments,Reduced resilience validation coverage,Regional failure testing,Program Owner,,Open,
+ASM-V2-001,Detailed V2 effort of 685.5h can be delivered by the available human capacity through 2027-04-30,Release dates or scope require rebaseline,Owner capacity confirmation and release-by-release actuals,Program Owner,2026-12-29,Open,Unapproved capacity assumption escalated in financial-projection.csv
+ASM-V2-002,"Existing registered funding of CAD 233,000 is sufficient for the detailed V2 effort",Funding gap or scope/schedule rebaseline,Program Owner funding decision,Program Owner,2026-12-29,Open,"Indicative gap CAD 41,932; no funding assumed"

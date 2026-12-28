@@ -1035,3 +1035,9 @@ Cyber amendment: eight new conceptual SVGs require desktop/mobile visual inspect
 | 1.1 | 2026-12-10 | PA-001: approved financial posting, lifecycle, recovery, durability, Warranty, security, acceptance, traceability and business context amendments; engineering evidence pending |
 | 1.2 | 2026-12-13 | Approved cybersecurity requirements and consolidation approach; artifact review and cross-baseline reconciliation pending |
 | 1.3 | 2026-12-13 | Program Owner approved CYB-11, SSC-15–22, CYAC-02 update and CYAC-16–17; 19 scenarios and 57 formal executions. Individual traceability, delivery rebaseline and engineering validation pending; desktop/mobile visual review deferred. |
+
+### Baseline V2 requirements governance — 2026-12-28
+
+The approved V2 traceability artifact is active without retiring or weakening any original requirement. Its 1,119 records are mapped to R1, R2 and R3 release gates and retain candidate engineering/validation WBS, applicability review, formal test status and release evidence fields. `Not Run` remains a valid status until formal evidence exists.
+
+Release acceptance is cumulative: R1 and R2 carry forward applicable prior scope and regression; R3 adds enterprise and cyber resilience. Mandatory security, financial-integrity, recovery, reconciliation, production validation, cleanup and operational handover controls remain compulsory. Engineering completion is expressly not requirement acceptance.

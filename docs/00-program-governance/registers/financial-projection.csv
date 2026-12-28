@@ -1,0 +1,7 @@
+id,metric,value,unit,basis,status,owner,approval_ref
+PROJ-V2-001,Raw approved V2 source effort,1298,hours,All 278 source rows; includes 34 roll-up rows,Reconciled,Program Owner,Baseline V2 artifact
+PROJ-V2-002,Detailed V2 delivery effort,685.5,hours,244 non-roll-up WBS records used by calculations,Reconciled,Program Owner,Baseline V2 artifact
+PROJ-V2-003,Historical actual effort preserved,56.5,hours,V2 source actual effort on detailed activities,Reconciled,Program Owner,Baseline V2 artifact
+PROJ-V2-004,Approved funding currently registered,233000,CAD,FIN-1 through FIN-3,Approved historical baseline,Program Owner,V1 financial baseline
+PROJ-V2-005,Indicative V2 funding at existing blended rate,274932,CAD,685.5h × CAD 401.07/h; modeled only,Unapproved — escalate,Program Owner,Requires funding decision
+PROJ-V2-006,Indicative funding gap,41932,CAD,Modeled V2 requirement less approved registered funding,Unapproved — escalate,Program Owner,Requires funding decision

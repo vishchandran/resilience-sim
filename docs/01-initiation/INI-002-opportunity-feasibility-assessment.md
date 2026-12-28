@@ -858,3 +858,13 @@ The essential local development environment has been verified. Full application-
 ---
 
 *Enterprise Resilience Simulation Program | INI-002 | Version 1.0*
+
+## Baseline V2 feasibility reconciliation — 2026-12-28
+
+Baseline V2 is the approved delivery source for the release roadmap: R1 GMT + Foundational Resilience on February 26, 2027; R2 Wire + Distributed Resilience on March 31, 2027; R3 Enterprise + Cyber Resilience on April 29, 2027; and G4 Program Closure on April 30, 2027.
+
+The approved source artifacts contain 278 WBS records and 1,119 traceability records. Their 34 roll-up rows are retained but excluded from detailed effort calculations to avoid double-counting; the reconciled detailed delivery effort is 685.5 hours and historical actuals are preserved at 56.5 hours. This is a schedule model, not confirmation of available owner capacity.
+
+The registered V1 funding baseline is CAD 233,000. Applying its modeled blended rate to the detailed V2 effort indicates CAD 274,932, leaving an indicative CAD 41,932 funding gap. No incremental capacity or funding is assumed. The gap is escalated for Program Owner approval and keeps the governance status AMBER until resolved.
+
+Engineering completion, including component or release work-package completion, is not formal requirement acceptance. Formal acceptance requires the applicable release evidence, cumulative regression, mandatory security controls, financial reconciliation, UAT/OAT, production validation, cleanup and operational handover at the release G3/G4 gates.

@@ -115,3 +115,11 @@ Delivery baseline approved December 14, 2026. G2 authorizes Execution. Dynamic s
 Acceptance requires all 19 resilience scenarios, mandatory requirement coverage, independent technical, business, financial and security recovery evidence, financial integrity, security clearance and operational readiness at the applicable gates. Production validation and simulation removal precede the mandatory Warranty period; closure requires accepted stability and operational handover.
 
 **Approval:** Program Owner, December 14, 2026 — approved delivery and financial baseline.
+
+### 8. Baseline V2 release implementation — 2026-12-28
+
+The approved Baseline V2 WBS and traceability artifacts are activated in GOV-001. The release roadmap is R1 — GMT + Foundational Resilience (February 26, 2027), R2 — Wire + Distributed Resilience (March 31, 2027), R3 — Enterprise + Cyber Resilience (April 29, 2027), and G4 — Program Closure (April 30, 2027).
+
+All 278 WBS records remain available, including roll-ups and historical actual fields. Governance calculations use the 216 detailed activities and 685.5 hours; the raw 1,298-hour source total is disclosed separately because it includes 612.5 hours repeated in 34 roll-up rows. The plan retains all mandatory security controls, original requirements, release-specific cumulative regression, G3 authorization, production validation, cleanup and operational handover.
+
+Capacity and funding are not inferred from the schedule. The active projection register records the unapproved capacity/funding exposure: CAD 233,000 currently registered versus CAD 274,932 indicative V2 effort at the existing blended rate. Program Owner approval is required before publication or any commitment to additional funding. WBS execution may continue only where dependencies and existing authorizations permit.

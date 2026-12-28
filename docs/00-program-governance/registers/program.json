@@ -1,12 +1,12 @@
 {
   "program": "Enterprise Resilience Simulation Program",
-  "governance_version": "1.0",
-  "reporting_date": "2026-12-27",
+  "governance_version": "2.0",
+  "reporting_date": "2026-12-28",
   "owner": "Program Owner",
-  "overall_rag": "GREEN",
-  "current_phase": "03 — Execution",
-  "previous_gate": "G2 — Approved",
-  "next_gate": "G3 — Execution closure",
+  "overall_rag": "AMBER",
+  "current_phase": "03 \u2014 Execution",
+  "previous_gate": "G2 \u2014 Approved",
+  "next_gate": "R1-G3 \u2014 Release 1 production authorization",
   "execution_authorized": true,
   "wbs_baselined": true,
   "traceability_baselined": true,
@@ -41,5 +41,42 @@
       "name": "Warranty",
       "status": "Pending"
     }
-  ]
+  ],
+  "baseline_version": "V2",
+  "baseline_source_commit": "14a0172724431eaac06a8d62fcbfd37faa100853",
+  "baseline_publication_status": "Pending explicit final approval",
+  "formal_requirement_acceptance": false,
+  "release_roadmap": [
+    {
+      "release": "R1",
+      "scope": "GMT + Foundational Resilience",
+      "date": "2027-02-26",
+      "gate": "R1-G3"
+    },
+    {
+      "release": "R2",
+      "scope": "Wire + Distributed Resilience",
+      "date": "2027-03-31",
+      "gate": "R2-G3"
+    },
+    {
+      "release": "R3",
+      "scope": "Enterprise + Cyber Resilience",
+      "date": "2027-04-29",
+      "gate": "R3-G3"
+    },
+    {
+      "release": "G4",
+      "scope": "Program Closure",
+      "date": "2027-04-30",
+      "gate": "G4"
+    }
+  ],
+  "calculation_policy": {
+    "raw_source_effort_hours": 1298.0,
+    "detailed_activity_effort_hours": 685.5,
+    "detailed_records_used_for_calculation": 244,
+    "rollup_rows_excluded_from_totals": 34,
+    "actuals_preserved_from_v2_source": true
+  }
 }

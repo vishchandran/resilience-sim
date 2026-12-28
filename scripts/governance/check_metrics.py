@@ -75,8 +75,10 @@ assert all(
     r["date"] <= program["reporting_date"] for r in tasks
 ), "Daily actuals exceed reporting cutoff"
 
-actual = sum(
-    num(r, "actual_hours") for r in tasks
+actual = (
+    sum(num(r, "actual_hours") for r in leaves)
+    if program.get("baseline_version") == "V2" else
+    sum(num(r, "actual_hours") for r in tasks)
 )
 
 remaining_wbs = sum(
