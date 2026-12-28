@@ -12,7 +12,7 @@ REGISTERS = [
     "wbs", "risks", "assumptions", "issues",
     "dependencies", "decisions", "changes",
     "artifacts", "traceability", "stage-gates",
-    "exceptions", "financial-projection"
+    "exceptions", "financial-projection", "baseline-v2-reconciliation"
 ]
 
 def validate(verbose=True):

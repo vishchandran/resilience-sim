@@ -106,6 +106,12 @@ def render(ctx):
             "from totals. Formal requirement acceptance remains pending release-gate evidence. "
             "Capacity/funding exposure is unapproved and escalated in `registers/financial-projection.csv`."
         )
+        reporting_notes.append(
+            "**December 27 historical controls:** 56.0667h WBS actual + 25.5h non-WBS actual = "
+            "81.5667h total. The V2 source detailed actual fields total 56.5h (+0.4333h disclosed "
+            "reconciliation delta); approved V2 candidate remaining effort is 595h, while the "
+            "mechanical source-row derivation is 596.5h (+1.5h disclosed delta)."
+        )
 
     for r in held_events:
         hold_note = r["schedule_note"].split("HOLD:", 1)[1].strip()

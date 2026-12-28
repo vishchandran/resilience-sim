@@ -4,11 +4,13 @@
 **Published V1 source:** `14a0172724431eaac06a8d62fcbfd37faa100853`  
 **Automation checkpoint retained:** `eed9715d4f97f1d15bb31fe92042a495cfede05`  
 **Implementation status:** Ready for explicit final publication approval; not merged.
+**Overall program health:** GREEN under DEC-039; open risks, issues, HOLDs and security restrictions remain in force.
 
 ## Delivered change
 
 - Activated the approved 278-record WBS and 1,119-record traceability source artifacts.
 - Preserved source actuals and calculation fields; detailed calculations use 244 non-roll-up WBS records / 685.5 hours and exclude 34 duplicated roll-up rows.
+- Reconciled December 27 controls: 56.066667h WBS actual, 25.5h non-WBS actual, 81.566667h total actual, and 595h approved candidate remaining effort.
 - Updated INI-002, PLN-001, PLN-002, PLN-003 and PLN-004 with the V2 release, acceptance and control decisions.
 - Generated the compact six-section GOV-001 executive dashboard.
 - Archived superseded V1 dependencies, planned checks and stage gates with historical evidence and approvals.
@@ -35,7 +37,7 @@
 
 ## Decision required before publication
 
-The registered funding baseline is CAD 233,000. The detailed V2 effort models CAD 274,932 at the existing blended rate, an indicative CAD 41,932 gap. Capacity and funding are not assumed. Approve additional funding, approve a scope/resequence change, or confirm an alternative capacity/funding basis before publication. Current program RAG is AMBER.
+The registered funding baseline is CAD 233,000. The detailed V2 effort models CAD 274,932 at the existing blended rate, an indicative CAD 41,932 gap. Capacity and funding are not assumed. This exposure remains open and is not risk acceptance; the formally approved overall program health remains GREEN under DEC-039.
 
 ## Approval request
 

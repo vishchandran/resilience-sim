@@ -7,7 +7,14 @@
   "wbs_records": 278,
   "traceability_records": 1119,
   "detailed_effort_hours": 685.5,
-  "historical_actual_hours": 56.5,
+  "historical_wbs_actual_hours_dec27": 56.066667,
+  "historical_non_wbs_actual_hours_dec27": 25.5,
+  "historical_total_actual_hours_dec27": 81.566667,
+  "source_v2_detailed_actual_hours": 56.5,
+  "actual_reconciliation_delta_hours": 0.433333,
+  "approved_v2_candidate_remaining_hours": 595.0,
+  "mechanically_derived_source_remaining_hours": 596.5,
+  "remaining_reconciliation_delta_hours": 1.5,
   "release_roadmap": [
     {
       "release": "R1",

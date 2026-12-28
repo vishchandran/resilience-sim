@@ -41,7 +41,7 @@ names = [
     "wbs", "risks", "assumptions", "issues",
     "dependencies", "decisions", "changes",
     "artifacts", "traceability", "stage-gates",
-    "exceptions"
+    "exceptions", "daily-tasks"
 ]
 
 data = {name: load(name) for name in names}
@@ -333,12 +333,16 @@ earned_effort = sum(
     for r in delivery_rows
 )
 
-actual_effort = sum(
-    number(r, "actual_hours") for r in delivery_rows
+actual_effort = (
+    sum(number(r, "actual_hours") for r in data["daily-tasks"] if r["wbs_id"].strip())
+    if program.get("baseline_version") == "V2" else
+    sum(number(r, "actual_hours") for r in delivery_rows)
 )
 
-remaining_effort = sum(
-    number(r, "remaining_hours") for r in delivery_rows
+remaining_effort = (
+    float(program["calculation_policy"]["approved_v2_candidate_remaining_hours"])
+    if program.get("baseline_version") == "V2" else
+    sum(number(r, "remaining_hours") for r in delivery_rows)
 )
 
 completed_count = sum(
@@ -646,7 +650,7 @@ print(f"Source records: {sum(map(len, data.values()))}")
 
 # GOV001 LIVE EXTENSION
 
-extra = ["daily-tasks","daily-capacity","financial-baseline","financial-projection","cost-tracker","contingency","planned-checks","machine-workload"]
+extra = ["daily-tasks","daily-capacity","financial-baseline","financial-projection","baseline-v2-reconciliation","cost-tracker","contingency","planned-checks","machine-workload"]
 for n in extra: data[n]=load(n)
 base_cost=sum(float(r["amount"]) for r in data["financial-baseline"] if r["id"] in ("FIN-1","FIN-2","FIN-3"))
 reserve=46600
@@ -655,7 +659,7 @@ baseline_effort = sum(
     for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"])
 )
 actual_effort = (
-    sum(float(r["actual_hours"] or 0) for r in delivery_rows)
+    sum(float(r["actual_hours"] or 0) for r in data["daily-tasks"] if r["wbs_id"].strip())
     if program.get("baseline_version") == "V2" else
     sum(float(r["actual_hours"] or 0) for r in data["daily-tasks"])
 )
@@ -697,7 +701,7 @@ spent = sum(
 drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
-remaining=sum(float(r["remaining_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
+remaining=(float(program["calculation_policy"]["approved_v2_candidate_remaining_hours"]) if program.get("baseline_version") == "V2" else sum(float(r["remaining_hours"] or 0) for r in data["wbs"]))
 non_wbs_remaining = sum(
     float(r["remaining_hours"] or 0)
     for r in data["daily-tasks"]

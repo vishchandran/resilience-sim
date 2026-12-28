@@ -10,6 +10,7 @@
 **Next gate:** R1-G3 — Release 1 production authorization
 
 **Baseline V2 reconciliation:** 278 WBS records and 1,119 traceability records are active. Calculations use detailed activities only (685.5h); 34 roll-up rows are retained but excluded from totals. Formal requirement acceptance remains pending release-gate evidence. Capacity/funding exposure is unapproved and escalated in `registers/financial-projection.csv`.
+**December 27 historical controls:** 56.0667h WBS actual + 25.5h non-WBS actual = 81.5667h total. The V2 source detailed actual fields total 56.5h (+0.4333h disclosed reconciliation delta); approved V2 candidate remaining effort is 595h, while the mechanical source-row derivation is 596.5h (+1.5h disclosed delta).
 
 ## 02 — Delivery & Schedule Performance
 ![Integrated effort](assets/exec-effort.svg)
@@ -302,6 +303,7 @@ Criticality and usable resource float remain pending validation; no inferred cri
 - [Artifacts](registers/artifacts.csv)
 - [Assumptions](registers/assumptions.csv)
 - [Changes](registers/changes.csv)
+- [daily-tasks](registers/daily-tasks.csv)
 - [Decisions](registers/decisions.csv)
 - [Dependencies](registers/dependencies.csv)
 - [Wbs](registers/wbs.csv)
@@ -311,10 +313,10 @@ Criticality and usable resource float remain pending validation; no inferred cri
 - [Stage Gates](registers/stage-gates.csv)
 - [Traceability](registers/traceability.csv)
 - [financial-projection](registers/financial-projection.csv)
+- [baseline-v2-reconciliation](registers/baseline-v2-reconciliation.csv)
 - [contingency](registers/contingency.csv)
 - [cost-tracker](registers/cost-tracker.csv)
 - [daily-capacity](registers/daily-capacity.csv)
-- [daily-tasks](registers/daily-tasks.csv)
 - [financial-baseline](registers/financial-baseline.csv)
 - [machine-workload](registers/machine-workload.csv)
 - [planned-checks](registers/planned-checks.csv)

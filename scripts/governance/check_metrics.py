@@ -76,13 +76,15 @@ assert all(
 ), "Daily actuals exceed reporting cutoff"
 
 actual = (
-    sum(num(r, "actual_hours") for r in leaves)
+    sum(num(r, "actual_hours") for r in tasks if r["wbs_id"].strip())
     if program.get("baseline_version") == "V2" else
     sum(num(r, "actual_hours") for r in tasks)
 )
 
-remaining_wbs = sum(
-    num(r, "remaining_hours") for r in leaves
+remaining_wbs = (
+    float(program["calculation_policy"]["approved_v2_candidate_remaining_hours"])
+    if program.get("baseline_version") == "V2" else
+    sum(num(r, "remaining_hours") for r in leaves)
 )
 
 remaining_non_wbs = sum(
