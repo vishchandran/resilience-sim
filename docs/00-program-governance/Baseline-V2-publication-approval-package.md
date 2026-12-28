@@ -1,8 +1,8 @@
 # Baseline V2 Publication Approval Package
 
-**Branch:** `feat/baseline-v2`  
-**Published V1 source:** `14a0172724431eaac06a8d62fcbfd37faa100853`  
-**Automation checkpoint retained:** `eed9715d4f97f1d15bb31fe92042a495cfede05`  
+**Branch:** `feat/baseline-v2`
+**Published V1 source:** `14a0172724431eaac06a8d62fcbfd37faa100853`
+**Automation checkpoint retained:** `eed9715d4f97f1d15bb31fe92042a495cfede05`
 **Implementation status:** Ready for explicit final publication approval; not merged.
 **Overall program health:** GREEN under DEC-039; open risks, issues, HOLDs and security restrictions remain in force.
 
