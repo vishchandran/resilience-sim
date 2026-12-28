@@ -173,3 +173,7 @@ subprocess.run(
     [sys.executable, "scripts/governance/check_metrics.py"],
     check=True
 )
+subprocess.run(
+    [sys.executable, "scripts/governance/check_management_attention.py"],
+    check=True
+)

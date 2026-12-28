@@ -21,13 +21,13 @@ DEP-0019,WBS-003.03,WBS-003.04,FS technical,0,2026-12-18,2026-12-18,WS05,Propose
 DEP-0020,WBS-001.05,WBS-004.01,FS technical,0,2026-12-18,2026-12-18,WS06,Proposed,Derived from WBS
 DEP-0021,WBS-003.04,WBS-004.01,FS resource sequence,0,2026-12-18,2026-12-18,WS06,Proposed,Derived from WBS
 DEP-0022,WBS-004.01,WBS-004.02,FS technical,0,2026-12-21,2026-12-21,WS06,Proposed,Derived from WBS
-DEP-0023,WBS-004.02,WBS-004.03,FS technical,0,2026-12-21,2026-12-21,WS06,Proposed,Derived from WBS
+DEP-0023,WBS-004.02,WBS-004.03,FS technical,0,2026-12-21,2026-12-21,WS06,Proposed,Derived from WBS; DEC-035: predecessor remains blocked pending upstream observability image qualification. No acceptance waiver.
 DEP-0024,WBS-001.05,WBS-005.01,FS technical,0,2026-12-21,2026-12-21,WS10,Proposed,Derived from WBS
 DEP-0025,WBS-002.05,WBS-005.01,FS technical,0,2026-12-21,2026-12-21,WS10,Proposed,Derived from WBS
-DEP-0026,WBS-004.03,WBS-005.01,FS technical,0,2026-12-21,2026-12-21,WS10,Proposed,Derived from WBS; DEC-027: WBS-005 component feasibility accepted on 2026-12-23. WBS-004.03 residual validation remains outstanding. Original dependency retained; no integrated acceptance or dependency waiver
+DEP-0026,WBS-004.03,WBS-005.01,FS technical,0,2026-12-21,2026-12-21,WS10,Proposed,Derived from WBS; DEC-027: WBS-005 component feasibility accepted on 2026-12-23. WBS-004.03 residual validation remains outstanding. Original dependency retained; no integrated acceptance or dependency waiver; Dec 27: residual observability validation remains outstanding; DEC-027 component acceptance unchanged.
 DEP-0027,WBS-005.01,WBS-005.02,FS technical,0,2026-12-22,2026-12-22,WS10,Proposed,Derived from WBS
 DEP-0028,WBS-005.02,WBS-005.03,FS technical,0,2026-12-22,2026-12-22,WS10,Proposed,Derived from WBS
-DEP-0029,WBS-005.03,LIFE-M1,FS technical,0,2026-12-22,2026-12-22,Program Owner,Proposed,Derived from WBS
+DEP-0029,WBS-005.03,LIFE-M1,FS technical,0,2026-12-22,2026-12-22,Program Owner,Proposed,Derived from WBS; WBS-005.03 component predecessor complete; LIFE-M1 acceptance remains on HOLD pending foundation recovery and residual validation.
 DEP-0030,LIFE-M1,WBS-006.01,FS technical,0,2026-12-22,2026-12-22,WS04,Proposed,DEC-025 / EXC-010: Program Owner authorized conditional sequencing of independent WBS-006 activities. Original dependency retained. LIFE-M1 remains open; no mandatory acceptance waiver.
 DEP-0031,WBS-001.05,WBS-006.01,FS technical,0,2026-12-22,2026-12-22,WS04,Proposed,Derived from WBS
 DEP-0032,WBS-005.03,WBS-006.01,FS technical,0,2026-12-22,2026-12-22,WS04,Proposed,Derived from WBS
@@ -37,11 +37,11 @@ DEP-0035,WBS-006.03,WBS-006.04,FS technical,0,2026-12-24,2026-12-24,WS04,Propose
 DEP-0036,WBS-006.04,WBS-006.05,FS technical,0,2026-12-24,2026-12-24,WS04,Proposed,Derived from WBS
 DEP-0037,WBS-003.04,WBS-007.01,FS technical,0,2026-12-25,2026-12-25,WS03,Proposed,Derived from WBS; DEC-029: WBS-003.04 complete at the required component scope before WBS-007.01 execution. Original relationship and acceptance requirements retained
 DEP-0038,WBS-006.05,WBS-007.01,FS technical,0,2026-12-25,2026-12-25,WS03,Proposed,Derived from WBS; DEC-029: WBS-006.05 complete at the required component scope before WBS-007.01 execution. Original relationship and acceptance requirements retained
-DEP-0039,WBS-007.01,WBS-007.02,FS technical,0,2026-12-25,2026-12-25,WS03,Proposed,Derived from WBS
-DEP-0040,WBS-007.02,WBS-007.03,FS technical,0,2026-12-28,2026-12-28,WS03,Proposed,Derived from WBS
-DEP-0041,WBS-007.03,WBS-007.04,FS technical,0,2026-12-28,2026-12-28,WS03,Proposed,Derived from WBS
-DEP-0042,WBS-007.04,WBS-007.05,FS technical,0,2026-12-29,2026-12-29,WS03,Proposed,Derived from WBS
-DEP-0043,WBS-007.05,WBS-008.01,FS technical,0,2026-12-29,2026-12-29,WS03,Proposed,Derived from WBS
+DEP-0039,WBS-007.01,WBS-007.02,FS technical,0,2026-12-25,2026-12-25,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.01 satisfied at accepted engineering scope on 2026-12-24. Other successor prerequisites and mandatory acceptance conditions remain applicable.
+DEP-0040,WBS-007.02,WBS-007.03,FS technical,0,2026-12-28,2026-12-28,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.02 satisfied at accepted engineering scope on 2026-12-25. Other successor prerequisites and mandatory acceptance conditions remain applicable.
+DEP-0041,WBS-007.03,WBS-007.04,FS technical,0,2026-12-28,2026-12-28,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.03 satisfied at accepted engineering scope on 2026-12-26. Other successor prerequisites and mandatory acceptance conditions remain applicable.
+DEP-0042,WBS-007.04,WBS-007.05,FS technical,0,2026-12-29,2026-12-29,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.04 satisfied at accepted engineering scope on 2026-12-26. Other successor prerequisites and mandatory acceptance conditions remain applicable.
+DEP-0043,WBS-007.05,WBS-008.01,FS technical,0,2026-12-29,2026-12-29,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.05 satisfied at accepted engineering scope on 2026-12-27. Other successor prerequisites and mandatory acceptance conditions remain applicable. DEC-034: independent WBS-008 activities conditionally authorized following activity-specific verification.
 DEP-0044,WBS-008.01,WBS-008.02,FS technical,0,2026-12-29,2026-12-29,WS03,Proposed,Derived from WBS
 DEP-0045,WBS-008.02,WBS-008.03,FS technical,0,2026-12-30,2026-12-30,WS03,Proposed,Derived from WBS
 DEP-0046,WBS-008.03,WBS-008.04,FS technical,0,2026-12-30,2026-12-30,WS03,Proposed,Derived from WBS
@@ -50,14 +50,14 @@ DEP-0048,WBS-008.04,WBS-009.01,FS resource sequence,0,2026-12-31,2026-12-31,WS04
 DEP-0049,WBS-009.01,WBS-009.02,FS technical,0,2026-12-31,2026-12-31,WS04,Proposed,Derived from WBS
 DEP-0050,WBS-009.02,WBS-009.03,FS technical,0,2027-01-01,2027-01-01,WS04,Proposed,Derived from WBS
 DEP-0051,WBS-009.03,WBS-009.04,FS technical,0,2027-01-01,2027-01-01,WS04,Proposed,Derived from WBS
-DEP-0052,WBS-007.05,WBS-010.01,FS technical,0,2027-01-04,2027-01-04,WS03,Proposed,Derived from WBS
+DEP-0052,WBS-007.05,WBS-010.01,FS technical,0,2027-01-04,2027-01-04,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.05 satisfied at accepted engineering scope on 2026-12-27. Other successor prerequisites and mandatory acceptance conditions remain applicable.
 DEP-0053,WBS-008.04,WBS-010.01,FS technical,0,2027-01-04,2027-01-04,WS03,Proposed,Derived from WBS
 DEP-0054,WBS-009.04,WBS-010.01,FS technical,0,2027-01-04,2027-01-04,WS03,Proposed,Derived from WBS
 DEP-0055,WBS-010.01,WBS-010.02,FS technical,0,2027-01-04,2027-01-04,WS03,Proposed,Derived from WBS
 DEP-0056,WBS-010.02,WBS-010.03,FS technical,0,2027-01-05,2027-01-05,WS03,Proposed,Derived from WBS
 DEP-0057,WBS-010.03,WBS-010.04,FS technical,0,2027-01-05,2027-01-05,WS03,Proposed,Derived from WBS
 DEP-0058,WBS-010.04,WBS-010.05,FS technical,0,2027-01-06,2027-01-06,WS03,Proposed,Derived from WBS
-DEP-0059,WBS-007.05,WBS-011.01,FS technical,0,2027-01-06,2027-01-06,WS03,Proposed,Derived from WBS
+DEP-0059,WBS-007.05,WBS-011.01,FS technical,0,2027-01-06,2027-01-06,WS03,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.05 satisfied at accepted engineering scope on 2026-12-27. Other successor prerequisites and mandatory acceptance conditions remain applicable.
 DEP-0060,WBS-008.04,WBS-011.01,FS technical,0,2027-01-06,2027-01-06,WS03,Proposed,Derived from WBS
 DEP-0061,WBS-009.04,WBS-011.01,FS technical,0,2027-01-06,2027-01-06,WS03,Proposed,Derived from WBS
 DEP-0062,WBS-010.05,WBS-011.01,FS resource sequence,0,2027-01-06,2027-01-06,WS03,Proposed,Derived from WBS
@@ -78,7 +78,7 @@ DEP-0076,WBS-013.02,WBS-013.03,FS technical,0,2027-01-13,2027-01-13,WS04,Propose
 DEP-0077,WBS-013.03,WBS-013.04,FS technical,0,2027-01-13,2027-01-13,WS04,Proposed,Derived from WBS
 DEP-0078,WBS-013.04,LIFE-M2,FS technical,0,2027-01-14,2027-01-14,Program Owner,Proposed,Derived from WBS
 DEP-0079,LIFE-M2,WBS-014.01,FS technical,0,2027-01-14,2027-01-14,WS06,Proposed,Derived from WBS
-DEP-0080,WBS-004.03,WBS-014.01,FS technical,0,2027-01-14,2027-01-14,WS06,Proposed,Derived from WBS
+DEP-0080,WBS-004.03,WBS-014.01,FS technical,0,2027-01-14,2027-01-14,WS06,Proposed,"Derived from WBS; DEC-038: outstanding direct technical dependency required 2027-01-14. Recovery checkpoints 2027-01-04, 2027-01-08 and 2027-01-11. Accelerated delivery may advance exposure. No baseline revision or dependency waiver."
 DEP-0081,WBS-012.04,WBS-014.01,FS technical,0,2027-01-14,2027-01-14,WS06,Proposed,Derived from WBS
 DEP-0082,WBS-014.01,WBS-014.02,FS technical,0,2027-01-14,2027-01-14,WS06,Proposed,Derived from WBS
 DEP-0083,WBS-014.02,WBS-014.03,FS technical,0,2027-01-15,2027-01-15,WS06,Proposed,Derived from WBS
@@ -96,12 +96,12 @@ DEP-0094,WBS-016.02,WBS-016.03,FS technical,0,2027-01-21,2027-01-21,WS08,Propose
 DEP-0095,WBS-016.03,WBS-016.04,FS technical,0,2027-01-21,2027-01-21,WS08,Proposed,Derived from WBS
 DEP-0096,WBS-016.04,WBS-016.05,FS technical,0,2027-01-22,2027-01-22,WS08,Proposed,Derived from WBS
 DEP-0097,WBS-003.04,WBS-017.01,FS technical,0,2027-01-22,2027-01-22,WS05,Proposed,Derived from WBS
-DEP-0098,WBS-007.05,WBS-017.01,FS technical,0,2027-01-22,2027-01-22,WS05,Proposed,Derived from WBS
+DEP-0098,WBS-007.05,WBS-017.01,FS technical,0,2027-01-22,2027-01-22,WS05,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.05 satisfied at accepted engineering scope on 2026-12-27. Other successor prerequisites and mandatory acceptance conditions remain applicable.
 DEP-0099,WBS-016.05,WBS-017.01,FS resource sequence,0,2027-01-22,2027-01-22,WS05,Proposed,Derived from WBS
 DEP-0100,WBS-017.01,WBS-017.02,FS technical,0,2027-01-22,2027-01-22,WS05,Proposed,Derived from WBS
 DEP-0101,WBS-017.02,WBS-017.03,FS technical,0,2027-01-25,2027-01-25,WS05,Proposed,Derived from WBS
 DEP-0102,WBS-017.03,WBS-017.04,FS technical,0,2027-01-25,2027-01-25,WS05,Proposed,Derived from WBS
-DEP-0103,WBS-007.05,WBS-018.01,FS technical,0,2027-01-26,2027-01-26,WS10,Proposed,Derived from WBS
+DEP-0103,WBS-007.05,WBS-018.01,FS technical,0,2027-01-26,2027-01-26,WS10,Proposed,Derived from WBS; DEC-033: predecessor WBS-007.05 satisfied at accepted engineering scope on 2026-12-27. Other successor prerequisites and mandatory acceptance conditions remain applicable.
 DEP-0104,WBS-017.04,WBS-018.01,FS resource sequence,0,2027-01-26,2027-01-26,WS10,Proposed,Derived from WBS
 DEP-0105,WBS-018.01,WBS-018.02,FS technical,0,2027-01-26,2027-01-26,WS10,Proposed,Derived from WBS
 DEP-0106,WBS-018.02,WBS-018.03,FS technical,0,2027-01-26,2027-01-26,WS10,Proposed,Derived from WBS

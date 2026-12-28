@@ -34,3 +34,10 @@ COST-TASK-20261223-00603,2026-12-23,WBS-006.03,200.51635111876075,Hypothetical e
 COST-TASK-20261223-00604,2026-12-23,WBS-006.04,200.51635111876075,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/77
 COST-TASK-20261224-00605,2026-12-24,WBS-006.05,601.5490533562822,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/79
 COST-TASK-20261224-00701,2026-12-24,WBS-007.01,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/81
+COST-TASK-20261225-00702,2026-12-25,WBS-007.02,802.065404475043,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/90
+COST-TASK-20261226-00703,2026-12-26,WBS-007.03,1604.130808950086,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/91
+COST-TASK-20261226-00704,2026-12-26,WBS-007.04,1604.130808950086,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/92
+COST-TASK-20261227-00705,2026-12-27,WBS-007.05,1203.0981067125645,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/93
+COST-TASK-20261227-00403,2026-12-27,WBS-004.03,802.065404475043,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/issues/64
+COST-TASK-20261227-RCA018,2026-12-27,,1604.130808950086,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/issues/95
+COST-TASK-20261227-SEC004,2026-12-27,,401.0327022375215,Hypothetical effort-based budget allocation,https://github.com/vishchandran/resilience-sim/pull/94

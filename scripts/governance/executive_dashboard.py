@@ -1,6 +1,7 @@
 """GOV-001 V2: executive presentation over validated governance data."""
 
 from report_details import build_details
+from management_attention import render_attention
 from datetime import date, timedelta
 from pathlib import Path
 from html import escape
@@ -605,6 +606,7 @@ def render(ctx):
         f"**Financial health:** {ctx['health']}",
         "",
         "## 04 — Management Attention",
+        *render_attention(data, ctx["engineering_issues"], asof, table),
         "### Priority risks",
         section_table(["ID","Risk","Owner","Mitigation","Due"],[
             (r["id"],r["description"],value(r["owner"]),

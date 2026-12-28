@@ -1,6 +1,6 @@
 # Enterprise Resilience Simulation Program
 ## GOV-001 — Executive Command Centre V2
-**Reporting snapshot:** 2026-12-24
+**Reporting snapshot:** 2026-12-27
 **Generated view — do not edit manually.**
 
 ## 01 — Executive Summary
@@ -9,7 +9,7 @@
 **Current phase:** 03 — Execution
 **Next gate:** G3 — Execution closure
 
-**LIFE-M1 — Foundation ready: HOLD.** foundation acceptance remains outstanding. Conditional sequencing authorization for independent WBS-006 activities only; DEC-025 / EXC-010.
+**LIFE-M1 — Foundation ready: HOLD.** foundation acceptance remains outstanding. Conditional sequencing authorization for independent WBS-006 activities only; DEC-025 / EXC-010.; Dec 27: authoritative blocked status aligned with existing HOLD disposition; foundation acceptance outstanding; ISS-016, ISS-017 and ISS-018 remain open; baseline and forecast dates unchanged
 
 ## 02 — Delivery & Schedule Performance
 ![Integrated effort](assets/exec-effort.svg)
@@ -45,6 +45,34 @@
 **Financial health:** GREEN - within base budget
 
 ## 04 — Management Attention
+### Active execution controls
+
+| Reference | Control | Approved disposition |
+| --- | --- | --- |
+| LIFE-M1 | Foundation ready | HOLD — foundation acceptance remains outstanding. Conditional sequencing authorization for independent WBS-006 activities only; DEC-025 / EXC-010.; Dec 27: authoritative blocked status aligned with existing HOLD disposition; foundation acceptance outstanding; ISS-016, ISS-017 and ISS-018 remain open; baseline and forecast dates unchanged |
+| DEC-034 | Independent WBS-008 component execution | Conditional GO for independently eligible WBS-008 activities following activity-specific dependency, architecture, security and acceptance review. WBS-008.01 direct predecessor WBS-007.05 satisfied. AML precedes fraud. |
+| DEC-035 | Observability residual investigation deferral | Retain ISS-016, ISS-017 and ISS-018 open. Defer further ISS-016 and ISS-017 investigation until observability foundation recovery resumes. Record additional 2h against WBS-004.03 without completion credit or reduction in remaining effort. |
+| DEC-036 | RCA-018 independent gateway investigation | Retain RCA-018 open and resume independent investigation from Step 9D.4. Recognize 4h separate investigation effort. PR 87 remains on HOLD pending RCA evidence and updated candidate qualification. |
+| DEC-037 | SEC-004 controlled remediation acceptance | Accept merged replacement PR 94 remediation scope. Recognize 1h additional SEC-004 effort. Routine maintenance remains parallel under DEC-021. |
+
+### Management checkpoints
+
+| Date | Management action | Reference | Timing |
+| --- | --- | --- | --- |
+| 2027-01-04 | upstream patch availability and recovery forecast | DEC-038 / DEP-0080 | Upcoming |
+| 2027-01-08 | foundation recovery readiness | DEC-038 / DEP-0080 | Upcoming |
+| 2027-01-11 | contingency and resequencing decision | DEC-038 / DEP-0080 | Upcoming |
+
+Management checkpoints are review dates, not revised baseline commitments or confirmed technical float.
+
+### Outstanding technical dependency exposure
+
+| Required date | Dependency | Sequence | Successor activity | Qualification |
+| --- | --- | --- | --- | --- |
+| 2027-01-14 | DEP-0080 | WBS-004.03 → WBS-014.01 | Instrument payment spans and correlation IDs | DEP-0080 requires WBS-004.03 completion before WBS-014.01. Accelerated delivery may bring dependency exposure forward. Calendar interval is not usable schedule float. LIFE-M1 remains on HOLD. |
+
+[Approved decisions](registers/decisions.csv) · [Dependencies](registers/dependencies.csv) · [Engineering issues](engineering-issues-register.md)
+
 ### Priority risks
 | ID | Risk | Owner | Mitigation | Due |
 | --- | --- | --- | --- | --- |
@@ -53,7 +81,7 @@
 | AR-017 | CI/CD identity compromise | DevOps / Security | Monitor available alerts; independently verify releases and emergency suspension | Not assigned |
 
 ### Priority issues
-**Engineering issues:** 11 open; 4 Critical/High. [Engineering issues register](engineering-issues-register.md).
+**Engineering issues:** 12 open; 5 Critical/High. [Engineering issues register](engineering-issues-register.md).
 
 | ID | Issue | Owner | Resolution / action | Due |
 | --- | --- | --- | --- | --- |
@@ -69,16 +97,14 @@ No pending decisions recorded.
 ![Seven-day outlook](assets/exec-outlook.svg)
 | ID | Activity | Forecast finish | Remaining h |
 | --- | --- | --- | --- |
-| WBS-007.02 | Implement balance and history APIs | 2026-12-25 | 3 |
-| WBS-007.03 | Build customer login and account UI | 2026-12-28 | 4 |
-| WBS-007.04 | Build GMT and Wire submission and status UI | 2026-12-28 | 4 |
-| WBS-007.05 | Validate customer journeys | 2026-12-29 | 3 |
 | WBS-008.01 | Implement mandatory AML and enhanced screening | 2026-12-29 | 4 |
 | WBS-008.02 | Implement shared fraud profile and stale handling | 2026-12-30 | 4 |
 | WBS-008.03 | Implement FX quotes expiry and reconfirmation | 2026-12-30 | 4 |
 | WBS-008.04 | Test screening bypass rules and cross-product flags | 2026-12-31 | 3 |
 | WBS-009.01 | Implement client idempotency and payload conflict checks | 2026-12-31 | 3 |
 | WBS-009.02 | Implement transactional outbox and durable submission intent | 2027-01-01 | 4 |
+| WBS-009.03 | Implement inbox deduplication and consumer acknowledgement | 2027-01-01 | 4 |
+| WBS-009.04 | Test crash replay and duplicate prevention | 2027-01-01 | 3 |
 
 ### Blocked or overdue
 | ID | Activity | Forecast finish | Status |
@@ -118,16 +144,16 @@ Expand the relevant section for supporting governance information. Executive met
 
 | Date | Task | WBS | Status |
 | --- | --- | --- | --- |
+| 2026-12-27 | Customer journey engineering acceptance; actual account journey and controlled payment journeys; integrated financial acceptance outstanding. | WBS-007.05 | Complete |
+| 2026-12-27 | Additional telemetry and resource investigation effort recognized at Dec 27 cutoff; ISS-016 and ISS-017 residual investigation deferred under DEC-035. This investigation effort entry is complete; parent activity remains blocked and existing ETC is retained. | WBS-004.03 | Complete |
+| 2026-12-27 | Independent RCA-018 gateway OOM and integrated capacity investigation; four additional hours recognized at Dec 27 cutoff under DEC-036. Effort entry complete; investigation remains open. | Pending | Complete |
+| 2026-12-27 | Additional SEC-004 controlled dependency remediation and qualification effort recognized at Dec 27 cutoff under DEC-037. PR 94 merged; PR 87 remains on HOLD. | Pending | Complete |
+| 2026-12-26 | Customer login and account UI engineering acceptance. | WBS-007.03 | Complete |
+| 2026-12-26 | GMT and Wire submission and status UI engineering acceptance. | WBS-007.04 | Complete |
+| 2026-12-25 | Balance and transaction history API engineering acceptance. | WBS-007.02 | Complete |
 | 2026-12-24 | Shared clearing component acceptance; cumulative Dec 23-24 effort recognized at Dec 24 cutoff; daily allocation unconfirmed. | WBS-006.05 | Complete |
 | 2026-12-24 | Banking API contract component acceptance completed Dec 24. | WBS-007.01 | Complete |
 | 2026-12-23 | OpenTelemetry runtime assurance and acceptance | WBS-004.01 | Complete |
-| 2026-12-23 | Observability backend configuration and interim acceptance | WBS-004.02 | Blocked |
-| 2026-12-23 | SEC-004 registration and external qualification corrective engineering | Pending | Complete |
-| 2026-12-23 | Verify telemetry correlation and resource limits | WBS-004.03 | Blocked |
-| 2026-12-23 | Measure idle and peak container memory | WBS-005.01 | Complete |
-| 2026-12-23 | Benchmark ARM64 CPU and storage | WBS-005.02 | Complete |
-| 2026-12-23 | Tune resource limits and document feasibility | WBS-005.03 | Complete |
-| 2026-12-23 | Define service-owned schemas and migrations | WBS-006.01 | Complete |
 
 ### Recently completed activities
 
@@ -144,7 +170,12 @@ Expand the relevant section for supporting governance information. Executive met
 | WBS-006.03 | Implement atomic reservation and release | 2026-12-24 | 0 | Complete |
 | WBS-006.04 | Implement atomic debit clearing credit and reservation consumption | 2026-12-24 | 0 | Complete |
 | WBS-006.05 | Test concurrent reservations and accounting invariants | 2026-12-25 | 0 | Complete |
+| WBS-007 | Customer journeys and API contracts | 2026-12-29 | Pending | Complete |
 | WBS-007.01 | Define banking API contracts and errors | 2026-12-25 | 0 | Complete |
+| WBS-007.02 | Implement balance and history APIs | 2026-12-25 | 0 | Complete |
+| WBS-007.03 | Build customer login and account UI | 2026-12-28 | 0 | Complete |
+| WBS-007.04 | Build GMT and Wire submission and status UI | 2026-12-28 | 0 | Complete |
+| WBS-007.05 | Validate customer journeys | 2026-12-29 | 0 | Complete |
 
 ### Technical sequencing sensitivity
 
@@ -152,10 +183,6 @@ Expand the relevant section for supporting governance information. Executive met
 | --- | --- | --- |
 | WBS-004.02 | Configure Prometheus Loki Tempo and Grafana | 3.0 |
 | WBS-004.03 | Verify telemetry correlation and resource limits | 3.0 |
-| WBS-007.02 | Implement balance and history APIs | 0.0 |
-| WBS-007.03 | Build customer login and account UI | 0.0 |
-| WBS-007.04 | Build GMT and Wire submission and status UI | 0.0 |
-| WBS-007.05 | Validate customer journeys | 0.0 |
 | WBS-008.01 | Implement mandatory AML and enhanced screening | 0.0 |
 | WBS-008.02 | Implement shared fraud profile and stale handling | 0.0 |
 | WBS-008.03 | Implement FX quotes expiry and reconfirmation | 0.0 |
@@ -165,6 +192,10 @@ Expand the relevant section for supporting governance information. Executive met
 | WBS-010.03 | Implement GMT network adapter and durable acceptance | 0.0 |
 | WBS-010.04 | Implement pending unknown and confirmed failure handling | 0.0 |
 | WBS-010.05 | Test GMT normal degraded and compensation paths | 0.0 |
+| WBS-011.01 | Implement Wire validation screening and reservation | 0.0 |
+| WBS-011.02 | Implement durable bank acknowledgement and async submission | 0.0 |
+| WBS-011.03 | Implement synthetic SWIFT windows and network adapter | 0.0 |
+| WBS-011.04 | Implement settlement accounting and confirmed failure handling | 0.0 |
 
 Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.
 
