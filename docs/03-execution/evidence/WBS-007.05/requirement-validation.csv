@@ -1,0 +1,9 @@
+requirement_id,planned_check_id,scenario_ids,validation_mode,activity_result,validated_scope,remaining_acceptance
+FR-C01,PLAN-FR-C01,CJ-001,Actual,PASS_SCOPED,Login/logout and cookie security,Refresh rotation not exercised in this journey
+FR-C02,PLAN-FR-C02,CJ-001,Actual,PASS_SCOPED,Accounts and balance display,Full capacity and resilience acceptance outstanding
+FR-C03,PLAN-FR-C03,CJ-002;CJ-004,Controlled,PASS_SCOPED,GMT customer journey,WBS-010 backend execution outstanding
+FR-C04,PLAN-FR-C04,CJ-003,Controlled,PASS_SCOPED,Wire customer journey,WBS-011 backend execution outstanding
+FR-C05,PLAN-FR-C05,CJ-002;CJ-003;CJ-004,Controlled,PASS_SCOPED,Quote review and explicit confirmation,Backend validation and financial controls outstanding
+FR-C06,PLAN-FR-C06,CJ-002;CJ-003;CJ-004,Controlled,PASS_SCOPED,Payment acceptance and status presentation,Actual payment lifecycle and reconciliation outstanding
+FR-C07,PLAN-FR-C07,CJ-001,Actual response,PASS_SCOPED,Transaction history HTTP response and prior UI regression,Individual posting rendering not independently asserted here
+FR-C08,PLAN-FR-C08,CJ-004,Controlled,PASS_SCOPED,Uncertain outcome and original idempotency key recovery,Actual downstream degradation and recovery outstanding

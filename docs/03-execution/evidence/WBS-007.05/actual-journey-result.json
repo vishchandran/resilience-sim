@@ -1,0 +1,44 @@
+{
+  "scenario": "CJ-001",
+  "outcome": "PASS",
+  "mode": "actual-deployed-banking",
+  "requests": {
+    "POST /auth/customer/login": 1,
+    "GET /api/v1/accounts": 1,
+    "GET /api/v1/accounts/00000000-0000-4000-8000-000000000011/balance": 1,
+    "GET /api/v1/accounts/00000000-0000-4000-8000-000000000011/transactions": 1,
+    "POST /auth/customer/logout": 1
+  },
+  "responses": [
+    {
+      "method": "POST",
+      "endpoint": "/auth/customer/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/accounts/00000000-0000-4000-8000-000000000011/transactions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/accounts/00000000-0000-4000-8000-000000000011/balance",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "endpoint": "/auth/customer/logout",
+      "status": 204
+    }
+  ],
+  "errors": [],
+  "paymentSubmissions": 0,
+  "financialExecution": false,
+  "gatewayMemoryLimitMiB": 64,
+  "safetyAbort": false
+}

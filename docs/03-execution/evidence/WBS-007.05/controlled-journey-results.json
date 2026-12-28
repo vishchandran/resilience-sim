@@ -1,0 +1,41 @@
+[
+  {
+    "id": "CJ-002",
+    "status": "PASS",
+    "mode": "controlled-HTTPS",
+    "payment": "GMT",
+    "requests": 13,
+    "submissions": 1,
+    "uniqueSubmissionKeys": 1,
+    "loginCount": 1,
+    "logoutCount": 1,
+    "browserErrors": 0,
+    "actualFinancialExecution": false
+  },
+  {
+    "id": "CJ-003",
+    "status": "PASS",
+    "mode": "controlled-HTTPS",
+    "payment": "WIRE",
+    "requests": 13,
+    "submissions": 1,
+    "uniqueSubmissionKeys": 1,
+    "loginCount": 1,
+    "logoutCount": 1,
+    "browserErrors": 0,
+    "actualFinancialExecution": false
+  },
+  {
+    "id": "CJ-004",
+    "status": "PASS",
+    "mode": "controlled-HTTPS",
+    "payment": "GMT",
+    "requests": 14,
+    "submissions": 2,
+    "uniqueSubmissionKeys": 1,
+    "loginCount": 1,
+    "logoutCount": 1,
+    "browserErrors": 0,
+    "actualFinancialExecution": false
+  }
+]

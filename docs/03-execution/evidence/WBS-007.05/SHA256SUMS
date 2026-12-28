@@ -1,0 +1,10 @@
+488b8fd6814b6b6bc653e341bdc6e93b09513c895559de98e01ca0218d187ee1  docs/03-execution/evidence/WBS-007.05-acceptance.md
+cc3fbbd1f1a48fa700fc2a04b3f49cd36a9a55ab06ec87078bed649dfeedb160  docs/03-execution/evidence/WBS-007.05/actual-journey-result.json
+81df23ef62bcc138447c23709a928d0c0635f1fe63e846b7e0e152ece18a0774  docs/03-execution/evidence/WBS-007.05/controlled-journey-results.json
+7b406470f45adbf299bdb00c2b7e66d94d06e256a70a1003469a0514e2c6a37a  docs/03-execution/evidence/WBS-007.05/requirement-validation.csv
+36f58fc9a6eae4768ddeb8502cf5baf0882010a8c9908e90878e18520caebffc  docs/03-execution/evidence/WBS-007.05/security-disposition.json
+0474784b7cb929ff4d5613ea32190aa89b7fce999e32ce3dd3c74a193950a7bc  docs/03-execution/evidence/WBS-007.05/validation-summary.json
+392d5e3c1ac3687c6e8a2ee622821925f6644691dd65140da77dd51677682da2  tests/integration/customer-journeys/README.md
+2ba2297bc5feed0788f67967906e080e2e9ed24c096a374e15d4f9ec9b0f9409  tests/integration/customer-journeys/actual-journey.cjs
+c52c6fc21e62219646bd93a7faa34d8668c9b92f973d284f435f44ebf91bc811  tests/integration/customer-journeys/controlled-journeys.cjs
+0ff29e8122b9223b84da6fd6be39d4cc993312d82e474d17ebdb294c4bd8e028  tests/integration/customer-journeys/vite.journey.config.mjs
