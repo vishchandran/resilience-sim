@@ -1,5 +1,9 @@
 # PLN-005 — TPMO Exception Register
 
+<!-- BASELINE-V2-PRECEDENCE -->
+> **Baseline V2 applicability:** Existing approved exceptions retain their original boundaries. Release-specific G3 authorization, formal production exit and G4 closure apply. No new exception is granted by this amendment.
+
+
 | Document control | Value |
 |---|---|
 | Program | Enterprise Resilience Simulation Program |
@@ -46,7 +50,7 @@ The approved exceptions do not waive:
 - Engineering quality, testing and acceptance evidence.
 - Scope and baseline change control.
 - Stage-gate authorization.
-- Operational readiness and Warranty transition.
+- Operational readiness, release transition, production validation, cleanup and formal exit.
 
 ## 4. Retained governance artifacts
 

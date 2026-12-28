@@ -2,5 +2,5 @@ id,metric,value,unit,source,status,explanation
 RECON-V2-001,Historical WBS actual — Dec 27 control,56.066667,hours,daily-tasks.csv WBS-linked rows,Approved control,"Use for historical reporting; V2 source detailed fields total 56.5h, a disclosed +0.433333h reconciliation delta."
 RECON-V2-002,Historical non-WBS actual — Dec 27 control,25.5,hours,daily-tasks.csv non-WBS rows,Approved control,Retained as historical non-WBS effort and not folded into WBS completion.
 RECON-V2-003,Total historical actual — Dec 27 control,81.566667,hours,WBS actual + non-WBS actual,Approved control,56.066667h + 25.5h; non-WBS effort is not a scope or WBS baseline change.
-RECON-V2-004,Approved V2 candidate remaining effort,595,hours,December 27 governance baseline / approved V2 candidate control,Approved control,"Report 595h; prior 596.5h was a mechanical derivation from source row status and actual fields, disclosed but not substituted."
+RECON-V2-004,Approved V2 remaining effort,596.5,hours,Detailed WBS and Dec 28 owner decision,Approved control,596.5h supersedes the earlier 595h candidate estimate.
 RECON-V2-005,Detailed V2 baseline,685.5,hours,Baseline-V2-WBS-monthly-releases.csv,Verified,244 non-roll-up records; 34 parent roll-ups excluded from totals to prevent double-counting.

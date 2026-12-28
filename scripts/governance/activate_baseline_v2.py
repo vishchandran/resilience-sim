@@ -55,6 +55,14 @@ def activity_type(row: dict[str, str]) -> str:
 
 
 def main() -> None:
+    raise SystemExit(
+        "Baseline V2 migration has already been performed. "
+        "Reactivation is prohibited because it would overwrite "
+        "reconciled historical execution and governance records."
+    )
+
+
+def historical_migration_implementation() -> None:
     ARCHIVE.mkdir(parents=True, exist_ok=True)
     preserved = ["dependencies.csv", "planned-checks.csv", "stage-gates.csv"]
     for name in preserved:

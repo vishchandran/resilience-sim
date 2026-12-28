@@ -4,9 +4,9 @@
   "reporting_date": "2026-12-28",
   "owner": "Program Owner",
   "overall_rag": "GREEN",
-  "current_phase": "03 \u2014 Execution",
-  "previous_gate": "G2 \u2014 Approved",
-  "next_gate": "R1-G3 \u2014 Release 1 production authorization",
+  "current_phase": "03 — Execution",
+  "previous_gate": "G2 — Approved",
+  "next_gate": "R1-G3 — Release 1 production authorization",
   "execution_authorized": true,
   "wbs_baselined": true,
   "traceability_baselined": true,
@@ -38,7 +38,7 @@
     },
     {
       "phase": "06",
-      "name": "Warranty",
+      "name": "Program Closure",
       "status": "Pending"
     }
   ],
@@ -80,12 +80,115 @@
     "dec27_historical_wbs_actual_hours": 56.066667,
     "dec27_historical_non_wbs_actual_hours": 25.5,
     "dec27_historical_total_actual_hours": 81.566667,
-    "approved_v2_candidate_remaining_hours": 595.0,
+    "approved_v2_candidate_remaining_hours": 596.5,
     "source_v2_detailed_actual_hours": 56.5,
     "mechanically_derived_source_remaining_hours": 596.5,
     "actual_reconciliation_delta_hours": 0.433333,
     "remaining_reconciliation_delta_hours": 1.5,
-    "actuals_preserved_from_v2_source": true
+    "actuals_preserved_from_v2_source": false,
+    "approved_v2_remaining_hours": 596.5,
+    "previous_candidate_remaining_hours": 595.0,
+    "actuals_preserved_from_historical_records": true,
+    "historical_financial_basis": {
+      "baseline_version": "V1",
+      "baseline_effort_hours": 581,
+      "modeled_base_budget": "233000.00",
+      "currency": "CAD",
+      "rate_method": "Historical base budget divided by historical baseline effort",
+      "change_requires_owner_approval": true
+    }
   },
-  "health_authority": "DEC-039 \u2014 December 27 EOD program health"
+  "health_authority": "DEC-039 — December 27 EOD program health",
+  "funding_approval_status": "Approved",
+  "capacity_validation_status": "Recovery monitoring required",
+  "approved_v2_financial_baseline": {
+    "currency": "CAD",
+    "approval_date": "2026-12-28",
+    "approval_ref": "DEC-V2-003",
+    "modeled_only": true,
+    "historical_v1_envelope": "279600.00",
+    "baseline_delivery_cost": "274907.92",
+    "forecast_base_cost_at_approval": "271926.91",
+    "contingency_reserve": "54385.38",
+    "approved_funding_envelope": "326312.29",
+    "funding_variance": "46712.29"
+  },
+  "schedule_capacity_assessment": {
+    "scenario": "Optimistic eight-hour weekday allocation",
+    "gross_capacity_hours": 712,
+    "remaining_effort_hours": 596.5,
+    "gross_headroom_hours": 115.5,
+    "february_cumulative_shortfall_hours": 80.5,
+    "forecast_status": "Illustrative; not approved",
+    "additional_capacity_authorized": false,
+    "aggregate_late_activity_reporting": false,
+    "limitations": [
+      "Public holidays excluded",
+      "Future non-WBS effort excluded",
+      "Existing HOLD resolution assumed for simulation only",
+      "Transition and closure feasibility not established"
+    ],
+    "milestones": [
+      {
+        "id": "R1-G3",
+        "baseline": "2027-02-26",
+        "scenario": "2027-03-12"
+      },
+      {
+        "id": "R1-EXIT",
+        "baseline": "2027-02-26",
+        "scenario": "2027-03-15"
+      },
+      {
+        "id": "R2-G3/EXIT",
+        "baseline": "2027-03-31",
+        "scenario": "2027-04-08"
+      },
+      {
+        "id": "R3-G3",
+        "baseline": "2027-04-29",
+        "scenario": "2027-04-29"
+      },
+      {
+        "id": "R3-EXIT",
+        "baseline": "2027-04-29",
+        "scenario": "2027-04-30"
+      },
+      {
+        "id": "G4",
+        "baseline": "2027-04-30",
+        "scenario": "2027-04-30"
+      }
+    ]
+  },
+  "retained_management_dependencies": [
+    {
+      "id": "DEP-0080",
+      "predecessor": "WBS-004.03",
+      "successor": "WBS-014.01",
+      "type": "FS technical",
+      "lag_days": "0",
+      "required_date": "2027-01-14",
+      "forecast_date": "2027-01-14",
+      "owner": "WS06",
+      "status": "Proposed",
+      "resolution": "Derived from WBS; DEC-038: outstanding direct technical dependency required 2027-01-14. Recovery checkpoints 2027-01-04, 2027-01-08 and 2027-01-11. Accelerated delivery may advance exposure. No baseline revision or dependency waiver.",
+      "source_baseline": "14a0172724431eaac06a8d62fcbfd37faa100853",
+      "control_decision": "DEC-038",
+      "original_required_date": "2027-01-14",
+      "current_successor_baseline_start": "2027-01-11",
+      "current_successor_forecast_start": "2027-01-11",
+      "migration_disposition": "Direct dependency restored in active WBS and dependency projection. Technical acceptance remains outstanding. No sequencing waiver or additional float."
+    }
+  ],
+  "release_lifecycle_policy": {
+    "minimum_operational_transition_calendar_days": 14,
+    "transition_position": "Before release production authorization",
+    "release_authorization": "Explicit G3 GO per release",
+    "production_exit": "Deployment, authorized production validation, temporary testing runtime and permission removal, post-cleanup regression and formal exit acceptance",
+    "failed_exit": "Retain controlled support and remediate or roll back; do not claim production exit",
+    "standalone_warranty": false,
+    "program_closure_gate": "LIFE-G4",
+    "capacity_feasibility": "Recovery monitoring required"
+  }
 }

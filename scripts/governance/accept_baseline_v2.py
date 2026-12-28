@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import csv
+from decimal import Decimal
+from collections import defaultdict
 import hashlib
 import json
 import subprocess
@@ -41,26 +43,42 @@ def main() -> None:
 
     check(len(wbs_source) == 278 and len(wbs) == 278, "278 approved WBS records activated")
     check(len(trace_source) == 1119 and len(trace) == 1119, "1,119 approved traceability records activated")
-    check(sha256(SRC / "Baseline-V2-WBS-monthly-releases.csv") == sha256(SRC / "Baseline-V2-WBS-monthly-releases.csv"), "Approved WBS source artifact retained unchanged")
-    check(sha256(SRC / "Baseline-V2-traceability-final.csv") == sha256(SRC / "Baseline-V2-traceability-final.csv"), "Approved traceability source artifact retained unchanged")
+    check(sha256(SRC / "Baseline-V2-WBS-monthly-releases.csv") == "3408aa1661388fda8f69230174af2bcc2fd61bfd7e255fc44f0cb0d1645730ab", "Approved WBS source artifact retained unchanged")
+    check(sha256(SRC / "Baseline-V2-traceability-final.csv") == "d4c124e186759b133cc0756935795a1d3037ebb271d98f9f8e17c62a7a4db1f7", "Approved traceability source artifact retained unchanged")
     detailed = [row for row in wbs if row["activity_type"] != "Summary"]
     check(len(detailed) == 244, "244 non-roll-up WBS records identified for calculation")
     check(sum(float(row["baseline_hours"] or 0) for row in detailed) == 685.5, "Detailed effort reconciles to 685.5 hours")
-    check(round(sum(float(row["actual_hours"] or 0) for row in detailed), 6) == 56.5, "V2 source detailed actual effort is 56.5 hours")
+    check(sum(Decimal(row["actual_hours"] or "0") for row in detailed) == Decimal("56.066667"), "Active WBS actuals reconcile to historical effort")
+    check(sum(Decimal(row["remaining_hours"] or "0") for row in detailed) == Decimal("596.5"), "Detailed remaining effort reconciles to approved control")
     tasks = rows(REG / "daily-tasks.csv")
     wbs_actual = sum(float(row["actual_hours"] or 0) for row in tasks if row["wbs_id"].strip())
     non_wbs_actual = sum(float(row["actual_hours"] or 0) for row in tasks if not row["wbs_id"].strip())
     check(round(wbs_actual, 6) == 56.066667, "December 27 historical WBS actual control reconciles to 56.066667 hours")
     check(round(non_wbs_actual, 6) == 25.5, "December 27 historical non-WBS actual control reconciles to 25.5 hours")
     check(round(wbs_actual + non_wbs_actual, 6) == 81.566667, "December 27 total historical actual reconciles to 81.566667 hours")
-    check(program["calculation_policy"]["approved_v2_candidate_remaining_hours"] == 595.0, "Approved V2 candidate remaining effort control is 595 hours")
+    check(program["calculation_policy"]["approved_v2_remaining_hours"] == 596.5, "Approved remaining effort is 596.5 hours")
+    daily = defaultdict(Decimal)
+    for row in tasks:
+        if row["wbs_id"].strip():
+            daily[row["wbs_id"].strip()] += Decimal(row["actual_hours"] or "0")
+    active = {row["id"]: row for row in detailed}
+    check(set(daily) <= set(active), "Daily WBS references exist")
+    check(all(Decimal(row["actual_hours"] or "0") == daily[rid] for rid, row in active.items()), "Individual WBS actuals reconcile to daily effort")
+    check(program["funding_approval_status"] == "Approved", "Modeled V2 funding approved")
+    check(program["schedule_capacity_assessment"]["aggregate_late_activity_reporting"] is False, "Aggregate late-activity reporting excluded")
     check(program["calculation_policy"]["mechanically_derived_source_remaining_hours"] == 596.5, "Mechanical source-row remaining derivation is disclosed as 596.5 hours")
     check(program["release_roadmap"][-1]["date"] == "2027-04-30", "R1/R2/R3/G4 release roadmap is active through April 30, 2027")
-    check(all(any(row["gate"] == gate for row in gates) for gate in ("R1-G3", "R2-G3", "R3-G3", "G4-V2")), "Release-specific G3 and G4 gate records exist")
+    check(all(sum(row["gate"] == gate for row in gates) == 9 for gate in ("R1-G3", "R2-G3", "R3-G3", "G4")), "All 36 release-specific G3 and G4 gate criteria exist")
+    check(not any(row["gate"] == "G4-V2" for row in gates), "Superseded G4 identifier is absent")
     check(program["formal_requirement_acceptance"] is False, "Formal requirement acceptance remains distinct from engineering completion")
-    check(any(row["status"].startswith("Unapproved") for row in projections), "Unapproved funding/capacity exposure is explicitly escalated")
+    financial = {row["id"]: row for row in projections}
+    check(financial["PROJ-V2-016"]["status"] == "Approved", "V2 funding approval recorded")
+    check(Decimal(financial["PROJ-V2-016"]["value"]) == Decimal("326312.29"), "Approved funding envelope reconciles")
+    check(Decimal(financial["PROJ-V2-015"]["value"]) == Decimal("54385.38"), "Approved contingency reconciles")
+    check(program["approved_v2_financial_baseline"]["approved_funding_envelope"] == financial["PROJ-V2-016"]["value"], "Funding metadata and financial register agree")
     check(all((ARCHIVE / name).is_file() for name in ("dependencies.csv", "planned-checks.csv", "stage-gates.csv")), "Superseded V1 registers are archived with approval history")
     decisions = rows(REG / "decisions.csv")
+    check(any(row["id"] == "DEC-V2-003" and row["status"] == "Approved" for row in decisions), "Owner funding approval retained")
     exceptions = rows(REG / "exceptions.csv")
     issues = rows(GOV / "engineering-issues-register.csv")
     wbs_by_id = {row["id"]: row for row in wbs}
@@ -80,7 +98,8 @@ def main() -> None:
     evidence = {
         "exercise": "Baseline V2 consolidated integrated acceptance",
         "date": "2026-12-28",
-        "result": "PASS",
+        "result": "TECHNICAL_CHECKS_PASS",
+        "integrated_baseline_acceptance": "PENDING",
         "formal_requirement_acceptance": False,
         "publication_status": program["baseline_publication_status"],
         "wbs_records": len(wbs),
@@ -91,18 +110,20 @@ def main() -> None:
         "historical_total_actual_hours_dec27": 81.566667,
         "source_v2_detailed_actual_hours": 56.5,
         "actual_reconciliation_delta_hours": 0.433333,
-        "approved_v2_candidate_remaining_hours": 595.0,
+        "approved_v2_remaining_hours": 596.5,
         "mechanically_derived_source_remaining_hours": 596.5,
         "remaining_reconciliation_delta_hours": 1.5,
         "release_roadmap": program["release_roadmap"],
-        "unapproved_funding_escalation": True,
+        "approved_funding_envelope": "326312.29",
+        "funding_approval_ref": "DEC-V2-003",
+        "capacity_recovery_monitoring": True,
         "automation_regression_95_tests_repeated": False,
     }
     evidence_path = GOV / "evidence/Baseline-V2-integrated-acceptance-2026-12-28.json"
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
     evidence_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print(f"PASS: Consolidated evidence written to {evidence_path.relative_to(ROOT)}")
-    print("INTEGRATED BASELINE V2 ACCEPTANCE: PASS")
+    print("TECHNICAL CHECKS: PASS; INTEGRATED ACCEPTANCE: PENDING")
 
 
 if __name__ == "__main__":

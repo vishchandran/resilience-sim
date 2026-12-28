@@ -1,10 +1,10 @@
 id,description,impact_if_invalid,validation_method,owner,due_date,status,resolution
 ASM-001,40 hours per week baseline capacity,Schedule and capacity constraints,PLN-001 capacity planning,Program Owner,,Open,Supersedes 20h estimate; PLN-001 v0.2
-ASM-002,Indicative schedule through 2027-04-13; minimum fourteen-day Warranty,Schedule rebaseline may be required,Bottom-up WBS estimation,Program Owner,,Open,Detailed candidate; no effort contingency
+ASM-002,Indicative schedule through 2027-04-13; minimum fourteen-day Warranty,Schedule rebaseline may be required,Bottom-up WBS estimation,Program Owner,,Closed,Superseded by approved Baseline V2 release roadmap. No standalone Warranty phase. Release capacity feasibility remains open.
 ASM-003,Local Docker resources can support the architecture,Resource optimization or design revision,Incremental benchmarking,Program Owner,,Open,
 ASM-004,Selected technology stack requires no additional licensing expenditure,Additional investment or component substitution,License verification,Program Owner,,Open,
 ASM-005,Synthetic payment dependencies represent required failure scenarios,Reduced scenario validity,Integrated test design,Program Owner,,Open,
 ASM-006,Hypothetical financial benefits support the simulated business case,Reduced projected ROI,L2 financial assessment,Program Owner,,Open,
 ASM-007,Logical regional isolation supports intended resilience experiments,Reduced resilience validation coverage,Regional failure testing,Program Owner,,Open,
-ASM-V2-001,Detailed V2 effort of 685.5h can be delivered by the available human capacity through 2027-04-30,Release dates or scope require rebaseline,Owner capacity confirmation and release-by-release actuals,Program Owner,2026-12-29,Open,Unapproved capacity assumption escalated in financial-projection.csv
-ASM-V2-002,"Existing registered funding of CAD 233,000 is sufficient for the detailed V2 effort",Funding gap or scope/schedule rebaseline,Program Owner funding decision,Program Owner,2026-12-29,Open,"Indicative gap CAD 41,932; no funding assumed"
+ASM-V2-001,Detailed V2 effort of 685.5h can be delivered by the available human capacity through 2027-04-30,Release dates or scope require rebaseline,Owner capacity confirmation and release-by-release actuals,Program Owner,2026-12-29,Open,Gross capacity sufficient; release-level recovery and transition feasibility remain unresolved.
+ASM-V2-002,"Existing registered funding of CAD 233,000 is sufficient for the detailed V2 effort",Funding gap or scope/schedule rebaseline,Program Owner funding decision,Program Owner,2026-12-29,Closed,V1 funding superseded for V2 reporting by the approved modeled envelope CAD 326312.29; DEC-V2-003.

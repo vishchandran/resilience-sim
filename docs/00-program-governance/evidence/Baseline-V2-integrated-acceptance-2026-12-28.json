@@ -1,7 +1,8 @@
 {
   "exercise": "Baseline V2 consolidated integrated acceptance",
   "date": "2026-12-28",
-  "result": "PASS",
+  "result": "TECHNICAL_CHECKS_PASS",
+  "integrated_baseline_acceptance": "PENDING",
   "formal_requirement_acceptance": false,
   "publication_status": "Pending explicit final approval",
   "wbs_records": 278,
@@ -12,7 +13,7 @@
   "historical_total_actual_hours_dec27": 81.566667,
   "source_v2_detailed_actual_hours": 56.5,
   "actual_reconciliation_delta_hours": 0.433333,
-  "approved_v2_candidate_remaining_hours": 595.0,
+  "approved_v2_remaining_hours": 596.5,
   "mechanically_derived_source_remaining_hours": 596.5,
   "remaining_reconciliation_delta_hours": 1.5,
   "release_roadmap": [
@@ -41,6 +42,17 @@
       "gate": "G4"
     }
   ],
-  "unapproved_funding_escalation": true,
-  "automation_regression_95_tests_repeated": false
+  "approved_funding_envelope": "326312.29",
+  "funding_approval_ref": "DEC-V2-003",
+  "capacity_recovery_monitoring": true,
+  "automation_regression_95_tests_repeated": false,
+  "publication_disposition": {
+    "approval_date": "2026-12-28",
+    "authority": "Program Owner",
+    "status": "APPROVED_FOR_CONTROLLED_PUBLICATION",
+    "hosted_ci": "PENDING",
+    "merge": "PENDING",
+    "production_authorization": false,
+    "program_closure_authorization": false
+  }
 }

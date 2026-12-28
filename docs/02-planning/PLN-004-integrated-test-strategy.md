@@ -1,5 +1,9 @@
 # PLN-004 — Integrated Test Strategy
 
+<!-- BASELINE-V2-PRECEDENCE -->
+> **Baseline V2 — Active delivery baseline.** See [Baseline V2 — Release test plans](#baseline-v2--release-test-plans). The approved V2 amendment takes precedence over superseded V1 dates, financial estimates, single-release sequencing and standalone Warranty or G5/G6 provisions. Original mandatory requirements, technical controls and historical approval records remain retained. Integrated publication acceptance is pending.
+
+
 **Version:** 1.2  
 **Accountable assurance functions:** Quality Engineering / Information Security  
 **Approval authority:** Program Owner  
@@ -208,3 +212,113 @@ Planned checks only; no execution evidence claimed. WBS forecast windows define 
 The V2 test plan is release-gated and cumulative. R1, R2 and R3 each require applicable SIT, resilience, security, performance/capacity, UAT, OAT, financial reconciliation, traceability and regression evidence; later releases repeat prior applicable coverage rather than replacing it. G3 authorization is release-specific and G4 requires consolidated closure evidence.
 
 The test catalogue retains mandatory controls, original requirements, production validation, simulation-tool cleanup and operational handover. Engineering/component test success is evidence input only; it does not constitute formal requirement acceptance. Formal acceptance is recorded only after independent evidence and the authorized release gate review.
+
+## Baseline V2 — Release test plans
+
+The consolidated test strategy remains authoritative.
+The following release plans define cumulative scope.
+No original mandatory test, security clearance,
+financial control or acceptance threshold is waived.
+
+Earlier standalone Warranty and G5/G6 provisions
+are superseded by G3 per release, formal production
+exit and consolidated G4 closure.
+
+### R1 — GMT + Foundational Resilience test plan
+
+**Baseline production target:** 2027-02-26
+
+**Scenario coverage:** Four operational and six cybersecurity scenarios; GMT posting, reconciliation and recovery evidence.
+
+| Assurance stage | Mandatory coverage |
+|---|---|
+| Component and contract | Applicable unit, API, schema, authorization and negative tests |
+| Integrated SIT | End-to-end released journeys, downstream integrations, durable state and reconciliation |
+| Performance | Applicable load, latency, saturation, recovery and resource limits |
+| Resilience | Applicable scenarios, failure containment, recovery and cumulative regression |
+| Security | Mandatory source, dependency, artifact, identity, authorization and applicable cyber validation |
+| UAT | Customer journeys, payment outcomes, errors and business controls |
+| OAT | Alerting, runbooks, monitoring, recovery, rollback and operational readiness |
+| Financial assurance | Atomic posting, idempotency, unknown outcomes, settlement and reconciliation |
+| Operational transition | Minimum 14 calendar days, documentation, KT and reverse-KT sign-off |
+| G3 | Explicit Program Owner authorization after mandatory acceptance |
+| Production validation | Authorized synthetic journeys, reconciliation, health, security and recovery smoke |
+| Cleanup | Remove temporary testing runtime and permissions; retain evidence |
+| Production exit | Post-cleanup regression and formal exit acceptance |
+
+**Dependencies:** Foundation acceptance remains on HOLD. Applicable independent engineering may proceed only under existing conditional authorization.
+
+A failed mandatory check blocks the applicable
+authorization or exit. No automatic acceptance is
+inferred from engineering completion or CI success.
+
+[Release traceability](../00-program-governance/registers/traceability.csv)
+
+### R2 — Wire + Distributed Resilience test plan
+
+**Baseline production target:** 2027-03-31
+
+**Scenario coverage:** Seven operational and nine cybersecurity scenarios; cross-product reconciliation and distributed recovery.
+
+| Assurance stage | Mandatory coverage |
+|---|---|
+| Component and contract | Applicable unit, API, schema, authorization and negative tests |
+| Integrated SIT | End-to-end released journeys, downstream integrations, durable state and reconciliation |
+| Performance | Applicable load, latency, saturation, recovery and resource limits |
+| Resilience | Applicable scenarios, failure containment, recovery and cumulative regression |
+| Security | Mandatory source, dependency, artifact, identity, authorization and applicable cyber validation |
+| UAT | Customer journeys, payment outcomes, errors and business controls |
+| OAT | Alerting, runbooks, monitoring, recovery, rollback and operational readiness |
+| Financial assurance | Atomic posting, idempotency, unknown outcomes, settlement and reconciliation |
+| Operational transition | Minimum 14 calendar days, documentation, KT and reverse-KT sign-off |
+| G3 | Explicit Program Owner authorization after mandatory acceptance |
+| Production validation | Authorized synthetic journeys, reconciliation, health, security and recovery smoke |
+| Cleanup | Remove temporary testing runtime and permissions; retain evidence |
+| Production exit | Post-cleanup regression and formal exit acceptance |
+
+**Dependencies:** Applicable R1 production exit and cumulative regression evidence remain mandatory.
+
+A failed mandatory check blocks the applicable
+authorization or exit. No automatic acceptance is
+inferred from engineering completion or CI success.
+
+[Release traceability](../00-program-governance/registers/traceability.csv)
+
+### R3 — Enterprise + Cyber Resilience test plan
+
+**Baseline production target:** 2027-04-29
+
+**Scenario coverage:** All eight operational and eleven cybersecurity scenarios, with independent recovery assurance.
+
+| Assurance stage | Mandatory coverage |
+|---|---|
+| Component and contract | Applicable unit, API, schema, authorization and negative tests |
+| Integrated SIT | End-to-end released journeys, downstream integrations, durable state and reconciliation |
+| Performance | Applicable load, latency, saturation, recovery and resource limits |
+| Resilience | Applicable scenarios, failure containment, recovery and cumulative regression |
+| Security | Mandatory source, dependency, artifact, identity, authorization and applicable cyber validation |
+| UAT | Customer journeys, payment outcomes, errors and business controls |
+| OAT | Alerting, runbooks, monitoring, recovery, rollback and operational readiness |
+| Financial assurance | Atomic posting, idempotency, unknown outcomes, settlement and reconciliation |
+| Operational transition | Minimum 14 calendar days, documentation, KT and reverse-KT sign-off |
+| G3 | Explicit Program Owner authorization after mandatory acceptance |
+| Production validation | Authorized synthetic journeys, reconciliation, health, security and recovery smoke |
+| Cleanup | Remove temporary testing runtime and permissions; retain evidence |
+| Production exit | Post-cleanup regression and formal exit acceptance |
+
+**Dependencies:** Applicable R1 and R2 production exits, cumulative regression and mandatory security clearance.
+
+A failed mandatory check blocks the applicable
+authorization or exit. No automatic acceptance is
+inferred from engineering completion or CI success.
+
+[Release traceability](../00-program-governance/registers/traceability.csv)
+
+### G4 — Consolidated closure acceptance
+
+All three production exits, all 19 scenarios, at least
+57 formal scenario executions, cumulative regression,
+mandatory requirement coverage, independent technical,
+business, financial and security recovery assurance,
+operational ownership and accepted evidence archive
+are required before explicit program closure approval.

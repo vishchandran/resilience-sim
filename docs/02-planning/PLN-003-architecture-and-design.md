@@ -1,5 +1,9 @@
 # PLN-003 — Architecture & Design
 
+<!-- BASELINE-V2-PRECEDENCE -->
+> **Baseline V2 — Active delivery baseline.** See [Baseline V2 — Release architecture addenda](#baseline-v2--release-architecture-addenda). The approved V2 amendment takes precedence over superseded V1 dates, financial estimates, single-release sequencing and standalone Warranty or G5/G6 provisions. Original mandatory requirements, technical controls and historical approval records remain retained. Integrated publication acceptance is pending.
+
+
 **Program:** Enterprise Resilience Simulation Program\
 **Phase:** 02 — Planning\
 **Version:** 1.1\
@@ -5185,3 +5189,102 @@ Program Owner accepted standard GitHub-hosted runners for the simulation. Runner
 The architecture remains aligned to the approved V2 release sequence: GMT and foundational resilience in R1, Wire and distributed resilience in R2, and enterprise/cyber resilience in R3. Existing service ownership, identity boundaries, financial posting lifecycle, unknown-outcome handling, cumulative regression and mandatory security controls remain unchanged. V2 WBS activation changes delivery sequencing and traceability coverage; it does not authorize a design waiver or treat component completion as formal architecture or requirement acceptance.
 
 Release-specific G3 evidence must demonstrate the applicable architecture, security, recovery, financial reconciliation, production validation and cleanup controls before authorization. Unvalidated capacity remains an explicit architecture delivery risk, not an assumed platform capability.
+
+## Baseline V2 — Release architecture addenda
+
+The consolidated target architecture remains authoritative.
+These addenda describe cumulative release deployment scope.
+They do not authorize changes to service ownership, identity
+boundaries, financial posting, trust boundaries or security
+controls. All architecture decisions remain applicable.
+
+Historical standalone Warranty provisions are superseded
+by the release production-exit lifecycle.
+
+### Addendum R1 — GMT + Foundational Resilience
+
+**Baseline production target:** 2027-02-26
+
+![Release deployment scope](assets/architecture/releases/R1-deployment-scope.svg)
+
+| Deployment classification | Capability |
+|---|---|
+| New / enhanced | GMT banking and payment processing |
+| New / enhanced | Identity, gateway and foundational security |
+| New / enhanced | Service-owned persistence and financial integrity |
+| New / enhanced | Core telemetry, alerting and recovery controls |
+| Existing / regression | None |
+| Future / disabled | Wire payment processing |
+| Future / disabled | Distributed resilience extensions |
+| Future / disabled | Enterprise and advanced cyber resilience |
+
+**Dependencies:** Foundation acceptance remains on HOLD. Applicable independent engineering may proceed only under existing conditional authorization.
+
+**Acceptance:** Four operational and six cybersecurity scenarios; GMT posting, reconciliation and recovery evidence.
+
+Retain applicable service-owned databases, trust
+boundaries, identity, financial controls and permanent
+operational capabilities. Remove temporary testing
+runtime and permissions following production validation.
+Retain evidence and perform post-cleanup regression.
+
+[Requirements](PLN-002-requirements-specification.md) · [Integrated test strategy](PLN-004-integrated-test-strategy.md)
+
+### Addendum R2 — Wire + Distributed Resilience
+
+**Baseline production target:** 2027-03-31
+
+![Release deployment scope](assets/architecture/releases/R2-deployment-scope.svg)
+
+| Deployment classification | Capability |
+|---|---|
+| New / enhanced | Wire banking and payment processing |
+| New / enhanced | Cross-product compliance and fraud applicability |
+| New / enhanced | Distributed failover and messaging resilience |
+| New / enhanced | Enhanced correlation, capacity and recovery controls |
+| Existing / regression | Accepted GMT capabilities |
+| Existing / regression | Foundational identity and security |
+| Existing / regression | Financial integrity and core observability |
+| Future / disabled | Enterprise regional resilience extensions |
+| Future / disabled | Advanced cyber recovery assurance |
+
+**Dependencies:** Applicable R1 production exit and cumulative regression evidence remain mandatory.
+
+**Acceptance:** Seven operational and nine cybersecurity scenarios; cross-product reconciliation and distributed recovery.
+
+Retain applicable service-owned databases, trust
+boundaries, identity, financial controls and permanent
+operational capabilities. Remove temporary testing
+runtime and permissions following production validation.
+Retain evidence and perform post-cleanup regression.
+
+[Requirements](PLN-002-requirements-specification.md) · [Integrated test strategy](PLN-004-integrated-test-strategy.md)
+
+### Addendum R3 — Enterprise + Cyber Resilience
+
+**Baseline production target:** 2027-04-29
+
+![Release deployment scope](assets/architecture/releases/R3-deployment-scope.svg)
+
+| Deployment classification | Capability |
+|---|---|
+| New / enhanced | Enterprise and regional resilience |
+| New / enhanced | Advanced cybersecurity recovery assurance |
+| New / enhanced | Enterprise-wide operational correlation |
+| New / enhanced | Consolidated independent recovery validation |
+| Existing / regression | GMT and Wire capabilities |
+| Existing / regression | Foundational and distributed resilience |
+| Existing / regression | Existing financial and security controls |
+| Future / disabled | None |
+
+**Dependencies:** Applicable R1 and R2 production exits, cumulative regression and mandatory security clearance.
+
+**Acceptance:** All eight operational and eleven cybersecurity scenarios, with independent recovery assurance.
+
+Retain applicable service-owned databases, trust
+boundaries, identity, financial controls and permanent
+operational capabilities. Remove temporary testing
+runtime and permissions following production validation.
+Retain evidence and perform post-cleanup regression.
+
+[Requirements](PLN-002-requirements-specification.md) · [Integrated test strategy](PLN-004-integrated-test-strategy.md)

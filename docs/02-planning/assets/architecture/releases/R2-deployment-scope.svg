@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" role="img">
+<rect width="820" height="560" rx="12" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif">
+<text x="24" y="35" font-size="22" fill="#0F172A" font-weight="700">R2 — Wire + Distributed Resilience</text>
+<text x="24" y="59" font-size="13" fill="#334155" font-weight="400">Target deployment scope — not deployed state</text>
+<rect x="24" y="82" width="772" height="124" rx="7" fill="#DBEAFE" stroke="#1D4ED8"/>
+<text x="40" y="105" font-size="15" fill="#1D4ED8" font-weight="700">New / enhanced scope</text>
+<text x="40" y="127" font-size="14" fill="#334155" font-weight="400">Wire banking and payment processing</text>
+<text x="40" y="149" font-size="14" fill="#334155" font-weight="400">Cross-product compliance and fraud applicability</text>
+<text x="40" y="171" font-size="14" fill="#334155" font-weight="400">Distributed failover and messaging resilience</text>
+<text x="40" y="193" font-size="14" fill="#334155" font-weight="400">Enhanced correlation, capacity and recovery controls</text>
+<rect x="24" y="216" width="772" height="102" rx="7" fill="#DCFCE7" stroke="#166534"/>
+<text x="40" y="239" font-size="15" fill="#166534" font-weight="700">Previously released scope</text>
+<text x="40" y="261" font-size="14" fill="#334155" font-weight="400">Accepted GMT capabilities</text>
+<text x="40" y="283" font-size="14" fill="#334155" font-weight="400">Foundational identity and security</text>
+<text x="40" y="305" font-size="14" fill="#334155" font-weight="400">Financial integrity and core observability</text>
+<rect x="24" y="328" width="772" height="80" rx="7" fill="#F1F5F9" stroke="#64748B"/>
+<text x="40" y="351" font-size="15" fill="#64748B" font-weight="700">Future / disabled scope</text>
+<text x="40" y="373" font-size="14" fill="#334155" font-weight="400">Enterprise regional resilience extensions</text>
+<text x="40" y="395" font-size="14" fill="#334155" font-weight="400">Advanced cyber recovery assurance</text>
+<rect x="24" y="432" width="772" height="67" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-dasharray="6 4"/>
+<text x="40" y="455" font-size="15" fill="#334155" font-weight="700">Temporary validation profile</text>
+<text x="40" y="478" font-size="13" fill="#334155" font-weight="400">Traffic generation and failure injection; remove runtime after validation.</text>
+<text x="24" y="531" font-size="13" fill="#334155" font-weight="400">Permanent banking, observability and operational control planes retained.</text>
+</g></svg>

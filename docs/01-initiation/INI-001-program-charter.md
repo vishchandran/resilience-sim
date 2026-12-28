@@ -1,4 +1,8 @@
 # Enterprise Resilience Simulation Program
+
+<!-- BASELINE-V2-PRECEDENCE -->
+> **Baseline V2 — Active delivery baseline.** See [Baseline V2 — Approved charter amendment](#baseline-v2--approved-charter-amendment). The approved V2 amendment takes precedence over superseded V1 dates, financial estimates, single-release sequencing and standalone Warranty or G5/G6 provisions. Original mandatory requirements, technical controls and historical approval records remain retained. Integrated publication acceptance is pending.
+
 ## Program Charter
 
 | Document Control | Details |
@@ -330,3 +334,56 @@ G1 approval authorizes progression to Planning only. Authorization to commence E
 ---
 
 *Enterprise Resilience Simulation Program | INI-001 | Version 1.0*
+
+## Baseline V2 — Approved charter amendment
+
+This amendment establishes the active delivery and
+authorization model. Original business objectives, scope
+boundaries, accountability, mandatory controls and historical
+G1/G2 approvals remain valid.
+
+Earlier single-release delivery, standalone Warranty and
+G5/G6 lifecycle provisions are superseded.
+
+### Approved release commitments
+
+| Release | Scope | Approved production target |
+|---|---|---|
+| R1 | GMT + Foundational Resilience | 2027-02-26 |
+| R2 | Wire + Distributed Resilience | 2027-03-31 |
+| R3 | Enterprise + Cyber Resilience | 2027-04-29 |
+| G4 | Consolidated Program Closure | 2027-04-30 |
+
+Each release requires a minimum fourteen-calendar-day
+operational transition, accepted mandatory readiness evidence
+and explicit G3 production authorization.
+
+Deployment, production validation, temporary testing runtime
+and permission removal, post-cleanup regression and formal
+production exit are required for each release.
+
+G4 is consolidated program closure, not an additional
+production release. All release exits and mandatory technical,
+business, financial, security and operational acceptance
+conditions must be satisfied before closure.
+
+### Approved delivery and financial authority
+
+The approved V2 delivery baseline is 685.5 hours.
+The approved remaining estimate at the December 28 baseline
+approval is 596.5 hours.
+
+The approved modeled funding envelope is CAD 326,312.29,
+including CAD 54,385.38 contingency.
+
+Funding approval does not authorize additional working hours,
+security exceptions, risk acceptance or release authorization.
+
+Overall program health remains GREEN under the latest
+approved disposition. LIFE-M1 remains on HOLD.
+
+The simulation does not process live customer payments,
+establish production certification or create actual enterprise
+funding commitments.
+
+Release capacity feasibility remains under recovery monitoring.

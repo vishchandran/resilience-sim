@@ -1,5 +1,9 @@
 # PLN-002 — Requirements Specification
 
+<!-- BASELINE-V2-PRECEDENCE -->
+> **Baseline V2 — Active delivery baseline.** See [Baseline V2 — Release applicability and acceptance](#baseline-v2--release-applicability-and-acceptance). The approved V2 amendment takes precedence over superseded V1 dates, financial estimates, single-release sequencing and standalone Warranty or G5/G6 provisions. Original mandatory requirements, technical controls and historical approval records remain retained. Integrated publication acceptance is pending.
+
+
 | Document control | Value |
 |---|---|
 | Program | Enterprise Resilience Simulation Program |
@@ -1041,3 +1045,119 @@ Cyber amendment: eight new conceptual SVGs require desktop/mobile visual inspect
 The approved V2 traceability artifact is active without retiring or weakening any original requirement. Its 1,119 records are mapped to R1, R2 and R3 release gates and retain candidate engineering/validation WBS, applicability review, formal test status and release evidence fields. `Not Run` remains a valid status until formal evidence exists.
 
 Release acceptance is cumulative: R1 and R2 carry forward applicable prior scope and regression; R3 adds enterprise and cyber resilience. Mandatory security, financial-integrity, recovery, reconciliation, production validation, cleanup and operational handover controls remain compulsory. Engineering completion is expressly not requirement acceptance.
+
+## Baseline V2 — Release applicability and acceptance
+
+This section governs release applicability under Baseline V2.
+Original requirement identifiers, mandatory acceptance thresholds,
+financial controls and technical specifications remain authoritative.
+Earlier standalone Warranty and G5/G6 lifecycle provisions are
+superseded by the release lifecycle defined here.
+
+### Functional requirements
+
+| Requirement | R1 — GMT | R2 — Wire | R3 — Enterprise |
+|---|---|---|---|
+| FR-C01–C03 | Initial delivery | Cumulative regression | Cumulative regression |
+| FR-C04 | Future scope | Initial delivery | Cumulative regression |
+| FR-C05–C07 | GMT applicability | Extend to Wire | Cumulative regression |
+| FR-C08 | GMT applicability | Extend to Wire | Enterprise regression |
+| BI-01–BI-08 | Applicable GMT integrity controls | Cross-product applicability | Enterprise assurance |
+
+All other applicable functional, business and non-functional
+requirements retain their individual release mappings in the
+authoritative traceability register.
+
+Unreleased functionality must remain inaccessible through both
+customer interfaces and backend authorization boundaries.
+
+### Operational resilience scenarios
+
+| Scenario | Initial release |
+|---|---|
+| RS-01 — Downstream unavailable | R1 |
+| RS-02 — Downstream latency | R1 |
+| RS-03 — Traffic surge | R2 |
+| RS-04 — Instance failure | R1 |
+| RS-05 — Database failover | R2 |
+| RS-06 — Messaging backlog | R2 |
+| RS-07 — Regional failure | R3 |
+| RS-08 — Partial transaction | R1 |
+
+### Cybersecurity scenarios
+
+| Scenario | Initial release |
+|---|---|
+| CYB-01 — Credential abuse | R1 |
+| CYB-02 — Session compromise | R1 |
+| CYB-03 — Compromised application service | R2 |
+| CYB-04 — Service credential compromise | R2 |
+| CYB-05 — Untrusted artifact | R1 |
+| CYB-06 — Unauthorized configuration | R1 |
+| CYB-07 — Payment API abuse | R1 |
+| CYB-08 — Unauthorized privileged recovery | R2 |
+| CYB-09 — Monitoring disruption | R1 |
+| CYB-10 — Destructive data compromise | R3 |
+| CYB-11 — CI/CD identity compromise | R3 |
+
+Scenario deferral does not waive foundational security,
+capacity, messaging durability or financial integrity controls
+required by an earlier release.
+
+### Cumulative acceptance
+
+| Release | Operational scenarios | Cyber scenarios | Total |
+|---|---:|---:|---:|
+| R1 | 4 | 6 | 10 |
+| R2 | 7 | 9 | 16 |
+| R3 | 8 | 11 | 19 |
+
+The original minimum of 57 formal scenario executions remains
+mandatory, together with applicable cumulative regression.
+
+All eight original non-functional requirements retain their
+approved thresholds, including 99.95% availability, critical
+detection within five seconds, alert generation within one
+second and zero acknowledged transaction loss.
+
+### Financial integrity
+
+Compliance screening precedes fraud assessment. The approved
+posting lifecycle remains reservation, atomic customer debit
+and clearing credit with reservation consumption, durable
+submission intent, external submission, verified outcome
+and settlement accounting.
+
+Compensating credit is permitted only for a confirmed
+unsuccessful outcome. Unknown outcomes remain controlled,
+pending verification and reconciliation.
+
+### Production lifecycle
+
+Each release requires at least 14 calendar days of operational
+transition before explicit G3 production authorization.
+Mandatory integrated, performance, security, resilience,
+UAT, OAT, reconciliation, KT and reverse-KT evidence must
+be accepted before authorization.
+
+Production deployment is followed by authorized validation,
+temporary testing runtime and permission removal,
+post-cleanup regression and formal production exit.
+
+A failed exit requires controlled support, remediation or
+rollback. It does not establish successful production exit.
+
+The permanent Banking Transaction, Observability and
+Operational Control planes remain available for released scope.
+Temporary workload and failure-injection runtime is removed
+after release validation; source, configuration and evidence
+remain retained.
+
+There is no standalone Warranty phase in V2.
+G4 is consolidated program closure after all release exits.
+
+Engineering completion and mapped WBS status do not establish
+formal requirement acceptance. All AC-01–14 and CYAC-01–17
+controls remain mandatory according to release applicability.
+
+[Authoritative release traceability](../00-program-governance/registers/traceability.csv)

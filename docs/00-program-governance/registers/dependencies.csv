@@ -277,3 +277,4 @@ DEP-V2-0275,WBS-035.02,WBS-037.03,FS technical,0,2027-04-30,2027-04-30,Program O
 DEP-V2-0276,WBS-035.02-R2,WBS-037.03,FS technical,0,2027-04-30,2027-04-30,Program Owner,Derived,Derived from approved Baseline V2; validate at applicable release gate.
 DEP-V2-0277,WBS-035.02-R3,WBS-037.03,FS technical,0,2027-04-30,2027-04-30,Program Owner,Derived,Derived from approved Baseline V2; validate at applicable release gate.
 DEP-V2-0278,WBS-037.03,LIFE-G4,FS technical,0,2027-04-30,2027-04-30,Program Owner,Derived,Derived from approved Baseline V2; validate at applicable release gate.
+DEP-0080,WBS-004.03,WBS-014.01,FS technical,0,2027-01-11,2027-01-11,WS06,Proposed,Mandatory historical dependency restored under DEC-038. Original exposure 2027-01-14; current successor baseline 2027-01-11. Predecessor acceptance remains outstanding. No sequencing waiver or additional float.

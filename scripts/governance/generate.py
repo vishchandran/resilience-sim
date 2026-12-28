@@ -334,15 +334,13 @@ earned_effort = sum(
 )
 
 actual_effort = (
-    sum(number(r, "actual_hours") for r in data["daily-tasks"] if r["wbs_id"].strip())
+    sum(number(r, "actual_hours") for r in data["daily-tasks"])
     if program.get("baseline_version") == "V2" else
     sum(number(r, "actual_hours") for r in delivery_rows)
 )
 
-remaining_effort = (
-    float(program["calculation_policy"]["approved_v2_candidate_remaining_hours"])
-    if program.get("baseline_version") == "V2" else
-    sum(number(r, "remaining_hours") for r in delivery_rows)
+remaining_effort = sum(
+    number(r, "remaining_hours") for r in delivery_rows
 )
 
 completed_count = sum(
@@ -658,12 +656,21 @@ baseline_effort = sum(
     float(r["baseline_hours"] or 0)
     for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"])
 )
-actual_effort = (
-    sum(float(r["actual_hours"] or 0) for r in data["daily-tasks"] if r["wbs_id"].strip())
-    if program.get("baseline_version") == "V2" else
-    sum(float(r["actual_hours"] or 0) for r in data["daily-tasks"])
+actual_effort = sum(
+    float(r["actual_hours"] or 0) for r in data["daily-tasks"]
 )
-modeled_rate = base_cost / baseline_effort if baseline_effort else 0
+if program.get("baseline_version") == "V2":
+    historical_basis = program["calculation_policy"]["historical_financial_basis"]
+    historical_hours = float(historical_basis["baseline_effort_hours"])
+    historical_budget = float(historical_basis["modeled_base_budget"])
+    _require_condition(historical_hours > 0, None)
+    _require_condition(abs(base_cost - historical_budget) < 0.005, None)
+    modeled_rate = historical_budget / historical_hours
+    approved_financial = program["approved_v2_financial_baseline"]
+    base_cost = float(approved_financial["baseline_delivery_cost"])
+    reserve = float(approved_financial["contingency_reserve"])
+else:
+    modeled_rate = base_cost / baseline_effort if baseline_effort else 0
 
 # Derived cost entries: daily actual effort is the source.
 data["cost-tracker"] = [
@@ -701,7 +708,7 @@ spent = sum(
 drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
-remaining=(float(program["calculation_policy"]["approved_v2_candidate_remaining_hours"]) if program.get("baseline_version") == "V2" else sum(float(r["remaining_hours"] or 0) for r in data["wbs"]))
+remaining=sum(float(r["remaining_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
 non_wbs_remaining = sum(
     float(r["remaining_hours"] or 0)
     for r in data["daily-tasks"]
@@ -712,7 +719,7 @@ md2=["", "## 7. Live delivery and modeled cost", "", f"Baseline effort: {hours:g
 for n in extra: md2.append(f"- [{n}](registers/{n}.csv)")
 md2 += ["", "Trace mappings are planned candidates, not validated evidence. Cost entries are hypothetical, not actual expenditure."]
 if program.get("baseline_version") == "V2":
-    md2 += ["", "### Baseline V2 reconciliation", "", "Calculations use detailed WBS activities only; roll-up rows are retained but excluded from totals to prevent double-counting. Formal requirement acceptance remains pending release-gate evidence. See [V2 financial projection](registers/financial-projection.csv) for the unapproved funding/capacity escalation."]
+    md2 += ["", "### Baseline V2 reconciliation", "", "Calculations use detailed WBS activities only; roll-up rows are retained but excluded from totals to prevent double-counting. Formal requirement acceptance remains pending release-gate evidence. See [V2 financial projection](registers/financial-projection.csv) for the approved funding baseline and capacity exposure."]
 with dashboard.open("a",encoding="utf8") as f:f.write("\n".join(md2)+"\n")
 points=[(0,base_cost)]; running=base_cost
 for d in sorted({r["date"] for r in data["cost-tracker"]}):
@@ -730,7 +737,7 @@ activities=[r for r in data['wbs'] if r.get('activity_type')!='Summary']
 with dashboard.open('a',encoding='utf8') as f:
  f.write('\n## Integrated lifecycle schedule\n\n[Detailed WBS with predecessors, successors and float](registers/wbs.csv). Dependencies CSV is a derived validator input, not a separately maintained plan.\n\n')
  f.write(table(['Milestone / gate','Baseline','Forecast','Status'],[(r['activity'],r['baseline_end'],r['forecast_end'],r['status']) for r in activities if r.get('activity_type') in ('Gate','Milestone')]))
- f.write('\n\nResource-constrained float is not established; technical-only float requires resequencing to use. Warranty includes a minimum 14 calendar days.\n\n')
+ f.write('\n\nResource-constrained float is not established; technical-only float requires resequencing to use. ' + ('Each release requires at least 14 calendar days of operational transition before G3 authorization.' if program.get('baseline_version') == 'V2' else 'Warranty includes a minimum 14 calendar days.') + '\n\n')
  f.write(table(['Critical activity','Forecast finish','Technical float (h)'],[(r['activity'],r['forecast_end'],r['technical_float_hours']) for r in activities if r['critical_path']=='Yes' and r['status']!='Complete'][:12]))
  f.write('\n\n![Integrated schedule](assets/integrated-schedule.svg)\n')
 
@@ -752,7 +759,7 @@ with dashboard.open('a',encoding='utf8') as f:
   f.write('\n### '+label+'\n\n'+(table(cols,rows(items)) if items else 'No activities recorded for this reporting period.')+'\n')
  f.write('\n### Workstream effort progress\n\n'+table(['Workstream','Planned h','Remaining h'],[(ws,sum(float(r['baseline_hours'] or 0) for r in data['wbs'] if r['workstream']==ws),sum(float(r['remaining_hours'] or 0) for r in data['wbs'] if r['workstream']==ws)) for ws in sorted({r['workstream'] for r in data['wbs'] if r['workstream']})])+'\n')
  f.write('\n### Technical sequencing sensitivity (not resource float)\n\n'+table(['ID','Activity','Technical float h'],[(r['id'],r['activity'],r['technical_float_hours']) for r in active if r['technical_float_hours'] and float(r['technical_float_hours'])<=8][:15])+'\n')
- f.write('\nWarranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv). Forecast dates remain manually controlled; no automatic resource optimization is claimed.\n')
+ f.write('\n' + ('Baseline human allocations are recorded in [daily capacity](registers/daily-capacity.csv); they are not a resource-feasible schedule.' if program.get('baseline_version') == 'V2' else 'Warranty: daily checks are planned in [daily capacity](registers/daily-capacity.csv).') + ' Forecast dates remain manually controlled; no automatic resource optimization is claimed.\n')
 # Cumulative modeled cost performance.
 from math import ceil
 
@@ -1113,7 +1120,7 @@ def _day(r,k): return _date.fromisoformat(r[k])
 _start=min(_day(r,'baseline_start') for r in _w if r.get('baseline_start'))
 _end=max(_day(r,k) for r in _w for k in ('baseline_end','forecast_end') if r.get(k))
 _span=(_end-_start).days+1
-_phases=['Initiation','Planning','Execution','Pre-Production','Production','Warranty']
+_phases=['Initiation','Planning','Execution','Pre-Production','Production','Program Closure' if program.get('baseline_version') == 'V2' else 'Warranty']
 def _chart(name,title,rows):
     W=1200; L=650; R=1175; top=100
     def x(d): return L+8+(d-_start).days/_span*(R-L-16)
