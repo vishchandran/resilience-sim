@@ -177,3 +177,163 @@ subprocess.run(
     [sys.executable, "scripts/governance/check_management_attention.py"],
     check=True
 )
+
+
+
+# V2 WBS presentation regression.
+if program.get("baseline_version") == "V2":
+    from collections import defaultdict
+    from datetime import date
+    from decimal import Decimal, ROUND_HALF_UP
+
+    with (base / "registers/wbs.csv").open(
+        encoding="utf-8", newline=""
+    ) as f:
+        canonical = list(csv.DictReader(f))
+
+    with (
+        base / "baselines/v2/Baseline-V2-WBS-monthly-releases.csv"
+    ).open(encoding="utf-8-sig", newline="") as f:
+        approved = {
+            r["WBS ID"]: r["WS/Rlse"]
+            for r in csv.DictReader(f)
+        }
+
+    with (base / "wbs-execution.csv").open(
+        encoding="utf-8", newline=""
+    ) as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        _require_condition(
+            reader.fieldnames == [
+                "WBS ID", "WS/Release", "Status", "Activity",
+                "Planned Start", "Planned End",
+                "Actual Start", "Actual End",
+                "Planned Effort (h)", "Actual Effort (h)",
+                "Available Buffer (h)", "Depends On"
+            ],
+            lambda: "Incorrect WBS presentation columns"
+        )
+
+    source = {r["id"]: r for r in canonical}
+    actual = {r["WBS ID"]: r for r in rows}
+
+    _require_condition(
+        len(rows) == len(actual) == len(canonical)
+        and set(actual) == set(source) == set(approved),
+        lambda: "WBS presentation coverage mismatch"
+    )
+
+    children = defaultdict(list)
+    roots = []
+
+    for r in canonical:
+        if r["parent_id"]:
+            children[r["parent_id"]].append(r["id"])
+        else:
+            roots.append(r["id"])
+
+    def subtree(identifier):
+        yield identifier
+        for child in children[identifier]:
+            yield from subtree(child)
+
+    expected_order = [
+        identifier for root in roots
+        for identifier in subtree(root)
+    ]
+
+    _require_condition(
+        [r["WBS ID"] for r in rows] == expected_order,
+        lambda: "Parent-child ordering mismatch"
+    )
+
+    for identifier, row in actual.items():
+        expected = approved[identifier]
+        original = source[identifier]
+
+        if children[identifier]:
+            releases = sorted({
+                release
+                for child in subtree(identifier)
+                for release in re.findall(
+                    r"R[123]", approved[child]
+                )
+            })
+            if releases and original["workstream"].startswith("WS"):
+                expected = (
+                    original["workstream"]
+                    + "/" + "+".join(releases)
+                )
+
+        if identifier == "LIFE-G4" and not expected:
+            expected = "Program-wide"
+
+        _require_condition(
+            row["WS/Release"] == expected and bool(expected),
+            lambda: "Release mismatch: " + identifier
+        )
+
+        for column, key in (
+            ("Activity", "activity"),
+            ("Planned Start", "baseline_start"),
+            ("Planned End", "baseline_end"),
+            ("Depends On", "predecessors")
+        ):
+            _require_condition(
+                row[column] == original[key],
+                lambda: "Source mismatch: " + identifier
+            )
+
+        if not children[identifier]:
+            for column, key in (
+                ("Status", "status"),
+                ("Actual Start", "actual_start"),
+                ("Actual End", "actual_end")
+            ):
+                _require_condition(
+                    row[column] == original[key],
+                    lambda: "Execution mismatch: " + identifier
+                )
+
+        for column in (
+            "Planned Effort (h)", "Actual Effort (h)",
+            "Available Buffer (h)"
+        ):
+            _require_condition(
+                not row[column]
+                or bool(re.fullmatch(r"-?\d+\.\d", row[column])),
+                lambda: "Effort precision mismatch: " + identifier
+            )
+
+    readable = (base / "wbs-execution.md").read_text()
+    table_rows = [
+        line for line in readable.splitlines()
+        if line.startswith("| ")
+    ]
+
+    _require_condition(
+        len(table_rows) == len(rows) + 1,
+        lambda: "Readable WBS coverage mismatch"
+    )
+
+    for row, line in zip(rows, table_rows[1:]):
+        _require_condition(
+            row["WBS ID"] in line,
+            lambda: "Readable WBS ordering mismatch"
+        )
+        for column in ("Planned Start", "Planned End"):
+            if row[column]:
+                _require_condition(
+                    date.fromisoformat(row[column]).strftime(
+                        "%d-%b-%y"
+                    ) in line,
+                    lambda: "Readable WBS date mismatch"
+                )
+
+    print("PASS: WBS coverage and release attribution")
+    print("PASS: Parent-child grouping")
+    print("PASS: Source dates and dependencies preserved")
+    print("PASS: Execution status preserved")
+    print("PASS: One-decimal effort presentation")
+    print("PASS: Readable WBS schedule")

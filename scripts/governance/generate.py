@@ -1223,12 +1223,85 @@ for r in activities:
         )
         break
 
+# Preserve approved V2 release attribution in the execution view.
+is_v2_wbs = program.get("baseline_version") == "V2"
+release_attribution = {}
+
+if is_v2_wbs:
+    source_path = (
+        GOV / "baselines/v2/Baseline-V2-WBS-monthly-releases.csv"
+    )
+    with source_path.open(encoding="utf-8-sig", newline="") as source_file:
+        for source_row in csv.DictReader(source_file):
+            source_id = source_row["WBS ID"]
+            if source_id in release_attribution:
+                raise ValueError("Duplicate approved WBS ID: " + source_id)
+            release_attribution[source_id] = source_row["WS/Rlse"]
+
+    if set(release_attribution) != {r["id"] for r in data["wbs"]}:
+        raise ValueError("Approved V2 WBS attribution coverage mismatch")
+
+# V2 presentation hierarchy and release coverage.
+presentation_rows = data["wbs"]
+if is_v2_wbs:
+    import re
+    from decimal import Decimal, ROUND_HALF_UP
+
+    hierarchy = defaultdict(list)
+    roots = []
+    for item in data["wbs"]:
+        if item.get("parent_id"):
+            hierarchy[item["parent_id"]].append(item)
+        else:
+            roots.append(item)
+
+    def ordered_subtree(item):
+        yield item
+        for child in hierarchy.get(item["id"], []):
+            yield from ordered_subtree(child)
+
+    presentation_rows = [
+        item for root in roots
+        for item in ordered_subtree(root)
+    ]
+
+    if (
+        len(presentation_rows) != len(data["wbs"])
+        or len({r["id"] for r in presentation_rows})
+        != len(data["wbs"])
+    ):
+        raise ValueError("Invalid WBS presentation hierarchy")
+
+    for item in presentation_rows:
+        identifier = item["id"]
+        label = release_attribution[identifier]
+
+        if identifier in hierarchy:
+            releases = sorted({
+                release
+                for descendant in ordered_subtree(item)
+                for release in re.findall(
+                    r"R[123]",
+                    release_attribution[descendant["id"]]
+                )
+            })
+            if releases and item["workstream"].startswith("WS"):
+                release_attribution[identifier] = (
+                    item["workstream"] + "/" + "+".join(releases)
+                )
+
+        if identifier == "LIFE-G4" and not label:
+            release_attribution[identifier] = "Program-wide"
+
+    if not all(release_attribution.values()):
+        raise ValueError("Missing WBS release attribution")
+
 with (GOV/'wbs-execution.csv').open(
     'w', newline='', encoding='utf8'
 ) as f:
     writer = csv.writer(f, lineterminator='\n')
     writer.writerow([
-        'WBS ID', 'WS', 'Status', 'Activity', 'Planned Start', 'Planned End',
+        'WBS ID', 'WS/Release' if is_v2_wbs else 'WS', 'Status', 'Activity', 'Planned Start', 'Planned End',
         'Actual Start', 'Actual End', 'Planned Effort (h)',
         'Actual Effort (h)', 'Available Buffer (h)',
         'Depends On'
@@ -1249,7 +1322,7 @@ with (GOV/'wbs-execution.csv').open(
             for leaf in descendant_leaves(child)
         ]
 
-    for r in data['wbs']:
+    for r in presentation_rows:
         row = dict(r)
         row['buffer_hours'] = buffers.get(r['id'], '')
 
@@ -1296,6 +1369,21 @@ with (GOV/'wbs-execution.csv').open(
             row['baseline_hours'] = f"{planned:g}"
             row['actual_hours'] = f"{actual:g}" if starts else ''
 
+        if is_v2_wbs:
+            row['workstream'] = release_attribution[row['id']]
+
+        if is_v2_wbs:
+            for key in (
+                "baseline_hours", "actual_hours", "buffer_hours"
+            ):
+                if str(row.get(key, "")).strip():
+                    row[key] = str(
+                        Decimal(str(row[key])).quantize(
+                            Decimal("0.1"),
+                            rounding=ROUND_HALF_UP
+                        )
+                    )
+
         writer.writerow([row.get(k, '') for k in fields])
 
 with dashboard.open('a', encoding='utf8') as f:
@@ -1313,6 +1401,59 @@ with dashboard.open('a', encoding='utf8') as f:
         f'**Unabsorbed WBS-only effort overrun:** {max(0, -balance):g} hours.\n'
     )
 
+
+# Compact human-readable WBS schedule.
+if is_v2_wbs:
+    from datetime import date
+
+    def md_cell(value):
+        return escape(str(value)).replace(
+            "|", "&#124;"
+        ).replace("\\n", " ")
+
+    def compact_date(value):
+        return (
+            date.fromisoformat(value).strftime("%d-%b-%y")
+            if value else "—"
+        )
+
+    with (GOV / "wbs-execution.csv").open(
+        encoding="utf-8", newline=""
+    ) as f:
+        published_rows = list(csv.DictReader(f))
+
+    lines = [
+        "# WBS — Delivery and Execution Tracker",
+        "",
+        "Generated from the authoritative WBS register.",
+        "",
+        "[Complete 12-column CSV](wbs-execution.csv) · "
+        "[Command Centre](GOV-001-command-centre.md)",
+        "",
+        "Dates: DD-MMM-YY. Parent activities are bold.",
+        "Combined release labels indicate descendant coverage.",
+        "",
+        "| WBS ID | WS/Release | Status | Activity | Planned Start | Planned End |",
+        "|---|---|---|---|---|---|",
+    ]
+
+    for item in published_rows:
+        cells = [
+            md_cell(item["WBS ID"]),
+            md_cell(item["WS/Release"]),
+            md_cell(item["Status"]),
+            md_cell(item["Activity"]),
+            compact_date(item["Planned Start"]),
+            compact_date(item["Planned End"]),
+        ]
+        if item["WBS ID"] in hierarchy:
+            cells = ["**" + cell + "**" for cell in cells]
+
+        lines.append("| " + " | ".join(cells) + " |")
+
+    (GOV / "wbs-execution.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
 
 # GOV001 V2 EXECUTIVE PRESENTATION
 from executive_dashboard import render
