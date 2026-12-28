@@ -1,0 +1,64 @@
+{
+  "activity": "WBS-007.05",
+  "engineering_validation_date": "2026-12-27",
+  "baseline_effort_hours": 3,
+  "baseline_finish": "2026-12-29",
+  "actual_effort_hours": null,
+  "acceptance": "provisional",
+  "integrated_scenarios": {
+    "passed": 4,
+    "total": 4
+  },
+  "actual_scenarios": 1,
+  "controlled_scenarios": 3,
+  "actual_application_requests": 5,
+  "controlled_application_requests": 40,
+  "frontend_regression": {
+    "passed": 266,
+    "total": 266
+  },
+  "reused_contract_regression": {
+    "passed": 649,
+    "total": 649
+  },
+  "reused_payment_browser_scenarios": {
+    "passed": 10,
+    "total": 10
+  },
+  "reused_authenticated_https": {
+    "passed": 24,
+    "total": 24
+  },
+  "reused_pki": {
+    "passed": 27,
+    "total": 27
+  },
+  "reused_transport": {
+    "passed": 15,
+    "total": 15
+  },
+  "prior_failed_harness_attempts": 2,
+  "historical_harness_sha256": {
+    "controlled": "73fb3d6a25068cbca8dc78cd8b9fccf04cdb66ff0e66b9426db491c18109fe93",
+    "actual": "6c798554165f93265b2fa425ae1669453fddf84cd9d451c4bb69dabd6f390b6d",
+    "vite": "bdd95a34cb21c0191d0a4c4d211c3788869f74c6901d4e025a0d8cea9de7fde1"
+  },
+  "repository_harness_status": "controlled candidate regression passed; actual candidate offline guards passed; actual candidate live execution not run",
+  "full_requirement_acceptance": false,
+  "actual_financial_execution": false,
+  "governance_modified": false,
+  "hosted_ci": "pending",
+  "owner_closure": "pending",
+  "candidate_validation": {
+    "controlled": {
+      "passed": 3,
+      "total": 3
+    },
+    "actual_offline_guards": {
+      "passed": 7,
+      "total": 7
+    },
+    "actual_live_execution": "NOT_RUN",
+    "additional_deployed_requests": 0
+  }
+}

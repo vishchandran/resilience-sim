@@ -1,0 +1,47 @@
+{
+  "activity": "WBS-007.05",
+  "production_source_modified": false,
+  "runtime_configuration_modified": false,
+  "payment_activation": false,
+  "image_publication": "HOLD",
+  "life_m1": "HOLD",
+  "security_exception_granted": false,
+  "risk_acceptance_granted": false,
+  "gateway": {
+    "allocation_mib": 64,
+    "observed_abort_threshold_mib": 60,
+    "observed_final_peak_mib": 57.66,
+    "final_observation_mib": 57.18,
+    "observed_additional_restarts": 0,
+    "safety_aborts": 0,
+    "capacity_certification": false
+  },
+  "rca_018": {
+    "status": "open_on_hold",
+    "resume": "immediately after WBS-007.05 closure",
+    "isolated_cgroup_peak_mib": 49.5,
+    "actual_observed_docker_peaks_mib": [
+      57.31,
+      57.49,
+      57.66
+    ],
+    "measurement_methods_equivalent": false,
+    "memory_leak_established": false
+  },
+  "browser_tls": {
+    "controlled": "temporary isolated validation certificate",
+    "actual": "verified chain and hostname plus scoped SPKI exception",
+    "normal_browser_trust_certified": false
+  },
+  "prior_interrupted_sessions": {
+    "revocation_verified": false,
+    "disposition": "natural expiry unless earlier revocation established"
+  },
+  "publication_security_review": "pending",
+  "actual_candidate_safety_guards": {
+    "passed": 7,
+    "total": 7,
+    "external_monitor_certified": false,
+    "live_reuse_requires_authorization": true
+  }
+}
