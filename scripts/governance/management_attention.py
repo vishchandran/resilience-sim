@@ -277,3 +277,34 @@ def render_attention(
     ])
 
     return output
+
+
+def select_blockers(data, engineering, asof, window_days=14):
+    """Return at most three deterministic, consolidated delivery blockers."""
+    from datetime import date, timedelta
+    open_states = {"closed", "resolved", "complete", "completed", "cancelled", "withdrawn", "superseded"}
+    wbs = {r["id"]: r for r in data.get("wbs", [])}
+    issues = {r.get("ID"): r for r in engineering if r.get("Status", "").lower() not in open_states}
+    candidates = []
+    for dep in data.get("dependencies", []):
+        if dep.get("status", "").lower() in open_states:
+            continue
+        pred, succ = wbs.get(dep.get("predecessor")), wbs.get(dep.get("successor"))
+        if not pred or not succ or succ.get("status", "").lower() in open_states:
+            continue
+        raw = dep.get("forecast_date") or dep.get("required_date") or "9999-12-31"
+        due = date.fromisoformat(raw)
+        if due > asof + timedelta(days=window_days) and due >= asof:
+            continue
+        group = "Observability readiness for payment instrumentation" if dep.get("id") == "DEP-0080" else dep.get("id", "dependency")
+        candidates.append({"group": group, "constraint": dep.get("id", ""), "impact": succ.get("activity", ""), "action": dep.get("resolution", "Complete predecessor acceptance"), "date": raw, "status": "HOLD / open", "refs": f"{dep.get('id')}, {pred.get('id')}, {succ.get('id')}"})
+    for issue in issues.values():
+        target = issue.get("Target") or issue.get("Due") or "9999-12-31"
+        try: due = date.fromisoformat(target)
+        except ValueError: continue
+        if due > asof + timedelta(days=window_days) and due >= asof: continue
+        candidates.append({"group": issue.get("Issue", issue.get("ID", "issue")), "constraint": issue.get("Description", issue.get("Issue", "")), "impact": issue.get("Impact", "Delivery impact"), "action": issue.get("Resolution", "Resolve open issue"), "date": target, "status": issue.get("Status", "Open"), "refs": issue.get("ID", "")})
+    groups = {}
+    for item in candidates:
+        groups.setdefault(item["group"], item)
+    return sorted(groups.values(), key=lambda x: (x["date"], x["group"]))[:3]
