@@ -318,6 +318,11 @@ if program.get("baseline_version") == "V2":
     )
 
     for row, line in zip(rows, table_rows[1:]):
+        line = (
+            line.replace("\u2011", "-")
+            .replace("\u00a0", " ")
+            .replace("\u2060", "")
+        )
         _require_condition(
             row["WBS ID"] in line,
             lambda: "Readable WBS ordering mismatch"

@@ -1411,9 +1411,18 @@ if is_v2_wbs:
             "|", "&#124;"
         ).replace("\\n", " ")
 
+    def fixed_cell(value):
+        return (
+            md_cell(value)
+            .replace("-", "\u2011")
+            .replace(" ", "\u00a0")
+            .replace("/", "/\u2060")
+            .replace("+", "\u2060+\u2060")
+        )
+
     def compact_date(value):
         return (
-            date.fromisoformat(value).strftime("%d-%b-%y")
+            fixed_cell(date.fromisoformat(value).strftime("%d-%b-%y"))
             if value else "—"
         )
 
@@ -1430,18 +1439,18 @@ if is_v2_wbs:
         "[Complete 12-column CSV](wbs-execution.csv) · "
         "[Command Centre](GOV-001-command-centre.md)",
         "",
-        "Dates: DD-MMM-YY. Parent activities are bold.",
+        "Start and End are planned dates (DD-MMM-YY). Parent activities are bold.",
         "Combined release labels indicate descendant coverage.",
         "",
-        "| WBS ID | WS/Release | Status | Activity | Planned Start | Planned End |",
+        "| WBS ID | WS/Release | Status | Activity | Start | End |",
         "|---|---|---|---|---|---|",
     ]
 
     for item in published_rows:
         cells = [
-            md_cell(item["WBS ID"]),
-            md_cell(item["WS/Release"]),
-            md_cell(item["Status"]),
+            fixed_cell(item["WBS ID"]),
+            fixed_cell(item["WS/Release"]),
+            fixed_cell(item["Status"]),
             md_cell(item["Activity"]),
             compact_date(item["Planned Start"]),
             compact_date(item["Planned End"]),
