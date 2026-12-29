@@ -280,31 +280,388 @@ def render_attention(
 
 
 def select_blockers(data, engineering, asof, window_days=14):
-    """Return at most three deterministic, consolidated delivery blockers."""
-    from datetime import date, timedelta
-    open_states = {"closed", "resolved", "complete", "completed", "cancelled", "withdrawn", "superseded"}
-    wbs = {r["id"]: r for r in data.get("wbs", [])}
-    issues = {r.get("ID"): r for r in engineering if r.get("Status", "").lower() not in open_states}
-    candidates = []
+    """Select material near-term blockers by causal dependency."""
+    from datetime import timedelta
+    from decision_authority import effective_decision
+
+    if window_days < 0:
+        raise ValueError("Negative reporting window")
+
+    cutoff = asof + timedelta(days=window_days)
+    wbs = {r["id"]: r for r in data["wbs"]}
+    terminal = CLOSED | {
+        "approved", "validated", "cancelled", "canceled",
+        "withdrawn", "superseded", "resolved", "satisfied"
+    }
+
+    def active(row):
+        return row.get("status", "").strip().lower() not in terminal
+
+    def held(row):
+        return active(row) and (
+            row.get("status", "").strip().lower()
+            in {"blocked", "hold", "on hold"}
+            or "HOLD:" in row.get("schedule_note", "").upper()
+        )
+
+    def parse_day(raw):
+        return date.fromisoformat(raw) if raw else None
+
+    def start(row):
+        return parse_day(
+            row.get("forecast_start")
+            or row.get("baseline_start")
+        )
+
+    def end(row):
+        return parse_day(
+            row.get("forecast_end")
+            or row.get("baseline_end")
+        )
+
+    blocked = {
+        key for key, row in wbs.items()
+        if held(row)
+    }
+
+    parents = {
+        r.get("parent_id") for r in wbs.values()
+        if r.get("parent_id")
+    }
+    blocked -= parents
+
+    formal_holds = {}
+
+    for gate in data.get("stage-gates", []):
+        if gate.get("record_type", "").strip().lower() != "authorization":
+            continue
+
+        if gate.get("status", "").strip().lower() not in {
+            "blocked", "hold", "on hold", "no go", "no-go"
+        }:
+            continue
+
+        key = gate.get("gate", "")
+        if key == "G4":
+            key = "LIFE-G4"
+
+        approval = parse_day(gate.get("approval_date"))
+
+        if approval and approval > asof:
+            continue
+
+        if key not in wbs or key in parents:
+            continue
+
+        if not active(wbs[key]):
+            continue
+
+        blocked.add(key)
+        formal_holds.setdefault(key, []).append(gate)
+
+    edges = []
     for dep in data.get("dependencies", []):
-        if dep.get("status", "").lower() in open_states:
+        if not active(dep):
             continue
-        pred, succ = wbs.get(dep.get("predecessor")), wbs.get(dep.get("successor"))
-        if not pred or not succ or succ.get("status", "").lower() in open_states:
+
+        if "technical" not in dep.get("type", "").lower():
             continue
-        raw = dep.get("forecast_date") or dep.get("required_date") or "9999-12-31"
-        due = date.fromisoformat(raw)
-        if due > asof + timedelta(days=window_days) and due >= asof:
+
+        pred = dep.get("predecessor")
+        succ = dep.get("successor")
+
+        if pred not in wbs or succ not in wbs:
             continue
-        group = "Observability readiness for payment instrumentation" if dep.get("id") == "DEP-0080" else dep.get("id", "dependency")
-        candidates.append({"group": group, "constraint": dep.get("id", ""), "impact": succ.get("activity", ""), "action": dep.get("resolution", "Complete predecessor acceptance"), "date": raw, "status": "HOLD / open", "refs": f"{dep.get('id')}, {pred.get('id')}, {succ.get('id')}"})
-    for issue in issues.values():
-        target = issue.get("Target") or issue.get("Due") or "9999-12-31"
-        try: due = date.fromisoformat(target)
-        except ValueError: continue
-        if due > asof + timedelta(days=window_days) and due >= asof: continue
-        candidates.append({"group": issue.get("Issue", issue.get("ID", "issue")), "constraint": issue.get("Description", issue.get("Issue", "")), "impact": issue.get("Impact", "Delivery impact"), "action": issue.get("Resolution", "Resolve open issue"), "date": target, "status": issue.get("Status", "Open"), "refs": issue.get("ID", "")})
-    groups = {}
-    for item in candidates:
-        groups.setdefault(item["group"], item)
-    return sorted(groups.values(), key=lambda x: (x["date"], x["group"]))[:3]
+        if not active(wbs[pred]) or not active(wbs[succ]):
+            continue
+
+        edges.append((pred, succ, dep))
+
+    open_issues = [
+        row for row in engineering
+        if is_open(row, "Status")
+        and row.get("Status", "").strip().lower()
+        not in terminal
+    ]
+
+    # Explicit issue-level blocking evidence may establish
+    # a blocker even before the WBS status is updated.
+    for issue in open_issues:
+        if issue.get("Status", "").strip().lower() not in {
+            "blocked", "hold", "on hold"
+        }:
+            continue
+
+        for key in references(issue.get("Target", ""), "WBS"):
+            if key in wbs and key not in parents and active(wbs[key]):
+                blocked.add(key)
+
+    # Merge explicitly held activities only when a mandatory
+    # technical dependency connects them.
+    groups = [{key} for key in sorted(blocked)]
+
+    for pred, succ, dep in edges:
+        if pred not in blocked or succ not in blocked:
+            continue
+
+        left = next(g for g in groups if pred in g)
+        right = next(g for g in groups if succ in g)
+
+        if left is not right:
+            merged = left | right
+            groups.remove(left)
+            groups.remove(right)
+            groups.append(merged)
+
+    decisions = data.get("decisions", [])
+
+    approved = [
+        row for row in decisions
+        if effective_decision(
+            decisions, row["id"], asof
+        ) is not None
+    ]
+
+    candidates = []
+
+    for group in groups:
+        refs = set(group)
+        impacts = {}
+        dates = []
+        internal_dates = []
+        linked_issues = []
+        linked_gates = []
+
+        for key in sorted(group):
+            for gate in formal_holds.get(key, []):
+                linked_gates.append(gate)
+                refs.add(gate["id"])
+
+                due = parse_day(gate.get("due_date"))
+                if due and due <= cutoff:
+                    internal_dates.append(due)
+
+        for key in group:
+            due = end(wbs[key])
+            if due and due <= cutoff:
+                internal_dates.append(due)
+
+        for pred, succ, dep in edges:
+            if pred not in group:
+                continue
+
+            due = parse_day(
+                dep.get("forecast_date")
+                or dep.get("required_date")
+            ) or start(wbs[succ])
+
+            if due is None or due > cutoff:
+                continue
+
+            refs.add(dep["id"])
+
+            if succ in group:
+                continue
+
+            impacts[succ] = min(
+                impacts.get(succ, due), due
+            )
+            dates.append(due)
+
+        # Evaluate indirect exposure independently of the
+        # concise direct-impact executive presentation.
+        reachable = set(group)
+        queue = sorted(group)
+        indirect = {}
+        indirect_refs = set()
+
+        while queue:
+            node = queue.pop(0)
+
+            for pred, succ, dep in edges:
+                if pred != node:
+                    continue
+
+                due = parse_day(
+                    dep.get("forecast_date")
+                    or dep.get("required_date")
+                ) or start(wbs[succ])
+
+                if due is None or due > cutoff:
+                    continue
+
+                if succ not in group:
+                    indirect[succ] = min(
+                        indirect.get(succ, due), due
+                    )
+                    indirect_refs.add(dep["id"])
+
+                if succ not in reachable:
+                    reachable.add(succ)
+                    queue.append(succ)
+
+        dates.extend(indirect.values())
+
+        # If no immediate impact falls within the window,
+        # retain the relevant indirect impact and traceability.
+        if not impacts and indirect:
+            impacts.update(indirect)
+            refs.update(indirect_refs)
+
+        if not dates and not internal_dates:
+            continue
+
+        for issue in open_issues:
+            linked = references(
+                issue.get("Target", ""), "WBS"
+            )
+
+            if linked & group:
+                linked_issues.append(issue)
+                refs.add(issue["ID"])
+
+        # Foundation-specific terminology is applied only to
+        # the actual connected foundation dependency group.
+        foundation = bool(
+            group & {"LIFE-M1", "WBS-004.02", "WBS-004.03"}
+        )
+
+        if foundation:
+            title = "Observability foundation readiness"
+        else:
+            title = "; ".join(
+                wbs[key]["activity"] for key in sorted(group)
+            )
+
+        constraint = "; ".join(
+            issue.get("Issue", issue["ID"])
+            for issue in sorted(
+                linked_issues, key=lambda r: r["ID"]
+            )
+        )
+
+        gate_constraints = [
+            gate.get("criterion") or gate["id"]
+            for gate in sorted(
+                linked_gates, key=lambda r: r["id"]
+            )
+        ]
+
+        if gate_constraints:
+            constraint = "; ".join(
+                ([constraint] if constraint else [])
+                + gate_constraints
+            )
+
+        if not constraint:
+            constraint = "Outstanding technical acceptance"
+
+        checkpoints = []
+
+        for decision in approved:
+            linked_deps = references(
+                combined(decision), "DEP"
+            )
+
+            if not linked_deps & refs:
+                continue
+
+            if "checkpoint" not in decision.get(
+                "description", ""
+            ).lower():
+                continue
+
+            refs.add(decision["id"])
+
+            for month, number, action in re.findall(
+                r"([A-Z][a-z]+) ([0-9]{1,2}):[ ]*([^.]+)",
+                decision["outcome"]
+            ):
+                from datetime import datetime
+
+                for year in range(asof.year - 1, cutoff.year + 1):
+                    try:
+                        day = datetime.strptime(
+                            f"{year} {month} {number}",
+                            "%Y %B %d"
+                        ).date()
+                    except ValueError:
+                        continue
+
+                    if asof - timedelta(days=14) <= day <= cutoff:
+                        checkpoints.append((day, action.strip()))
+
+        checkpoints = sorted(set(checkpoints))
+
+        action = "; ".join(
+            f"{day.strftime('%b')} {day.day}: {text}"
+            + (" (review due)" if day <= asof else "")
+            for day, text in checkpoints
+        )
+
+        if not action:
+            action = (
+                "Resolve blocking constraint and verify "
+                "mandatory predecessor acceptance"
+            )
+
+        impact = "; ".join(
+            f"{wbs[key]['activity']} "
+            f"({due.strftime('%b')} {due.day})"
+            for key, due in sorted(
+                impacts.items(),
+                key=lambda item: (item[1], item[0])
+            )
+        )
+
+        if not impact:
+            impact = "; ".join(
+                wbs[key]["activity"]
+                for key in sorted(group)
+            )
+
+        severity = max(
+            [
+                {"critical": 4, "high": 3, "medium": 2,
+                 "low": 1}.get(
+                    issue.get("Priority", "").lower(), 0
+                )
+                for issue in linked_issues
+            ] or [0]
+        )
+
+        gate_impact = any(
+            wbs[key].get("activity_type", "").lower() == "gate"
+            for key in set(impacts) | set(indirect) | group
+        )
+
+        due = min(dates + internal_dates)
+
+        candidates.append({
+            "group": title,
+            "constraint": constraint,
+            "impact": impact,
+            "action": action,
+            "date": str(due),
+            "status": (
+                "HOLD" if foundation or linked_gates
+                else "Blocked"
+            ),
+            "refs": " · ".join(sorted(refs)),
+            "_rank": (
+                -int(gate_impact),
+                -severity,
+                due,
+                title,
+                tuple(sorted(group))
+            )
+        })
+
+    selected = sorted(
+        candidates, key=lambda row: row["_rank"]
+    )[:3]
+
+    for row in selected:
+        del row["_rank"]
+
+    return selected

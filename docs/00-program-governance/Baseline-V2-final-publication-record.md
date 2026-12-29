@@ -4,9 +4,9 @@
 
 Baseline V2 was approved by the Program Owner on December 28, 2026 and published through PR #97, merged as `63f2a901b7325e7d7f3779489bf9131919aba8ff`. PR #98 subsequently merged as `1e8458d33a6b244fdc9955471c8b003671bb0249`, the verified remote `main` HEAD.
 
-Program health remains GREEN under DEC-039. Publication does not constitute formal requirement acceptance, production authorization, risk acceptance or program closure.
+At the December 28, 2026 approval checkpoint, program health was GREEN under DEC-039. Publication does not constitute formal requirement acceptance, production authorization, risk acceptance or program closure.
 
-## Approved controls
+## Approved controls — December 28, 2026 snapshot
 
 | Control | Approved display |
 |---|---:|
@@ -29,7 +29,7 @@ Program health remains GREEN under DEC-039. Publication does not constitute form
 
 All calculations retain full precision. Human-readable effort is rounded to the nearest half hour; percentages are whole numbers and financial amounts are whole CAD dollars. The historical WBS control and V2 source actual fields remain distinct and disclosed.
 
-## Release roadmap
+## Release roadmap — approval snapshot
 
 | Release | Scope | Approved target | Status |
 |---|---|---|---|
@@ -42,6 +42,6 @@ R1-G3, R2-G3, R3-G3 authorization, cumulative regression, production validation,
 
 ## Approval history and restrictions
 
-DEC-V2-002 approved 596.5h and superseded the 595.0h candidate. DEC-V2-003 approved the modeled CAD 326,312 funding envelope and CAD 54,385 contingency reserve. LIFE-M1 remains HOLD. Existing issues, conditional GO authorizations, mandatory dependencies and security restrictions remain active. Formal requirement acceptance remains false until authorized release evidence exists.
+DEC-V2-002 approved 596.5h and superseded the 595.0h candidate. DEC-V2-003 approved the modeled CAD 326,312 funding envelope and CAD 54,385 contingency reserve. At the approval checkpoint, LIFE-M1 was on HOLD. Existing issues, conditional GO authorizations, mandatory dependencies and security restrictions were retained. Formal requirement acceptance had not been granted. Subsequent execution status is governed by the active authoritative registers.
 
-The original approval package and integrated acceptance JSON remain historical evidence. This record is the current publication reference. Hosted CI evidence includes successful pre-merge and post-merge workflows for PR #97 and PR #98. The 95-test automation regression was not repeated.
+The original approval package and integrated acceptance JSON remain historical evidence. This record is the historical reference for the approved Baseline V2 publication, not a live execution-status report. Hosted CI evidence includes successful pre-merge and post-merge workflows for PR #97 and PR #98. The 95-test automation regression was not repeated.

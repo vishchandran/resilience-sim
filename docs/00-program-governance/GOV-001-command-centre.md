@@ -5,80 +5,155 @@
 
 ![Executive status](assets/exec-summary.svg)
 
-**Program health:** GREEN under DEC-039.
-**Planned completion:** 12% · **Earned completion:** 13% · **Actual effort consumed:** 12% · **Schedule variance:** +1 percentage point.
-**Current phase:** Execution — Release 1 · **Foundation readiness:** HOLD — Mitigation available.
-Engineering progress does not constitute formal requirement acceptance. Existing HOLDs, conditional GO authorizations, open issues and security restrictions remain active.
+**Executive Commentary**
+
+Delivery progress is ahead of plan. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
 
 ## 02 — Release Delivery Roadmap & Milestones
 
-![Release roadmap](assets/exec-timeline.svg)
-
-Release Exit is the final release milestone. G3 authorization, production validation, cleanup and operational handover remain separate required controls.
+![Release delivery roadmap](assets/exec-timeline.svg)
 
 ## 03 — Delivery & Effort Performance
 
-![Effort performance](assets/exec-effort.svg)
+![Delivery and effort performance](assets/exec-effort.svg)
 
-**Forecast variance:** +7.5h forecast saving against approved baseline.
-Time-phased planned effort uses detailed non-roll-up WBS effort and approved working-day dates; the capacity register is not treated as proof of available capacity.
+[Detailed WBS execution register (CSV)](wbs-execution.csv)
 
 ## 04 — Financial Performance
 
-**Approved funding envelope:** CAD 326,312
-
 ![Financial performance](assets/exec-budget.svg)
-
-| Component | Modeled amount |
-| --- | --- |
-| Actual modeled cost | CAD 32,711 |
-| Remaining forecast modeled cost | CAD 239,216 |
-| Approved contingency reserve | CAD 54,385 |
-| Reserve utilized | CAD 0 |
-
-**Forecast variance:** +CAD 2,981 forecast saving against approved cost baseline. These are modeled program costs, not cash transactions.
 
 ## 05 — Management Attention
 
-**DEP-V2-0040** — Constraint: DEP-V2-0040. Impact: Implement mandatory AML and enhanced screening. Required action: Derived from approved Baseline V2; validate at applicable release gate.. Date: 2026-12-29. Status: HOLD / open. References: DEP-V2-0040, WBS-007.05, WBS-008.01.
-**DEP-V2-0041** — Constraint: DEP-V2-0041. Impact: Implement shared fraud profile and stale handling. Required action: Derived from approved Baseline V2; validate at applicable release gate.. Date: 2026-12-29. Status: HOLD / open. References: DEP-V2-0041, WBS-008.01, WBS-008.02.
-**DEP-V2-0042** — Constraint: DEP-V2-0042. Impact: Implement FX quotes expiry and reconfirmation. Required action: Derived from approved Baseline V2; validate at applicable release gate.. Date: 2026-12-29. Status: HOLD / open. References: DEP-V2-0042, WBS-008.02, WBS-008.03.
+### Observability foundation readiness — HOLD
+
+**Constraint:** OpenTelemetry exporter DNS timeout boundary; Observability backend image security compliance; Inherited Bandit B310 finding.
+
+**Delivery impact:** Configure ledger and critical service replication (Jan 8); Instrument payment spans and correlation IDs (Jan 11).
+
+**Management action:** Jan 4: upstream patch availability and recovery forecast; Jan 8: foundation recovery readiness; Jan 11: contingency and resequencing decision.
+
+*References: DEC-038 · DEP-0080 · DEP-V2-0058 · DEP-V2-0059 · DEP-V2-0061 · ISS-016 · ISS-018 · ISS-019 · LIFE-M1 · WBS-004.02 · WBS-004.03*
+
 
 ## 06 — Supporting Governance Records
 
 <details>
 <summary>Risks & Assumptions</summary>
 
-[Risk register](registers/risks.csv) · [Assumptions register](registers/assumptions.csv)
+- [Risk register](registers/risks.csv)
+- [Assumptions register](registers/assumptions.csv)
 
 </details>
 
 <details>
 <summary>Issues & Dependencies</summary>
 
-[Issues register](engineering-issues-register.csv) · [Dependencies register](registers/dependencies.csv)
+- [Governance issue register](registers/issues.csv)
+- [Engineering issue register](engineering-issues-register.csv)
+- [Engineering issue detail](engineering-issues-register.md)
+- [Dependency register](registers/dependencies.csv)
+
+**Retained dependency controls**
+
+**DEP-0080** — Verify telemetry correlation and resource limits → Instrument payment spans and correlation IDs.
+
+- Original required date: 2027-01-14.
+- Current dependency exposure: 2027-01-11.
+- Historical control decision: DEC-038.
+- Historical control record: Derived from WBS; DEC-038: outstanding direct technical dependency required 2027-01-14. Recovery checkpoints 2027-01-04, 2027-01-08 and 2027-01-11. Accelerated delivery may advance exposure. No baseline revision or dependency waiver.
+- Migration disposition: Direct dependency restored in active WBS and dependency projection. Technical acceptance remains outstanding. No sequencing waiver or additional float.
+
+Current execution controls and recovery decisions remain governed by the active WBS, engineering issue register and approved decision register.
 
 </details>
 
 <details>
 <summary>Decisions, Changes & Exceptions</summary>
 
-[Decisions](registers/decisions.csv) · [Changes](registers/changes.csv) · [Exceptions](registers/exceptions.csv)
+- [Decision register](registers/decisions.csv)
+- [Change register](registers/changes.csv)
+- [Exception register](registers/exceptions.csv)
 
 </details>
 
 <details>
 <summary>Baseline Reconciliation & Methodology</summary>
 
-[Baseline reconciliation](registers/baseline-v2-reconciliation.csv) · [Financial projection](registers/financial-projection.csv) · Detailed calculations exclude 34 parent roll-ups; historical actual reconciliation and capacity limitations are retained.
+- [Final Baseline V2 publication record](Baseline-V2-final-publication-record.md)
+- [Historical publication approval package](Baseline-V2-publication-approval-package.md)
+- [Approved Baseline V2 WBS](baselines/v2/Baseline-V2-WBS-monthly-releases.csv)
+- [Baseline reconciliation register](registers/baseline-v2-reconciliation.csv)
+- [Financial baseline](registers/financial-baseline.csv)
+- [Financial projection](registers/financial-projection.csv)
+- [Modeled cost tracker](registers/cost-tracker.csv)
+- [Contingency register](registers/contingency.csv)
+- [Daily task register](registers/daily-tasks.csv)
+- [Daily capacity allocation](registers/daily-capacity.csv)
+- [Machine workload](registers/machine-workload.csv)
+- [Planned checks](registers/planned-checks.csv)
+- [Authoritative program configuration](registers/program.json)
+
+**Calculation methodology**
+
+- Parent WBS roll-ups are excluded from effort totals.
+- Planned completion is time-phased over baseline working days using detailed activity effort.
+- Earned completion is weighted by detailed baseline effort and recorded activity completion.
+- Actual effort includes recorded WBS and non-WBS program effort.
+- Forecast effort includes actual effort and outstanding WBS and non-WBS effort.
+- Calculations retain full precision; executive hours are rounded to the nearest half hour, percentages to whole numbers and CAD amounts to whole dollars.
+- Displayed rounded components may not sum exactly to displayed totals.
+
+**Historical effort reconciliation**
+
+- Historical WBS actual: 56.066667h.
+- Baseline V2 source actual: 56.5h.
+- Reconciliation difference: 0.433333h.
+- Historical actuals remain authoritative for consumption reporting. The original source values remain preserved for auditability.
+
+Additional decimal precision is intentionally retained here for reconciliation evidence.
+
+**Financial methodology**
+
+- Modeled hourly rate uses the historical V1 base budget of CAD 233000.00 divided by 581 baseline hours.
+- Approved funding and contingency are fixed authorization controls, not automatically adjusted by forecast movements.
+- Forecast savings do not authorize reserve release; funding shortfalls do not authorize additional funding or contingency utilization.
+- All financial values represent modeled costs.
+
+**Capacity and schedule limitations**
+
+- Scenario: Optimistic eight-hour weekday allocation.
+- Forecast status: Illustrative; not approved.
+- Capacity validation: Recovery monitoring required.
+- Gross scenario capacity: 712h.
+- Gross scenario headroom: 115.5h.
+- February cumulative scenario shortfall: 80.5h.
+- Additional capacity authorized: No.
+- Public holidays excluded.
+- Future non-WBS effort excluded.
+- Existing HOLD resolution assumed for simulation only.
+- Transition and closure feasibility not established.
+- Scenario dates are illustrative and do not replace approved baseline commitments.
 
 </details>
 
 <details>
 <summary>Requirements Traceability & Acceptance</summary>
 
-[Traceability](registers/traceability.csv) · [WBS CSV](wbs-execution.csv) · Formal requirement acceptance remains false until authorized release evidence exists.
+- [Requirements traceability register](registers/traceability.csv)
+- [Approved Baseline V2 traceability](baselines/v2/Baseline-V2-traceability-final.csv)
+- [Stage-gate register](registers/stage-gates.csv)
+- [Artifact register](registers/artifacts.csv)
+- [Authoritative WBS CSV](wbs-execution.csv)
+
+**Formal requirements acceptance:** Not yet accepted.
+
+- Traceability baselining does not constitute formal requirements acceptance.
+- Minimum operational transition: 14 calendar days.
+- Release authorization: Explicit G3 GO per release.
+- Production exit: Deployment, authorized production validation, temporary testing runtime and permission removal, post-cleanup regression and formal exit acceptance.
+- Failed exit treatment: Retain controlled support and remediate or roll back; do not claim production exit.
+- Program closure gate: LIFE-G4.
+- Standalone warranty phase: Not required under the approved lifecycle.
 
 </details>
-
-[Authoritative WBS CSV](wbs-execution.csv) · [Governance registers](registers/)

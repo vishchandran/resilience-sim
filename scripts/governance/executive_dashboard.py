@@ -7,6 +7,33 @@ def _half(value):
 def _money(value):
     return f"CAD {round(float(value)):,.0f}"
 
+RELEASE_EXIT_IDS = {
+    "R1": "WBS-035.02",
+    "R2": "WBS-035.02-R2",
+    "R3": "WBS-035.02-R3",
+}
+
+
+def current_release(lookup, asof):
+    """Advance only after evidenced release exit."""
+    from datetime import date
+
+    for release, exit_id in RELEASE_EXIT_IDS.items():
+        row = lookup[exit_id]
+
+        status = row["status"].strip().lower()
+        actual_end = row.get("actual_end")
+
+        if (
+            status not in {"complete", "completed", "approved", "validated"}
+            or not actual_end
+            or date.fromisoformat(actual_end) > asof
+        ):
+            return release
+
+    return None
+
+
 def render(ctx):
     data, program = ctx["data"], ctx["program"]
     dashboard, table = ctx["dashboard"], ctx["table"]
@@ -23,50 +50,191 @@ def render(ctx):
     planned = float(ctx["planned_effort_to_date"])
     planned_pct, earned_pct, actual_pct = planned / baseline, earned / baseline, actual / baseline
     variance_pp = (earned_pct - planned_pct) * 100
+    rounded_variance = round(variance_pp)
+    progress_label = (
+        f"{abs(rounded_variance)}% ahead"
+        if rounded_variance > 0 else
+        f"{abs(rounded_variance)}% behind"
+        if rounded_variance < 0 else
+        "On plan"
+    )
+    progress_color = (
+        "#15803D" if rounded_variance > 0 else
+        "#B91C1C" if rounded_variance < 0 else
+        "#64748B"
+    )
     base_cost, forecast_cost = float(ctx["base_cost"]), float(ctx["forecast"])
     spent, reserve, drawn = float(ctx["spent"]), float(ctx["reserve"]), float(ctx["drawn"])
     funding = float(program["approved_v2_financial_baseline"]["approved_funding_envelope"])
     pct = lambda v: f"{round(v * 100):.0f}%"
 
-    summary = [text(24, 34, "Executive Status", 22, "#18344E", 700)]
-    cards = [("Overall health", program["overall_rag"], "#15803D"), ("Planned completion", pct(planned_pct), "#315F9B"), ("Earned completion", pct(earned_pct), "#15803D"), ("Actual effort consumed", pct(actual_pct), "#64748B"), ("Schedule variance", f"{variance_pp:+.0f} pp", "#15803D" if variance_pp >= 0 else "#B91C1C")]
+    rag = program["overall_rag"]
+    rag_color = {
+        "GREEN": "#15803D",
+        "AMBER": "#B45309",
+        "RED": "#B91C1C",
+    }.get(rag, "#64748B")
+
+    lookup = {r["id"]: r for r in wbs}
+    phase = program["current_phase"].split(" — ", 1)[-1]
+
+    active_release = current_release(lookup, ctx["asof"])
+
+    if phase == "Execution" and active_release:
+        phase += f" — Release {active_release[1:]}"
+
+    foundation = lookup["LIFE-M1"]
+    foundation_status = foundation["status"]
+    foundation_note = foundation.get("schedule_note", "")
+    foundation_held = (
+        foundation_status == "Blocked"
+        or (
+            "HOLD:" in foundation_note
+            and foundation_status not in ("Complete", "Approved")
+        )
+    )
+
+    from decision_authority import effective_decision
+
+    mitigation = effective_decision(
+        data["decisions"], "DEC-034", ctx["asof"]
+    ) is not None
+
+    foundation_label = (
+        "HOLD — Mitigation available"
+        if foundation_held and mitigation else
+        "HOLD"
+        if foundation_held else
+        foundation_status
+    )
+
+    foundation_color = (
+        "#B45309" if foundation_held else
+        "#15803D" if foundation_status == "Complete" else
+        "#64748B"
+    )
+
+    commentary = (
+        "Delivery progress is ahead of plan."
+        if rounded_variance > 0 else
+        "Delivery progress is behind plan."
+        if rounded_variance < 0 else
+        "Delivery progress is on plan."
+    )
+
+    if foundation_held:
+        commentary += " Foundation readiness remains on HOLD."
+        if mitigation:
+            commentary += (
+                " Conditional authorization for independent activities "
+                "remains subject to applicable controls."
+            )
+
+    summary = [
+        text(24, 30,
+             f"Baseline {program['baseline_version']} | "
+             f"{ctx['asof'].strftime('%d %b %Y')}",
+             13, "#64748B"),
+        text(24, 62, "Enterprise Resilience", 25, "#18344E", 700),
+        text(24, 91, "Simulation Program", 25, "#18344E", 700),
+        rect(24, 112, 512, 66, "#FFFFFF", "#CBD5E1", 8),
+        text(40, 151, "Overall health", 16, "#475569", 600),
+        text(520, 153, rag, 27, rag_color, 700, "end"),
+    ]
+
+    cards = [
+        ("Planned completion", pct(planned_pct), "#315F9B"),
+        ("Earned completion", pct(earned_pct), "#15803D"),
+        ("Actual effort consumed", pct(actual_pct), "#18344E"),
+        ("Progress vs. plan", progress_label, progress_color),
+    ]
+
     for i, (name, value, color) in enumerate(cards):
-        x, y = 24 + (i % 3) * 178, 54 + (i // 3) * 92
-        summary += [rect(x, y, 164, 76), text(x + 12, y + 24, name, 12, "#64748B"), text(x + 12, y + 57, value, 24, color, 700)]
-    summary += [text(24, 250, "Phase", 12, "#64748B"), text(110, 250, "Execution — Release 1", 15, "#18344E", 700), text(24, 278, "Foundation readiness", 12, "#64748B"), text(160, 278, "HOLD — Mitigation available", 15, "#B45309", 700)]
-    save("exec-summary.svg", 560, 310, summary, "Executive status")
+        x = 24 + (i % 2) * 262
+        y = 194 + (i // 2) * 96
+        summary += [
+            rect(x, y, 250, 84, "#FFFFFF", "#CBD5E1", 8),
+            text(x + 14, y + 26, name, 14, "#475569"),
+            text(x + 14, y + 62, value, 28, color, 700),
+        ]
 
-    roadmap = [text(24, 32, "Release roadmap and milestones", 20, "#18344E", 700)]
-    milestones = ["Engineering Complete", "SIT Sign-off", "Release Evidence Sign-off", "G3 Authorization", "Production Deployment", "Release Exit"]
-    y = 60
-    for release in [r for r in program["release_roadmap"] if r["release"] != "G4"]:
-        rel = release["release"]
-        members = [r for r in activities if rel in r.get("workstream", "") or rel in r.get("release", "") or rel in r.get("phase", "")]
-        rel_base = sum(float(r["baseline_hours"] or 0) for r in members)
-        rel_earned = sum(float(r["baseline_hours"] or 0) * float(r.get("completion_pct") or 0) / 100 for r in members)
-        value = round(rel_earned / rel_base * 100) if rel_base else 0
-        roadmap += [rect(20, y, 520, 112), text(34, y + 23, f"{rel} — {release['scope']}", 15, "#18344E", 700), text(526, y + 23, f"{value}%", 15, "#15803D" if value else "#64748B", 700, "end")]
-        for i, milestone in enumerate(milestones):
-            x, yy = 34 + (i % 3) * 168, y + 48 + (i // 3) * 28
-            roadmap += [rect(x, yy - 14, 154, 22, "#E2E8F0", "#CBD5E1", 5), text(x + 77, yy + 1, milestone, 9, "#475569", 600, "middle")]
-        y += 124
-    roadmap += [rect(20, y, 520, 52), text(34, y + 21, "G4 — Project Closure", 14, "#18344E", 700), text(526, y + 21, "Planned — 2027-04-30", 12, "#64748B", 400, "end")]
-    save("exec-timeline.svg", 560, y + 70, roadmap, "Release roadmap and milestones")
+    summary += [
+        text(24, 402, "Current phase", 13, "#64748B"),
+        text(24, 427, phase, 19, "#18344E", 700),
+        text(24, 459, "Foundation readiness", 13, "#64748B"),
+        text(24, 484, foundation_label, 19, foundation_color, 700),
+    ]
 
-    def bars(name, title, rows):
-        elements, maximum = [text(24, 32, title, 20, "#18344E", 700)], max(v for _, v, _ in rows) or 1
-        for i, (label, value, color) in enumerate(rows):
-            yy = 66 + i * 48
-            elements += [text(24, yy, label, 13, "#475569"), rect(210, yy - 15, 290, 20, "#E2E8F0", "#CBD5E1", 5), rect(210, yy - 15, 290 * value / maximum, 20, color, color, 5), text(520, yy, _half(value), 13, "#18344E", 700, "end")]
-        save(name, 560, 80 + len(rows) * 48, elements, title)
-    bars("exec-effort.svg", "Delivery and effort performance", [("Approved baseline", baseline, "#18344E"), ("Forecast total", forecast, "#315F9B"), ("Actual effort", actual, "#64748B"), ("Remaining effort", remaining, "#94A3B8")])
-    bars("exec-budget.svg", "Financial performance", [("Approved cost baseline", base_cost, "#18344E"), ("Forecast modeled cost", forecast_cost, "#15803D")])
+    save("exec-summary.svg", 560, 510, summary, "Executive status")
+
+    from release_roadmap import render_roadmap
+
+    roadmap = render_roadmap(ctx, text, rect)
+    save("exec-timeline.svg", 900, 556, roadmap,
+         "Release delivery roadmap and milestones")
+
+    from effort_performance import render_effort
+
+    effort_chart = render_effort(ctx, text, rect)
+    save("exec-effort.svg", 660, 350, effort_chart,
+         "Delivery and effort performance")
+    from financial_performance import render_financial
+
+    financial_chart, financial_height = render_financial(
+        ctx, text, rect
+    )
+
+    save("exec-budget.svg", 660, financial_height,
+         financial_chart, "Financial performance")
 
     blockers = select_blockers(data, ctx["engineering_issues"], ctx["asof"])
-    blocker_lines = ["No material delivery blockers identified within the next 14 days."] if not blockers else [f"**{b['group']}** — Constraint: {b['constraint']}. Impact: {b['impact']}. Required action: {b['action']}. Date: {b['date']}. Status: {b['status']}. References: {b['refs']}." for b in blockers]
-    md = ["# Enterprise Resilience Simulation Program", "## GOV-001 — Executive Command Centre V2", "", "## 01 — Executive Status", "", "![Executive status](assets/exec-summary.svg)", "", f"**Program health:** {program['overall_rag']} under DEC-039.", f"**Planned completion:** {pct(planned_pct)} · **Earned completion:** {pct(earned_pct)} · **Actual effort consumed:** {pct(actual_pct)} · **Schedule variance:** {variance_pp:+.0f} percentage point.", "**Current phase:** Execution — Release 1 · **Foundation readiness:** HOLD — Mitigation available.", "Engineering progress does not constitute formal requirement acceptance. Existing HOLDs, conditional GO authorizations, open issues and security restrictions remain active.", "", "## 02 — Release Delivery Roadmap & Milestones", "", "![Release roadmap](assets/exec-timeline.svg)", "", "Release Exit is the final release milestone. G3 authorization, production validation, cleanup and operational handover remain separate required controls.", "", "## 03 — Delivery & Effort Performance", "", "![Effort performance](assets/exec-effort.svg)", "", f"**Forecast variance:** {'+' if baseline >= forecast else '-'}{_half(abs(baseline - forecast))} forecast {'saving against' if baseline >= forecast else 'overrun against'} approved baseline.", "Time-phased planned effort uses detailed non-roll-up WBS effort and approved working-day dates; the capacity register is not treated as proof of available capacity.", "", "## 04 — Financial Performance", "", f"**Approved funding envelope:** {_money(funding)}", "", "![Financial performance](assets/exec-budget.svg)", "", table(["Component", "Modeled amount"], [("Actual modeled cost", _money(spent)), ("Remaining forecast modeled cost", _money(forecast_cost - spent)), ("Approved contingency reserve", _money(reserve)), ("Reserve utilized", _money(drawn))]), "", f"**Forecast variance:** {'+' if base_cost >= forecast_cost else '-'}{_money(abs(base_cost - forecast_cost))} forecast {'saving against' if base_cost >= forecast_cost else 'overrun against'} approved cost baseline. These are modeled program costs, not cash transactions.", "", "## 05 — Management Attention", ""] + blocker_lines + ["", "## 06 — Supporting Governance Records", ""]
-    support = [("Risks & Assumptions", "[Risk register](registers/risks.csv) · [Assumptions register](registers/assumptions.csv)"), ("Issues & Dependencies", "[Issues register](engineering-issues-register.csv) · [Dependencies register](registers/dependencies.csv)"), ("Decisions, Changes & Exceptions", "[Decisions](registers/decisions.csv) · [Changes](registers/changes.csv) · [Exceptions](registers/exceptions.csv)"), ("Baseline Reconciliation & Methodology", "[Baseline reconciliation](registers/baseline-v2-reconciliation.csv) · [Financial projection](registers/financial-projection.csv) · Detailed calculations exclude 34 parent roll-ups; historical actual reconciliation and capacity limitations are retained."), ("Requirements Traceability & Acceptance", "[Traceability](registers/traceability.csv) · [WBS CSV](wbs-execution.csv) · Formal requirement acceptance remains false until authorized release evidence exists.")]
-    for title, content in support:
-        md += ["<details>", f"<summary>{title}</summary>", "", content, "", "</details>", ""]
-    md += ["[Authoritative WBS CSV](wbs-execution.csv) · [Governance registers](registers/)", ""]
+    blocker_lines = []
+    if not blockers:
+        blocker_lines.append(
+            "No material delivery blockers identified "
+            "within the next 14 days."
+        )
+    else:
+        for b in blockers:
+            blocker_lines.extend([
+                f"### {b['group']} — {b['status']}",
+                "",
+                f"**Constraint:** {b['constraint']}.",
+                "",
+                f"**Delivery impact:** {b['impact']}.",
+                "",
+                f"**Management action:** {b['action']}.",
+                "",
+                f"*References: {b['refs']}*",
+                ""
+            ])
+    md = [
+        "# Enterprise Resilience Simulation Program",
+        "## GOV-001 — Executive Command Centre V2",
+        "",
+        "## 01 — Executive Status",
+        "",
+        "![Executive status](assets/exec-summary.svg)",
+        "",
+        "**Executive Commentary**",
+        "",
+        commentary,
+        "",
+        "## 02 — Release Delivery Roadmap & Milestones",
+        "",
+        "![Release delivery roadmap](assets/exec-timeline.svg)",
+        "",
+        "## 03 — Delivery & Effort Performance",
+        "",
+        "![Delivery and effort performance](assets/exec-effort.svg)",
+        "",
+        "[Detailed WBS execution register (CSV)](wbs-execution.csv)",
+        "",
+        "## 04 — Financial Performance",
+        "",
+        "![Financial performance](assets/exec-budget.svg)",
+        "",
+        "## 05 — Management Attention", ""] + blocker_lines + ["", "## 06 — Supporting Governance Records", ""]
+    from report_details import build_supporting_records
+    md.extend(build_supporting_records(ctx))
     dashboard.write_text("\n".join(md), encoding="utf-8")

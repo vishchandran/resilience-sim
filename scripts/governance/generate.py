@@ -705,7 +705,21 @@ with (GOV / "registers/cost-tracker.csv").open(
 spent = sum(
     float(r["modeled_base_cost"]) for r in data["cost-tracker"]
 )
-drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
+from contingency_control import validated_utilization
+from datetime import date as contingency_date
+import json as contingency_json
+
+contingency_program = contingency_json.loads(
+    (GOV / "registers/program.json").read_text()
+)
+
+contingency_asof = contingency_date.fromisoformat(
+    contingency_program["reporting_date"]
+)
+
+drawn = float(validated_utilization(
+    data["contingency"], contingency_asof
+))
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
 remaining=sum(float(r["remaining_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
@@ -779,7 +793,8 @@ total = sum(alloc.values())
 if total <= 0 or hours <= 0 or base_cost <= 0:
     raise ValueError("Invalid financial performance baseline")
 
-planned_effort_to_date = sum(h for d, h in alloc.items() if d <= asof)
+from planned_completion import planned_effort
+planned_effort_to_date = float(planned_effort(data["wbs"], asof))
 planned_today = base_cost * planned_effort_to_date / total
 
 earned_value = earned_effort * modeled_rate
