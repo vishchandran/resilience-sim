@@ -88,60 +88,24 @@ The program will evaluate resilience effectiveness through measurable business a
 
 ## Program Status
 
-**Overall program status:** Green
-
-**Current phase:** 03 — Execution
-
-| Lifecycle phase | Status |
-|---|---|
-| Program Control Centre | Ongoing |
-| Initiation | Closed |
-| Planning | Closed |
-| Execution | In progress |
-| Pre-Production | Not started |
-| Production | Not started |
-| Warranty | Not started |
-
-G1 and G2 have been approved. Engineering execution is authorized.
-
-The next delivery milestone is M1 — Engineering Foundation.
-The next stage gate is G3 — Execution Closure.
-
-[View the Program Command Centre](docs/00-program-governance/GOV-001-command-centre.md)
-for current delivery progress, milestones, risks, effort,
-schedule and governance status.
+[View the Program Command Centre](https://github.com/vishchandran/resilience-sim/blob/main/docs/00-program-governance/GOV-001-command-centre.md) for current delivery progress, milestones, risks, effort, schedule and governance status.
 
 ## Engineering Delivery
 
-The platform is being implemented incrementally,
-with each engineering activity linked to approved
-requirements, architecture, acceptance criteria and
-validation evidence.
+The platform is implemented incrementally, with each engineering activity linked to approved requirements, architecture, acceptance criteria and validation evidence.
 
-### Engineering progress
+Engineering delivery follows a structured approach incorporating:
 
-The environment and infrastructure foundation has
-successfully completed technical acceptance.
+- Requirements-driven implementation and architecture alignment.
+- Reproducible builds and immutable artifacts.
+- Automated testing and continuous integration.
+- Security validation and controlled vulnerability remediation.
+- Performance, resilience and financial integrity validation.
+- Evidence-based technical acceptance and release authorization.
 
-Delivered capabilities include:
+[View Engineering Evidence](docs/03-execution/evidence/) for implementation details, technical validation and acceptance evidence.
 
-- ARM64-compatible container infrastructure.
-- Isolated DEV, SIT, PREPROD and PROD environments.
-- DMZ, private and service-specific data networks.
-- Regional traffic routing and health-based load balancing.
-- Controlled standby-region traffic eligibility.
-- Environment-specific secrets and persistent storage.
-- Reproducible infrastructure startup.
-- Adaptive infrastructure discovery and network policy validation.
-- Automated validation evidence and negative testing.
-
-The next engineering work package establishes reproducible
-builds, immutable artifacts and CI/CD foundations.
-
-These capabilities have been validated using foundation
-probes. Full banking application functionality, production
-capacity and end-to-end resilience remain subject to
-subsequent engineering delivery and validation.
+[View the Program Command Centre](docs/00-program-governance/GOV-001-command-centre.md) for current engineering delivery progress.
 
 ## Technology Stack
 
@@ -167,7 +131,7 @@ progressively throughout execution.
 
 | Artifact | Description |
 |---|---|
-| [GOV-001 — Program Command Centre](docs/00-program-governance/GOV-001-command-centre.md) | Live program governance and delivery progress |
+| [GOV-001 — Executive Command Centre V2](docs/00-program-governance/GOV-001-command-centre.md) | Live program governance and delivery progress |
 | [INI-001 — Program Charter](docs/01-initiation/INI-001-program-charter.md) | Business objectives and program authorization |
 | [INI-002 — Opportunity and Feasibility](docs/01-initiation/INI-002-opportunity-feasibility-assessment.md) | Business case and feasibility |
 | [PLN-001 — Integrated Program Plan](docs/02-planning/PLN-001-integrated-program-plan.md) | Delivery roadmap and execution baseline |
