@@ -206,11 +206,11 @@ if program.get("baseline_version") == "V2":
         rows = list(reader)
         _require_condition(
             reader.fieldnames == [
-                "WBS ID", "WS/Release", "Status", "Activity",
-                "Planned Start", "Planned End",
-                "Actual Start", "Actual End",
-                "Planned Effort (h)", "Actual Effort (h)",
-                "Available Buffer (h)", "Depends On"
+                "WBS ID", "WS/Rlse", "Status", "Activity",
+                "Plan Start", "Plan End",
+                "Act Start", "Act End",
+                "Plan (h)", "Actual (h)",
+                "Buffer (h)", "Depends On"
             ],
             lambda: "Incorrect WBS presentation columns"
         )
@@ -270,14 +270,14 @@ if program.get("baseline_version") == "V2":
             expected = "Program-wide"
 
         _require_condition(
-            row["WS/Release"] == expected and bool(expected),
+            row["WS/Rlse"] == expected and bool(expected),
             lambda: "Release mismatch: " + identifier
         )
 
         for column, key in (
             ("Activity", "activity"),
-            ("Planned Start", "baseline_start"),
-            ("Planned End", "baseline_end"),
+            ("Plan Start", "baseline_start"),
+            ("Plan End", "baseline_end"),
             ("Depends On", "predecessors")
         ):
             _require_condition(
@@ -288,8 +288,8 @@ if program.get("baseline_version") == "V2":
         if not children[identifier]:
             for column, key in (
                 ("Status", "status"),
-                ("Actual Start", "actual_start"),
-                ("Actual End", "actual_end")
+                ("Act Start", "actual_start"),
+                ("Act End", "actual_end")
             ):
                 _require_condition(
                     row[column] == original[key],
@@ -297,8 +297,8 @@ if program.get("baseline_version") == "V2":
                 )
 
         for column in (
-            "Planned Effort (h)", "Actual Effort (h)",
-            "Available Buffer (h)"
+            "Plan (h)", "Actual (h)",
+            "Buffer (h)"
         ):
             _require_condition(
                 not row[column]
@@ -306,39 +306,9 @@ if program.get("baseline_version") == "V2":
                 lambda: "Effort precision mismatch: " + identifier
             )
 
-    readable = (base / "wbs-execution.md").read_text()
-    table_rows = [
-        line for line in readable.splitlines()
-        if line.startswith("| ")
-    ]
-
-    _require_condition(
-        len(table_rows) == len(rows) + 1,
-        lambda: "Readable WBS coverage mismatch"
-    )
-
-    for row, line in zip(rows, table_rows[1:]):
-        line = (
-            line.replace("\u2011", "-")
-            .replace("\u00a0", " ")
-            .replace("\u2060", "")
-        )
-        _require_condition(
-            row["WBS ID"] in line,
-            lambda: "Readable WBS ordering mismatch"
-        )
-        for column in ("Planned Start", "Planned End"):
-            if row[column]:
-                _require_condition(
-                    date.fromisoformat(row[column]).strftime(
-                        "%d-%b-%y"
-                    ) in line,
-                    lambda: "Readable WBS date mismatch"
-                )
-
     print("PASS: WBS coverage and release attribution")
     print("PASS: Parent-child grouping")
     print("PASS: Source dates and dependencies preserved")
     print("PASS: Execution status preserved")
     print("PASS: One-decimal effort presentation")
-    print("PASS: Readable WBS schedule")
+    print("PASS: Complete 12-column WBS CSV")

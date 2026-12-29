@@ -52,7 +52,7 @@
 | R3-G3 — G3 — Production authorization (all mandatory sign-offs accepted) | 2027-04-29 | 2027-04-29 | — | Planned |
 | LIFE-G4 — G4 — Consolidated project closure approval | 2027-04-30 | 2027-04-30 | — | Planned |
 
-[Detailed Gantt](assets/work-package-schedule.svg) · [WBS tracker](wbs-execution.md) · [Complete CSV](wbs-execution.csv)
+[Detailed Gantt](assets/work-package-schedule.svg) · [WBS tracker](wbs-execution.csv)
 
 ## 03 — Financial Performance
 ![Budget and forecast](assets/exec-budget.svg)

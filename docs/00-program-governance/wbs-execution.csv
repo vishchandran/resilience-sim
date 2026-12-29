@@ -1,4 +1,4 @@
-WBS ID,WS/Release,Status,Activity,Planned Start,Planned End,Actual Start,Actual End,Planned Effort (h),Actual Effort (h),Available Buffer (h),Depends On
+WBS ID,WS/Rlse,Status,Activity,Plan Start,Plan End,Act Start,Act End,Plan (h),Actual (h),Buffer (h),Depends On
 LIFE-G1,R1,Complete,G1 — Initiation authorization,2026-12-08,2026-12-08,2026-12-08,2026-12-08,0.0,,,
 PLAN-1,R1,Complete,Requirements and architecture approved,2026-12-14,2026-12-14,2026-12-09,2026-12-14,0.0,,,LIFE-G1
 PLAN-2,R1,Complete,Integrated plan and traceability review,2026-12-14,2026-12-14,2026-12-09,2026-12-14,0.0,,,PLAN-1

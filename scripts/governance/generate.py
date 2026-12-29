@@ -1301,9 +1301,9 @@ with (GOV/'wbs-execution.csv').open(
 ) as f:
     writer = csv.writer(f, lineterminator='\n')
     writer.writerow([
-        'WBS ID', 'WS/Release' if is_v2_wbs else 'WS', 'Status', 'Activity', 'Planned Start', 'Planned End',
-        'Actual Start', 'Actual End', 'Planned Effort (h)',
-        'Actual Effort (h)', 'Available Buffer (h)',
+        'WBS ID', 'WS/Rlse' if is_v2_wbs else 'WS', 'Status', 'Activity', 'Plan Start', 'Plan End',
+        'Act Start', 'Act End', 'Plan (h)',
+        'Actual (h)', 'Buffer (h)',
         'Depends On'
     ])
 
@@ -1401,68 +1401,6 @@ with dashboard.open('a', encoding='utf8') as f:
         f'**Unabsorbed WBS-only effort overrun:** {max(0, -balance):g} hours.\n'
     )
 
-
-# Compact human-readable WBS schedule.
-if is_v2_wbs:
-    from datetime import date
-
-    def md_cell(value):
-        return escape(str(value)).replace(
-            "|", "&#124;"
-        ).replace("\\n", " ")
-
-    def fixed_cell(value):
-        return (
-            md_cell(value)
-            .replace("-", "\u2011")
-            .replace(" ", "\u00a0")
-            .replace("/", "/\u2060")
-            .replace("+", "\u2060+\u2060")
-        )
-
-    def compact_date(value):
-        return (
-            fixed_cell(date.fromisoformat(value).strftime("%d-%b-%y"))
-            if value else "—"
-        )
-
-    with (GOV / "wbs-execution.csv").open(
-        encoding="utf-8", newline=""
-    ) as f:
-        published_rows = list(csv.DictReader(f))
-
-    lines = [
-        "# WBS — Delivery and Execution Tracker",
-        "",
-        "Generated from the authoritative WBS register.",
-        "",
-        "[Complete 12-column CSV](wbs-execution.csv) · "
-        "[Command Centre](GOV-001-command-centre.md)",
-        "",
-        "Start and End are planned dates (DD-MMM-YY). Parent activities are bold.",
-        "Combined release labels indicate descendant coverage.",
-        "",
-        "| WBS ID | WS/Release | Status | Activity | Start | End |",
-        "|---|---|---|---|---|---|",
-    ]
-
-    for item in published_rows:
-        cells = [
-            fixed_cell(item["WBS ID"]),
-            fixed_cell(item["WS/Release"]),
-            fixed_cell(item["Status"]),
-            md_cell(item["Activity"]),
-            compact_date(item["Planned Start"]),
-            compact_date(item["Planned End"]),
-        ]
-        if item["WBS ID"] in hierarchy:
-            cells = ["**" + cell + "**" for cell in cells]
-
-        lines.append("| " + " | ".join(cells) + " |")
-
-    (GOV / "wbs-execution.md").write_text(
-        "\n".join(lines) + "\n", encoding="utf-8"
-    )
 
 # GOV001 V2 EXECUTIVE PRESENTATION
 from executive_dashboard import render
