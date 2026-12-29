@@ -1402,6 +1402,83 @@ with dashboard.open('a', encoding='utf8') as f:
     )
 
 
+
+# Comprehensive human-readable WBS tracker.
+if is_v2_wbs:
+    from datetime import date
+
+    def md_cell(value):
+        return (
+            escape(str(value))
+            .replace("|", "&#124;")
+            .replace("\n", " ")
+        )
+
+    def fixed_cell(value):
+        return (
+            md_cell(value)
+            .replace("-", "\u2011")
+            .replace(" ", "\u00a0")
+            .replace("/", "/\u2060")
+            .replace("+", "\u2060+\u2060")
+        )
+
+    def compact_date(value):
+        return (
+            fixed_cell(
+                date.fromisoformat(value).strftime("%d-%b-%y")
+            )
+            if value else "—"
+        )
+
+    with (GOV / "wbs-execution.csv").open(
+        encoding="utf-8", newline=""
+    ) as f:
+        published_rows = list(csv.DictReader(f))
+
+    lines = [
+        "# WBS — Delivery and Execution Tracker",
+        "",
+        "[Command Centre](GOV-001-command-centre.md) · "
+        "[CSV export](wbs-execution.csv)",
+        "",
+        "Generated from the authoritative WBS register. "
+        "Dates: DD-MMM-YY. Effort: hours. "
+        "Parent activities are bold.",
+        "",
+        "| WBS ID | WS/Rlse | Status | Activity | Plan Start | Plan End | Act Start | Act End | Plan (h) | Actual (h) | Buffer (h) | Depends On |",
+        "|---|---|---|---|---|---|---|---|---:|---:|---:|---|",
+    ]
+
+    for item in published_rows:
+        cells = [
+            fixed_cell(item["WBS ID"]),
+            fixed_cell(item["WS/Rlse"]),
+            fixed_cell(item["Status"]),
+            md_cell(item["Activity"]),
+            compact_date(item["Plan Start"]),
+            compact_date(item["Plan End"]),
+            compact_date(item["Act Start"]),
+            compact_date(item["Act End"]),
+            fixed_cell(item["Plan (h)"] or "—"),
+            fixed_cell(item["Actual (h)"] or "—"),
+            fixed_cell(item["Buffer (h)"] or "—"),
+            "; ".join(
+                fixed_cell(dep.strip())
+                for dep in item["Depends On"].split(";")
+            ) if item["Depends On"] else "—",
+        ]
+
+        if item["WBS ID"] in hierarchy:
+            cells = ["**" + cell + "**" for cell in cells]
+
+        lines.append("| " + " | ".join(cells) + " |")
+
+    (GOV / "wbs-execution.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
+
+
 # GOV001 V2 EXECUTIVE PRESENTATION
 from executive_dashboard import render
 render(globals())

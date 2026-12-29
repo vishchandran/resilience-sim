@@ -881,7 +881,7 @@ def render(ctx):
         ]),
         "",
         "[Detailed Gantt](assets/work-package-schedule.svg) · "
-        "[WBS tracker](wbs-execution.csv)",
+        "[WBS tracker](wbs-execution.md)",
         "",
         "## 03 — Financial Performance",
         image("exec-budget","Budget and forecast"),

@@ -312,3 +312,78 @@ if program.get("baseline_version") == "V2":
     print("PASS: Execution status preserved")
     print("PASS: One-decimal effort presentation")
     print("PASS: Complete 12-column WBS CSV")
+
+    # Validate the complete human-readable tracker.
+    from html import unescape
+
+    readable = (base / "wbs-execution.md").read_text(
+        encoding="utf-8"
+    )
+
+    table_rows = [
+        line for line in readable.splitlines()
+        if line.startswith("| ")
+    ]
+
+    _require_condition(
+        len(table_rows) == len(rows) + 1,
+        lambda: "Markdown WBS coverage mismatch"
+    )
+
+    def normalize(value):
+        value = value.strip()
+        if value.startswith("**") and value.endswith("**"):
+            value = value[2:-2]
+        return (
+            unescape(value)
+            .replace("\u2011", "-")
+            .replace("\u00a0", " ")
+            .replace("\u2060", "")
+        )
+
+    columns = list(rows[0])
+
+    _require_condition(
+        [cell.strip() for cell in
+         table_rows[0].strip("|").split("|")] == columns,
+        lambda: "Markdown WBS header mismatch"
+    )
+
+    for row, line in zip(rows, table_rows[1:]):
+        cells = [
+            normalize(cell)
+            for cell in line.strip("|").split("|")
+        ]
+
+        _require_condition(
+            len(cells) == 12,
+            lambda: "Markdown WBS column count mismatch"
+        )
+
+        for column, cell in zip(columns, cells):
+            expected = row[column] or "—"
+
+            if column in (
+                "Plan Start", "Plan End",
+                "Act Start", "Act End"
+            ) and row[column]:
+                expected = date.fromisoformat(
+                    row[column]
+                ).strftime("%d-%b-%y")
+
+            if column == "Depends On" and row[column]:
+                expected = "; ".join(
+                    dep.strip()
+                    for dep in row[column].split(";")
+                )
+
+            _require_condition(
+                cell == expected,
+                lambda: (
+                    "Markdown data mismatch: "
+                    + row["WBS ID"] + " / " + column
+                )
+            )
+
+    print("PASS: Markdown WBS 278 records and 12 columns")
+    print("PASS: All Markdown data cells reconcile to CSV")
