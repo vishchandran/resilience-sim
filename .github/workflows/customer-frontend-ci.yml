@@ -23,8 +23,47 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Assess change impact
+        id: impact
+        working-directory: .
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          IMPACT=full
+          CLASSIFIER=scripts/engineering/ci/change-impact.py
+
+          if [[ "$EVENT" == "pull_request" || "$EVENT" == "push" ]]; then
+            if git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null &&
+               git cat-file -e "$BASE_SHA:$CLASSIFIER" 2>/dev/null; then
+              TRUSTED=$(mktemp)
+              trap 'rm -f "$TRUSTED"' EXIT
+              git show "$BASE_SHA:$CLASSIFIER" > "$TRUSTED"
+              python3 "$TRUSTED" --self-test
+              IMPACT=$(python3 "$TRUSTED" --base "$BASE_SHA")
+            fi
+          fi
+
+          case "$IMPACT" in
+            full|governance-only) ;;
+            *) exit 1 ;;
+          esac
+
+          echo "scope=$IMPACT" >> "$GITHUB_OUTPUT"
+          echo "CI validation scope: $IMPACT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record governance-only disposition
+        if: steps.impact.outputs.scope == 'governance-only'
+        run: |
+          echo 'Governance-only change: unaffected engineering validation omitted.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Configure Node.js
+        if: steps.impact.outputs.scope == 'full'
         uses: actions/setup-node@v4
         with:
           node-version: '24.18.0'
@@ -32,19 +71,25 @@ jobs:
           cache-dependency-path: apps/customer-banking-ui/package-lock.json
 
       - name: Install locked dependencies
+        if: steps.impact.outputs.scope == 'full'
         run: npm ci
 
       - name: TypeScript validation
+        if: steps.impact.outputs.scope == 'full'
         run: npm run typecheck
 
       - name: ESLint validation
+        if: steps.impact.outputs.scope == 'full'
         run: npm run lint
 
       - name: Customer frontend unit tests
+        if: steps.impact.outputs.scope == 'full'
         run: npm run test:run
 
       - name: Production asset build
+        if: steps.impact.outputs.scope == 'full'
         run: npm run build
 
       - name: Dependency vulnerability assessment
+        if: steps.impact.outputs.scope == 'full'
         run: npm audit --audit-level=high

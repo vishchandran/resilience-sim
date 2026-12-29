@@ -47,6 +47,30 @@ def self_test():
         ("Governance register", [
             "docs/00-program-governance/registers/wbs.csv"
         ], "governance-only"),
+        ("Readable WBS", [
+            "docs/00-program-governance/wbs-execution.md"
+        ], "governance-only"),
+        ("Generated WBS CSV", [
+            "docs/00-program-governance/wbs-execution.csv"
+        ], "governance-only"),
+        ("WBS presentation correction", [
+            gov,
+            "docs/00-program-governance/wbs-execution.md",
+            "docs/00-program-governance/wbs-execution.csv",
+            "scripts/governance/generate.py",
+            "scripts/governance/check_outputs.py",
+            "scripts/governance/executive_dashboard.py",
+        ], "governance-only"),
+        ("Frontend dependency change", [
+            "apps/customer-banking-ui/package-lock.json"
+        ], "full"),
+        ("Frontend workflow change", [
+            ".github/workflows/customer-frontend-ci.yml"
+        ], "full"),
+        ("Governance and banking source", [
+            gov,
+            "services/ledger/application/main.py"
+        ], "full"),
         ("Mixed change", [
             gov, "infra/build/python/Dockerfile"
         ], "full"),
