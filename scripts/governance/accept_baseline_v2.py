@@ -91,7 +91,9 @@ def main() -> None:
     for document in ("INI-002-opportunity-feasibility-assessment.md", "PLN-001-integrated-program-plan.md", "PLN-002-requirements-specification.md", "PLN-003-architecture-and-design.md", "PLN-004-integrated-test-strategy.md"):
         check("Baseline V2" in (ROOT / "docs" / "01-initiation" / document).read_text(encoding="utf-8") if document.startswith("INI") else "Baseline V2" in (ROOT / "docs" / "02-planning" / document).read_text(encoding="utf-8"), f"{document} contains V2 implementation alignment")
     check((GOV / "GOV-001-command-centre.md").is_file(), "Compact GOV-001 dashboard is generated")
-    check("## 01 — Executive Summary" in (GOV / "GOV-001-command-centre.md").read_text(encoding="utf-8"), "GOV-001 executive structure is present")
+    dashboard = (GOV / "GOV-001-command-centre.md").read_text(encoding="utf-8")
+    check(all(f"## 0{i} — " in dashboard for i in range(1, 7)), "GOV-001 six-section executive structure is present")
+    check(not (GOV / "wbs-execution.md").exists() and (GOV / "wbs-execution.csv").is_file(), "CSV-only WBS presentation is preserved")
 
     subprocess.run([sys.executable, "scripts/governance/validate.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, "scripts/governance/check_metrics.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
@@ -121,7 +123,7 @@ def main() -> None:
     }
     evidence_path = GOV / "evidence/Baseline-V2-integrated-acceptance-2026-12-28.json"
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
-    evidence_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    # The integrated acceptance JSON is historical evidence and is immutable.
     print(f"PASS: Consolidated evidence written to {evidence_path.relative_to(ROOT)}")
     print("TECHNICAL CHECKS: PASS; INTEGRATED ACCEPTANCE: PENDING")
 

@@ -1,5 +1,7 @@
 # Baseline V2 Publication Approval Package
 
+> **Superseded current-status notice:** This document preserves the historical approval request and evidence. The current publication record is [Baseline V2 Final Publication Record](Baseline-V2-final-publication-record.md). PR #97 and PR #98 are merged; the approved controls remain GREEN, 596.5h remaining effort and CAD 326,312 funding. Historical pending-publication wording below must not be used as the current disposition.
+
 **Branch:** `feat/baseline-v2`
 **Published V1 source:** `14a0172724431eaac06a8d62fcbfd37faa100853`
 **Automation checkpoint retained:** `eed9715d4f97f1d15bb31fe92042a495cfede05`

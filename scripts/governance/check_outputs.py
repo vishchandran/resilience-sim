@@ -1,62 +1,261 @@
+"""Mandatory GOV-001 output assurance."""
 from pathlib import Path
-import defusedxml.ElementTree as ET
+from collections import Counter
+import csv
 import hashlib
+import json
+import math
+import re
 import subprocess
 import sys
-import re
-import csv
-import json
+from defusedxml import ElementTree as ET
 
-# Mandatory validation remains active under Python -O.
+
 def _require_condition(condition, message=None):
     if not condition:
-        if message is None:
-            raise AssertionError()
-        raise AssertionError(message())
+        raise AssertionError(
+            message() if callable(message) else message
+        )
 
 
 base = Path("docs/00-program-governance")
 dashboard = base / "GOV-001-command-centre.md"
+content = dashboard.read_text(encoding="utf-8")
+program = json.loads(
+    (base / "registers/program.json").read_text()
+)
 
-# Validate SVG assets
-expected = {
+# Approved presentation boundary.
+expected_sections = [
+    "01 — Executive Status",
+    "02 — Release Delivery Roadmap & Milestones",
+    "03 — Delivery & Effort Performance",
+    "04 — Financial Performance",
+    "05 — Management Attention",
+    "06 — Supporting Governance Records",
+]
+
+headings = re.findall(r"(?m)^## (.+)$", content)
+
+expected_subtitle = "GOV-001 — Executive Command Centre V2"
+
+_require_condition(
+    headings == [expected_subtitle] + expected_sections,
+    "Unapproved dashboard section"
+)
+
+expected_prefix = (
+    "# Enterprise Resilience Simulation Program\n"
+    "## GOV-001 — Executive Command Centre V2\n\n"
+)
+
+first_section = content.index("## 01 — Executive Status")
+
+_require_condition(
+    content[:first_section] == expected_prefix,
+    "Unapproved introductory content"
+)
+
+_require_condition(
+    re.findall(r"(?m)^# (.+)$", content)
+    == ["Enterprise Resilience Simulation Program"],
+    "Unapproved report title"
+)
+
+expected_groups = [
+    "Risks & Assumptions",
+    "Issues & Dependencies",
+    "Decisions, Changes & Exceptions",
+    "Baseline Reconciliation & Methodology",
+    "Requirements Traceability & Acceptance",
+]
+
+support = content.split(
+    "## 06 — Supporting Governance Records", 1
+)[1]
+
+_require_condition(
+    content.count("<details>") == 5
+    and content.count("</details>") == 5
+    and content.count("<summary>") == 5
+    and content.count("</summary>") == 5,
+    "Invalid supporting section structure"
+)
+
+groups = re.findall(
+    r"<summary>(.*?)</summary>", support, re.S
+)
+
+groups = [
+    re.sub(r"</?[^>]+>", "", group).strip()
+    for group in groups
+]
+
+_require_condition(
+    groups == expected_groups,
+    "Unapproved supporting subsection"
+)
+
+_require_condition(
+    support.rstrip().endswith("</details>"),
+    "Unapproved content after supporting records"
+)
+
+outside = re.sub(
+    r"<details>.*?</details>", "", support, flags=re.S
+)
+
+_require_condition(
+    not outside.strip(),
+    "Unapproved standalone supporting commentary"
+)
+
+_require_condition(
+    "<details open" not in content,
+    "Supporting sections must remain collapsed"
+)
+
+_require_condition(
+    not (base / "wbs-execution.md").exists(),
+    "Obsolete WBS Markdown exists"
+)
+
+_require_condition(
+    not (base / "GOV-001-detailed-report.md").exists(),
+    "Obsolete governance report exists"
+)
+
+_require_condition(
+    "wbs-execution.md" not in content,
+    "Obsolete WBS link"
+)
+
+expected_images = [
+    "assets/exec-summary.svg",
+    "assets/exec-timeline.svg",
+    "assets/exec-effort.svg",
+    "assets/exec-budget.svg",
+]
+
+images = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", content)
+
+_require_condition(
+    images == expected_images,
+    "Unapproved executive visual"
+)
+
+print("PASS: Approved six-section presentation boundary")
+print("PASS: Five approved collapsed supporting sections")
+print("PASS: No additional executive charts or footer")
+
+# Supporting register coverage.
+expected_links = {
+    "registers/risks.csv",
+    "registers/assumptions.csv",
+    "registers/issues.csv",
+    "engineering-issues-register.csv",
+    "engineering-issues-register.md",
+    "registers/dependencies.csv",
+    "registers/decisions.csv",
+    "registers/changes.csv",
+    "registers/exceptions.csv",
+    "Baseline-V2-final-publication-record.md",
+    "Baseline-V2-publication-approval-package.md",
+    "baselines/v2/Baseline-V2-WBS-monthly-releases.csv",
+    "registers/baseline-v2-reconciliation.csv",
+    "registers/financial-baseline.csv",
+    "registers/financial-projection.csv",
+    "registers/cost-tracker.csv",
+    "registers/contingency.csv",
+    "registers/daily-tasks.csv",
+    "registers/daily-capacity.csv",
+    "registers/machine-workload.csv",
+    "registers/planned-checks.csv",
+    "registers/program.json",
+    "registers/traceability.csv",
+    "baselines/v2/Baseline-V2-traceability-final.csv",
+    "registers/stage-gates.csv",
+    "registers/artifacts.csv",
+    "wbs-execution.csv",
+}
+
+links = re.findall(r"\]\(([^)]+)\)", support)
+
+_require_condition(
+    set(links) == expected_links
+    and len(links) == len(expected_links),
+    "Supporting link coverage or duplication"
+)
+
+for link in re.findall(r"\]\(([^)]+)\)", content):
+    _require_condition(
+        (base / link).is_file(),
+        f"Invalid dashboard destination: {link}"
+    )
+
+print("PASS: 27 unique supporting destinations")
+
+# Restore SVG safety and dimensions.
+required_assets = {
     "program-health.svg",
     "lifecycle-roadmap.svg",
     "governance-overview.svg",
     "risk-profile.svg",
     "g2-readiness.svg",
     "delivery-progress.svg",
+    "cost-burndown.svg",
+    "integrated-schedule.svg",
+    "exec-summary.svg",
+    "exec-timeline.svg",
+    "exec-effort.svg",
+    "exec-budget.svg",
 }
 
 assets = sorted((base / "assets").glob("*.svg"))
 
-_require_condition((expected.issubset({p.name for p in assets})), lambda: ('Required SVG assets missing'))
+_require_condition(
+    required_assets.issubset({p.name for p in assets}),
+    "Missing required SVG asset"
+)
 
 for path in assets:
     root = ET.parse(path).getroot()
 
-    _require_condition((root.tag.split('}')[-1] == 'svg'), lambda: (path.name))
+    _require_condition(
+        root.tag.split("}")[-1] == "svg",
+        path.name
+    )
 
-    dimensions = list(map(float, root.attrib["viewBox"].split()))
+    dimensions = list(
+        map(float, root.attrib["viewBox"].split())
+    )
 
-    _require_condition((len(dimensions) == 4), lambda: (path.name))
-    _require_condition((dimensions[2] > 0 and dimensions[3] > 0), lambda: (path.name))
+    _require_condition(
+        len(dimensions) == 4
+        and all(math.isfinite(v) for v in dimensions)
+        and dimensions[2] > 0
+        and dimensions[3] > 0,
+        f"Invalid SVG dimensions: {path.name}"
+    )
 
     for node in root.iter():
-        _require_condition((node.tag.split('}')[-1] not in ('script', 'foreignObject')), lambda: (path.name))
+        _require_condition(
+            node.tag.split("}")[-1]
+            not in {"script", "foreignObject"},
+            f"Unsafe SVG element: {path.name}"
+        )
 
-    print(f"PASS: {path.name}")
+        _require_condition(
+            not any(
+                key.lower().startswith("on")
+                for key in node.attrib
+            ),
+            f"Unsafe SVG event: {path.name}"
+        )
 
-# Validate dashboard links
-content = dashboard.read_text(encoding="utf-8")
+print(f"PASS: {len(assets)} SVG safety and dimension checks")
 
-for link in re.findall(r"\]\(([^)]+)\)", content):
-    if not link.startswith(("https://", "http://", "#")):
-        _require_condition(((base / link).exists()), lambda: (f'Broken link: {link}'))
-
-print("PASS: Dashboard links")
-
-# Validate G2 readiness against source records
+# Restore G2 assurance without adding dashboard content.
 with (base / "registers/stage-gates.csv").open(
     encoding="utf-8", newline=""
 ) as f:
@@ -74,7 +273,10 @@ authorization = [
     and r["record_type"] == "Authorization"
 ]
 
-_require_condition((len(authorization) == 1), None)
+_require_condition(
+    len(authorization) == 1,
+    "Invalid G2 authorization coverage"
+)
 
 completed = sum(
     r["status"] in ("Complete", "Approved")
@@ -83,102 +285,21 @@ completed = sum(
 
 status = authorization[0]["status"]
 
-svg = (base / "assets/g2-readiness.svg").read_text(
-    encoding="utf-8"
-)
-
-_require_condition((f'{completed} of {len(conditions)} conditions complete' in svg), None)
-_require_condition((f'**Formal G2 authorization:** {status}' in content), None)
-
-program = json.loads(
-    (base / "registers/program.json").read_text(encoding="utf-8")
-)
-
-_require_condition((bool(program['execution_authorized']) == (status == 'Approved')), None)
-
-print("PASS: G2 readiness and authorization consistency")
-
-# Validate deterministic generation and source preservation
-def snapshot():
-    return {
-        str(p): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in base.rglob("*")
-        if p.is_file()
-    }
-
-before = snapshot()
-
-subprocess.run(
-    [sys.executable, "scripts/governance/generate.py"],
-    check=True
-)
-
-_require_condition((before == snapshot()), lambda: ('Non-deterministic generation or unexpected file changes'))
-
-print("PASS: Deterministic generation")
-print("PASS: Governance source records preserved")
-print("\nAUTOMATED OUTPUT VALIDATION: PASS")
-
-
-# GOV001 V2 OUTPUT VALIDATION
+svg = (base / "assets/g2-readiness.svg").read_text()
 
 _require_condition(
-    not (base / "GOV-001-detailed-report.md").exists(),
-    lambda: "Obsolete supporting report still exists"
+    f"{completed} of {len(conditions)} conditions complete"
+    in svg,
+    "G2 readiness visual mismatch"
 )
 
 _require_condition(
-    content.count("<details>") == 5
-    and content.count("</details>") == 5
-    and content.count("<summary>") == 5
-    and content.count("</summary>") == 5,
-    lambda: "Invalid collapsible supporting sections"
+    bool(program["execution_authorized"])
+    == (status == "Approved"),
+    "G2 authorization mismatch"
 )
 
-_require_condition(
-    content.count("## Detailed Program Management") == 1,
-    lambda: "Missing or duplicated supporting content"
-)
-
-sections = re.findall(r"(?m)^## (0[1-6]) — ", content)
-_require_condition(
-    sections == ["01", "02", "03", "04", "05", "06"],
-    lambda: "Invalid executive section structure"
-)
-
-required = {
-    "exec-summary.svg", "exec-timeline.svg",
-    "exec-effort.svg", "exec-delivery.svg",
-    "exec-workstreams.svg", "exec-budget.svg",
-    "exec-earned-value.svg", "exec-financial-index.svg",
-    "exec-cost-trend.svg", "exec-outlook.svg",
-    "exec-assurance.svg"
-}
-_require_condition(
-    required.issubset({p.name for p in assets}),
-    lambda: "Executive SVG assets missing"
-)
-
-print("PASS: Six-section executive dashboard")
-print("PASS: Single authoritative governance report")
-print("PASS: Collapsible supporting sections")
-print("PASS: Executive visual assets")
-
-
-# Executive metric reconciliation
-import subprocess
-import sys
-
-subprocess.run(
-    [sys.executable, "scripts/governance/check_metrics.py"],
-    check=True
-)
-subprocess.run(
-    [sys.executable, "scripts/governance/check_management_attention.py"],
-    check=True
-)
-
-
+print("PASS: G2 source authorization consistency")
 
 # V2 WBS presentation regression.
 if program.get("baseline_version") == "V2":
@@ -313,77 +434,50 @@ if program.get("baseline_version") == "V2":
     print("PASS: One-decimal effort presentation")
     print("PASS: Complete 12-column WBS CSV")
 
-    # Validate the complete human-readable tracker.
-    from html import unescape
 
-    readable = (base / "wbs-execution.md").read_text(
-        encoding="utf-8"
+
+# Determinism and source preservation.
+def snapshot():
+    return {
+        str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in base.rglob("*")
+        if p.is_file()
+    }
+
+
+before = snapshot()
+
+subprocess.run(
+    [sys.executable, "scripts/governance/generate.py"],
+    check=True
+)
+
+_require_condition(
+    before == snapshot(),
+    "Non-deterministic generation or source mutation"
+)
+
+print("PASS: Deterministic generation")
+print("PASS: Governance source records preserved")
+
+# Existing hosted CI entry point executes these controls.
+for script in (
+    "check_metrics.py",
+    "check_management_attention.py",
+    "check_planned_completion.py",
+    "check_financial_performance.py",
+    "check_release_lifecycle.py",
+    "check_engineering_milestones.py",
+    "check_milestone_authorization.py",
+    "check_decision_authority.py",
+    "check_blocker_selection.py",
+    "check_effort_performance.py",
+    "check_contingency_control.py",
+):
+    subprocess.run(
+        [sys.executable, "scripts/governance/" + script],
+        check=True
     )
 
-    table_rows = [
-        line for line in readable.splitlines()
-        if line.startswith("| ")
-    ]
-
-    _require_condition(
-        len(table_rows) == len(rows) + 1,
-        lambda: "Markdown WBS coverage mismatch"
-    )
-
-    def normalize(value):
-        value = value.strip()
-        if value.startswith("**") and value.endswith("**"):
-            value = value[2:-2]
-        return (
-            unescape(value)
-            .replace("\u2011", "-")
-            .replace("\u00a0", " ")
-            .replace("\u2060", "")
-        )
-
-    columns = list(rows[0])
-
-    _require_condition(
-        [cell.strip() for cell in
-         table_rows[0].strip("|").split("|")] == columns,
-        lambda: "Markdown WBS header mismatch"
-    )
-
-    for row, line in zip(rows, table_rows[1:]):
-        cells = [
-            normalize(cell)
-            for cell in line.strip("|").split("|")
-        ]
-
-        _require_condition(
-            len(cells) == 12,
-            lambda: "Markdown WBS column count mismatch"
-        )
-
-        for column, cell in zip(columns, cells):
-            expected = row[column] or "—"
-
-            if column in (
-                "Plan Start", "Plan End",
-                "Act Start", "Act End"
-            ) and row[column]:
-                expected = date.fromisoformat(
-                    row[column]
-                ).strftime("%d-%b-%y")
-
-            if column == "Depends On" and row[column]:
-                expected = "; ".join(
-                    dep.strip()
-                    for dep in row[column].split(";")
-                )
-
-            _require_condition(
-                cell == expected,
-                lambda: (
-                    "Markdown data mismatch: "
-                    + row["WBS ID"] + " / " + column
-                )
-            )
-
-    print("PASS: Markdown WBS 278 records and 12 columns")
-    print("PASS: All Markdown data cells reconcile to CSV")
+print("PASS: Independent validation entry points")
+print("AUTOMATED OUTPUT VALIDATION: PASS")

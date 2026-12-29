@@ -705,7 +705,21 @@ with (GOV / "registers/cost-tracker.csv").open(
 spent = sum(
     float(r["modeled_base_cost"]) for r in data["cost-tracker"]
 )
-drawn=sum(float(r["amount"]) for r in data["contingency"] if r["status"]=="Approved")
+from contingency_control import validated_utilization
+from datetime import date as contingency_date
+import json as contingency_json
+
+contingency_program = contingency_json.loads(
+    (GOV / "registers/program.json").read_text()
+)
+
+contingency_asof = contingency_date.fromisoformat(
+    contingency_program["reporting_date"]
+)
+
+drawn = float(validated_utilization(
+    data["contingency"], contingency_asof
+))
 _require_condition((0 <= drawn <= reserve), None)
 hours=sum(float(r["baseline_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
 remaining=sum(float(r["remaining_hours"] or 0) for r in (delivery_rows if program.get("baseline_version") == "V2" else data["wbs"]))
@@ -779,9 +793,9 @@ total = sum(alloc.values())
 if total <= 0 or hours <= 0 or base_cost <= 0:
     raise ValueError("Invalid financial performance baseline")
 
-planned_today = base_cost * sum(
-    h for d, h in alloc.items() if d <= asof
-) / total
+from planned_completion import planned_effort
+planned_effort_to_date = float(planned_effort(data["wbs"], asof))
+planned_today = base_cost * planned_effort_to_date / total
 
 earned_value = earned_effort * modeled_rate
 program_remaining_wbs_effort = remaining
@@ -1164,9 +1178,6 @@ for ph in _phases:
             for k in ('baseline_start','forecast_start'): _exec[-1][k]=g1[k.replace('start','end')]
     _exec.extend(r for r in rr if r.get('activity_type') in ('Gate','Milestone'))
 _chart('integrated-schedule.svg','Lifecycle schedule — candidate',_exec)
-_chart('work-package-schedule.svg','Work package schedule — candidate',[r for r in _w if r.get('activity_type')=='Summary'])
-with dashboard.open('a',encoding='utf8') as f:
-    f.write('\n[Work package Gantt chart](assets/work-package-schedule.svg) · [Detailed activity schedule](registers/wbs.csv)\n\nCriticality and usable resource float remain pending validation; no inferred critical path is shown.\n')
 
 # Suppress empty critical activity table in generated dashboard.
 import re as _schedule_re
@@ -1403,93 +1414,12 @@ with dashboard.open('a', encoding='utf8') as f:
 
 
 
-# Comprehensive human-readable WBS tracker.
-if is_v2_wbs:
-    from datetime import date
-
-    def md_cell(value):
-        return (
-            escape(str(value))
-            .replace("|", "&#124;")
-            .replace("\n", " ")
-        )
-
-    def fixed_cell(value):
-        return (
-            md_cell(value)
-            .replace("-", "\u2011")
-            .replace(" ", "\u00a0")
-            .replace("/", "/\u2060")
-            .replace("+", "\u2060+\u2060")
-        )
-
-    def compact_date(value):
-        return (
-            fixed_cell(
-                date.fromisoformat(value).strftime("%d-%b-%y")
-            )
-            if value else "—"
-        )
-
-    with (GOV / "wbs-execution.csv").open(
-        encoding="utf-8", newline=""
-    ) as f:
-        published_rows = list(csv.DictReader(f))
-
-    lines = [
-        "# WBS — Delivery and Execution Tracker",
-        "",
-        "[Command Centre](GOV-001-command-centre.md) · "
-        "[CSV export](wbs-execution.csv)",
-        "",
-        "Generated from the authoritative WBS register. "
-        "Dates: DD-MMM-YY. Effort: hours. "
-        "Parent activities are bold.",
-        "",
-        "| WBS ID | WS/Rlse | Status | Activity | Plan Start | Plan End | Act Start | Act End | Plan (h) | Actual (h) | Buffer (h) | Depends On |",
-        "|---|---|---|---|---|---|---|---|---:|---:|---:|---|",
-    ]
-
-    for item in published_rows:
-        cells = [
-            fixed_cell(item["WBS ID"]),
-            fixed_cell(item["WS/Rlse"]),
-            fixed_cell(item["Status"]),
-            md_cell(item["Activity"]),
-            compact_date(item["Plan Start"]),
-            compact_date(item["Plan End"]),
-            compact_date(item["Act Start"]),
-            compact_date(item["Act End"]),
-            fixed_cell(item["Plan (h)"] or "—"),
-            fixed_cell(item["Actual (h)"] or "—"),
-            fixed_cell(item["Buffer (h)"] or "—"),
-            "; ".join(
-                fixed_cell(dep.strip())
-                for dep in item["Depends On"].split(";")
-            ) if item["Depends On"] else "—",
-        ]
-
-        if item["WBS ID"] in hierarchy:
-            cells = ["**" + cell + "**" for cell in cells]
-
-        lines.append("| " + " | ".join(cells) + " |")
-
-    (GOV / "wbs-execution.md").write_text(
-        "\n".join(lines) + "\n", encoding="utf-8"
-    )
-
+# The authoritative WBS presentation is the CSV export. The redundant
+# Markdown tracker is intentionally no longer generated.
+tracker = GOV / "wbs-execution.md"
+if tracker.exists():
+    tracker.unlink()
 
 # GOV001 V2 EXECUTIVE PRESENTATION
 from executive_dashboard import render
 render(globals())
-
-from engineering_issues import CLOSED
-open_engineering = [r for r in engineering_issues if r['Status'].strip().lower() not in CLOSED]
-critical_high = sum(r['Priority'] in ('Critical', 'High') for r in open_engineering)
-issue_summary = (f'**Engineering issues:** {len(open_engineering)} open; {critical_high} Critical/High. '
-                 '[Engineering issues register](engineering-issues-register.md).\n\n')
-report = dashboard.read_text(encoding='utf-8')
-marker = '### Priority issues\n'
-if report.count(marker) != 1:
-    raise ValueError('Missing or duplicate priority issues section')
-dashboard.write_text(report.replace(marker, marker + issue_summary), encoding='utf-8')
