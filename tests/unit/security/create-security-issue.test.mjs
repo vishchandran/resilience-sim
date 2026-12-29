@@ -30,7 +30,20 @@ function fixture() {
   const registration = planRegistration({
     findings: [finding],
     register: [],
-    target: 'Before Pre-Prod — Mar 15, 2027 [LIFE-G3]'
+    catalogue: {
+      'R1-G3': {
+        id: 'R1-G3',
+        date: '2027-02-26',
+        status: 'Planned',
+        target: 'Before release authorization — Feb 26, 2027 [R1-G3]'
+      }
+    },
+    associations: [{
+      image: 'reference-service',
+      approved: true,
+      productionExposure: false,
+      targetIds: ['R1-G3']
+    }]
   }).registrations[0];
 
   const authorization = {

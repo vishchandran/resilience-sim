@@ -18,7 +18,8 @@ export async function executeIssueRegistration({
   authorization,
   findings,
   register,
-  target,
+  catalogue,
+  associations,
   adapter
 }) {
   assert.equal(authorization.schema_version, 1);
@@ -84,10 +85,20 @@ export async function executeIssueRegistration({
     assert.equal(authorization.writeAuthorized, true);
   }
 
+  // Assess all unmatched findings for owner review.
+  // Only explicitly authorized findings may proceed to writes.
+  const assessment = planRegistration({
+    findings,
+    register,
+    catalogue,
+    associations
+  });
+
   const plan = planRegistration({
     findings: selected,
     register,
-    target
+    catalogue,
+    associations
   });
 
   await adapter.verifyContext();
@@ -138,6 +149,8 @@ export async function executeIssueRegistration({
     schema_version: 1,
     repository: REPO,
     authorizedOperations: operations.length,
+    ownerReviewRequired: assessment.ownerReviewRequired,
+    deferredAuthorizedOperations: plan.ownerReviewRequired.length,
     results,
     pendingRegistrations: recovery.pending,
     completedRegistrations: recovery.completed,

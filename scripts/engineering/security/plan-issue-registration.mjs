@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {
+  resolveRegistrationTarget
+} from './resolve-registration-target.mjs';
 
 const REPO = 'vishchandran/resilience-sim';
 
@@ -27,14 +30,15 @@ function text(value) {
 export function planRegistration({
   findings,
   register,
-  target
+  catalogue,
+  associations
 }) {
   assert.ok(Array.isArray(findings));
   assert.ok(Array.isArray(register));
 
-  target = text(target);
-
-  assert.match(target, /\[LIFE-G3\]$/);
+  assert.ok(catalogue && typeof catalogue === 'object');
+  assert.ok(!Array.isArray(catalogue));
+  assert.ok(Array.isArray(associations));
 
   const ids = new Set();
   const refs = new Set();
@@ -57,6 +61,7 @@ export function planRegistration({
   }
 
   const registrations = [];
+  const ownerReviewRequired = [];
 
   for (const finding of findings) {
     assert.match(
@@ -105,6 +110,30 @@ export function planRegistration({
       finding.exposure.map(item => text(item.installed))
     )].sort();
 
+    const resolution = resolveRegistrationTarget({
+      finding,
+      catalogue,
+      associations
+    });
+
+    if (resolution.disposition !== 'TARGET_RESOLVED') {
+      ownerReviewRequired.push({
+        fingerprint: finding.fingerprint,
+        vulnerability,
+        package: pkg,
+        priority: PRIORITY[severity],
+        exposure: finding.exposure,
+        disposition: resolution.disposition,
+        unresolved: resolution.unresolved,
+        writeAuthorized: false,
+        publicationAuthorized: false,
+        issueClosureAuthorized: false
+      });
+      continue;
+    }
+
+    const target = text(resolution.target);
+
     sequence += 1;
 
     const id = `ISS-${String(sequence).padStart(3, '0')}`;
@@ -137,6 +166,7 @@ export function planRegistration({
     schema_version: 1,
     repository: REPO,
     registrations,
+    ownerReviewRequired,
     writeAuthorized: false,
     governanceApprovalRequired: true,
     publicationAuthorized: false,

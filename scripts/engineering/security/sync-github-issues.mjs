@@ -1,3 +1,4 @@
+import { appendRegistrationReview } from './registration-review-summary.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -495,7 +496,7 @@ if (mode === '--apply-controlled') {
     })
   );
 
-  assert.equal(registrationContext.schema_version, 1);
+  assert.equal(registrationContext.schema_version, 2);
   assert.equal(
     registrationContext.governanceApprovalRequired,
     true
@@ -529,7 +530,8 @@ if (mode === '--apply-controlled') {
     authorization,
     findings: association.unmatched,
     register: registrationContext.register,
-    target: registrationContext.target,
+    catalogue: registrationContext.catalogue,
+    associations: registrationContext.associations,
     adapter
   });
 
@@ -543,6 +545,22 @@ if (mode === '--apply-controlled') {
       registration.pendingRegistrations.length
     }`
   );
+
+  console.log(
+    `Owner review required: ${
+      registration.ownerReviewRequired.length
+    }`
+  );
+
+  appendRegistrationReview({
+    ownerReviewRequired: registration.ownerReviewRequired
+  });
+
+  if (registration.ownerReviewRequired.length > 0) {
+    console.log(
+      '::warning::SEC-004 findings require owner review of governance targets'
+    );
+  }
 
   console.log(
     'PASS: Issue registration orchestration completed'
@@ -560,13 +578,23 @@ if (mode === '--apply-controlled') {
       issues: currentIssues,
       findings: reconciliation.actions,
       register: registrationContext.register,
-      target: registrationContext.target
+      catalogue: registrationContext.catalogue,
+    associations: registrationContext.associations
     });
 
     write(
       `${output}/registration-recovery.json`,
       recovered
     );
+
+    if (recovered.review.length > 0) {
+      appendRegistrationReview({
+        recoveryReview: recovered.review
+      });
+      console.log(
+        '::warning::SEC-004 registration recovery requires owner review'
+      );
+    }
 
     const combined = new Map();
 

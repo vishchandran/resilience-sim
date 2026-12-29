@@ -48,7 +48,20 @@ function fixture() {
     authorization,
     findings: [finding],
     register: [],
-    target: 'Before Pre-Prod — Mar 15, 2027 [LIFE-G3]',
+    catalogue: {
+      'R1-G3': {
+        id: 'R1-G3',
+        date: '2027-02-26',
+        status: 'Planned',
+        target: 'Before release authorization — Feb 26, 2027 [R1-G3]'
+      }
+    },
+    associations: [{
+      image: 'reference-service',
+      approved: true,
+      productionExposure: false,
+      targetIds: ['R1-G3']
+    }],
 
     adapter: {
       async verifyContext() {
@@ -282,4 +295,57 @@ test('Closed unregistered issue requires review', async () => {
   issues[0].state = 'closed';
 
   await assert.rejects(executeIssueRegistration(options));
+});
+
+test('Authorized unmapped finding is deferred without writes', async () => {
+  const { options, issues, journal } = fixture();
+  options.associations = [];
+
+  const result = await executeIssueRegistration(options);
+
+  assert.equal(issues.length, 0);
+  assert.equal(journal.length, 0);
+  assert.equal(result.results.length, 0);
+  assert.equal(result.ownerReviewRequired.length, 1);
+  assert.equal(result.deferredAuthorizedOperations, 1);
+});
+
+test('Unauthorized unmapped finding remains visible for review', async () => {
+  const { options, issues } = fixture();
+
+  options.associations = [];
+  options.authorization.operations = [];
+  options.authorization.writeAuthorized = false;
+
+  const result = await executeIssueRegistration(options);
+
+  assert.equal(issues.length, 0);
+  assert.equal(result.ownerReviewRequired.length, 1);
+  assert.equal(result.authorizedOperations, 0);
+});
+
+test('No findings and no mappings completes without writes', async () => {
+  const { options, issues } = fixture();
+
+  options.findings = [];
+  options.associations = [];
+  options.authorization.operations = [];
+  options.authorization.writeAuthorized = false;
+
+  const result = await executeIssueRegistration(options);
+
+  assert.equal(issues.length, 0);
+  assert.equal(result.ownerReviewRequired.length, 0);
+  assert.equal(result.results.length, 0);
+});
+
+test('Authorized mapped finding retains V2 target', async () => {
+  const { options } = fixture();
+
+  const result = await executeIssueRegistration(options);
+
+  assert.equal(
+    result.results[0].registerEntry.Target,
+    'Before release authorization — Feb 26, 2027 [R1-G3]'
+  );
 });

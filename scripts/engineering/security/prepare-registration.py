@@ -12,6 +12,7 @@ sys.path.insert(
 )
 
 from engineering_issues import FIELDS, refresh
+from governance_targets import validate_component_target
 
 
 def prepare(governance, registrations):
@@ -107,8 +108,30 @@ def prepare(governance, registrations):
         if row["Status"] != "Remediation pending":
             raise ValueError("Unexpected registration status")
 
-        if not row["Target"].endswith("[LIFE-G3]"):
-            raise ValueError("Invalid lifecycle target")
+        # Parallel maintenance requires a separate approved
+        # classification policy; it is not an automatic fallback.
+        if row["Target"] == "Parallel maintenance":
+            raise ValueError("Maintenance classification requires approval")
+
+        configuration = json.loads(
+            (
+                ROOT / "config/security/registration-targets.json"
+            ).read_text(encoding="utf-8")
+        )
+
+        if configuration.get("schema_version") != 1:
+            raise ValueError("Invalid target configuration")
+
+        if configuration.get("repository") != \
+                "vishchandran/resilience-sim":
+            raise ValueError("Invalid target repository")
+
+        validate_component_target(
+            governance,
+            row["Target"],
+            registration.get("affectedImages"),
+            configuration["associations"]
+        )
 
         sequence += 1
         row["ID"] = f"ISS-{sequence:03d}"
