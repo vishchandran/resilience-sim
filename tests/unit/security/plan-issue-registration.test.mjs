@@ -25,7 +25,28 @@ function fixture() {
       ID: 'ISS-012',
       Ref: 'https://github.com/vishchandran/resilience-sim/issues/27'
     }],
-    target: 'Before Pre-Prod — Mar 15, 2027 [LIFE-G3]'
+    catalogue: {
+      'R1-G3': {
+        id: 'R1-G3',
+        date: '2027-02-26',
+        status: 'Planned',
+        target: 'Before release authorization — Feb 26, 2027 [R1-G3]'
+      }
+    },
+    associations: [
+      {
+        image: 'reference-service',
+        approved: true,
+        productionExposure: false,
+        targetIds: ['R1-G3']
+      },
+      {
+        image: 'python-runtime',
+        approved: true,
+        productionExposure: false,
+        targetIds: ['R1-G3']
+      }
+    ]
   };
 }
 
@@ -74,8 +95,10 @@ test('Existing issue cannot be registered as new', () => {
 
 test('Invalid target rejected', () => {
   const input = fixture();
-  input.target = 'Unknown';
-  assert.throws(() => planRegistration(input));
+  input.associations[0].targetIds = ['LIFE-G3'];
+  const result = planRegistration(input);
+  assert.equal(result.registrations.length, 0);
+  assert.equal(result.ownerReviewRequired.length, 1);
 });
 
 test('Unknown severity value rejected', () => {
@@ -166,4 +189,67 @@ test('No new findings produces no registrations', () => {
     planRegistration(input).registrations.length,
     0
   );
+});
+
+
+test('Unmapped finding retained for owner review', () => {
+  const input = fixture();
+  input.associations = [];
+
+  const result = planRegistration(input);
+
+  assert.equal(result.registrations.length, 0);
+  assert.equal(result.ownerReviewRequired.length, 1);
+  assert.equal(
+    result.ownerReviewRequired[0].fingerprint,
+    input.findings[0].fingerprint
+  );
+  assert.equal(
+    result.ownerReviewRequired[0].priority,
+    'High'
+  );
+  assert.equal(
+    result.ownerReviewRequired[0].writeAuthorized,
+    false
+  );
+});
+
+test('Resolved finding receives authoritative target', () => {
+  const result = planRegistration(fixture());
+
+  assert.equal(
+    result.registrations[0].registerEntry.Target,
+    'Before release authorization — Feb 26, 2027 [R1-G3]'
+  );
+  assert.equal(result.ownerReviewRequired.length, 0);
+});
+
+test('Unresolved finding does not consume issue ID', () => {
+  const input = fixture();
+
+  const unresolved = structuredClone(input.findings[0]);
+  unresolved.fingerprint = 'b'.repeat(64);
+  unresolved.exposure[0].image = 'unmapped-image';
+
+  input.findings.unshift(unresolved);
+
+  const result = planRegistration(input);
+
+  assert.equal(result.ownerReviewRequired.length, 1);
+  assert.equal(result.registrations.length, 1);
+  assert.equal(
+    result.registrations[0].registerEntry.ID,
+    'ISS-013'
+  );
+});
+
+test('Zero findings requires no component mappings', () => {
+  const input = fixture();
+  input.findings = [];
+  input.associations = [];
+
+  const result = planRegistration(input);
+
+  assert.equal(result.registrations.length, 0);
+  assert.equal(result.ownerReviewRequired.length, 0);
 });

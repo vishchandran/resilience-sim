@@ -860,15 +860,85 @@ jobs:
             "$IMAGE" dir /repo \
             --redact=100 --exit-code=1
 
+  sec004-impact:
+    name: SEC-004 Change Impact
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: read
+
+    outputs:
+      required: ${{ steps.impact.outputs.required }}
+
+    steps:
+      - name: Checkout trusted base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Determine SEC-004 impact
+        id: impact
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          CLASSIFIER=scripts/engineering/ci/change-impact.py
+
+          git cat-file -e "$BASE_SHA^{commit}"
+          git cat-file -e "$HEAD_SHA^{commit}"
+
+          test "$(git rev-parse HEAD)" = "$BASE_SHA"
+
+          if [[ ! -f "$CLASSIFIER" ]]; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            echo "Bootstrap: trusted classifier unavailable"
+            exit 0
+          fi
+
+          HELP=$(python3 "$CLASSIFIER" --help)
+
+          if ! grep -q -- '--sec004-capability' <<< "$HELP"; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            echo "Bootstrap: trusted classifier predates SEC-004 mode"
+            exit 0
+          fi
+
+          CAPABILITY=$(python3 "$CLASSIFIER" --sec004-capability)
+          test "$CAPABILITY" = "sec004-impact-v1"
+
+          IMPACT=$(python3 "$CLASSIFIER" \
+            --base "$BASE_SHA" --head "$HEAD_SHA" --sec004)
+
+          case "$IMPACT" in
+            required)
+              echo "required=true" >> "$GITHUB_OUTPUT"
+              ;;
+            not-required)
+              echo "required=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "ERROR: Unexpected SEC-004 classification"
+              exit 1
+              ;;
+          esac
+
+          echo "SEC-004 impact: $IMPACT"
+
   sec004-hosted-acceptance:
     name: SEC-004 Hosted Acceptance
+    needs: sec004-impact
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      (
-        github.head_ref == 'feat/sec-004-patch-remediation' ||
-        github.head_ref == 'feat/managed-postgresql-foundation'
-      )
+      needs.sec004-impact.outputs.required == 'true'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
 

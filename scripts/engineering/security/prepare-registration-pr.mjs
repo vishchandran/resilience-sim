@@ -24,7 +24,8 @@ export function recoverRegistrations({
   issues,
   findings,
   register,
-  target
+  catalogue,
+  associations
 }) {
   const reconciliation = reconcileRegistration({
     issues,
@@ -79,9 +80,21 @@ export function recoverRegistrations({
     const plan = planRegistration({
       findings: [finding],
       register,
-      target
+      catalogue,
+      associations
     });
 
+    if (plan.ownerReviewRequired.length > 0) {
+      review.push({
+        issue: pending.issue,
+        fingerprint: pending.fingerprint,
+        reason: 'Governance target requires owner review',
+        ownerReviewRequired: plan.ownerReviewRequired
+      });
+      continue;
+    }
+
+    assert.equal(plan.registrations.length, 1);
     const registration = plan.registrations[0];
 
     assert.equal(
@@ -98,6 +111,9 @@ export function recoverRegistrations({
         registration,
         issue
       ),
+      affectedImages: [...new Set(
+        finding.exposure.map(item => item.image)
+      )].sort(),
       registrationStatus:
         'PENDING_GOVERNANCE_APPROVAL',
       publicationAuthorized: false,

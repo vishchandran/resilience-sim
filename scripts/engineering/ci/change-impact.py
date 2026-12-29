@@ -112,15 +112,138 @@ def self_test():
     ))
 
 
+
+SEC004_PREFIXES = (
+    "scripts/engineering/security/",
+    "scripts/engineering/validation/",
+    "scripts/engineering/ci/",
+    "tests/unit/security/",
+    "config/security/",
+    "config/releases/",
+    "infra/build/",
+    "services/reference-service/",
+)
+
+SEC004_FILES = {
+    ".github/workflows/engineering-ci.yml",
+    ".github/workflows/patch-remediation.yml",
+    "scripts/engineering/build-service.sh",
+    "scripts/engineering/validate-image.sh",
+    "scripts/governance/engineering_issues.py",
+    "docs/00-program-governance/registers/wbs.csv",
+    "docs/00-program-governance/registers/stage-gates.csv",
+    "docs/00-program-governance/engineering-issues-register.csv",
+}
+
+
+def classify_sec004(paths):
+    if not paths:
+        return "required"
+
+    for path in paths:
+        if path in SEC004_FILES:
+            return "required"
+        if path.startswith(SEC004_PREFIXES):
+            return "required"
+        if path.startswith(".github/actions/"):
+            return "required"
+        if path.startswith("scripts/"):
+            if path not in GOVERNANCE_SCRIPTS:
+                return "required"
+        if path.startswith(("infra/", "config/")):
+            return "required"
+        if path == "compose.yaml":
+            return "required"
+
+    return "not-required"
+
+
+def self_test_sec004():
+    cases = [
+        ("Security planner",
+         ["scripts/engineering/security/plan-issue-registration.mjs"],
+         "required"),
+        ("Security configuration",
+         ["config/security/registration-targets.json"], "required"),
+        ("Security tests",
+         ["tests/unit/security/registration-preparer.test.mjs"],
+         "required"),
+        ("Self-managed configuration",
+         ["config/security/self-managed-remediation.json"], "required"),
+        ("Self-managed build",
+         ["infra/build/self-managed/loki/Dockerfile"], "required"),
+        ("WBS input",
+         ["docs/00-program-governance/registers/wbs.csv"], "required"),
+        ("Stage gates",
+         ["docs/00-program-governance/registers/stage-gates.csv"],
+         "required"),
+        ("Engineering issue register",
+         ["docs/00-program-governance/engineering-issues-register.csv"],
+         "required"),
+        ("Governance registration implementation",
+         ["scripts/governance/engineering_issues.py"], "required"),
+        ("Release inventory",
+         ["config/releases/images.json"], "required"),
+        ("Reference service",
+         ["services/reference-service/requirements.txt"], "required"),
+        ("Build tooling",
+         ["infra/build/postgresql/Dockerfile"], "required"),
+        ("Workflow correction",
+         [".github/workflows/engineering-ci.yml"], "required"),
+        ("Patch workflow",
+         [".github/workflows/patch-remediation.yml"], "required"),
+        ("Classifier correction",
+         ["scripts/engineering/ci/change-impact.py"], "required"),
+        ("Shared action",
+         [".github/actions/security/action.yml"], "required"),
+        ("Compose dependency", ["compose.yaml"], "required"),
+        ("Unrelated application",
+         ["apps/customer-banking-ui/src/App.tsx"], "not-required"),
+        ("Unrelated ledger source",
+         ["services/ledger/application/main.py"], "not-required"),
+        ("README", ["README.md"], "not-required"),
+        ("Executive dashboard",
+         ["docs/00-program-governance/GOV-001-command-centre.md"],
+         "not-required"),
+        ("Mixed changes",
+         ["README.md", "config/security/vulnerability-policy.json"],
+         "required"),
+        ("Empty change inventory", [], "required"),
+        ("Renamed security input",
+         ["config/security/old.json", "README.md"], "required"),
+        ("Infrastructure dependency",
+         ["infra/compose/observability-backends.yaml"], "required"),
+    ]
+
+    for name, paths, expected in cases:
+        actual = classify_sec004(paths)
+        if actual != expected:
+            raise RuntimeError(
+                f"{name}: expected {expected}, got {actual}"
+            )
+        print("PASS: " + name)
+
+    print(f"PASS: {len(cases)}/{len(cases)} SEC-004 impact tests")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base")
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--sec004", action="store_true")
+    parser.add_argument("--sec004-capability", action="store_true")
     args = parser.parse_args()
+
+    if args.sec004_capability:
+        print("sec004-impact-v1")
+        return
+
 
     if args.self_test:
         self_test()
+        if args.sec004:
+            self_test_sec004()
         return
 
     if not args.base:
@@ -145,6 +268,10 @@ def main():
         for p in result.stdout.split(b"\0")
         if p
     ]
+
+    if args.sec004:
+        print(classify_sec004(paths))
+        return
 
     impact = classify(paths)
 

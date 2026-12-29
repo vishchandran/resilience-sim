@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "repository": "vishchandran/resilience-sim",
+  "policy": {
+    "official_and_self_managed_common_rules": true,
+    "earliest_applicable_milestone": true,
+    "unmapped_exposure_requires_owner_review": true,
+    "production_exposure_requires_owner_review": true,
+    "automatic_parallel_maintenance": false,
+    "automatic_deadline_assignment_without_mapping": false
+  },
+  "associations": [
+    {
+      "image": "prometheus",
+      "approved": true,
+      "productionExposure": false,
+      "targetIds": [
+        "WBS-004.02"
+      ]
+    },
+    {
+      "image": "loki",
+      "approved": true,
+      "productionExposure": false,
+      "targetIds": [
+        "WBS-004.02"
+      ]
+    },
+    {
+      "image": "tempo",
+      "approved": true,
+      "productionExposure": false,
+      "targetIds": [
+        "WBS-004.02"
+      ]
+    },
+    {
+      "image": "grafana",
+      "approved": true,
+      "productionExposure": false,
+      "targetIds": [
+        "WBS-004.02"
+      ]
+    }
+  ]
+}

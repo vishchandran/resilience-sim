@@ -187,6 +187,9 @@ export async function createOrRecoverIssue({
     issue: issue.number,
     result,
     registerEntry,
+    affectedImages: [...new Set(
+      finding.exposure.map(item => item.image)
+    )].sort(),
     registrationStatus: 'PENDING_GOVERNANCE_APPROVAL',
     publicationAuthorized: false,
     issueClosureAuthorized: false
