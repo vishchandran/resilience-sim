@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "component": "prometheus",
+  "platform": "linux/arm64",
+  "upstreamRepository": "https://github.com/prometheus/prometheus",
+  "upstreamVersion": "3.17.0",
+  "sourceCommit": "09044a3c117f4690a75518ae0ef591a9c7181939",
+  "selfManagedVersion": "3.17.0-sec004.1",
+  "builder": {
+    "image": "docker.io/library/golang@sha256:18472be64fa41bf765d64a23f6e4098f52cc60f10bfb9e17fd217a08010a58ae",
+    "goVersion": "1.27.5",
+    "memoryMiB": 4096,
+    "cpus": 2,
+    "network": "none",
+    "cgoEnabled": false
+  },
+  "frontend": {
+    "asset": "prometheus-web-ui-3.17.0.tar.gz",
+    "url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-web-ui-3.17.0.tar.gz",
+    "sha256": "7ccce00ce1179e1b9efb28c82b63b6bed11b6503be9a371cb364f6be9cb84d01",
+    "preparation": "scripts/compress_assets.sh",
+    "buildTags": [
+      "netgo",
+      "builtinassets"
+    ]
+  },
+  "dependencyChanges": {
+    "golang.org/x/net": "v0.64.0",
+    "golang.org/x/crypto": "v0.60.0"
+  },
+  "officialRuntimeDonor": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+  "referenceArtifact": {
+    "manifestDigest": "sha256:ce1f6d855394241cff895ed617db346ce139f6ac337af9be6fcf4af396bc7c7e",
+    "configurationDigest": "sha256:a514eb15c2281d7b660d743390e10ec5b601d19bf8f803cb0f1e2a79988689c9",
+    "filesystemDiffID": "sha256:6095fb143103cc958c6d06baf0dca6254f7ad7db5ab58857bbd48ccd80af2589",
+    "runtimeMemoryMiB": 256,
+    "replacements": [
+      "bin/prometheus",
+      "bin/promtool"
+    ]
+  },
+  "qualification": {
+    "originalFindingsCleared": 16,
+    "currentFindings": 0,
+    "securityPolicyPassed": true,
+    "componentFunctionalPassed": true,
+    "sbomSchemaPassed": true,
+    "sbomComponents": 447,
+    "reusableCompilationReplayVerified": false,
+    "reusableAssemblyReplayVerified": true,
+    "integratedQualificationPassed": false,
+    "hostedSigningVerified": false,
+    "distributionAuthorized": false,
+    "publicationAuthorized": false,
+    "deploymentAuthorized": false,
+    "reusableImageImportVerified": true
+  }
+}
