@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 329" width="440" height="329" role="img"><title>Revised capacity envelope</title><rect width="440" height="329" rx="12" fill="#f8fafc"/><text x="220" y="27" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#334155">Revised capacity envelope</text><rect x="16" y="43" width="408" height="45" rx="7" fill="#dbeafe" stroke="#94a3b8"/><text x="220" y="70" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b">Existing 6816 MiB</text><path d="M220 88 v17 m-5 -5 l5 5 5 -5" stroke="#64748b" stroke-width="2" fill="none"/><rect x="16" y="109" width="408" height="45" rx="7" fill="#dbeafe" stroke="#94a3b8"/><text x="220" y="136" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b">Cyber increment 416 MiB</text><path d="M220 154 v17 m-5 -5 l5 5 5 -5" stroke="#64748b" stroke-width="2" fill="none"/><rect x="16" y="175" width="408" height="45" rx="7" fill="#dbeafe" stroke="#94a3b8"/><text x="220" y="202" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b">Total 7232 MiB</text><path d="M220 220 v17 m-5 -5 l5 5 5 -5" stroke="#64748b" stroke-width="2" fill="none"/><rect x="16" y="241" width="408" height="45" rx="7" fill="#dcfce7" stroke="#94a3b8"/><text x="220" y="268" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b">Docker 7936 MiB</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img">
+<title>Revised capacity envelope</title>
+<rect width="760" height="460" rx="12" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172033">
+<text x="28" y="38" font-size="25" font-weight="700">Revised capacity envelope</text>
+<text x="28" y="66" font-size="16">Provisional allocation — actual utilization unmeasured</text>
+<text x="28" y="104" font-size="17">Base runtime</text>
+<text x="732" y="104" text-anchor="end" font-size="17" font-weight="700">7,200 MiB</text>
+<rect x="28" y="114" width="704" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="28" y="114" width="638.8474127927531" height="16" rx="4" fill="#2563eb"/>
+<text x="28" y="166" font-size="17">Cybersecurity increment</text>
+<text x="732" y="166" text-anchor="end" font-size="17" font-weight="700">416 MiB</text>
+<rect x="28" y="176" width="704" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="28" y="176" width="36.91118385024796" height="16" rx="4" fill="#64748b"/>
+<text x="28" y="228" font-size="17">Combined allocation</text>
+<text x="732" y="228" text-anchor="end" font-size="17" font-weight="700">7,616 MiB</text>
+<rect x="28" y="238" width="704" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="28" y="238" width="675.758596643001" height="16" rx="4" fill="#b45309"/>
+<text x="28" y="290" font-size="17">Docker allocation</text>
+<text x="732" y="290" text-anchor="end" font-size="17" font-weight="700">7,934.289 MiB</text>
+<rect x="28" y="300" width="704" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="28" y="300" width="704" height="16" rx="4" fill="#475569"/>
+<rect x="28" y="340" width="704" height="96" rx="8" fill="#fef3c7"/>
+<text x="44" y="365" font-size="17" font-weight="700" fill="#92400e">Estimated utilization: 96.0%</text>
+<text x="44" y="389" font-size="16">Remaining headroom: 318.289 MiB</text>
+<text x="44" y="415" font-size="16">Reduction required: 476 MiB peak / 1,269 MiB normal</text>
+</g></svg>

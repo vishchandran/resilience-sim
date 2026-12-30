@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "CHANGELOG.md": "3712a68be9c6d297d8875c9bcbe7295332b5395d93f1c7ceb8a6f0fcaf9d7a6a",
+    "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "README.md": "26a7bc537dbcbf06660d50deb638e64e291abd694970ed415ed8d33afb658e66",
+    "go_plugin_build_manifest": "88c0432702edd6ff231cdfb3025e60c68fda935395ee072b4583ca5875d25bf8",
+    "gpx_grafana-pyroscope-datasource_linux_arm64": "346509e4683b0a29a5e896eae63dc5aff834c2ec61009dec6f80b3841fa8937e",
+    "img/grafana_pyroscope_icon.svg": "559341996765c2d5639a2818d76bcd88ffe252212193a573f2f9f77dae5064dd",
+    "module.js": "38de2f3cb133a7c31071cff7e5b625a65f1c668439dabdeddf00a519adb7495d",
+    "module.js.map": "fdda60967acbb266cec0c79f29f721c760fdb51707d3ba217fbfb45cd4f7ad0e",
+    "plugin.json": "85d12845e3c69b59757321e556e5723bceef0788eaa520266827a48a85f38636"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "grafana-pyroscope-datasource",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.0.11"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3JngbosJsLt1piy2k99txjQUxYhBLLNefInFizQFAM65nsW
+Lif2jdAbAABP4Av7Bq2q0jgFoxShG9oXR6H9DBttq9Z9qm/3AoK8J+utB6OfAvKo
+ZbkkWjDDF3XFhdNsZlIWGOT5e0cwoUXv8IqiUHFqbVC9C7nnnUmvXvWE6OToOU3G
+s8Pg8z94EWFYR/8AZs/ByrqdYEHKAawWlfbIu10H7V27S51pEVmGRcfexD1Gh89b
+kq1brrSdnbMDsCU9kTyxunNVGelFIicvwOnei9H/s4U9x6KdkfinWBAdB0N3BUdv
+1W07c4pJxg2a5YtSCpBFtD9q/okMPgv/Pk+OoGg3FEu+I+fdqZMTSljAuOG6Hch8
+AmogeHzqh2FIm7DVQAacTL+ESFOiJWvikXfKifJcHU2EZQQd9wgIbR7cXGXhk1Nk
+5Rd0WFIHuekkjsNHFCxbwIkFNBQa5oCtEjJAUzk1vXTVfIIauftOgQPxsiVQyKJr
+vB9C9ndybjOQMGIZ8gRI/Rdbj9JvASXxecQ35vVzJsLxgELEXYiUEXoT1r6ZJuGz
+9AipY/GZ3YsW5K0d
+-----END PGP SIGNATURE-----

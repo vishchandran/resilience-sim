@@ -47,7 +47,7 @@ obs = [
     ("Prometheus", 1, 256),
     ("Loki", 1, 256),
     ("Tempo", 1, 256),
-    ("Grafana", 1, 128),
+    ("Grafana", 1, 512),
     ("Alertmanager", 1, 64),
     ("SLO Engine", 1, 128),
     ("Exporters and watchdog allocation", 1, 128),
@@ -65,7 +65,7 @@ ops = [
     ("Toxiproxy", 1, 64),
 ]
 
-budget = 7936
+budget = 7934.289
 initial = 9728
 
 app_total = sum((p+s+h)*m for _,p,s,h,m in apps)
@@ -83,14 +83,14 @@ groups = [
 ]
 
 total = sum(v for _,v,_ in groups)
-headroom = budget-total
+headroom = round(budget-total, 3)
 
 assert app_total == 2368
 assert data_total == 1760
-assert obs_total == 1344
+assert obs_total == 1728
 assert ops_total == 832
-assert total == 6816
-assert headroom == 1120
+assert total == 7200
+assert headroom == 734.289
 
 primary = sum(p for _,p,s,h,m in apps)
 standby = sum(s for _,p,s,h,m in apps)
@@ -162,7 +162,7 @@ save("CAP-02-memory-feasibility.svg",p)
 
 p = start(
     "Runtime memory allocation",
-    "Optimized provisional estimate - 6,816 MiB",
+    f"Optimized provisional estimate - {total:,} MiB",
     660
 )
 
@@ -286,7 +286,7 @@ md.append(
     f"| **Docker allocation** | **{budget:,}** | **100%** |\n\n"
 )
 
-(src/"capacity-inventory.md").write_text("".join(md))
+(src/"capacity-inventory.md").write_text("".join(md).rstrip() + "\n")
 
 print("Three native SVG capacity diagrams generated.")
 print("Component inventory and arithmetic validated.")

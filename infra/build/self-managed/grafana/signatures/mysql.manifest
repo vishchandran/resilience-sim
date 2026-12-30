@@ -1,0 +1,48 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "156.js": "9552557d1b7517232637fc9393a84e3aa4889448c963769f3d7750dfb534fe17",
+    "156.js.map": "2b2fd401cc299bd767f32c75c1397a1942f104fb6f3e9d2d9b7167ebbb43f5f1",
+    "CHANGELOG.md": "89104d7b41ec2c9dc53cd24d8d41432c580545abb84edd8d5301aedb8219bafe",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "9bd55a5dd6d8335ef15058cabbeaa66a1eec928055a416391502534445d0a283",
+    "go_plugin_build_manifest": "8ab39f01f7cb0b039161ac890024868943558d26e64f3f17bdd39ac7d429044b",
+    "gpx_grafana-mysql-datasource_linux_arm64": "05bb35de721ad0c172857dba8f9d282d16f193346e00aaba5928ab63f6b0335a",
+    "img/mysql_logo.svg": "3cdcf35878c4b16d63e45abf0d5a459edbb80f746fd5bf08d85a0fb339ee85e7",
+    "module.js": "771a159a1e368d182d9b2e97727f5a79af7bbf5ca44ea6c368e19ff917248ffb",
+    "module.js.LICENSE.txt": "ceb170eaa80002312bc3298e0d068917b8249823f83efd809135cd8c94672d6a",
+    "module.js.map": "d476e8deb65a1e3631f6656ee1ee9f7685cd4b6eb0e04f1e97afd1ae7a5b3287",
+    "plugin.json": "db25f94605bdc73b7b411b10c249a7abaef53b8c532e4f7ba48c6dc397e8903d",
+    "sql-query-editor.js": "fa1c10fd1491df9dca6b2a40c93cc0bca8360685e43edb10bffadc3f6fcf74a9",
+    "sql-query-editor.js.map": "97a6fdf57fd8f2fa37f9059e770de55db9231dc3584fc71fbea1b3b6e1ec0b12"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "mysql",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.1.8"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3Jn+kRlb7HixaoN6ObR+lbOMRYhBLLNefInFizQFAM65nsW
+Lif2jdAbAABvdAwAk3Csprno3LczQQ/d7HzSDNcQobLMvcZl8zVN3Qby73AlHjk2
+BezP4TYqaKUP5ml0aVxBvtmSTjDRKPx0o0iJTqKUDE1bFWR6T2zFq2devKedCcdU
+7WlJjpGDcwDnKOkcMh4F01+FXlDEvkSz9pQFgcNSNbi1A/IRlNbwmKsa2qgo/Pl9
+HTN1/RDYyuRW5JAQ7Dfcn8tk1RIizfCKwjCYg6vLmNpEsCFATSl9OQp7pjmkyMfw
+vlRC6/F6a3371CeNDbs5DNGVEJdyXYRhkH0GfO0kaSPHyFwDzGNQBIacuTwjCun3
+9UMMbNCf3S2tQWGXPHaPmBdCpaqa+FvTKgm/join/vyyENnRqeF5GVCujvuA4gzJ
+Z6PtM7i18JqwVrGwTDaP2IOTprTVpp/px3QuOEmneJHuoabh4/C7lv1EGfcKkEIf
+43WY30npEob08f93ecsBd1Qa5rzCvw+r06cBXF+P03sNnToyuMDa0Lsbd3XMqim6
+i4D0kQb5/O8IrPva
+-----END PGP SIGNATURE-----

@@ -1,0 +1,62 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "CHANGELOG.md": "a5b7d910c512cb4f22779dc929fa6fbb30e52cf6666d1ad9f081503f09dd5b4c",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "04e86be55517e6c171e9cb98fbd884e82bd488d060ef42e8ab15cebcc9eb8cc1",
+    "dashboards/cloud-storage-monitoring.json": "c98a570feeb391a60fb5a27d090aff6e2b8870381bf6b150a5c44e286956c58d",
+    "dashboards/cloudfunctions-monitoring.json": "0948cfb26fbaf95c628a51af47dfe9881aad65f00c61b8353f71256805b27492",
+    "dashboards/cloudsql-monitoring.json": "9006352db2885cdfd2d05af663aa301c921a838667bd172a24b453d7fdfa6496",
+    "dashboards/cloudsql-mysql-monitoring.json": "e9d36d97aa8aa5c50d7b74f92b206fb3b595a1e835da8641230a2e699e9e70b8",
+    "dashboards/cloudsql-postgre-monitoring.json": "3602c16fe834a6d60d95e1ae00b36837b1cfd833d9420f6d3b75c7d0847ef2c2",
+    "dashboards/cloudtasks-monitoring.json": "09688445f991f8622fd95ba5159eae9319fe17ddbee5149f2c5ce196edffe94f",
+    "dashboards/dataprocessing-monitoring.json": "cecf73e9162ae2ff2630afb24949188e44b479da669a4d8402de3e6a414f2d89",
+    "dashboards/firewall-insight-monitoring.json": "11f6df0632cc9319ae2cd8e64a998518fb4511a8baa5c55ff0e80e155062bbb2",
+    "dashboards/gce-network-monitoring.json": "8e81ebb85c5ef63182b8a38127d896ea6804aa613a85d6bf0c5644132217ea13",
+    "dashboards/gce-vm-instance-monitoring.json": "719258eec94ad2adeb2f2cd2e96e79b16081073c0b7f11e737444487e1a01ca2",
+    "dashboards/gke-prometheus-pod-node-monitoring.json": "d94c8ba72ec114b95105bb6468ca8f0fa83310488f3970087ed4a72d1f559b84",
+    "dashboards/https-lb-backend-services-monitoring.json": "0b8f50eb3f638b71dbfdaa7d3184ab9d2fe6599d9a7ffa97a646bdb9e45bcff3",
+    "dashboards/https-loadbalancer-monitoring.json": "80911f4775c5a06d61038305531ed016eaf9e1334525a5b87dcf5a84287ae1a1",
+    "dashboards/micro-service-monitoring.json": "dea884b7c78626efe00faa675e43be31445c9df0621715cfe1865ebd3859bbfc",
+    "dashboards/network-tcp-loadbalancer-monitoring.json": "621b7bed1b096142b683d6aea835505e8a5f65c051f1adbfc07f5cd12442effc",
+    "go_plugin_build_manifest": "a388c5d306297c5a69ee7f377cb3b3e70b22209e99005ecf52805d35acaed09e",
+    "gpx_grafana_cloudmonitoring_datasource_linux_arm64": "ab745980435e7b8fcd758be81756c8130e6e088c75ba064d0be64cadd51a8668",
+    "img/cloud_monitoring_logo.svg": "99e2d222ca4e0a49ab5266e279bee86546fa6c50b97d4730c24d8bb015909642",
+    "module.js": "4d908bc7ecc73ac07e78daca69072eb079c83e56e02b80d803ef2cb077a48e63",
+    "module.js.map": "2bc35547d274f98611f6db474a140a650faa7ae613bf3a88cabe93cb655aeb93",
+    "plugin.json": "23ecbd71bec1ca260d08f95228cb5e7e43514a2fb00de4edf123064906c70445",
+    "schema/dsconfig.json": "e0b91de9be36d41a6d64dca5d83cfb6fae534e5a5addcc98974bbbff4caaebc7",
+    "schema/v0alpha1.json": "af3ac79a435f3b54a9cebe6221bb601c8b2c34b06551db88eb18754fc5ded42a",
+    "schema/v0alpha1/settings.examples.json": "7a52f6378256a8d354ef190e59d3326931bced5a4760ed565df4397ccb50fafb",
+    "schema/v0alpha1/settings.json": "29ab2e05736dc26589f4ad38ca794abf2f2156ba33b3ced4b9bd8b3af64df261"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "stackdriver",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "12.7.0"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3JnOAgLMHMg3leoVS8D74VWohYhBLLNefInFizQFAM65nsW
+Lif2jdAbAABd+gv/cWAC7AnuBMA0LwrHYTzuVf1yhyVldiZzl5OYpQ5NfGYy5Xmd
+ppH/uncoW1kkmCCIo57BOFJW5Wr3v4hQ8um1ol6WL8SXBSUsVJfKvv277IUrU2Uh
+ynyMrZS6gH+U/1O9Yv6H49+R+ScB6tWKFYOE/zzMHoCAs4Z4cpPqvgxHgnr+T8wx
+CS3u13gx9I0LiQK2U85saWehQ86Hdh2t/fBAhIbQiUHrXF+ygAivqq+Swbf0KpdY
+2/v3M2D+JQ08EHmtlzSy3pG/g6bU+ZeBkCaPrnwOP+3MkzjXQEJ3N4yjbkoJa+GT
+/UiRxHifnAuwiXhogitNa3dedntLYeXrVCTaIMe8nVIibn/N4TKPgbMMGto8/Ip7
+J3rsWzdHxURvMp4NToJ/JWSvE64fFuo0WjmFOWKGn5xEDCTTQC54CgCHzY9sERDY
+VzPCpcvDLVZZlHqvU6SvWIzGr3U214xxQdQvsFcYdqFpbVMpZBRVORRzzaBjAZWm
+FTtzP4hgSeu1dThy
+-----END PGP SIGNATURE-----

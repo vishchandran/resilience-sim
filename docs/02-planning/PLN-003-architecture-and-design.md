@@ -4146,15 +4146,15 @@ before implementation benchmarking.
 
 ![CAP-02 — Initial and optimized memory feasibility](assets/architecture/11-capacity/CAP-02-memory-feasibility.svg)
 
-Historical pre-cybersecurity estimate; current combined envelope is CY-21 (7,232 MiB).
+Revised base runtime estimate following the Grafana allocation increase; excludes the 416 MiB cybersecurity increment. The historical optimized estimate was 6,816 MiB. The current combined envelope is CY-21 (7,616 MiB).
 
 | Measure | Estimated memory |
 |---|---:|
 | Initial architecture estimate | 9,728 MiB |
 | Docker memory allocation | 7,934.289 MiB |
 | Initial capacity shortfall | 1,793.711 MiB |
-| Optimized architecture estimate | 6,816 MiB |
-| Estimated remaining headroom | 1,118.289 MiB |
+| Optimized architecture estimate | 7,200 MiB |
+| Estimated remaining headroom | 734.289 MiB |
 
 The initial estimate exceeded the Docker memory
 allocation.
@@ -4244,11 +4244,11 @@ and testing allocations are recorded separately.
 | Prometheus | 1 | 256 | 256 |
 | Loki | 1 | 256 | 256 |
 | Tempo | 1 | 256 | 256 |
-| Grafana | 1 | 128 | 128 |
+| Grafana | 1 | 512 | 512 |
 | Alertmanager | 1 | 64 | 64 |
 | SLO Engine | 1 | 128 | 128 |
 | Exporters and watchdog allocation | 1 | 128 | 128 |
-| **Subtotal** | — | — | **1,344** |
+| **Subtotal** | — | — | **1,728** |
 
 ##### Operational and testing allocation
 
@@ -4271,12 +4271,12 @@ and testing allocations are recorded separately.
 |---|---:|---:|
 | Banking and routing | 2,368 | 29.8% |
 | Data and messaging | 1,760 | 22.2% |
-| Observability | 1,344 | 16.9% |
+| Observability | 1,728 | 21.8% |
 | Operations and testing | 832 | 10.5% |
 | Runtime and security | 512 | 6.5% |
 | Cybersecurity incremental allocation | 416 | 5.2% |
-| **Total estimated runtime** | **7,232** | **91.1%** |
-| **Remaining estimated headroom** | **702.289** | **8.9%** |
+| **Total estimated runtime** | **7,616** | **96.0%** |
+| **Remaining estimated headroom** | **318.289** | **4.0%** |
 | **Docker allocation** | **7,934.289** | **100%** |
 
 ![CAP-03 — Consolidated runtime memory allocation](assets/architecture/11-capacity/CAP-03-runtime-memory-distribution.svg)
@@ -4338,7 +4338,7 @@ that every zero-RPO requirement is satisfied.
 No unallocated capability is assumed to have
 zero resource consumption.
 
-The 6,816 MiB estimate must be revised when
+The 7,200 MiB estimate must be revised when
 these allocations are established.
 
 The approved design is not a demonstrated
@@ -4530,15 +4530,15 @@ according to their defined measurement scope.
 
 ##### Estimated allocation versus utilization thresholds
 
-The revised estimate is 7,232 MiB (91.1%); actual consumption is unmeasured.
+The revised estimate is 7,616 MiB (96.0%); actual consumption is unmeasured.
 
 | Measure | MiB |
 |---|---:|
 | Normal limit (whole MiB) | 6,347 |
 | Peak limit (whole MiB) | 7,140 |
-| Revised estimate | 7,232 |
-| Reduction for normal | 885 |
-| Reduction for peak | 92 |
+| Revised estimate | 7,616 |
+| Reduction for normal | 1,269 |
+| Reduction for peak | 476 |
 
 Additional cybersecurity storage is provisionally 20 GB (18.6 GiB). With a conservative 20 GiB free reserve, 47.4 GiB remains before other allocations.
 
@@ -4642,7 +4642,7 @@ technology or capacity assessment.
 
 ![CY-21 — Revised capacity envelope](assets/architecture/cybersecurity/CY-21.svg)
 
-Provisional utilization 91.1%, headroom 702.289 MiB; exceeds 90% peak and 80% normal targets. Reduce at least 92 MiB for peak and 885 MiB for normal using whole-MiB limits. Additional storage placeholder 20 GB; validate retention, backup workspace and free disk. No new permanent container target; on-demand scans outside runtime. ARM64, CPU, latency and GitHub feature feasibility pending.
+Provisional utilization 96.0%, headroom 318.289 MiB; exceeds 90% peak and 80% normal targets. Reduce at least 476 MiB for peak and 1,269 MiB for normal using whole-MiB limits. Additional storage placeholder 20 GB; validate retention, backup workspace and free disk. No new permanent container target; on-demand scans outside runtime. ARM64, CPU, latency and GitHub feature feasibility pending.
 
 #### 2.12.1 Architecture decision register
 

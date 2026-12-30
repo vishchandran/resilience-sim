@@ -35,11 +35,11 @@
 | Prometheus | 1 | 256 | 256 |
 | Loki | 1 | 256 | 256 |
 | Tempo | 1 | 256 | 256 |
-| Grafana | 1 | 128 | 128 |
+| Grafana | 1 | 512 | 512 |
 | Alertmanager | 1 | 64 | 64 |
 | SLO Engine | 1 | 128 | 128 |
 | Exporters and watchdog allocation | 1 | 128 | 128 |
-| **Subtotal** | — | — | **1,344** |
+| **Subtotal** | — | — | **1,728** |
 
 ##### Operational and testing allocation
 
@@ -62,9 +62,9 @@
 |---|---:|---:|
 | Banking and routing | 2,368 | 29.8% |
 | Data and messaging | 1,760 | 22.2% |
-| Observability | 1,344 | 16.9% |
+| Observability | 1,728 | 21.8% |
 | Operations and testing | 832 | 10.5% |
 | Runtime and security | 512 | 6.5% |
-| **Total estimated runtime** | **6,816** | **85.9%** |
-| **Remaining estimated headroom** | **1,120** | **14.1%** |
-| **Docker allocation** | **7,936** | **100%** |
+| **Total estimated runtime** | **7,200** | **90.7%** |
+| **Remaining estimated headroom** | **734.289** | **9.3%** |
+| **Docker allocation** | **7,934.289** | **100%** |

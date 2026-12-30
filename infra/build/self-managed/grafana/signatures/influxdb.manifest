@@ -1,0 +1,49 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "156.js": "99d2e4693ebafc54079987726c9c18909d847f6194f3ecc878d80b2c44049e6b",
+    "156.js.map": "0222ddac91cc85b6778b0c26868f3ed53b02bbade9d5904fda25af06c83c66af",
+    "CHANGELOG.md": "667f53f86b82a80e9890ea4df58887536a06dbac84f97c99945d6a50628b80fa",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "b09743842a186a9d3d4170a3b60afa607492eb6491936763ffcc3ca6e8177a3b",
+    "go_plugin_build_manifest": "2b89fa7a6b98e2ba3e9f051ae5ee563cdc53ce7479ea160ff9e6ab5a7908043d",
+    "gpx_grafana_influxdb_datasource_linux_arm64": "14796c80b6f62c7b7c827b56c387979cf7aea520c084f0a5c34de910a1372466",
+    "img/influxdb_logo.svg": "1398a1b949f402d17b11547710f2a9886f833a17cc64bf1a1536c0c463b4e489",
+    "module.js": "3d96bf2bb949fbb5a3be794b06c95270bb7f1843828795c92adf42d966979585",
+    "module.js.LICENSE.txt": "ceb170eaa80002312bc3298e0d068917b8249823f83efd809135cd8c94672d6a",
+    "module.js.map": "69f6c910fdda014ff08481507916470e38e08eb30616f6ac1c365e0c3a4babae",
+    "plugin.json": "ff9d8c6261679152ffe7ed8ea7c7d1b81fc09fe554933f0a49b95d33f6d38218",
+    "query_help.md": "9e1901b0e59b0bee6b09d1956e54cfd3ebd49ed5794f52868cfc84d9eff177a2",
+    "sql-query-editor.js": "f16f682d1747e1d4be4301c38d666c14d45ab0011620bd1252fa58a63b1693e0",
+    "sql-query-editor.js.map": "9ee60940e9c2943fd9b709c7dff9ea7440c5da8e991d9d509d95133d41544b3e"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "influxdb",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.2.0"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3JnHziXuzRn15d2tskN0B/uqxYhBLLNefInFizQFAM65nsW
+Lif2jdAbAAAm5Av/U9gmqSgV2/F+4ANSjT5gp2WAFT/NJTxTA1N3+l+8tHuxOr7+
+/pcAsD7U+NnDOC5fKQOX6MiJYd1vK0KuEkjuIyzcarlstgkwgdkqgNZyTskmT0rJ
+684HRTZNVBpzrWpe6nih4KTBQ055p4vbkPvz+DjfLiwA6eeWbgBFB4emuLfBR2CZ
+QSrTGzm47dl5vsltWoo7sQExmlLSZY5tMPrc9IHIAYCDaDuTX1T06Ap9bnK8vlmL
+CTkJEBLOkTnDR9TP6TwhmktFkyh1LBMJwu2/MNK6zrFQMIeE2hlQaD0HKvwQ5Ggn
+3No4gPwmw4fW3ygFnr0D+w4TSgnkuq0WczVtGsmwR3UMNp/+01RWyQf6WTHPyNQ8
+bMXaUfCQki0QmNHD8OEpD4nrKnkpYzJrQQFRjM4Kz0GiB0gv5iqUE+v11tOeI1FZ
+Sl7Dkc6jB8f7Z/uqT6BRFMIhdIOjSM+H+TBS0bxp2N9LZtEvX/QYXhaePiZBrfly
+m4+uWHsdrKlHNUd8
+-----END PGP SIGNATURE-----
