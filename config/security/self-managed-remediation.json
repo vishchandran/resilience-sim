@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "platform": "linux/arm64",
+  "purpose": "Controlled self-managed remediation of third-party images when eligible official images cannot satisfy the existing security publication policy.",
+  "enabled": false,
+  "strategy": {
+    "official_image_preferred": true,
+    "self_managed_requires_explicit_approval": true,
+    "automatic_official_transition": false
+  },
+  "supported_adapters": [
+    "source_rebuild",
+    "derived_image",
+    "artifact_replacement"
+  ],
+  "controls": {
+    "pinned_source_required": true,
+    "authenticated_inputs_required": true,
+    "dependency_lock_required": true,
+    "sbom_required": true,
+    "provenance_required": true,
+    "license_compliance_required": true,
+    "existing_publication_policy_required": true,
+    "component_regression_required": true,
+    "integrated_regression_required": true,
+    "resource_validation_required": true,
+    "rollback_eligibility_required": true,
+    "completed_wbs_regression_required": true,
+    "same_approved_digest_required": true
+  },
+  "maintenance": {
+    "continuous_monitoring_required": true,
+    "official_release_monitoring_required": true,
+    "transition_requalification_required": true
+  },
+  "authorization": {
+    "automatic_remediation": false,
+    "automatic_merge": false,
+    "publication": false,
+    "deployment": false,
+    "issue_closure": false,
+    "risk_acceptance": false
+  },
+  "candidates": [
+    {
+      "id": "loki",
+      "official_candidate_id": "loki",
+      "upstream_repository": "grafana/loki",
+      "upstream_version": "3.7.11",
+      "source_commit": "56f8c86a518e652c21f4d13db10e193b729115d8",
+      "official_baseline_reference": "grafana/loki@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+      "adapters": [
+        "source_rebuild"
+      ],
+      "engineering_issue": "ISS-018",
+      "source_wbs": "WBS-004.02",
+      "enabled": false,
+      "build_inputs": {
+        "status": "pending",
+        "lock_file": null
+      },
+      "qualification": {
+        "status": "pending",
+        "approved_digest": null
+      }
+    },
+    {
+      "id": "prometheus",
+      "official_candidate_id": "prometheus",
+      "upstream_repository": "prometheus/prometheus",
+      "upstream_version": "3.17.0",
+      "source_commit": "09044a3c117f4690a75518ae0ef591a9c7181939",
+      "official_baseline_reference": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+      "adapters": [
+        "source_rebuild"
+      ],
+      "engineering_issue": "ISS-018",
+      "source_wbs": "WBS-004.02",
+      "enabled": false,
+      "build_inputs": {
+        "status": "pending",
+        "lock_file": null
+      },
+      "qualification": {
+        "status": "pending",
+        "approved_digest": null
+      }
+    },
+    {
+      "id": "tempo",
+      "official_candidate_id": "tempo",
+      "upstream_repository": "grafana/tempo",
+      "upstream_version": "3.1.2",
+      "source_commit": "91520114b4bf77bb168c53c2e9f02ec4f3462035",
+      "official_baseline_reference": "grafana/tempo@sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731",
+      "adapters": [
+        "source_rebuild",
+        "derived_image"
+      ],
+      "engineering_issue": "ISS-018",
+      "source_wbs": "WBS-004.02",
+      "enabled": false,
+      "build_inputs": {
+        "status": "pending",
+        "lock_file": null
+      },
+      "qualification": {
+        "status": "pending",
+        "approved_digest": null
+      }
+    },
+    {
+      "id": "grafana",
+      "official_candidate_id": "grafana",
+      "upstream_repository": "grafana/grafana",
+      "upstream_version": "13.4.1",
+      "source_commit": "fe71560c5b99cec28dd57b2ebd72aae7bdd6212b",
+      "official_baseline_reference": "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+      "adapters": [
+        "derived_image",
+        "artifact_replacement"
+      ],
+      "engineering_issue": "ISS-018",
+      "source_wbs": "WBS-004.02",
+      "enabled": false,
+      "build_inputs": {
+        "status": "pending",
+        "lock_file": null
+      },
+      "qualification": {
+        "status": "pending",
+        "approved_digest": null
+      },
+      "artifact_replacement": {
+        "required_targets": [
+          "usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_arm64",
+          "usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_arm64"
+        ],
+        "source_rebuild_fallback": true,
+        "signature_verification_required": true
+      }
+    }
+  ]
+}

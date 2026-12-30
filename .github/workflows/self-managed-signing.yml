@@ -1,0 +1,149 @@
+name: Self-Managed Signing Acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: self-managed-signing-acceptance
+  cancel-in-progress: false
+
+jobs:
+  signing-acceptance:
+    if: >-
+      github.repository == 'vishchandran/resilience-sim' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/feat/sec004-self-managed-remediation'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Install pinned Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: v3.1.7
+
+      - name: Create synthetic qualification statement
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test "$(uname -m)" = aarch64
+
+          mkdir -p signing-evidence
+
+          cosign version > signing-evidence/cosign-version.txt
+
+          jq -n \
+            --arg repository "$GITHUB_REPOSITORY" \
+            --arg revision "$GITHUB_SHA" \
+            --arg workflow "$GITHUB_WORKFLOW_REF" \
+            --arg run "$GITHUB_RUN_ID" \
+            '{
+              schema_version: 1,
+              purpose: "synthetic-keyless-signing-acceptance",
+              repository: $repository,
+              revision: $revision,
+              workflow: $workflow,
+              run_id: $run,
+              synthetic_fixture: true,
+              production_artifact: false,
+              authenticated_build_provenance: false,
+              publication_authorized: false,
+              deployment_authorized: false
+            }' > signing-evidence/statement.json
+
+      - name: Sign synthetic statement using GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cosign sign-blob \
+            --yes \
+            --bundle signing-evidence/signature.sigstore.json \
+            signing-evidence/statement.json
+
+      - name: Verify exact signing identity
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          IDENTITY="https://github.com/vishchandran/resilience-sim/.github/workflows/self-managed-signing.yml@refs/heads/feat/sec004-self-managed-remediation"
+
+          ISSUER="https://token.actions.githubusercontent.com"
+
+          cosign verify-blob \
+            --bundle signing-evidence/signature.sigstore.json \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer "$ISSUER" \
+            signing-evidence/statement.json \
+            2>&1 | tee signing-evidence/verification.log
+
+          echo "PASS: Exact workflow identity verified"
+
+          if cosign verify-blob \
+            --bundle signing-evidence/signature.sigstore.json \
+            --certificate-identity "${IDENTITY}-invalid" \
+            --certificate-oidc-issuer "$ISSUER" \
+            signing-evidence/statement.json \
+            > signing-evidence/wrong-identity.log 2>&1
+          then
+            echo "FAIL: Incorrect identity accepted"
+            exit 1
+          fi
+
+          echo "PASS: Incorrect identity rejected"
+
+          jq '.synthetic_fixture = false' \
+            signing-evidence/statement.json \
+            > "$RUNNER_TEMP/tampered-statement.json"
+
+          if cosign verify-blob \
+            --bundle signing-evidence/signature.sigstore.json \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer "$ISSUER" \
+            "$RUNNER_TEMP/tampered-statement.json" \
+            > signing-evidence/tamper-rejection.log 2>&1
+          then
+            echo "FAIL: Tampered statement accepted"
+            exit 1
+          fi
+
+          echo "PASS: Tampered statement rejected"
+
+          jq -n '{
+            synthetic_signing_verified: true,
+            exact_identity_verified: true,
+            incorrect_identity_rejected: true,
+            tampered_statement_rejected: true,
+            production_artifact_signed: false,
+            publication_authorized: false,
+            deployment_authorized: false
+          }' > signing-evidence/acceptance.json
+
+      - name: Seal signing evidence
+        if: always()
+        shell: bash
+        run: |
+          if [ -d signing-evidence ]; then
+            cd signing-evidence
+            find . -maxdepth 1 -type f \
+              ! -name SHA256SUMS -print0 |
+              sort -z |
+              xargs -0 -r sha256sum > SHA256SUMS
+          fi
+
+      - name: Retain signing evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: self-managed-signing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: signing-evidence/
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "component": "loki",
+  "platform": "linux/arm64",
+  "upstream_repository": "https://github.com/grafana/loki.git",
+  "upstream_version": "3.7.11",
+  "source_commit": "56f8c86a518e652c21f4d13db10e193b729115d8",
+  "self_managed_version": "3.7.11-sec004.1",
+  "builder": {
+    "reference": "docker.io/library/golang@sha256:18472be64fa41bf765d64a23f6e4098f52cc60f10bfb9e17fd217a08010a58ae",
+    "go_version": "1.27.5",
+    "cgo_enabled": false,
+    "build_tags": [
+      "netgo"
+    ]
+  },
+  "official_runtime_donor": "grafana/loki@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+  "runtime_base": "gcr.io/distroless/static@sha256:1bc76f0b74a48a40fc9856f2d412d6dded9c796c5bd36d7a3f4381f24b5f6bd3",
+  "dependency_changes": [
+    {
+      "module": "golang.org/x/net",
+      "from": "v0.62.0",
+      "to": "v0.64.0"
+    },
+    {
+      "module": "golang.org/x/crypto",
+      "from": "v0.59.0",
+      "to": "v0.60.0"
+    }
+  ],
+  "retained_inputs": [
+    {
+      "path": "Dockerfile",
+      "sha256": "sha256:9911a2f73ce01bf61646b5e8a76439f80397596cbff984c7e0c03ac33bb8f50b"
+    },
+    {
+      "path": ".dockerignore",
+      "sha256": "sha256:d9d9d3f9d7e8d2715ee0f0c92e6d2b52def920cc311ba908227d302ffd311818"
+    },
+    {
+      "path": "build-date.txt",
+      "sha256": "sha256:2af56179c661e60e9ca9ce7d86110ff6503b182f01ff535a2c5c1a6d62233c50"
+    },
+    {
+      "path": "patches/dependency-remediation.patch",
+      "sha256": "sha256:3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884"
+    }
+  ],
+  "reference_artifact": {
+    "binary_sha256": "sha256:a26682a3be224d63eaa2b038ba612f77ea1fb9afea3918529f59c05f91d3ee86",
+    "manifest_digest": "sha256:6697b678b1f0a217429054316f50db108a8037e27ee21184ae8c2d3af9715f32",
+    "config_digest": "sha256:178460ff32734b22fd41992532fecb589f64cf8cccbf30c1d9276c3f42a77543",
+    "layer_count": 18
+  },
+  "qualification": {
+    "reproducible_build_verified": false,
+    "authenticated_provenance_verified": false,
+    "trusted_signing_verified": false,
+    "distribution_compliance_verified": false,
+    "publication_authorized": false,
+    "deployment_authorized": false
+  }
+}
