@@ -51,6 +51,31 @@ expected_prefix = (
 
 first_section = content.index("## 01 — Executive Status")
 
+# SEC-004 executive recognition must be generated from the open ISS-018 source.
+with (base / "engineering-issues-register.csv").open(
+    encoding="utf-8", newline=""
+) as f:
+    engineering_issues = list(csv.DictReader(f))
+
+sec004 = [r for r in engineering_issues if r["ID"] == "ISS-018"]
+_require_condition(len(sec004) == 1, "ISS-018 source record missing or duplicated")
+_require_condition(
+    sec004[0]["Status"].strip().lower() not in {
+        "closed", "resolved", "complete", "completed", "cancelled", "withdrawn"
+    }
+    and "SEC-004 self-managed qualification accepted" in sec004[0]["Description"],
+    "SEC-004 qualification source or open disposition missing"
+)
+for required in (
+    "Significant engineering achievement — SEC-004 self-managed image qualification",
+    "206 original vulnerability findings",
+    "123 HIGH-severity findings",
+    "ISS-018 remains OPEN and LIFE-M1 remains on HOLD",
+    "Image publication and deployment remain unauthorized",
+):
+    _require_condition(required in content, "Missing SEC-004 executive statement: " + required)
+print("PASS: SEC-004 achievement generated from open ISS-018 source")
+
 _require_condition(
     content[:first_section] == expected_prefix,
     "Unapproved introductory content"
