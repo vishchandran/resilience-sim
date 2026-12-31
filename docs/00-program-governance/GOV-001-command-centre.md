@@ -7,11 +7,11 @@
 
 **Executive Commentary**
 
-Delivery progress is behind plan and overall program health is AMBER. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
+Delivery progress is behind plan. Overall program health is AMBER. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
 
 **Significant engineering achievement — SEC-004 self-managed image qualification**
 
-The Program Owner accepted the scoped qualification of four Linux ARM64 self-managed observability images (Prometheus, Loki, Tempo and Grafana). The qualification cleared all 206 original vulnerability findings, including 123 HIGH-severity findings, against the retained qualification scan databases. The four images completed the documented functional, recovery, integration and hosted engineering checks, with signed artifact identity statements verified. This establishes a reusable remediation path where suitable official patched images are unavailable.
+The Program Owner accepted the scoped qualification of four Linux ARM64 observability images: Prometheus, Loki, Tempo and Grafana. The qualification cleared all 206 original vulnerability findings, including 123 HIGH-severity findings, against the retained qualification scan databases. Functional, recovery, integration and hosted engineering checks completed, and signed artifact identity statements were verified. This establishes a reusable remediation path where suitable official patched images are unavailable.
 
 **Qualification is not release authorization.** ISS-018 remains OPEN and LIFE-M1 remains on HOLD. Distribution and licensing clearance, independently authenticated build provenance, clean-room reproducibility, independent local signature replay, Grafana browser accessibility, full enterprise capacity qualification and controlled immutable registry release qualification remain outstanding. Image publication and deployment remain unauthorized; PR #102 is not authorized to merge.
 
@@ -33,15 +33,14 @@ The Program Owner accepted the scoped qualification of four Linux ARM64 self-man
 
 ### Observability foundation readiness — HOLD
 
-**Constraint:** OpenTelemetry exporter DNS timeout boundary; observability backend release controls; inherited Bandit B310 finding.
+**Constraint:** OpenTelemetry exporter DNS timeout boundary; Observability backend image security compliance; Inherited Bandit B310 finding.
 
-**Progress:** SEC-004 self-managed engineering qualification is owner-accepted within its documented scope. The security remediation result materially advances the technical path, but does not close ISS-018 or release LIFE-M1.
+**Delivery impact:** Configure ledger and critical service replication (Jan 8); Instrument payment spans and correlation IDs (Jan 11).
 
-**Delivery impact:** Configure ledger and critical service replication (Jan 8); instrument payment spans and correlation IDs (Jan 11).
+**Management action:** Jan 4: upstream patch availability and recovery forecast; Jan 8: foundation recovery readiness; Jan 11: contingency and resequencing decision.
 
-**Management action:** Jan 4: review outstanding distribution, provenance and recovery controls; Jan 8: foundation recovery readiness; Jan 11: contingency and resequencing decision.
+*References: DEC-038 · DEP-0080 · DEP-V2-0058 · DEP-V2-0059 · DEP-V2-0061 · ISS-016 · ISS-018 · ISS-019 · LIFE-M1 · WBS-004.02 · WBS-004.03*
 
-*References: DEC-038 · DEC-041 · DEC-042 · DEC-043 · DEP-0080 · DEP-V2-0058 · DEP-V2-0059 · DEP-V2-0061 · ISS-016 · ISS-018 · ISS-019 · LIFE-M1 · WBS-004.02 · WBS-004.03 · SEC-004 · PR #102*
 
 ## 06 — Supporting Governance Records
 
@@ -130,7 +129,7 @@ Additional decimal precision is intentionally retained here for reconciliation e
 **Capacity and schedule limitations**
 
 - Scenario: Optimistic eight-hour weekday allocation.
-- Forecast status: Illustrative cumulative capacity assessment; not approved. Milestone scenario dates retained from December 28 and not recalculated.
+- Forecast status: Illustrative cumulative capacity assessment; not approved. Milestone scenario dates retained from December 28 and not recalculated..
 - Capacity validation: Recovery monitoring required.
 - Gross scenario capacity: 696h.
 - Gross scenario headroom: 83.5h.

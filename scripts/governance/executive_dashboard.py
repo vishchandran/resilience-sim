@@ -122,6 +122,8 @@ def render(ctx):
         "Delivery progress is on plan."
     )
 
+    commentary += f" Overall program health is {rag}."
+
     if foundation_held:
         commentary += " Foundation readiness remains on HOLD."
         if mitigation:
