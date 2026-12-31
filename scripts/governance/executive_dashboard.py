@@ -130,6 +130,30 @@ def render(ctx):
                 "remains subject to applicable controls."
             )
 
+    # Surface the accepted SEC-004 engineering achievement from the
+    # authoritative ISS-018 record while preserving its open/release-HOLD status.
+    sec004_issue = next(
+        (row for row in ctx["engineering_issues"]
+         if row.get("ID") == "ISS-018"),
+        None,
+    )
+    sec004_commentary = []
+    if (
+        sec004_issue
+        and sec004_issue.get("Status", "").strip().lower() not in
+        {"closed", "resolved", "complete", "completed", "cancelled", "withdrawn"}
+        and "SEC-004 self-managed qualification accepted" in
+        sec004_issue.get("Description", "")
+    ):
+        sec004_commentary = [
+            "**Significant engineering achievement — SEC-004 self-managed image qualification**",
+            "",
+            "The Program Owner accepted the scoped qualification of four Linux ARM64 observability images: Prometheus, Loki, Tempo and Grafana. The qualification cleared all 206 original vulnerability findings, including 123 HIGH-severity findings, against the retained qualification scan databases. Functional, recovery, integration and hosted engineering checks completed, and signed artifact identity statements were verified. This establishes a reusable remediation path where suitable official patched images are unavailable.",
+            "",
+            "**Qualification is not release authorization.** ISS-018 remains OPEN and LIFE-M1 remains on HOLD. Distribution and licensing clearance, independently authenticated build provenance, clean-room reproducibility, independent local signature replay, Grafana browser accessibility, full enterprise capacity qualification and controlled immutable registry release qualification remain outstanding. Image publication and deployment remain unauthorized; PR #102 is not authorized to merge.",
+            "",
+        ]
+
     summary = [
         text(24, 30,
              f"Baseline {program['baseline_version']} | "
@@ -220,6 +244,7 @@ def render(ctx):
         "",
         commentary,
         "",
+        *sec004_commentary,
         "## 02 — Release Delivery Roadmap & Milestones",
         "",
         "![Release delivery roadmap](assets/exec-timeline.svg)",
