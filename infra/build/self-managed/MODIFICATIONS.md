@@ -298,3 +298,37 @@ source files or establish legal compliance.
 
 Container image distribution, publication and
 deployment remain unauthorized.
+
+## Licensing of remediation contributions
+
+To the extent that the repository contributor owns
+copyright in the SEC-004 remediation contributions,
+those contributions are offered under the applicable
+upstream license identified for each patch above.
+
+- Prometheus remediation: Apache License 2.0.
+- Loki remediation: GNU AGPL version 3, with applicable
+  BSD-style terms retained for vendored Go source.
+- Tempo remediation: GNU AGPL version 3.
+- Grafana core remediation: GNU AGPL version 3.
+- Grafana CloudWatch plugin remediation: Apache License 2.0.
+- Other listed Grafana plugin remediation: GNU AGPL version 3.
+- Tempo datasource migration remediation: GNU AGPL version 3.
+
+Original third-party copyright, attribution, patent
+and licensing terms remain applicable.
+
+This grant does not extend to third-party rights
+that the repository contributor does not own.
+
+The modification inventory accompanies the distributed
+patch files and identifies affected source paths and
+relevant patch commit dates.
+
+Applicable upstream obligations remain in force when
+patches are applied and modified source or binaries
+are subsequently distributed or made available over
+a network.
+
+No container image release, deployment or framework
+activation is authorized by this statement.
