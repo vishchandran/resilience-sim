@@ -7,7 +7,13 @@
 
 **Executive Commentary**
 
-Delivery progress is ahead of plan. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
+Delivery progress is behind plan. Overall program health is AMBER. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
+
+**Significant engineering achievement — SEC-004 self-managed image qualification**
+
+The Program Owner accepted the scoped qualification of four Linux ARM64 observability images: Prometheus, Loki, Tempo and Grafana. The qualification cleared all 206 original vulnerability findings, including 123 HIGH-severity findings, against the retained qualification scan databases. Functional, recovery, integration and hosted engineering checks completed, and signed artifact identity statements were verified. This establishes a reusable remediation path where suitable official patched images are unavailable.
+
+**Qualification is not release authorization.** ISS-018 remains OPEN and LIFE-M1 remains on HOLD. Distribution and licensing clearance, independently authenticated build provenance, clean-room reproducibility, independent local signature replay, Grafana browser accessibility, full enterprise capacity qualification and controlled immutable registry release qualification remain outstanding. Image publication and deployment remain unauthorized; PR #102 is not authorized to merge.
 
 ## 02 — Release Delivery Roadmap & Milestones
 
@@ -123,15 +129,17 @@ Additional decimal precision is intentionally retained here for reconciliation e
 **Capacity and schedule limitations**
 
 - Scenario: Optimistic eight-hour weekday allocation.
-- Forecast status: Illustrative; not approved.
+- Forecast status: Illustrative cumulative capacity assessment; not approved. Milestone scenario dates retained from December 28 and not recalculated..
 - Capacity validation: Recovery monitoring required.
-- Gross scenario capacity: 712h.
-- Gross scenario headroom: 115.5h.
-- February cumulative scenario shortfall: 80.5h.
+- Gross scenario capacity: 696h.
+- Gross scenario headroom: 83.5h.
+- February cumulative scenario shortfall: 112.5h.
 - Additional capacity authorized: No.
-- Public holidays excluded.
-- Future non-WBS effort excluded.
+- Public holidays not deducted from gross weekday capacity.
+- Includes 16h known SEC-004 non-WBS ETC; unquantified RCA-018 and other future non-WBS effort excluded.
+- February demand includes remaining leaf WBS effort with baseline finish through February 26.
 - Existing HOLD resolution assumed for simulation only.
+- Historical milestone scenario dates not recalculated.
 - Transition and closure feasibility not established.
 - Scenario dates are illustrative and do not replace approved baseline commitments.
 

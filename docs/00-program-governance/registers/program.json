@@ -1,9 +1,9 @@
 {
   "program": "Enterprise Resilience Simulation Program",
   "governance_version": "2.0",
-  "reporting_date": "2026-12-28",
+  "reporting_date": "2026-12-30",
   "owner": "Program Owner",
-  "overall_rag": "GREEN",
+  "overall_rag": "AMBER",
   "current_phase": "03 — Execution",
   "previous_gate": "G2 — Approved",
   "next_gate": "R1-G3 — Release 1 production authorization",
@@ -98,7 +98,7 @@
       "change_requires_owner_approval": true
     }
   },
-  "health_authority": "DEC-039 — December 27 EOD program health",
+  "health_authority": "DEC-041 — December 30 EOD program health",
   "funding_approval_status": "Approved",
   "capacity_validation_status": "Recovery monitoring required",
   "approved_v2_financial_baseline": {
@@ -115,17 +115,19 @@
   },
   "schedule_capacity_assessment": {
     "scenario": "Optimistic eight-hour weekday allocation",
-    "gross_capacity_hours": 712,
-    "remaining_effort_hours": 596.5,
-    "gross_headroom_hours": 115.5,
-    "february_cumulative_shortfall_hours": 80.5,
-    "forecast_status": "Illustrative; not approved",
+    "gross_capacity_hours": 696,
+    "remaining_effort_hours": 612.5,
+    "gross_headroom_hours": 83.5,
+    "february_cumulative_shortfall_hours": 112.5,
+    "forecast_status": "Illustrative cumulative capacity assessment; not approved. Milestone scenario dates retained from December 28 and not recalculated.",
     "additional_capacity_authorized": false,
     "aggregate_late_activity_reporting": false,
     "limitations": [
-      "Public holidays excluded",
-      "Future non-WBS effort excluded",
+      "Public holidays not deducted from gross weekday capacity",
+      "Includes 16h known SEC-004 non-WBS ETC; unquantified RCA-018 and other future non-WBS effort excluded",
+      "February demand includes remaining leaf WBS effort with baseline finish through February 26",
       "Existing HOLD resolution assumed for simulation only",
+      "Historical milestone scenario dates not recalculated",
       "Transition and closure feasibility not established"
     ],
     "milestones": [
