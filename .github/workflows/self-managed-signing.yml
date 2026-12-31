@@ -1,7 +1,9 @@
 name: Self-Managed Signing Acceptance
 
 on:
-  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+    branches: [main]
 
 permissions:
   contents: read
@@ -14,10 +16,17 @@ jobs:
   signing-acceptance:
     if: >-
       github.repository == 'vishchandran/resilience-sim' &&
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/feat/sec004-self-managed-remediation'
+      github.event_name == 'pull_request' &&
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'sec004-signing-approved' &&
+      github.event.sender.login == 'vishchandran' &&
+      github.event.pull_request.number == 102 &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'feat/sec004-self-managed-remediation' &&
+      github.event.pull_request.base.ref == 'main'
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     permissions:
       contents: read
@@ -29,100 +38,108 @@ jobs:
         with:
           cosign-release: v3.1.7
 
-      - name: Create synthetic qualification statement
+      - name: Sign and verify qualified artifact identities
         shell: bash
+        env:
+          APPROVED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
 
           test "$(uname -m)" = aarch64
+          [[ "$APPROVED_HEAD" =~ ^[0-9a-f]{40}$ ]]
 
           mkdir -p signing-evidence
-
           cosign version > signing-evidence/cosign-version.txt
 
-          jq -n \
-            --arg repository "$GITHUB_REPOSITORY" \
-            --arg revision "$GITHUB_SHA" \
-            --arg workflow "$GITHUB_WORKFLOW_REF" \
-            --arg run "$GITHUB_RUN_ID" \
-            '{
-              schema_version: 1,
-              purpose: "synthetic-keyless-signing-acceptance",
-              repository: $repository,
-              revision: $revision,
-              workflow: $workflow,
-              run_id: $run,
-              synthetic_fixture: true,
-              production_artifact: false,
-              authenticated_build_provenance: false,
-              publication_authorized: false,
-              deployment_authorized: false
-            }' > signing-evidence/statement.json
-
-      - name: Sign synthetic statement using GitHub OIDC
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cosign sign-blob \
-            --yes \
-            --bundle signing-evidence/signature.sigstore.json \
-            signing-evidence/statement.json
-
-      - name: Verify exact signing identity
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          IDENTITY="https://github.com/vishchandran/resilience-sim/.github/workflows/self-managed-signing.yml@refs/heads/feat/sec004-self-managed-remediation"
-
+          IDENTITY="https://github.com/vishchandran/resilience-sim/.github/workflows/self-managed-signing.yml@refs/pull/102/merge"
           ISSUER="https://token.actions.githubusercontent.com"
 
-          cosign verify-blob \
-            --bundle signing-evidence/signature.sigstore.json \
-            --certificate-identity "$IDENTITY" \
-            --certificate-oidc-issuer "$ISSUER" \
-            signing-evidence/statement.json \
-            2>&1 | tee signing-evidence/verification.log
+          while read -r COMPONENT DIGEST
+          do
+            PREFIX="signing-evidence/$COMPONENT"
 
-          echo "PASS: Exact workflow identity verified"
+            jq -n \
+              --arg component "$COMPONENT" \
+              --arg digest "$DIGEST" \
+              --arg repository "$GITHUB_REPOSITORY" \
+              --arg qualified_revision "a56d6b01a5f4da646925dc7a09b9145b707f7565" \
+              --arg signing_revision "$APPROVED_HEAD" \
+              --arg workflow_revision "$GITHUB_SHA" \
+              --arg workflow "$GITHUB_WORKFLOW_REF" \
+              --arg run "$GITHUB_RUN_ID" \
+              '{
+                schema_version: 1,
+                purpose: "qualified-artifact-identity",
+                component: $component,
+                image_digest: $digest,
+                platform: "linux/arm64",
+                repository: $repository,
+                qualified_revision: $qualified_revision,
+                signing_revision: $signing_revision,
+                workflow_revision: $workflow_revision,
+                workflow: $workflow,
+                run_id: $run,
+                synthetic_fixture: false,
+                authenticated_build_provenance: false,
+                image_bytes_verified_by_signing_runner: false,
+                production_release_authorized: false,
+                publication_authorized: false,
+                deployment_authorized: false
+              }' > "$PREFIX-statement.json"
 
-          if cosign verify-blob \
-            --bundle signing-evidence/signature.sigstore.json \
-            --certificate-identity "${IDENTITY}-invalid" \
-            --certificate-oidc-issuer "$ISSUER" \
-            signing-evidence/statement.json \
-            > signing-evidence/wrong-identity.log 2>&1
-          then
-            echo "FAIL: Incorrect identity accepted"
-            exit 1
-          fi
+            cosign sign-blob \
+              --yes \
+              --bundle "$PREFIX-signature.sigstore.json" \
+              "$PREFIX-statement.json"
 
-          echo "PASS: Incorrect identity rejected"
+            cosign verify-blob \
+              --bundle "$PREFIX-signature.sigstore.json" \
+              --certificate-identity "$IDENTITY" \
+              --certificate-oidc-issuer "$ISSUER" \
+              "$PREFIX-statement.json" \
+              2>&1 | tee "$PREFIX-verification.log"
 
-          jq '.synthetic_fixture = false' \
-            signing-evidence/statement.json \
-            > "$RUNNER_TEMP/tampered-statement.json"
+            if cosign verify-blob \
+              --bundle "$PREFIX-signature.sigstore.json" \
+              --certificate-identity "${IDENTITY}-invalid" \
+              --certificate-oidc-issuer "$ISSUER" \
+              "$PREFIX-statement.json" \
+              > "$PREFIX-wrong-identity.log" 2>&1
+            then
+              echo "FAIL: Incorrect identity accepted"
+              exit 1
+            fi
 
-          if cosign verify-blob \
-            --bundle signing-evidence/signature.sigstore.json \
-            --certificate-identity "$IDENTITY" \
-            --certificate-oidc-issuer "$ISSUER" \
-            "$RUNNER_TEMP/tampered-statement.json" \
-            > signing-evidence/tamper-rejection.log 2>&1
-          then
-            echo "FAIL: Tampered statement accepted"
-            exit 1
-          fi
+            jq '.image_digest = "tampered"' \
+              "$PREFIX-statement.json" \
+              > "$RUNNER_TEMP/tampered-statement.json"
 
-          echo "PASS: Tampered statement rejected"
+            if cosign verify-blob \
+              --bundle "$PREFIX-signature.sigstore.json" \
+              --certificate-identity "$IDENTITY" \
+              --certificate-oidc-issuer "$ISSUER" \
+              "$RUNNER_TEMP/tampered-statement.json" \
+              > "$PREFIX-tamper-rejection.log" 2>&1
+            then
+              echo "FAIL: Tampered statement accepted"
+              exit 1
+            fi
+
+            echo "PASS: $COMPONENT signature and negative verification"
+
+          done <<'IMAGES'
+          loki sha256:6697b678b1f0a217429054316f50db108a8037e27ee21184ae8c2d3af9715f32
+          grafana sha256:2480229a217b44b038f67162c2df954fdf1c2790e68997a3effd2f97cc352226
+          prometheus sha256:ce1f6d855394241cff895ed617db346ce139f6ac337af9be6fcf4af396bc7c7e
+          tempo sha256:166ab46b30a4717a250b3de09b5b765b03993243fc3c6b1b2412045f2b43ef1b
+          IMAGES
 
           jq -n '{
-            synthetic_signing_verified: true,
-            exact_identity_verified: true,
-            incorrect_identity_rejected: true,
-            tampered_statement_rejected: true,
-            production_artifact_signed: false,
+            artifact_identity_statements_signed: 4,
+            exact_identity_verified: 4,
+            incorrect_identity_rejected: 4,
+            tampered_statement_rejected: 4,
+            authenticated_build_provenance: false,
             publication_authorized: false,
             deployment_authorized: false
           }' > signing-evidence/acceptance.json
@@ -132,11 +149,15 @@ jobs:
         shell: bash
         run: |
           if [ -d signing-evidence ]; then
+            set -euo pipefail
+            MANIFEST=$(mktemp "$RUNNER_TEMP/signing-checksums.XXXXXX")
             cd signing-evidence
             find . -maxdepth 1 -type f \
               ! -name SHA256SUMS -print0 |
               sort -z |
-              xargs -0 -r sha256sum > SHA256SUMS
+              xargs -0 -r sha256sum > "$MANIFEST"
+            mv "$MANIFEST" SHA256SUMS
+            sha256sum -c SHA256SUMS
           fi
 
       - name: Retain signing evidence
