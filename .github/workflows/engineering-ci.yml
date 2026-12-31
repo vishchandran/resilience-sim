@@ -35,11 +35,18 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          set -euo pipefail
+          REPORT=$(mktemp)
+          trap 'rm -f "$REPORT"' EXIT
+          RC=0
           if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
-            git diff --check "$BASE_SHA" HEAD
+            git diff --check "$BASE_SHA" HEAD > "$REPORT" 2>&1 || RC=$?
           else
-            git diff-tree --check HEAD
+            git diff-tree --check HEAD > "$REPORT" 2>&1 || RC=$?
           fi
+          node scripts/engineering/ci/validate-artifact-dispositions.mjs \
+            whitespace "$PWD" config/security/ci-artifact-dispositions.json \
+            "$REPORT" "$RC"
 
       - name: Check prohibited tracked files
         run: |
@@ -845,20 +852,43 @@ jobs:
 
       - name: Scan Git history and repository files
         run: |
-          set -e
+          set -euo pipefail
           IMAGE="ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+          REPORTS=$(mktemp -d)
+          trap 'rm -rf "$REPORTS"' EXIT
 
           docker pull "$IMAGE"
 
-          docker run --rm --network none \
-            -v "$PWD:/repo:ro" \
-            "$IMAGE" git /repo \
-            --log-opts="${GITHUB_SHA}" --redact=100 --exit-code=1
+          HISTORY_RC=0
+          DIRECTORY_RC=0
 
           docker run --rm --network none \
             -v "$PWD:/repo:ro" \
+            -v "$REPORTS:/reports:rw" \
+            "$IMAGE" git /repo \
+            --log-opts="${GITHUB_SHA}" --redact=100 --exit-code=42 \
+            --report-format json --report-path /reports/history.json \
+            || HISTORY_RC=$?
+
+          docker run --rm --network none \
+            -v "$PWD:/repo:ro" \
+            -v "$REPORTS:/reports:rw" \
             "$IMAGE" dir /repo \
-            --redact=100 --exit-code=1
+            --redact=100 --exit-code=42 \
+            --report-format json --report-path /reports/directory.json \
+            || DIRECTORY_RC=$?
+
+          VALIDATION_RC=0
+
+          node scripts/engineering/ci/validate-artifact-dispositions.mjs \
+            history "$PWD" config/security/ci-artifact-dispositions.json \
+            "$REPORTS/history.json" "$HISTORY_RC" || VALIDATION_RC=1
+
+          node scripts/engineering/ci/validate-artifact-dispositions.mjs \
+            directory "$PWD" config/security/ci-artifact-dispositions.json \
+            "$REPORTS/directory.json" "$DIRECTORY_RC" || VALIDATION_RC=1
+
+          exit "$VALIDATION_RC"
 
   sec004-impact:
     name: SEC-004 Change Impact

@@ -1,0 +1,2587 @@
+{
+  "schemaVersion": 1,
+  "sourceCheckpoint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+  "purpose": "Exact approved public-checksum and retained patch dispositions",
+  "artifacts": [
+    {
+      "path": "infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch",
+      "sha256": "3681ee563a1ecb6b97e0ada432996b8a8e295a00fcd1662983fb25f0268a7cec",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 672,
+          "fingerprint": "infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch:generic-api-key:672",
+          "approvalBasis": "retained-checkpoint-approval"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1996,
+          "fingerprint": "infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch:generic-api-key:1996",
+          "approvalBasis": "retained-checkpoint-approval"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 12,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 16,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 20,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 21,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 22,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 24,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 25,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 26,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 34,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 36,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1658,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1680,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1681,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1682,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1684,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1685,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1686,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1694,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1695,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1696,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-cloudmonitoring-datasource.patch",
+      "sha256": "0be9ffd6e68b9110077d4c42bcd0ad5edcd9c938c7841f9d4a04a149e5296aa0",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 36,
+          "fingerprint": "infra/build/self-managed/grafana/patches/plugins/grafana-cloudmonitoring-datasource.patch:generic-api-key:36",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-cloudwatch-datasource.patch",
+      "sha256": "91e502e5137c23978616aa22db811068bad0414d1cfed5a0a9f3f0fc4ec133f8",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 36,
+          "fingerprint": "infra/build/self-managed/grafana/patches/plugins/grafana-cloudwatch-datasource.patch:generic-api-key:36",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-influxdb-datasource.patch",
+      "sha256": "69444417235a8f140370c0d561a9a85d7f361d0533c8e458fc1925f1c63041c7",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 17,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 18,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 19,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 25,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 26,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 27,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 28,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 31,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 32,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 33,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-jaeger-datasource.patch",
+      "sha256": "567b8574aea6c780364a545c633b13da128729050ecda9c60761705ac03de9ce",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 12,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-loki-datasource.patch",
+      "sha256": "e0e38045b2bc5c1126012ded5d2b36c52ac5fc2aaf0a8f6bc18a4aac02be266f",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 36,
+          "fingerprint": "infra/build/self-managed/grafana/patches/plugins/grafana-loki-datasource.patch:generic-api-key:36",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-mssql-datasource.patch",
+      "sha256": "6394a8c08dde136efc381491d1002d36165727af5516343b099238984337ffa2",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 12,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 17,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 20,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 21,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 22,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-mysql-datasource.patch",
+      "sha256": "666111cf04df31d1dce793c2d6d5a52430b89330b72b72111728b9f72719ccb7",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 12,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 17,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 22,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 23,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 24,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-opentsdb-datasource.patch",
+      "sha256": "447c53d579a8ddab6e87d6574344df6dbbca5a3a403cf504da61af2f644b83e7",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-postgresql-datasource.patch",
+      "sha256": "bcc7f4204762353ec7f4f48c3ede8dd738681c9250200116993ab71ff9049126",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "trailing whitespace."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-prometheus-datasource.patch",
+      "sha256": "796fd032753b77797d18add159f38bbcbb6921be17468dc46d0918b31ddf8ae9",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 32,
+          "fingerprint": "infra/build/self-managed/grafana/patches/plugins/grafana-prometheus-datasource.patch:generic-api-key:32",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 12,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-pyroscope-datasource.patch",
+      "sha256": "d012bec23717b3a86dfe2d7205b5c1fc40ca774795714c0ed335631f2f6ef437",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 35,
+          "fingerprint": "infra/build/self-managed/grafana/patches/plugins/grafana-pyroscope-datasource.patch:generic-api-key:35",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-tempo-datasource.patch",
+      "sha256": "d98f2daa503049ebcf347b2940dce1f792d3f70273faf436e69bc17916c24972",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 17,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-zipkin-datasource.patch",
+      "sha256": "b8b496f93c929c0a514c518c4bc7851e2510291beb405da0dce55f986a596069",
+      "secretFindings": [],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 17,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/patches/tempo-migration-dependency.patch",
+      "sha256": "ca9b717a661f8f6fb69e6b10bf7e2fd4efc0a5f4641bd494bf03f489c0830233",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 32,
+          "fingerprint": "infra/build/self-managed/grafana/patches/tempo-migration-dependency.patch:generic-api-key:32",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 12,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/grafana/signatures/grafana-azure-monitor-datasource.manifest",
+      "sha256": "369b46cf939d0e1c74a7c63e396346e1a5505ecf196fbcfe42ccdf1963ce4dbf",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 28,
+          "fingerprint": "infra/build/self-managed/grafana/signatures/grafana-azure-monitor-datasource.manifest:generic-api-key:28",
+          "approvalBasis": "retained-checkpoint-approval"
+        }
+      ],
+      "whitespaceFindings": []
+    },
+    {
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "sha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 37,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:37",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 266,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:266",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 633,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:633",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 742,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:742",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 866,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:866",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 961,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:961",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1563,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:1563",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1565,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:1565",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1583,
+          "fingerprint": "infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:1583",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1605,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1606,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1607,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1609,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1610,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1611,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1613,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1614,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1615,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1621,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1624,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1625,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1626,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1629,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1630,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1631,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1633,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1634,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1635,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1642,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1643,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1644,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1646,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1647,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1648,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1656,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1663,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1665,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1673,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1677,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1684,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1685,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1686,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1688,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1689,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1690,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1713,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1714,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1715,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1718,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1719,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1720,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1722,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1723,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1724,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1731,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1732,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1733,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1739,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1740,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1741,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1743,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1744,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1745,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1749,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1751,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1752,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1755,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1756,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1757,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1760,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1761,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1762,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1764,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1765,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1766,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1768,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1769,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1770,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1772,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1773,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1774,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1776,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1777,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1778,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1780,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1781,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1782,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1784,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1785,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1786,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1788,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1789,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1790,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1793,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1794,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1795,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1797,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1798,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1799,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1804,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1805,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1806,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1808,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1810,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1815,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1817,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1818,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1819,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1824,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1825,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1826,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1828,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1829,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1830,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1836,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1837,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1838,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1839,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1840,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1845,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1846,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1847,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1853,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1855,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1862,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1866,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1867,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1868,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1872,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1873,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1879,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1880,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1884,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1885,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1886,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1888,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1889,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1890,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1893,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1894,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1895,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1902,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1903,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1904,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1909,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1910,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1911,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1912,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1917,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1918,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1919,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1921,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1922,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1923,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1926,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1927,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1928,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1930,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1931,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1932,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1935,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1936,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1937,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/prometheus/patches/dependency-remediation.patch",
+      "sha256": "00d7539a73485f1d285b2881047154ba92df55366bf698e25da4952f3284c2eb",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 36,
+          "fingerprint": "infra/build/self-managed/prometheus/patches/dependency-remediation.patch:generic-api-key:36",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 7,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 8,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 11,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        }
+      ]
+    },
+    {
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "sha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "secretFindings": [
+        {
+          "rule": "generic-api-key",
+          "line": 563,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:563",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 565,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:565",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 620,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:620",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 634,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:634",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 882,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:882",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 939,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:939",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 943,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:943",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1187,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1187",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1247,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1247",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1249,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1249",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1325,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1325",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1385,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1385",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1387,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1387",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1629,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1629",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1633,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1633",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1675,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1675",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1677,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1677",
+          "approvalBasis": "verified-public-checksum"
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 1679,
+          "fingerprint": "infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1679",
+          "approvalBasis": "verified-public-checksum"
+        }
+      ],
+      "whitespaceFindings": [
+        {
+          "line": 4,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 5,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 6,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 9,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 10,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 13,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 14,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 15,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 16,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 35,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 36,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 41,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 42,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 43,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 44,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 45,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 46,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 51,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 54,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 55,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 104,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 109,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 110,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 111,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 114,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 115,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 116,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 117,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 122,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 125,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 133,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 137,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 138,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 139,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 142,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 143,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 144,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 145,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 147,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 148,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 151,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 152,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 153,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 160,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 161,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 190,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 191,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 192,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 193,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 195,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 196,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 197,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 198,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 199,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 201,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 202,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 203,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 205,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 206,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 207,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 210,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 211,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 216,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 217,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 218,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 219,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 222,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 225,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 226,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 227,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 228,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 269,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 270,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 271,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 273,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 274,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 275,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 278,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 279,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 280,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 281,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 282,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 283,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 286,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 287,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 288,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 290,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 291,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 292,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 299,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 302,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 303,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 304,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 306,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 307,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 308,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 331,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 332,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 333,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 335,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 336,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 337,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 340,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 341,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 342,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 343,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 344,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 347,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 348,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 349,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 350,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 353,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 354,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 357,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 358,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 359,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 360,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 361,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 362,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 365,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 366,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 367,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 368,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 369,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 372,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 373,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 374,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 379,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 380,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 381,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 384,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 385,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 386,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 388,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 389,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 390,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 476,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 483,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 484,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 494,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 495,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 514,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 515,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 516,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 517,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 518,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 519,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 524,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 527,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 528,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 529,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 530,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 531,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 532,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 535,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 536,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 537,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 542,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 545,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 548,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 551,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 553,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1706,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1707,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1708,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1711,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1712,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1713,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1714,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1715,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1720,
+          "reason": "space before tab in indent."
+        },
+        {
+          "line": 1721,
+          "reason": "trailing whitespace."
+        },
+        {
+          "line": 1722,
+          "reason": "space before tab in indent."
+        }
+      ]
+    }
+  ],
+  "historyFindings": [
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch",
+      "artifactSha256": "3681ee563a1ecb6b97e0ada432996b8a8e295a00fcd1662983fb25f0268a7cec",
+      "rule": "generic-api-key",
+      "line": 672,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch:generic-api-key:672",
+      "approvalBasis": "retained-checkpoint-approval"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch",
+      "artifactSha256": "3681ee563a1ecb6b97e0ada432996b8a8e295a00fcd1662983fb25f0268a7cec",
+      "rule": "generic-api-key",
+      "line": 1996,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/grafana-restricted-trust.patch:generic-api-key:1996",
+      "approvalBasis": "retained-checkpoint-approval"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-cloudmonitoring-datasource.patch",
+      "artifactSha256": "0be9ffd6e68b9110077d4c42bcd0ad5edcd9c938c7841f9d4a04a149e5296aa0",
+      "rule": "generic-api-key",
+      "line": 36,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/plugins/grafana-cloudmonitoring-datasource.patch:generic-api-key:36",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-cloudwatch-datasource.patch",
+      "artifactSha256": "91e502e5137c23978616aa22db811068bad0414d1cfed5a0a9f3f0fc4ec133f8",
+      "rule": "generic-api-key",
+      "line": 36,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/plugins/grafana-cloudwatch-datasource.patch:generic-api-key:36",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-loki-datasource.patch",
+      "artifactSha256": "e0e38045b2bc5c1126012ded5d2b36c52ac5fc2aaf0a8f6bc18a4aac02be266f",
+      "rule": "generic-api-key",
+      "line": 36,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/plugins/grafana-loki-datasource.patch:generic-api-key:36",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-prometheus-datasource.patch",
+      "artifactSha256": "796fd032753b77797d18add159f38bbcbb6921be17468dc46d0918b31ddf8ae9",
+      "rule": "generic-api-key",
+      "line": 32,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/plugins/grafana-prometheus-datasource.patch:generic-api-key:32",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/plugins/grafana-pyroscope-datasource.patch",
+      "artifactSha256": "d012bec23717b3a86dfe2d7205b5c1fc40ca774795714c0ed335631f2f6ef437",
+      "rule": "generic-api-key",
+      "line": 35,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/plugins/grafana-pyroscope-datasource.patch:generic-api-key:35",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/patches/tempo-migration-dependency.patch",
+      "artifactSha256": "ca9b717a661f8f6fb69e6b10bf7e2fd4efc0a5f4641bd494bf03f489c0830233",
+      "rule": "generic-api-key",
+      "line": 32,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/patches/tempo-migration-dependency.patch:generic-api-key:32",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "f3aaf6757906e56200c508086dabbd9d10de4e45",
+      "path": "infra/build/self-managed/grafana/signatures/grafana-azure-monitor-datasource.manifest",
+      "artifactSha256": "369b46cf939d0e1c74a7c63e396346e1a5505ecf196fbcfe42ccdf1963ce4dbf",
+      "rule": "generic-api-key",
+      "line": 28,
+      "fingerprint": "f3aaf6757906e56200c508086dabbd9d10de4e45:infra/build/self-managed/grafana/signatures/grafana-azure-monitor-datasource.manifest:generic-api-key:28",
+      "approvalBasis": "retained-checkpoint-approval"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 37,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:37",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 266,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:266",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 633,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:633",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 742,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:742",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 866,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:866",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 961,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:961",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 1563,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:1563",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 1565,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:1565",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "d37f925295e4488edc0c954e5e2425f3a4a464f2",
+      "path": "infra/build/self-managed/loki/patches/dependency-remediation.patch",
+      "artifactSha256": "3a00a24e1a413b7fa591a8989ba744228e4e8ef3b0264e7045dc30efd010b884",
+      "rule": "generic-api-key",
+      "line": 1583,
+      "fingerprint": "d37f925295e4488edc0c954e5e2425f3a4a464f2:infra/build/self-managed/loki/patches/dependency-remediation.patch:generic-api-key:1583",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "51beaf7a83917099ce59893092df402e8a9bd97e",
+      "path": "infra/build/self-managed/prometheus/patches/dependency-remediation.patch",
+      "artifactSha256": "00d7539a73485f1d285b2881047154ba92df55366bf698e25da4952f3284c2eb",
+      "rule": "generic-api-key",
+      "line": 36,
+      "fingerprint": "51beaf7a83917099ce59893092df402e8a9bd97e:infra/build/self-managed/prometheus/patches/dependency-remediation.patch:generic-api-key:36",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 563,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:563",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 565,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:565",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 620,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:620",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 634,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:634",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 882,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:882",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 939,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:939",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 943,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:943",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1187,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1187",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1247,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1247",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1249,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1249",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1325,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1325",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1385,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1385",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1387,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1387",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1629,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1629",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1633,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1633",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1675,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1675",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1677,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1677",
+      "approvalBasis": "verified-public-checksum"
+    },
+    {
+      "commit": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0",
+      "path": "infra/build/self-managed/tempo/patches/dependency-remediation.patch",
+      "artifactSha256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+      "rule": "generic-api-key",
+      "line": 1679,
+      "fingerprint": "41169103b1a26e4c333c9b06cb003bbb59ddd8c0:infra/build/self-managed/tempo/patches/dependency-remediation.patch:generic-api-key:1679",
+      "approvalBasis": "verified-public-checksum"
+    }
+  ]
+}
