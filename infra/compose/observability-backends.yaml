@@ -51,6 +51,8 @@ services:
     <<: *backend
     image: ${TEMPO_IMAGE:?Qualified Tempo image required}
     mem_limit: 256m
+    environment:
+      GOMEMLIMIT: "160MiB"
     command:
       - -target=all
       - -config.file=/etc/tempo.yaml
@@ -61,12 +63,20 @@ services:
   grafana:
     <<: *backend
     image: ${GRAFANA_IMAGE:?Qualified Grafana image required}
-    mem_limit: 128m
+    mem_limit: 512m
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "false"
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_SERVER_ROOT_URL: "http://localhost:3000/"
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: ""
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_PREINSTALL_AUTO_UPDATE: "false"
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
+      GF_PLUGINS_PLUGIN_ADMIN_EXTERNAL_MANAGE_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password required}
     sysctls:
       net.ipv4.ip_forward: "0"

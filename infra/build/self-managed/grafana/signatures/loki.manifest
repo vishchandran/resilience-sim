@@ -1,0 +1,51 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "156.js": "54fdeb2ef2d158ef60de1bf241e62822ac31ffe0e600aecd8620d12f30e349e8",
+    "156.js.map": "133f68503ce4279780ca6037213c8be846cb316a2850cf820929e14b82d2e1ae",
+    "CHANGELOG.md": "9fff89b2b98edfb5a8016cc7d20da35fa8241f00651ddd59bf66eb18de633985",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "dcafd0e1e4182be9edd5a7c37951f0aea5a04f8d009115530f84fd9bcc60ce0a",
+    "go_plugin_build_manifest": "610a2264697a313b2d36cfbbd36235690f527ab1d4ce7fbd6834d022f076a8a8",
+    "gpx_grafana-loki-datasource_linux_arm64": "2e2271f122c2921db568fa41cd9ef1d6123fcccfa68be6bb8b5dadd8e471c994",
+    "img/loki_icon.svg": "1d3087c3acefcd556eeb11f8de85f289913d87338fe8dae04cc844fb0785f4e9",
+    "loki-query-field.js": "68868eb398d729139a131c6a414993b1a43f9cff5fd16299647ba7f8f538e4b0",
+    "loki-query-field.js.map": "136daaee79a7d4dda0206f5b10675d4710639322c2161b85c0d4687879e3c623",
+    "module.js": "538c42f66355619a865dbd7148777e167f3efd1168bb631e56322444b383fe7a",
+    "module.js.map": "c0686ef3dc1fd2b6d3f0578b34e143830b3fb2c0163ef3b575fa555ceb04baff",
+    "plugin.json": "642f8e58e7bb1a580b2b872fcf7b423ce45e8891ebf7835d64dd4448c1b1a7f3",
+    "schema/dsconfig.json": "9ceb92bdd803c7a4c113f12ea7bf739bfe5a018063efc79ea2cce0405f62c118",
+    "schema/v0alpha1.json": "108dcf4fd8c3fa7308f9d68c7d8c49711f525c586c78489f86b14064ac5402d5",
+    "schema/v0alpha1/settings.examples.json": "0dda5af2c4204ab50b420dc75a7d8886ce28ee2d3d9e04a505db115291e1a3a7",
+    "schema/v0alpha1/settings.json": "c0d30043ff7f3fe6878e3f0790d36593fb7870034759d72c6ecf7904ace56986"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "loki",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.2.6"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3JnT7H2/TCU0UDLzKdNRV+v1xYhBLLNefInFizQFAM65nsW
+Lif2jdAbAACdfQv+NxMOFfMPJh3DYC2X59UZFreLDG9woEaNm8LeXMRJO068xfHd
+lmRuQ33MlOoIazU4ykJJmO2PNUNXmg5C73ogSd3W5v6YrHa71uGm79ADC5X5fjdl
+WTg6GGdyP/H1ealnwQfTqP3li7fxWxyMMsLZRes0OnF8pKJebF+/8bvOi9XRki3E
+dtqeunrh2Vak4L8XeWahcPSmE1fU0Bc/dFjqxXIrkKxZL+juyIeCSK3+0gvZxAI0
+eSBt75oo+itw9xv69K09jn0nXTPfXBjranVu8tmfm1+AjIaoBzmX36DoX8Z0FTD3
+bNHfSFEtwN9+A+QGdgdHdVWnCQYTu0fq14vVcpzjy/MiSiM+eApCObqzsaWkKdD4
+U2JI+DaxnC4Ht0nOgFE6NGScY9qlSFaYueTZhkfsHwNDUDoQGrXLn+CZewuudu+3
+V+TtKfC/W7sCfKda3AcTV+bhB697k8aAsa8fZ1NSqE8tu8uuVb6Pc7TMK4jhEk6U
+qE7MG//Zp3X6kRqZ
+-----END PGP SIGNATURE-----

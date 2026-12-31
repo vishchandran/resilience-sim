@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "component": "grafana",
+  "platform": "linux/arm64",
+  "qualifiedReferenceImage": "sha256:2480229a217b44b038f67162c2df954fdf1c2790e68997a3effd2f97cc352226",
+  "replacements": [
+    {
+      "target": "/usr/share/grafana/bin/grafana",
+      "sha256": "7c6dacd82c90e72dc5da8e9734f072b4f4320d6cd5f3559c7241b5f7f8df6768",
+      "bytes": 471912800,
+      "source": "grafana-core",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_arm64",
+      "sha256": "aaf10ece2864a564f39c187bc6419ac6900ec7d73f69c38b6e1c3ac78bfbd565",
+      "bytes": 66388128,
+      "source": "grafana-cloudwatch-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/cloudwatch/MANIFEST.txt",
+      "sha256": "9ab7b0a7208396db1beab080b8d4136ccd60f665f6bde9ec19aaeb8754e6b232",
+      "bytes": 20456,
+      "source": "signatures/cloudwatch.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_arm64",
+      "sha256": "5e6ba5e6d3e5546bbacbd8d15de843e9f0631d245397eec1839f1b37e698f3d9",
+      "bytes": 27459744,
+      "source": "grafana-azure-monitor-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/MANIFEST.txt",
+      "sha256": "369b46cf939d0e1c74a7c63e396346e1a5505ecf196fbcfe42ccdf1963ce4dbf",
+      "bytes": 8216,
+      "source": "signatures/grafana-azure-monitor-datasource.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_arm64",
+      "sha256": "a345610a865bb93cd33717e81576a8d85c33e80facc12738b2404f1f68236a68",
+      "bytes": 31850656,
+      "source": "grafana-postgresql-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/MANIFEST.txt",
+      "sha256": "32803a81a2c839710ef85e68acb94088f6da8a4056a78b277d03ab20421b894b",
+      "bytes": 2873,
+      "source": "signatures/grafana-postgresql-datasource.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_arm64",
+      "sha256": "346509e4683b0a29a5e896eae63dc5aff834c2ec61009dec6f80b3841fa8937e",
+      "bytes": 31326368,
+      "source": "grafana-pyroscope-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/MANIFEST.txt",
+      "sha256": "560bcb89e3e773efd6745b4d49d5e0773d6fb0ef8ee74aa2a0074544d5bb60e2",
+      "bytes": 2009,
+      "source": "signatures/grafana-pyroscope-datasource.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_arm64",
+      "sha256": "14796c80b6f62c7b7c827b56c387979cf7aea520c084f0a5c34de910a1372466",
+      "bytes": 29491360,
+      "source": "grafana-influxdb-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/influxdb/MANIFEST.txt",
+      "sha256": "03011068abee007b7fa052df661f299637d2130f36e54ad399ef4a86cb1de5c1",
+      "bytes": 2526,
+      "source": "signatures/influxdb.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_arm64",
+      "sha256": "61e751ee63bc619a4471fa26a1eafdc04e803708ce1c44c778a839026511a22c",
+      "bytes": 27918496,
+      "source": "grafana-jaeger-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/jaeger/MANIFEST.txt",
+      "sha256": "ea7ab4c59f6794af1a75d2c7fc6b27f06c87cb45ed8bfdee881c18e4493768d9",
+      "bytes": 2677,
+      "source": "signatures/jaeger.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_arm64",
+      "sha256": "2e2271f122c2921db568fa41cd9ef1d6123fcccfa68be6bb8b5dadd8e471c994",
+      "bytes": 37224608,
+      "source": "grafana-loki-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/loki/MANIFEST.txt",
+      "sha256": "0221a904ce04369cbf0a73d226f95c11b565c5e112e3eca6cc6f433c61d3d960",
+      "bytes": 2739,
+      "source": "signatures/loki.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_arm64",
+      "sha256": "4f1a7db8424458f0cedc67454b6655424c3350fcfc291344a96abe3a04946582",
+      "bytes": 31195296,
+      "source": "grafana-mssql-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/mssql/MANIFEST.txt",
+      "sha256": "550066a88b279ae712b9f096d5a7663f0083d07e183a599d4c175ebeb5eeb7d6",
+      "bytes": 7523,
+      "source": "signatures/mssql.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_arm64",
+      "sha256": "05bb35de721ad0c172857dba8f9d282d16f193346e00aaba5928ab63f6b0335a",
+      "bytes": 26804384,
+      "source": "grafana-mysql-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/mysql/MANIFEST.txt",
+      "sha256": "4f613fd76b1e3c1d1b776a35ab79e98228d1caac16642c6540ea70260bb13cd3",
+      "bytes": 2428,
+      "source": "signatures/mysql.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_arm64",
+      "sha256": "cde2c6eece739c115b956fcbea7eb3417437b61375fa3c6b97dcf3a8e0d98edf",
+      "bytes": 27394208,
+      "source": "grafana-opentsdb-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/opentsdb/MANIFEST.txt",
+      "sha256": "4aab0ad61478826cc5382cb68e5562859c27f9515d24cfb86bfcce0ac825a485",
+      "bytes": 1978,
+      "source": "signatures/opentsdb.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_arm64",
+      "sha256": "90ed6a83523acf153023b3d11c657013c350f3d683b6e60f8838fae0d0a6c72a",
+      "bytes": 32112800,
+      "source": "grafana-prometheus-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/prometheus/MANIFEST.txt",
+      "sha256": "c3d4ac653cee42ef64ac3556a8afda7ffed87137fb5d55943620a1326c615846",
+      "bytes": 18722,
+      "source": "signatures/prometheus.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_arm64",
+      "sha256": "ab745980435e7b8fcd758be81756c8130e6e088c75ba064d0be64cadd51a8668",
+      "bytes": 30015648,
+      "source": "grafana-cloudmonitoring-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/stackdriver/MANIFEST.txt",
+      "sha256": "2f3f1e5233c307302592d9ec449a6e1006addff71c944b0f032951700fd15591",
+      "bytes": 4186,
+      "source": "signatures/stackdriver.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_arm64",
+      "sha256": "6f66ff2009fb91c06b8be13c60adbdcd88bfff646af0b358551d2dd559931a9b",
+      "bytes": 28442784,
+      "source": "grafana-tempo-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/tempo/MANIFEST.txt",
+      "sha256": "cc67640627101604c21fa05ae9c7483c91b92ede0bdcde1f5c69943897570777",
+      "bytes": 24920,
+      "source": "signatures/tempo.manifest",
+      "kind": "manifest"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_arm64",
+      "sha256": "f08bbc7ef3c85be02fc4b6be31ddf1d82954028d1a3cb4726f9a0bc622976647",
+      "bytes": 26149024,
+      "source": "grafana-zipkin-datasource",
+      "kind": "binary"
+    },
+    {
+      "target": "/usr/share/grafana/data/plugins-bundled/zipkin/MANIFEST.txt",
+      "sha256": "503ba6152009083c28629d951642f5c965e362ffd3c4e6c8416cd3b4f47bc848",
+      "bytes": 2076,
+      "source": "signatures/zipkin.manifest",
+      "kind": "manifest"
+    }
+  ],
+  "filesystemRequirements": {
+    "preserveDonorOwnership": true,
+    "preserveDonorPermissions": true,
+    "preserveSymlinkTargets": true,
+    "preserveHardlinkTargets": true,
+    "preserveNonReplacementContents": true,
+    "allowAddedEntries": false,
+    "allowRemovedEntries": false,
+    "allowUnexpectedMaterialDifferences": false,
+    "retainedDonorLayers": 0
+  },
+  "referenceQualification": {
+    "filesystemEntries": 9463,
+    "regularFiles": 8228,
+    "symlinks": 583,
+    "hardlinks": 254,
+    "verifiedReplacements": 29,
+    "materialDifferences": 0,
+    "timestampDifferences": 8,
+    "extendedMetadataEntries": 0,
+    "runtimeAttributes": [
+      "User",
+      "Entrypoint",
+      "Cmd",
+      "Env",
+      "WorkingDir",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck",
+      "StopSignal",
+      "Labels",
+      "OnBuild",
+      "Shell",
+      "StopTimeout",
+      "ArgsEscaped",
+      "NetworkDisabled",
+      "AttachStdin",
+      "AttachStdout",
+      "AttachStderr",
+      "OpenStdin",
+      "StdinOnce",
+      "Tty"
+    ]
+  },
+  "acceptance": {
+    "referenceAssemblyQualified": true,
+    "reusableAssemblyReplayVerified": false,
+    "extendedAttributePreservationVerified": false,
+    "publicationAuthorized": false,
+    "deploymentAuthorized": false
+  }
+}

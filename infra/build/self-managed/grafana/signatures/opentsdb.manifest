@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "CHANGELOG.md": "638d4d258967448349d62745d036981500b5b42b4ce5da6cc3f3c257e40aab16",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "07a55fd658642f597f1a9bef625f999e5a3d3bdd114a1b2f46c3df428a38499a",
+    "go_plugin_build_manifest": "bd11db8786d405dcea92cae93b12b77089ad964009bb851757143a81274409c2",
+    "gpx_grafana-opentsdb-datasource_linux_arm64": "cde2c6eece739c115b956fcbea7eb3417437b61375fa3c6b97dcf3a8e0d98edf",
+    "img/opentsdb_logo.png": "faee182a166dcbc286b8a0c7221458930b1dd7e8f87fd887b9aa3851f4f3a37c",
+    "module.js": "bc3783ad1774eea9d8a9e46fcb5992909c24501082215548dfeef48aca57ca46",
+    "module.js.map": "b1742827b61c5382c5470572241644591890e0988d1211995a3ea21928e01248",
+    "plugin.json": "03e85c2d121e2936638f1a9ac4844b7646c27f36094abedcae535f70460f86f3"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "opentsdb",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.0.9"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3Jnn6cwkMIXZO0OrJd8i1eAoRYhBLLNefInFizQFAM65nsW
+Lif2jdAbAADlIwv/aIUEouJkltaIH6CRE0vDxQFQXFhFlJIZMquzzP4PffmwuPTY
+82xUGLBCzbPS07pAlRCZFRPKs6e3A6UseCAeH/Or7ye/NclYgVLImu7DdSNqqogI
+1Rq3guXWQv+PIjDLJxVV69rYYqXNC4Nhk3ph1xsjb/WbDv+Cv6oj3f/V4aOAnXfZ
+VFVKCOVNUwE99OiP12G18oJzHvI3rsrQ2m+QhV5MaK52L5u9993Vk1DAwyT7R4bK
+iIDrtDs/KtSfMywCrGjLjk2wH6sf4tHfxXVBP9EKJgCiOVrNReAE788MaW6T40jH
+l/HvROcm8spTwymKzIndImHBAzVjhoDSKVxixJn4Vr/lcBfkWOa2FOYi/OLRa3tw
+gJMmcMZkKttOKLP3Usjb/H46UA7jauNIR7Su7RBCFYXTddDl5hOYGoazSqWf+plz
+90M8oYmGFFkLA0Xjt/34ex4D1ryCxvH4/Rm6LWMXIlTc6pf6TQnxNc1/kq3CoITJ
+u266nxluGYz4U3wH
+-----END PGP SIGNATURE-----

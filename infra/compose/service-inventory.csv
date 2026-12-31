@@ -20,7 +20,7 @@ observability,otel-collector,0,0,1,128
 observability,prometheus,0,0,1,256
 observability,loki,0,0,1,256
 observability,tempo,0,0,1,256
-observability,grafana,0,0,1,128
+observability,grafana,0,0,1,512
 observability,alertmanager,0,0,1,64
 observability,slo-engine,0,0,1,128
 observability,exporters-watchdog,0,0,1,128

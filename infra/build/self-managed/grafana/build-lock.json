@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "component": "grafana",
+  "upstreamVersion": "13.4.1",
+  "remediationRevision": "sec004.1",
+  "platform": "linux/arm64",
+  "upstreamImage": "grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+  "builderImage": "docker.io/library/golang@sha256:18472be64fa41bf765d64a23f6e4098f52cc60f10bfb9e17fd217a08010a58ae",
+  "goVersion": "1.27.5",
+  "sourceRevisions": {
+    "grafana-azure-monitor-datasource": "a8f617ccc24a5b1be1bc70a94698181cae999d33",
+    "grafana-cloudmonitoring-datasource": "3750797ba7c623be08a359183c2fb5b2f9d84942",
+    "grafana-cloudwatch-datasource": "f2ab08b22bedc0de998c7273f3f211d762f31ae2",
+    "grafana-influxdb-datasource": "012693c206e196e76c3af5b62d601f6e3b88fdfe",
+    "grafana-jaeger-datasource": "d4341ae98525d97919b2005f014d2123eee1cf47",
+    "grafana-loki-datasource": "1f717058817bc8f1e959135d08980ed31540fc77",
+    "grafana-mssql-datasource": "76021d71db9d8f2b613ae80eb84f72888504fa41",
+    "grafana-mysql-datasource": "86e8be28201b930fd14e188e62da452d2ae1098e",
+    "grafana-opentsdb-datasource": "58cb1ba06a7c0426bedd10bc12a2c5c4a31fd276",
+    "grafana-postgresql-datasource": "d9af7e6f377b2fc002334b6a841d49c45c4b43d2",
+    "grafana-prometheus-datasource": "6448787d9fd564f5b8c7b257185d68b5a16bb846",
+    "grafana-pyroscope-datasource": "bf64afd09e06b8f81b7b39cb602aa4015d2c402e",
+    "grafana-tempo-datasource": "e6c84c7cedd6428655ff365598e7f118255aa443",
+    "grafana-zipkin-datasource": "7b2951fe6b6ca5cb215754542f33aa0550b744a9",
+    "grafana-core": "fe71560c5b99cec28dd57b2ebd72aae7bdd6212b",
+    "tempo-migration": "a77ebd71c66457362f3da71b8fb08daf5e0b3de5"
+  },
+  "sourcePackageChecksum": "49fbe00a6951637cf42cc252bddb36334a77e6b6b751981d8701fd6817e57a76",
+  "coreBinarySHA256": "7c6dacd82c90e72dc5da8e9734f072b4f4320d6cd5f3559c7241b5f7f8df6768",
+  "pluginBinaryInventory": [
+    {
+      "plugin": "grafana-cloudwatch-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_arm64",
+      "sha256": "aaf10ece2864a564f39c187bc6419ac6900ec7d73f69c38b6e1c3ac78bfbd565",
+      "bytes": 66388128
+    },
+    {
+      "plugin": "grafana-azure-monitor-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_arm64",
+      "sha256": "5e6ba5e6d3e5546bbacbd8d15de843e9f0631d245397eec1839f1b37e698f3d9",
+      "bytes": 27459744
+    },
+    {
+      "plugin": "grafana-postgresql-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_arm64",
+      "sha256": "a345610a865bb93cd33717e81576a8d85c33e80facc12738b2404f1f68236a68",
+      "bytes": 31850656
+    },
+    {
+      "plugin": "grafana-pyroscope-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_arm64",
+      "sha256": "346509e4683b0a29a5e896eae63dc5aff834c2ec61009dec6f80b3841fa8937e",
+      "bytes": 31326368
+    },
+    {
+      "plugin": "grafana-influxdb-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_arm64",
+      "sha256": "14796c80b6f62c7b7c827b56c387979cf7aea520c084f0a5c34de910a1372466",
+      "bytes": 29491360
+    },
+    {
+      "plugin": "grafana-jaeger-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_arm64",
+      "sha256": "61e751ee63bc619a4471fa26a1eafdc04e803708ce1c44c778a839026511a22c",
+      "bytes": 27918496
+    },
+    {
+      "plugin": "grafana-loki-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_arm64",
+      "sha256": "2e2271f122c2921db568fa41cd9ef1d6123fcccfa68be6bb8b5dadd8e471c994",
+      "bytes": 37224608
+    },
+    {
+      "plugin": "grafana-mssql-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_arm64",
+      "sha256": "4f1a7db8424458f0cedc67454b6655424c3350fcfc291344a96abe3a04946582",
+      "bytes": 31195296
+    },
+    {
+      "plugin": "grafana-mysql-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_arm64",
+      "sha256": "05bb35de721ad0c172857dba8f9d282d16f193346e00aaba5928ab63f6b0335a",
+      "bytes": 26804384
+    },
+    {
+      "plugin": "grafana-opentsdb-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_arm64",
+      "sha256": "cde2c6eece739c115b956fcbea7eb3417437b61375fa3c6b97dcf3a8e0d98edf",
+      "bytes": 27394208
+    },
+    {
+      "plugin": "grafana-prometheus-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_arm64",
+      "sha256": "90ed6a83523acf153023b3d11c657013c350f3d683b6e60f8838fae0d0a6c72a",
+      "bytes": 32112800
+    },
+    {
+      "plugin": "grafana-cloudmonitoring-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_arm64",
+      "sha256": "ab745980435e7b8fcd758be81756c8130e6e088c75ba064d0be64cadd51a8668",
+      "bytes": 30015648
+    },
+    {
+      "plugin": "grafana-tempo-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_arm64",
+      "sha256": "6f66ff2009fb91c06b8be13c60adbdcd88bfff646af0b358551d2dd559931a9b",
+      "bytes": 28442784
+    },
+    {
+      "plugin": "grafana-zipkin-datasource",
+      "original_binary": "/binaries/usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_arm64",
+      "sha256": "f08bbc7ef3c85be02fc4b6be31ddf1d82954028d1a3cb4726f9a0bc622976647",
+      "bytes": 26149024
+    }
+  ],
+  "signing": {
+    "authority": "resilience-sim-sec004",
+    "fingerprint": "B2CD79F227162CD014033AE67B162E27F68DD01B",
+    "privateKeyPersisted": false,
+    "allowedRootUrls": [
+      "http://localhost:3000/",
+      "http://127.0.0.1:3000/"
+    ]
+  },
+  "qualifiedLocalImage": {
+    "id": "sha256:2480229a217b44b038f67162c2df954fdf1c2790e68997a3effd2f97cc352226",
+    "configDigest": "sha256:71f4f23d0c0b20586b122159c8756e72e4aa7a9247b522e2570b451e9f874f2e"
+  },
+  "capacity": {
+    "memoryMiB": 512,
+    "swapAdditionalMiB": 0,
+    "qualificationCPU": 0.5
+  },
+  "acceptance": {
+    "localSecurityQualification": true,
+    "integratedQualification": false,
+    "reproducibilityVerified": false,
+    "hostedProvenanceVerified": false,
+    "distributionApproved": false,
+    "publicationAuthorized": false,
+    "deploymentAuthorized": false
+  },
+  "coreBuild": {
+    "sourceCommit": "fe71560c5b99cec28dd57b2ebd72aae7bdd6212b",
+    "package": "./pkg/cmd/grafana",
+    "environment": {
+      "GOOS": "linux",
+      "GOARCH": "arm64",
+      "CGO_ENABLED": "0",
+      "GOFIPS140": "off",
+      "GOPROXY": "off",
+      "GOSUMDB": "off"
+    },
+    "flags": [
+      "-mod=readonly",
+      "-p",
+      "1",
+      "-buildvcs=false",
+      "-trimpath"
+    ],
+    "tags": "",
+    "ldflags": "-X main.version=13.4.1 -X main.commit=fe71560c5b99cec28dd57b2ebd72aae7bdd6212b -X main.buildBranch=sec004-self-managed -X main.buildstamp=1797950150"
+  },
+  "osBuild": {
+    "dockerfile": "Dockerfile.os",
+    "checksumFile": "apk-checksums.sha256",
+    "packageRepository": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/",
+    "networkDuringAssembly": "none",
+    "packages": [
+      {
+        "sha256": "98d432c13f7dfcfa0e8d2c5d7e10a4f7a8d82149fb29cf22ca717b94fd96c6c9",
+        "filename": "busybox-1.37.0-r35.apk"
+      },
+      {
+        "sha256": "85d13cc9ae34f3d91be5faa35887691a8297cc88df1c0cafde5a9ee10850b238",
+        "filename": "busybox-binsh-1.37.0-r35.apk"
+      },
+      {
+        "sha256": "98038bb712e8e3e9c89e892760c509c4ae2f48a8052d5a5d10973b69c0379ee2",
+        "filename": "libcrypto3-3.5.10-r0.apk"
+      },
+      {
+        "sha256": "48f49e5943321632c10d331fe6b27e4e5340df1573f5ee3a42fbe37b63311dc4",
+        "filename": "libssl3-3.5.10-r0.apk"
+      },
+      {
+        "sha256": "f4b4e14d4497ae214c77ecd3b2a0715819f00dcd4034d6a41cc7a0273a3c7349",
+        "filename": "ssl_client-1.37.0-r35.apk"
+      },
+      {
+        "sha256": "d3e30d012a3445222b0b4a28f1d4d97ce67387f8b48561921111696da174f0de",
+        "filename": "zlib-1.4-r0.apk"
+      }
+    ]
+  },
+  "pluginBuilds": [
+    {
+      "plugin": "grafana-cloudwatch-datasource",
+      "repository": "https://github.com/grafana/grafana-cloudwatch-datasource.git",
+      "module": "github.com/grafana/grafana-cloudwatch-datasource",
+      "revision": "f2ab08b22bedc0de998c7273f3f211d762f31ae2",
+      "mainPackage": "github.com/grafana/grafana-cloudwatch-datasource/pkg",
+      "patch": "patches/plugins/grafana-cloudwatch-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_arm64",
+      "expectedSHA256": "aaf10ece2864a564f39c187bc6419ac6900ec7d73f69c38b6e1c3ac78bfbd565",
+      "expectedBytes": 66388128
+    },
+    {
+      "plugin": "grafana-azure-monitor-datasource",
+      "repository": "https://github.com/grafana/grafana-azure-monitor-datasource.git",
+      "module": "github.com/grafana/grafana-azure-monitor-datasource",
+      "revision": "a8f617ccc24a5b1be1bc70a94698181cae999d33",
+      "mainPackage": "github.com/grafana/grafana-azure-monitor-datasource/pkg",
+      "patch": "patches/plugins/grafana-azure-monitor-datasource.patch",
+      "patchRequired": false,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_arm64",
+      "expectedSHA256": "5e6ba5e6d3e5546bbacbd8d15de843e9f0631d245397eec1839f1b37e698f3d9",
+      "expectedBytes": 27459744
+    },
+    {
+      "plugin": "grafana-postgresql-datasource",
+      "repository": "https://github.com/grafana/grafana-postgresql-datasource.git",
+      "module": "github.com/grafana/grafana-postgresql-datasource",
+      "revision": "d9af7e6f377b2fc002334b6a841d49c45c4b43d2",
+      "mainPackage": "github.com/grafana/grafana-postgresql-datasource/pkg",
+      "patch": "patches/plugins/grafana-postgresql-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_arm64",
+      "expectedSHA256": "a345610a865bb93cd33717e81576a8d85c33e80facc12738b2404f1f68236a68",
+      "expectedBytes": 31850656
+    },
+    {
+      "plugin": "grafana-pyroscope-datasource",
+      "repository": "https://github.com/grafana/grafana-pyroscope-datasource.git",
+      "module": "github.com/grafana/grafana-pyroscope-datasource",
+      "revision": "bf64afd09e06b8f81b7b39cb602aa4015d2c402e",
+      "mainPackage": "github.com/grafana/grafana-pyroscope-datasource/pkg",
+      "patch": "patches/plugins/grafana-pyroscope-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_arm64",
+      "expectedSHA256": "346509e4683b0a29a5e896eae63dc5aff834c2ec61009dec6f80b3841fa8937e",
+      "expectedBytes": 31326368
+    },
+    {
+      "plugin": "grafana-influxdb-datasource",
+      "repository": "https://github.com/grafana/grafana-influxdb-datasource.git",
+      "module": "github.com/grafana/grafana-influxdb-datasource",
+      "revision": "012693c206e196e76c3af5b62d601f6e3b88fdfe",
+      "mainPackage": "github.com/grafana/grafana-influxdb-datasource/pkg",
+      "patch": "patches/plugins/grafana-influxdb-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-tags=arrow_json_stdlib"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_arm64",
+      "expectedSHA256": "14796c80b6f62c7b7c827b56c387979cf7aea520c084f0a5c34de910a1372466",
+      "expectedBytes": 29491360
+    },
+    {
+      "plugin": "grafana-jaeger-datasource",
+      "repository": "https://github.com/grafana/grafana-jaeger-datasource.git",
+      "module": "github.com/grafana/grafana-jaeger-datasource",
+      "revision": "d4341ae98525d97919b2005f014d2123eee1cf47",
+      "mainPackage": "github.com/grafana/grafana-jaeger-datasource/pkg",
+      "patch": "patches/plugins/grafana-jaeger-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_arm64",
+      "expectedSHA256": "61e751ee63bc619a4471fa26a1eafdc04e803708ce1c44c778a839026511a22c",
+      "expectedBytes": 27918496
+    },
+    {
+      "plugin": "grafana-loki-datasource",
+      "repository": "https://github.com/grafana/grafana-loki-datasource.git",
+      "module": "github.com/grafana/grafana-loki-datasource",
+      "revision": "1f717058817bc8f1e959135d08980ed31540fc77",
+      "mainPackage": "github.com/grafana/grafana-loki-datasource/pkg",
+      "patch": "patches/plugins/grafana-loki-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-tags=arrow_json_stdlib"
+      ],
+      "GOFIPS140": "v1.26.0",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_arm64",
+      "expectedSHA256": "2e2271f122c2921db568fa41cd9ef1d6123fcccfa68be6bb8b5dadd8e471c994",
+      "expectedBytes": 37224608
+    },
+    {
+      "plugin": "grafana-mssql-datasource",
+      "repository": "https://github.com/grafana/grafana-mssql-datasource.git",
+      "module": "github.com/grafana/grafana-mssql-datasource",
+      "revision": "76021d71db9d8f2b613ae80eb84f72888504fa41",
+      "mainPackage": "github.com/grafana/grafana-mssql-datasource/pkg",
+      "patch": "patches/plugins/grafana-mssql-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_arm64",
+      "expectedSHA256": "4f1a7db8424458f0cedc67454b6655424c3350fcfc291344a96abe3a04946582",
+      "expectedBytes": 31195296
+    },
+    {
+      "plugin": "grafana-mysql-datasource",
+      "repository": "https://github.com/grafana/grafana-mysql-datasource.git",
+      "module": "github.com/grafana/grafana-mysql-datasource",
+      "revision": "86e8be28201b930fd14e188e62da452d2ae1098e",
+      "mainPackage": "github.com/grafana/grafana-mysql-datasource/pkg",
+      "patch": "patches/plugins/grafana-mysql-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_arm64",
+      "expectedSHA256": "05bb35de721ad0c172857dba8f9d282d16f193346e00aaba5928ab63f6b0335a",
+      "expectedBytes": 26804384
+    },
+    {
+      "plugin": "grafana-opentsdb-datasource",
+      "repository": "https://github.com/grafana/grafana-opentsdb-datasource.git",
+      "module": "github.com/grafana/grafana-opentsdb-datasource",
+      "revision": "58cb1ba06a7c0426bedd10bc12a2c5c4a31fd276",
+      "mainPackage": "github.com/grafana/grafana-opentsdb-datasource/pkg",
+      "patch": "patches/plugins/grafana-opentsdb-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_arm64",
+      "expectedSHA256": "cde2c6eece739c115b956fcbea7eb3417437b61375fa3c6b97dcf3a8e0d98edf",
+      "expectedBytes": 27394208
+    },
+    {
+      "plugin": "grafana-prometheus-datasource",
+      "repository": "https://github.com/grafana/grafana-prometheus-datasource.git",
+      "module": "github.com/grafana/grafana-prometheus-datasource",
+      "revision": "6448787d9fd564f5b8c7b257185d68b5a16bb846",
+      "mainPackage": "github.com/grafana/grafana-prometheus-datasource/pkg",
+      "patch": "patches/plugins/grafana-prometheus-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-tags=arrow_json_stdlib"
+      ],
+      "GOFIPS140": "v1.26.0",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_arm64",
+      "expectedSHA256": "90ed6a83523acf153023b3d11c657013c350f3d683b6e60f8838fae0d0a6c72a",
+      "expectedBytes": 32112800
+    },
+    {
+      "plugin": "grafana-cloudmonitoring-datasource",
+      "repository": "https://github.com/grafana/grafana-cloudmonitoring-datasource.git",
+      "module": "github.com/grafana/grafana-cloudmonitoring-datasource",
+      "revision": "3750797ba7c623be08a359183c2fb5b2f9d84942",
+      "mainPackage": "github.com/grafana/grafana-cloudmonitoring-datasource/pkg",
+      "patch": "patches/plugins/grafana-cloudmonitoring-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_arm64",
+      "expectedSHA256": "ab745980435e7b8fcd758be81756c8130e6e088c75ba064d0be64cadd51a8668",
+      "expectedBytes": 30015648
+    },
+    {
+      "plugin": "grafana-tempo-datasource",
+      "repository": "https://github.com/grafana/grafana-tempo-datasource.git",
+      "module": "github.com/grafana/grafana-tempo-datasource",
+      "revision": "a77ebd71c66457362f3da71b8fb08daf5e0b3de5",
+      "mainPackage": "github.com/grafana/grafana-tempo-datasource/pkg",
+      "patch": "patches/tempo-migration-dependency.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-tags=arrow_json_stdlib"
+      ],
+      "GOFIPS140": "v1.26.0",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_arm64",
+      "expectedSHA256": "6f66ff2009fb91c06b8be13c60adbdcd88bfff646af0b358551d2dd559931a9b",
+      "expectedBytes": 28442784
+    },
+    {
+      "plugin": "grafana-zipkin-datasource",
+      "repository": "https://github.com/grafana/grafana-zipkin-datasource.git",
+      "module": "github.com/grafana/grafana-zipkin-datasource",
+      "revision": "7b2951fe6b6ca5cb215754542f33aa0550b744a9",
+      "mainPackage": "github.com/grafana/grafana-zipkin-datasource/pkg",
+      "patch": "patches/plugins/grafana-zipkin-datasource.patch",
+      "patchRequired": true,
+      "candidateBuildFlags": [
+        "-p",
+        "1",
+        "-mod=readonly",
+        "-trimpath",
+        "-buildvcs=false",
+        "-tags=arrow_json_stdlib",
+        "-ldflags=-s -w"
+      ],
+      "GOFIPS140": "off",
+      "imageBinaryPath": "/usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_arm64",
+      "expectedSHA256": "f08bbc7ef3c85be02fc4b6be31ddf1d82954028d1a3cb4726f9a0bc622976647",
+      "expectedBytes": 26149024
+    }
+  ]
+}

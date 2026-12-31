@@ -1,0 +1,105 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "10.js": "f95b66d3a1f8ee5b5c97d378ddc8d41edee6bee4feee2df8cf28318cc2ed9b81",
+    "10.js.map": "03b1ed9e529749223f1e9cea891b04d3404b9fbb90786a9b8128a8ce7469a827",
+    "138.js": "7115072be407860171d45a038929aee5c92146a86e7d480364dbd0420ba14ce9",
+    "138.js.map": "7b210670d00dc3f00d5b8e3bbeaeeaed6e99b4a4dc86aa617e8dfb55a04b5658",
+    "156.js": "ab79bf86b0c2b92d4045f7270d1828c8817c262d2f60eda4c8f9f8da263a047a",
+    "156.js.map": "96edced9c76a1f7e49061b465805d5b5048fd846974e70b6d6f6a8669dfe212c",
+    "180.js": "225bc76b67951a37018caf2f57acc21e89a6d3c86305d58116e9126ff9b45233",
+    "180.js.map": "7c9e8fb7a8d14c5c8165454f68b52974f56115c17b082aee100e74e71871cad6",
+    "189.js": "72736feaae45c0bcc178e6915401ac3bb4bba19bfec4d5316e615fc109daab69",
+    "189.js.map": "843bcdbad739d1c8a5d74411f0674e561f1dec11329bba7bdf31c43cd0016b88",
+    "195.js": "22850831ef47ffeb6ce7f26c89ff05bbace7317e62f1ec34e67b4379bebc5c42",
+    "195.js.map": "fff9fde3d2537fc3d7d9d02eb61cce4a8de7c68f1e6841f503d8cd3bed8403c5",
+    "321.js": "649684e1f3912f1ef946b94bd20a993cbb817f1070e5330ab4df324df9c2cc08",
+    "321.js.map": "48f4cb06c8fd725e34461388fd3b5343d7cdb6644d9ab713301468c2830fb1b7",
+    "35.js": "8038fded4cf6dcbc2f90a156dea89110387528e1ae8f540c1ee33f96081d08f3",
+    "35.js.map": "accdf6f4915aa9c6233a706871f0427bb5c06c478b5e2291cff198b6fbe389a0",
+    "384.js": "e389ed827e645d0634500fc292296d4d59cd513588c75c05f9ba016a6a7e3138",
+    "384.js.map": "d2be7be85199f4d8c213f8e08cb14f509543e8c6a704c6577c0e9498d2de0b24",
+    "40.js": "06f0a39ea935e98213698cba8a8d18d45c5083e33e43af4c50390cf2ad83d41f",
+    "40.js.map": "17eaff9c44c90f3e398ef24baa55b59c31ef90f3f0356366bc29fe2230c9e138",
+    "437.js": "6c632e252f479ff6c5c2a2a2ca69953a3766d7d2ffbf33e3335cc260def5e30b",
+    "437.js.map": "9250a66e42c6dd8ba2f05ac9c02fa40a3905aaa88027aafa17eda6d2a0c92088",
+    "460.js": "65fde84dbec7a143c9f047c88279ec52ef10acb3edba541fd6b4c27d589ee7c9",
+    "460.js.map": "c392adf01e9799e092fd70451873740cc3aa1a158e2a46b552a97d9dd1870c4d",
+    "466.js": "4869adf6f8de30340c9b015677d2f1aeddf9cb158c2b5d69f791c161c3597804",
+    "466.js.map": "679005055a36e9c052b06cef854714505d12612a0de5f80e1d1cceb76f645e57",
+    "482.js": "38b26e3a28f6e116c42e57cb5ab375fb67eed2580d88b3e15a5522ff53cf5760",
+    "482.js.map": "a8dfc3bbba98aec85ff72e6b9e2983f1404bdda2ef00d987124085428b558bd4",
+    "492.js": "95ed2ac0d715dad3a5cfadf594f6d7d3b00c60ca7fa15a278454b6bb9bc1b20d",
+    "492.js.map": "7828cf66ad1be199949040d8d60b549a9989f67caf816f5014af80e85f93804c",
+    "506.js": "76a2d8ec95866c7180a4a88ab486059ccc96f067d30474808f74fa4c490f8024",
+    "506.js.map": "e047ce8c9c83e755c1005bbf05167828e107b7b38a241ce191f5e8387769a4e1",
+    "597.js": "e071b84bb8bc51bc5e467fbf017e8ba515c7bd696d88dce011106d7ea13aa5a6",
+    "597.js.map": "23e8696e94da55b2eb1f19b679f727ebf7daf77e4045ba3911f6db123c67226b",
+    "734.js": "6f3838ce213106fc70d304166b2b6d9a04b6a53402beaa6a613392f6355e9a4d",
+    "734.js.map": "5d15532a5efa344cf1c92ffd88ffcbd45410dede2e781f7b3d21cb97607e76f8",
+    "742.js": "4c7d6a5d95f71ca6e12500778aa9b64d584afde018d9514d2fb4e1a9796947ee",
+    "742.js.map": "4b23cde1a61c31b75c8edfc46d290bf32bf8de6490b8eddc24faa966b171a634",
+    "908.js": "e3a0d641d3765b4506091d587e1b72a6b7bb0456fa5609061e06ef6030a8fa58",
+    "908.js.map": "345368ade9024fd6b7a1907bc7c31d4b2a7039fb8b54fea19679a8c2ede43105",
+    "CHANGELOG.md": "90a25c01f52bae342c553520f79bcef1bf65cde368fd342dffc4f5f844e5874c",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "7f11b22ff615ce90e312c13a23ebb338226bec117f647884fe6def423ba40521",
+    "go_plugin_build_manifest": "67cfe43c6ef378f02497e4b447513bd17485a7b083f946a2964d4cc2f33e9626",
+    "gpx_grafana-mssql-datasource_linux_arm64": "4f1a7db8424458f0cedc67454b6655424c3350fcfc291344a96abe3a04946582",
+    "img/sql_server_logo.svg": "93d5f0afed372f17602ecf87536c218942032a9a9679c77841a3f189827dcb93",
+    "locales/cs-CZ/mssql.json": "1df7694097774ed67481e7780ece8ceeb2dfa9863442faa53b08d85e1a41bfee",
+    "locales/de-DE/mssql.json": "f6bb5efeca959581d584e55b2c9d92bbd2a4e7aa30132d6d2e6187415b369feb",
+    "locales/en-US/mssql.json": "af46a989e8ae4dd8e9e2b746e49dbdbcee24dd14287a95b4709bf12b27d7aa43",
+    "locales/es-ES/mssql.json": "2a634b5360040612a4d0861ae08fea1206539807376f34e772bb9d5c8ca91d4d",
+    "locales/fr-FR/mssql.json": "1ba7f2e220e3e756858e670b6074f253d8c1a68087672dab1f3b852e04dd1a18",
+    "locales/hu-HU/mssql.json": "f4df418ee4f41e738ed38aaf3c9bc7fb866f5ca073362d1b474e178dd8184085",
+    "locales/id-ID/mssql.json": "7cc6679abdbe9acada822a0400464404fd1e96803c6bd05509eadcf6c3f4b21c",
+    "locales/it-IT/mssql.json": "7750aace87983121178d4ac776a7cc53ca2836a30b73fb86a197ff0df6276bc8",
+    "locales/ja-JP/mssql.json": "65d3bc6d2b1f41a2fb4d6a520cca26fc885157d9ea22f2eece033ff6ba075cbf",
+    "locales/ko-KR/mssql.json": "ea53d9f8f7d078b674e444a45aca605de4a79b3511f2dc3bec9e4872d4617e78",
+    "locales/nl-NL/mssql.json": "524b626eee34e6dd0070a96134bf3e82de66f13c4b2795d1e9961ec8664cebe4",
+    "locales/pl-PL/mssql.json": "672bb8938e1216fcfc382e2378319205a05d1044e2da811b33fb0f0a8ad59621",
+    "locales/pt-BR/mssql.json": "cf3a51948d93ad0647d7e1d1bfc8476fa1f2f59506920ee85850569756a4e739",
+    "locales/pt-PT/mssql.json": "12b9273b415fa339db93947fe3319b8ba2526919ec4672377fbc8ceeaca6c225",
+    "locales/ru-RU/mssql.json": "0e1057ebdd9a6f6b28bb8e57aa5f798a7935ff8c6710def69c4cf64cad0b7fa5",
+    "locales/sv-SE/mssql.json": "7e437565de95a59b1f7ac3bcc0e49d6e2951f6174898a1362c7f9f071ffdc878",
+    "locales/tr-TR/mssql.json": "f359cae379befd0a498f21a661d1b2a5d4e0146a304d373adfafba832c6c6491",
+    "locales/zh-Hans/mssql.json": "1f452826e244bf4c74f9854c9aeade581513149bb38b5cc344141defe6ef8d6d",
+    "locales/zh-Hant/mssql.json": "c677b307918f61d718ad7b688f398958bf5a84b94c1841438a5b548ea4e6f861",
+    "module.js": "8245f370f23950bfd8a23026c1db4030d58a797ce0fbe60cd2ffb5747ae734c9",
+    "module.js.LICENSE.txt": "ceb170eaa80002312bc3298e0d068917b8249823f83efd809135cd8c94672d6a",
+    "module.js.map": "3b2e4b745edc35f28fd4806c59c52fecc002b2bf4e4a2c9a0d9cbaf096394e89",
+    "plugin.json": "fcd8860bd2539b72cf44facd4c65fd87752adb46a09f9a9b56dcc5ec3933e6b6",
+    "sql-query-editor.js": "f8f8b7334e80ad410865b8c8a8221688195edd9380ac587551053c4b81ecefec",
+    "sql-query-editor.js.map": "6a492f0c8f2260514e42fe5ac74b031684b0e3bdd3654592ca5dca9d13e54e27"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "mssql",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.1.0"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3JnLY9M656DvnmCwqZUzPn96RYhBLLNefInFizQFAM65nsW
+Lif2jdAbAADIMAwAniR4GK5Ojziw8LMUO0gsXn3lNapOD8SsfVMlW6SBvy0EH/63
+B1u3MIJ85xIZM2MUNqRZz6MuitoDkPoNyNrGiFJ3o5awML/zTGPyOxOOznxU3qDH
+FgekMsHoHX7BzOGUdvRaBTCbkx1gwnwSPGj7OoFduP0qvz75SiRCIWwDqY13b3TX
+DW+aVueeHDjyu1jFez+gjcLOj+tbADFRCXBr+mmEwsRcBHJDwzNk+OjnHasGK95Q
+3/Mu84ZCy+Tn4E9Qts/CAqcCsUOmjm6q9g8gUt2H0tl3kDw9+g2meZAd9VSKJeAC
+3/n4IUr15BNTbexLZyHJDep1MdGau1gA10jnAPQTEEWBLUluITPqiAc8ErDou4OV
+2oNbNoGUCwcokZApw5Q+PR9P5vQu9qnadalaBtTQN/aAf4+/YIDSRMCAopE5IQe7
+SrCmDBzL93HxpxXGuSetlP8J85+sPVXQH2VWKv98xmbxAvIqoDSminYPy9gcaGX4
+CvrHle2NwIGhSjK+
+-----END PGP SIGNATURE-----

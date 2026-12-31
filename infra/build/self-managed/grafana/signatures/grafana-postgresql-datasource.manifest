@@ -1,0 +1,52 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "156.js": "37d2c8db8b52616b2c66c263bc1fbcb7c231a0139c0b4b53cd77c10a6799e0e0",
+    "156.js.map": "f1eed24e9342ce179ad2f1c9bda8a81724bfa3bbbc6eaa847718d823f95d8f5a",
+    "CHANGELOG.md": "35484cf5aca8ee5e18281930e092a8f53df47b3f8a49e4c7ebd97fa2d294c6d5",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "eee4cce042af9e8f6fad0999a7cd440ee7487c17c00d06b70d0551cc33c2ce46",
+    "go_plugin_build_manifest": "8a77981c3e412fd2ff5a3f3dd48b8b2ec044e8641e4a475c95c6084c50fd4a2f",
+    "gpx_grafana_postgresql_datasource_linux_arm64": "a345610a865bb93cd33717e81576a8d85c33e80facc12738b2404f1f68236a68",
+    "img/postgresql_logo.svg": "dc3100e92744f29bb331dbd00ea4a1da6aa603aaa726b994a47a1cf80f3387be",
+    "module.js": "d5a1076787099c14cfa4eaa7515f0034a9d6a014448498df6e24f33ab5fa88ef",
+    "module.js.LICENSE.txt": "ceb170eaa80002312bc3298e0d068917b8249823f83efd809135cd8c94672d6a",
+    "module.js.map": "83b2c207c35cf0c7ad1264781a974977079ab5d5cafc21a496cbe5d24d3188a8",
+    "plugin.json": "05d4f1937229e846e351d6f23f650e93d00977b79b53d40cf8e42daa81c64229",
+    "schema/dsconfig.json": "4bb657a8db7a892dab391ae32b2f36382634b2f6da3c667fc08ac10ae55fb940",
+    "schema/v0alpha1.json": "dcfe27029d7b4ff4ffbf9dea2aa17a7c44babd421f9eb2e6d5f3d829bfdadc9b",
+    "schema/v0alpha1/settings.examples.json": "3bb74162ee1a864ddf5066951a1a7f7b7126d78c6959d489734ea3b20cc4c229",
+    "schema/v0alpha1/settings.json": "4f03be2f4d31a5967b19311750665d0d9205d23db646ec02276a7e1309e1c3a2",
+    "sql-query-editor.js": "1d4e61e60cfcb4ff678081f46beb9e689067df4d5966099be85f3bd635d51ee9",
+    "sql-query-editor.js.map": "ad6892ccef1e798515c6f7ec39811cddbc1c7f96951b913921e80d72250b625c"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "grafana-postgresql-datasource",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "14.1.0"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3Jn474OCMzLwsegGRaoz0UFphYhBLLNefInFizQFAM65nsW
+Lif2jdAbAAB8Owv/WPGZvE71UPF8L4eP31N3dUeJ3MwB6HxWj50rl4tFgNDvAEF9
+uDNwO9so7MIDk37oWEH0ZoiTqB6fj2eFxI2LG2XyMBxS0mzs3xNRxiBvjR9YdB8t
+tGhNEtAQDh4VFhTb9eXgMV+93PnJYCjJAyuoB8VwTLdXZn3MSD8HvPZ7tYLW72gY
+FITcf5hW+EccqGA4xwEVbeVOJLc125mGB+XgNdkQ3xpYvxAmOxREbW7FBvgHKBtZ
+Qr6S7pnv6FNjNFLr+kH/Dl3eIJqvKqDNjih2NNdQ4PFRhphsFgmDhk5YasEhb9hj
+Pglc+tz7YxOFoDC4v/C9fnWVxFbHFP8j3OLgrtQYU8Uyz5ZXuB5Ukxi9YOPwZgN0
+2IdhJlmZzplJi//l/mXMpOsCDL2aHM76XWT6v8TgNlkUJFX2D/WrL1+Sk7Mmjjn7
+0epym02jxE4Sgx7lO5YTWaKOAdD3ZFeTVyCKBkm3tWE9dXU/T2wNF95gtdcMIa+W
+2u5sd/24z7ZLmykc
+-----END PGP SIGNATURE-----

@@ -1,0 +1,98 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+{
+  "files": {
+    "156.js": "00dbf2111b9944a6d23cb2a93266c87324ffaae020abde65f176e9d3098878a7",
+    "156.js.map": "da5f29ef69c16b3b84f46d2bbba00717a0a49e220d623f2886248754f42aedfb",
+    "CHANGELOG.md": "f68c6340ad7a220115b2f215e87bc651a5ae6bd5bdc8af093753e7564bdfb7de",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "README.md": "74358c491f05f1a9aa39935ae788f4b0b7fa1c7edbac307ccc3031189e3fe9df",
+    "azureMetadata/multiResourceCompatibleTypes.json": "7f60b14ab72d4aef609bec46aaee0d48e79835c1a14228fa03167dd8d13439e1",
+    "dashboards/adx.json": "4480560853152577a34606fdd9c307336eda3a6ac33d046fa9474cc13e638ea4",
+    "dashboards/appInsights.json": "bf05129323cceebbbe3274c36d66bc6e4bb160415e8f5e4b2d5e96ee2e151287",
+    "dashboards/appInsightsFailureDependencies.json": "50e4c88c59310e7f2e1c41a483154aed824541c657b3b5f173cf74c39ea7ac77",
+    "dashboards/appInsightsFailureExceptions.json": "05121f2599e436d724b3f257486165de96efc56cca8199cbc4cf4b887867037d",
+    "dashboards/appInsightsFailureOperations.json": "ab8c1f38b94ff34dc088564b4a8ed87cc5d5a6e8b8695649c4a13dd081b74507",
+    "dashboards/appInsightsGeoMap.json": "a3253ae4a2cd63b8ec8350ba84595071e8e7119f0df867970011ba5493321cad",
+    "dashboards/appInsightsPerfDependencies.json": "165bbad72241dc1e34b2ce2a4c4705d819acc63aeca398841b62057e707f27fd",
+    "dashboards/appInsightsPerfOperations.json": "f860b17089771033ca433fe9c00cecc1f8f7d66c2482e86d43cec19ef1289ea4",
+    "dashboards/arg.json": "07970aebf52aeeceeca2d095767a0e646d1ca1beabcff21844c48e4a6cc3593c",
+    "dashboards/azureInfraApps.json": "4a32340a47893b2a6b7a23d8020fed49e23b0f2569b1045a8d4ce15cf92f1066",
+    "dashboards/azureInfraCompute.json": "45e0b2b4396f21088c7801e728bf9ce541f075e1d9a5a933a2f76fd37909f758",
+    "dashboards/azureInfraData.json": "1ca979d8c0419d77ac767b5f4c99f802140b28894e48da873f4ab26311362797",
+    "dashboards/azureInfraNetwork.json": "359d3619caaeeca009dfc205fff2cacdfe8b0e06479be07178bfa55a7883e9e2",
+    "dashboards/azureInfraStorageVaults.json": "351948bc45382386e9bbc1c14bc1eca7052a9c18f744252712270b5906450e16",
+    "dashboards/containerInsightsSyslog.json": "639fc09cdcb4f1dbb4813bac4999206b51086ea99e189eea56b0ce4dfcc5e86b",
+    "dashboards/cosmosdb.json": "9e26093b3cb0cdde9052c68f7914dba7e689166117701dded1be6f9bc9277369",
+    "dashboards/keyvault.json": "7610937140d502784f4ad4a35f7395d49355e847dc4a32ede296456212466e59",
+    "dashboards/networkInsightsDashboard.json": "28bf1608e17e5edc88a90352880ee2e2fe3dbafe6e1ed68bbc441249cfeefb14",
+    "dashboards/postgresFlexibleServer.json": "e6da90b4788c3ac22ac687d42fc097cc3cba3594fdd04108b5593193b960e899",
+    "dashboards/sqldb.json": "99cbd9e49deeb1700b231c7263386c97bbbc3888a5163f16436973b3b33ba8bc",
+    "dashboards/storage.json": "05d77dc4acaab26929737e59d567d4c5ee54f0d0653ef7bee6a36e411f1522f2",
+    "dashboards/v1Alerts.json": "fdad1fdb9587cb1809073cd3b609f23bd6e419a4d050d4fee468a98880d0f274",
+    "dashboards/vMInsightsRG.json": "caf4d92b12b393b5e387cea5f2ec335d2e3660c530681e0300255e6b03462288",
+    "dashboards/vMInsightsWorkspace.json": "7acea9764924d3196eb2d4a6e9d018fd42606d3670a0c51fc568f585d77192ae",
+    "go_plugin_build_manifest": "610fe9b2843d0327843f8515cb8c3e19dbdfd50246a90ee89951201fab359bb9",
+    "gpx_grafana-azure-monitor-datasource_linux_arm64": "5e6ba5e6d3e5546bbacbd8d15de843e9f0631d245397eec1839f1b37e698f3d9",
+    "img/azure_monitor_cpu.png": "4d81ecd1610ee5640b1d36c90e52bd5d9999d54f40d12da467e7c0fc6f2c5624",
+    "img/azure_monitor_network.png": "187a1e6225f8386ede77f67e9960d89a07a186853dd098abe4a34a9aeeb9c180",
+    "img/contoso_loans_grafana_dashboard.png": "361b738a282cf20f14637b8350d7699f1aa7818da861ff857b32a2dd1a6bd72b",
+    "img/logo.jpg": "7e4c9af17cf216ca0a729523ecd58887ea375d3ff2ac83b909e1c1015c533173",
+    "locales/cs-CZ/grafana-azure-monitor-datasource.json": "f08b9e7997c6f3b78ddec12295c5029ef85099c0f1b7c68279992c4b6213ee64",
+    "locales/de-DE/grafana-azure-monitor-datasource.json": "4b1d2d5f351ff9eba53c66674f3a94f86c85331a5b2a2edf1c4b85a716ec2f1f",
+    "locales/en-US/grafana-azure-monitor-datasource.json": "35249e0f94d6ecfe5975e940c9de874f49d1885bd5517e11a00e96c2083c193a",
+    "locales/es-ES/grafana-azure-monitor-datasource.json": "8f65c55c59687f3876a9f87a88ff29933ed0d349126e81534a20d58fbbf2ed9d",
+    "locales/fr-FR/grafana-azure-monitor-datasource.json": "becc4118481f3fd6f8ea570f728fed4eee31470cf933648b249b9639429b5f76",
+    "locales/hu-HU/grafana-azure-monitor-datasource.json": "996acc5329c16d721a515bd44024bac163b369918981fe7c476ea1194b612cd5",
+    "locales/id-ID/grafana-azure-monitor-datasource.json": "b48738329ec99ecb004fc9c21e00c51f8ad088c9bdb536d831ea369b67a1f30c",
+    "locales/it-IT/grafana-azure-monitor-datasource.json": "e990aee1fb73eec7c736e34b72acc8b797734729d05c7aeb455755b2636dddc7",
+    "locales/ja-JP/grafana-azure-monitor-datasource.json": "748502081b7880eeb5243c48ce0d1a8be8b2266be0e9cbd26dc95b23fa0d771a",
+    "locales/ko-KR/grafana-azure-monitor-datasource.json": "019434cc86eac9e4899a787e949f4d23739b629f1ed4f036e140b68848ffd3e3",
+    "locales/nl-NL/grafana-azure-monitor-datasource.json": "54cee090f1d321a7efb99ab1c3d1ac01842a9ac90f3da951da0b9a8aa9265d09",
+    "locales/pl-PL/grafana-azure-monitor-datasource.json": "b8e7f841c7e241f4c0efbadd9cf8c59e7f186576046e34297df17a618ec38fe0",
+    "locales/pt-BR/grafana-azure-monitor-datasource.json": "528f68e97956da3281c78e99baf7f46bb52fef25e33a8be483868738f1168e43",
+    "locales/pt-PT/grafana-azure-monitor-datasource.json": "3f3a55f2278b92a922355f1e071451d76b0237b1afca4a6b615a365eab066da3",
+    "locales/ru-RU/grafana-azure-monitor-datasource.json": "300e37abfb085246a61f099289bf6c56b4917ef5fc801717830379e6c5d8b069",
+    "locales/sv-SE/grafana-azure-monitor-datasource.json": "912b313119bf139d0857fe1fb4aa7f67597a08ba2100e9ab79da130aa472a601",
+    "locales/tr-TR/grafana-azure-monitor-datasource.json": "f427534b7e66b7592f37a9be56dbfe03d83eb6ded8d177bc0a2fd05ef3564b5c",
+    "locales/zh-Hans/grafana-azure-monitor-datasource.json": "e865284eb655ea036a8aaca9995b4758eb17389452d35f29fc9bad86f03e6a61",
+    "locales/zh-Hant/grafana-azure-monitor-datasource.json": "2969996fc0ac831ef3b5574cdf44ce72afa67b0ddbacfa8e4df3a6717217001d",
+    "module.js": "06f4f72697941bb695fbc6e652f0c2cf5c6b73a6819481871f4d6d560256cfbd",
+    "module.js.map": "5158669178640c684ecb2ff51e03597133be3c2ba2271865b38c1eedaf9ee248",
+    "plugin.json": "24b26ce9652ea8e98d38f4bfde6b5ccd9e673b1168211abfe4df85d5e39bba00",
+    "project.json": "f3f4b8ff6a9e496fdec3f315c1a1f916f8b94c61da56b87af4f2dd27077e7d61",
+    "query_help.md": "274dd66cad60bbeb2809d05f1b85cbc4b5d9590c52ce4c2a0735459de3704b75",
+    "schema/dsconfig.json": "8835ded973a4f53a21c18b47ed35609abec6ea470204686697c5eb671c71d9b0",
+    "schema/v0alpha1.json": "a36ede39072a0751a1a354cf2dc00ba8d34c92b0c35d8908227093fadd7941d5",
+    "schema/v0alpha1/settings.examples.json": "0dda5af2c4204ab50b420dc75a7d8886ce28ee2d3d9e04a505db115291e1a3a7",
+    "schema/v0alpha1/settings.json": "2fa12d63c733ab62d4f0ef3096404d6e31175db1e6400186aa48b245d763d9e1"
+  },
+  "keyId": "7B162E27F68DD01B",
+  "manifestVersion": "2.0.0",
+  "plugin": "grafana-azure-monitor-datasource",
+  "rootUrls": [
+    "http://localhost:3000/",
+    "http://127.0.0.1:3000/"
+  ],
+  "signatureType": "private",
+  "signedByOrg": "resilience-sim-sec004",
+  "signedByOrgName": "Enterprise Resilience Simulation Program",
+  "time": 1798592370946,
+  "version": "13.2.0"
+}
+
+-----BEGIN PGP SIGNATURE-----
+
+wsEpBAEBCABdBYJrNFdyCRB7Fi4n9o3QGzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3JnbbKSbZXW+ZBR67b7x2c0mRYhBLLNefInFizQFAM65nsW
+Lif2jdAbAAB7+wv/cahKOrISvhv/OQHPsDTgwb6GKZMQXtbb1ayhXgzvNGSPfL9/
+ts8XfLusKaSn1CaJBHIkZM3THdTxGL4khO/jlGYsOFUL9w0kmDXtL7466g0vX83t
+byyg7Jb52lt+F6vxoS0axo3D7gKRyAddFd2m/mJCeKwYP8Wv9yz/XqtOWzsoB15h
+cyasc0tZFSDkPbH/QLCG+400tyxIeSE7ByrJxLtxma3e/ZQJ/K9EdsyIkTVRhxXu
+0iJAjhplCb2r+sJ7TuJOGw9U9DPB2W/79g7V0T+TZSWXymHJ7PsXTW/xLXEvSFFF
+IuWcgm/1Lgr8jD0AEk0ybOvx01X3FWWZdNVGqb6jYFvvSTXLXD1HzfrRJUP/hczI
+9ChVlXzqg298u2fRWO9FueYHmr5JhXZK4X+9vcWW2Drq9qq1TtuWrgfAWGqmauMK
+6FMtZXAFnyo2uT7p0jKAgnewDWkuw0AmKqa8V69I57MHYFMXgptjzDxp8ygE8pVU
+Iso3DIxzXqxdTZKo
+-----END PGP SIGNATURE-----
