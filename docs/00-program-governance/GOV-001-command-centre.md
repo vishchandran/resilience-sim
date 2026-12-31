@@ -7,7 +7,7 @@
 
 **Executive Commentary**
 
-Delivery progress is ahead of plan. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
+Delivery progress is behind plan. Foundation readiness remains on HOLD. Conditional authorization for independent activities remains subject to applicable controls.
 
 ## 02 — Release Delivery Roadmap & Milestones
 
@@ -123,15 +123,17 @@ Additional decimal precision is intentionally retained here for reconciliation e
 **Capacity and schedule limitations**
 
 - Scenario: Optimistic eight-hour weekday allocation.
-- Forecast status: Illustrative; not approved.
+- Forecast status: Illustrative cumulative capacity assessment; not approved. Milestone scenario dates retained from December 28 and not recalculated..
 - Capacity validation: Recovery monitoring required.
-- Gross scenario capacity: 712h.
-- Gross scenario headroom: 115.5h.
-- February cumulative scenario shortfall: 80.5h.
+- Gross scenario capacity: 696h.
+- Gross scenario headroom: 83.5h.
+- February cumulative scenario shortfall: 112.5h.
 - Additional capacity authorized: No.
-- Public holidays excluded.
-- Future non-WBS effort excluded.
+- Public holidays not deducted from gross weekday capacity.
+- Includes 16h known SEC-004 non-WBS ETC; unquantified RCA-018 and other future non-WBS effort excluded.
+- February demand includes remaining leaf WBS effort with baseline finish through February 26.
 - Existing HOLD resolution assumed for simulation only.
+- Historical milestone scenario dates not recalculated.
 - Transition and closure feasibility not established.
 - Scenario dates are illustrative and do not replace approved baseline commitments.
 
