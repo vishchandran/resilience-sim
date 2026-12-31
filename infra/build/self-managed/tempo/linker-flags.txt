@@ -1,0 +1,1 @@
+-X main.Version=v3.1.2-sec004.2 -X main.Branch=sec004-self-managed -X main.Revision=91520114b4bf77bb168c53c2e9f02ec4f3462035 -X github.com/prometheus/common/version.BuildUser=sec004 -X github.com/prometheus/common/version.BuildDate=2026-12-30T04:36:20Z -w

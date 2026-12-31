@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "component": "tempo",
+  "upstreamVersion": "3.1.2",
+  "sourceRepository": "https://github.com/grafana/tempo.git",
+  "sourceCommit": "91520114b4bf77bb168c53c2e9f02ec4f3462035",
+  "selfManagedVersion": "3.1.2-sec004.2",
+  "platform": "linux/arm64",
+  "builder": {
+    "image": "docker.io/library/golang@sha256:18472be64fa41bf765d64a23f6e4098f52cc60f10bfb9e17fd217a08010a58ae",
+    "goVersion": "1.27.5",
+    "compilationNetwork": "none",
+    "cgoEnabled": false,
+    "buildParallelism": 2
+  },
+  "dependencyChanges": {
+    "golang.org/x/net": "v0.64.0",
+    "golang.org/x/crypto": "v0.60.0",
+    "go.opentelemetry.io/collector/config/configgrpc": "v1.71.0",
+    "go.opentelemetry.io/collector/config/confighttp": "v1.71.0"
+  },
+  "sourceInputs": {
+    "patchSHA256": "21c2b2b94d76431b02cc68a5ed13c1ada448cec4a0294622400d9e0a96957e52",
+    "goModSHA256": "d12860487400005872bc947f828f2c99adcb5013ab298891003534c828108758",
+    "goSumSHA256": "de132ceb08d866bc0e39dca906feee06a6af8603f2ebbac9b2f676197cad4bd1",
+    "vendorManifestSHA256": "4002b59b29341c32fab063803b924391810479c8485aaf68283a3cacc4ea7097"
+  },
+  "officialRuntimeDonor": "grafana/tempo@sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731",
+  "osRemediation": {
+    "package": "tzdata",
+    "originalVersion": "2026b-0+deb12u1",
+    "replacementVersion": "2026f-0+deb12u1",
+    "architecture": "all",
+    "packageSHA256": "3254eb870c8a949518214805aee5e4276af7699988ea8b9a3a583cd0f1eab31c"
+  },
+  "referenceArtifact": {
+    "manifestDigest": "sha256:166ab46b30a4717a250b3de09b5b765b03993243fc3c6b1b2412045f2b43ef1b",
+    "configurationDigest": "sha256:de50786965604bc65bcb4c1124b6c837ac6abf9cbc85a8f8b9264b2ba78df2ef",
+    "filesystemDiffID": "sha256:6ac3f6189728d703f33e79c0144b65ddba047c98fcea938fb7752a06d7a907ab",
+    "binarySHA256": "6fdbe58299d9ae5b9a8f58af54a03f4de789652b58518a15db98d09594205cd0",
+    "runtimeMemoryMiB": 256
+  },
+  "qualification": {
+    "originalFindingsCleared": 13,
+    "currentFindings": 0,
+    "securityPolicyPassed": true,
+    "componentFunctionalPassed": true,
+    "comparativeReceiverQualificationPassed": true,
+    "sbomSchemaPassed": true,
+    "sbomComponents": 403,
+    "sbomDependencyReconciliationPassed": true,
+    "reusableAssemblyReplayVerified": true,
+    "reusableCompilationReplayVerified": false,
+    "reusableImageImportVerified": true,
+    "integratedQualificationPassed": false,
+    "hostedSigningVerified": false,
+    "distributionAuthorized": false,
+    "publicationAuthorized": false,
+    "deploymentAuthorized": false,
+    "reusableCompilationVerificationModePassed": true
+  },
+  "assemblyInputs": {
+    "donorRootfsSHA256": "f13115504c014430df4b31da6e5dc532b9a3835ad7098c2284f27ef1e3ca2169",
+    "packagePayloadSHA256": "79e9e6ea67865ca92a345e8d62e9d47eab5f8a450dbba0dd70fc28035315d3d9",
+    "packageControlSHA256": "453c9dd8a190c4c2c8d55a9eccd9e233d5d5daf10ed8fdb04b4befb6ac57ee47",
+    "packageNewControlSHA256": "ab398cb06625a60b68cb9f97ff5538008300da42376881d4cb1be0e6e0e59937",
+    "packageOriginalStatusSHA256": "695b5b4b0ef811056e29458b4b8d4bb753030c1f378dffe51ec57d4d288325ac",
+    "donorInspectSHA256": "a805ff2475e6fa15b78aabb2b31d952d66e37c449aca15cb24100138e06d1ac1"
+  }
+}
