@@ -51,6 +51,8 @@ services:
     <<: *backend
     image: ${TEMPO_IMAGE:?Qualified Tempo image required}
     mem_limit: 256m
+    environment:
+      GOMEMLIMIT: "160MiB"
     command:
       - -target=all
       - -config.file=/etc/tempo.yaml
