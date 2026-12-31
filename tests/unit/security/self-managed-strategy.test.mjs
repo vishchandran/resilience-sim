@@ -142,6 +142,7 @@ const mutations = [
   }],
   ['locked inputs without lock file', c => {
     c.candidates[0].build_inputs.status = 'locked';
+    c.candidates[0].build_inputs.lock_file = null;
   }]
 ];
 

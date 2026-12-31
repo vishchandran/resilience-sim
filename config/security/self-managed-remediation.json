@@ -56,12 +56,30 @@
       "source_wbs": "WBS-004.02",
       "enabled": false,
       "build_inputs": {
-        "status": "pending",
-        "lock_file": null
+        "status": "locked",
+        "lock_file": "infra/build/self-managed/loki/build-lock.json"
       },
       "qualification": {
-        "status": "pending",
+        "status": "blocked",
         "approved_digest": null
+      },
+      "engineering_qualification": {
+        "status": "accepted",
+        "qualified_digest": "sha256:6697b678b1f0a217429054316f50db108a8037e27ee21184ae8c2d3af9715f32",
+        "platform": "linux/arm64",
+        "build_lock_sha256": "7ceeaefe39b236697d96a78849e07b3c226fb705f1187a3e6b64c67a5656472c",
+        "accepted_revision": "1f95119469e92a52081e17fa839b318f1b1d9985",
+        "qualification_revision": "a56d6b01a5f4da646925dc7a09b9145b707f7565",
+        "engineering_ci_run": "52892246173",
+        "hosted_signing_run": "52893432587",
+        "owner_acceptance_date": "2026-12-30",
+        "authenticated_build_provenance": false,
+        "release_authorized": false,
+        "outstanding_release_controls": [
+          "distribution_and_licensing_clearance",
+          "authenticated_build_provenance",
+          "controlled_registry_release_qualification"
+        ]
       }
     },
     {
@@ -78,12 +96,30 @@
       "source_wbs": "WBS-004.02",
       "enabled": false,
       "build_inputs": {
-        "status": "pending",
-        "lock_file": null
+        "status": "locked",
+        "lock_file": "infra/build/self-managed/prometheus/build-lock.json"
       },
       "qualification": {
-        "status": "pending",
+        "status": "blocked",
         "approved_digest": null
+      },
+      "engineering_qualification": {
+        "status": "accepted",
+        "qualified_digest": "sha256:ce1f6d855394241cff895ed617db346ce139f6ac337af9be6fcf4af396bc7c7e",
+        "platform": "linux/arm64",
+        "build_lock_sha256": "796b1026cc6fcdeb1c4245182994a771af77186c13a35e592a11509588d471ca",
+        "accepted_revision": "1f95119469e92a52081e17fa839b318f1b1d9985",
+        "qualification_revision": "a56d6b01a5f4da646925dc7a09b9145b707f7565",
+        "engineering_ci_run": "52892246173",
+        "hosted_signing_run": "52893432587",
+        "owner_acceptance_date": "2026-12-30",
+        "authenticated_build_provenance": false,
+        "release_authorized": false,
+        "outstanding_release_controls": [
+          "distribution_and_licensing_clearance",
+          "authenticated_build_provenance",
+          "controlled_registry_release_qualification"
+        ]
       }
     },
     {
@@ -101,12 +137,30 @@
       "source_wbs": "WBS-004.02",
       "enabled": false,
       "build_inputs": {
-        "status": "pending",
-        "lock_file": null
+        "status": "locked",
+        "lock_file": "infra/build/self-managed/tempo/build-lock.json"
       },
       "qualification": {
-        "status": "pending",
+        "status": "blocked",
         "approved_digest": null
+      },
+      "engineering_qualification": {
+        "status": "accepted",
+        "qualified_digest": "sha256:166ab46b30a4717a250b3de09b5b765b03993243fc3c6b1b2412045f2b43ef1b",
+        "platform": "linux/arm64",
+        "build_lock_sha256": "7b4e2050ec2e17e1840aa5ecad616bb829a1bfd7ec1e7f132e88a38107e7ea87",
+        "accepted_revision": "1f95119469e92a52081e17fa839b318f1b1d9985",
+        "qualification_revision": "a56d6b01a5f4da646925dc7a09b9145b707f7565",
+        "engineering_ci_run": "52892246173",
+        "hosted_signing_run": "52893432587",
+        "owner_acceptance_date": "2026-12-30",
+        "authenticated_build_provenance": false,
+        "release_authorized": false,
+        "outstanding_release_controls": [
+          "distribution_and_licensing_clearance",
+          "authenticated_build_provenance",
+          "controlled_registry_release_qualification"
+        ]
       }
     },
     {
@@ -124,11 +178,11 @@
       "source_wbs": "WBS-004.02",
       "enabled": false,
       "build_inputs": {
-        "status": "pending",
-        "lock_file": null
+        "status": "locked",
+        "lock_file": "infra/build/self-managed/grafana/build-lock.json"
       },
       "qualification": {
-        "status": "pending",
+        "status": "blocked",
         "approved_digest": null
       },
       "artifact_replacement": {
@@ -150,6 +204,24 @@
         ],
         "source_rebuild_fallback": true,
         "signature_verification_required": true
+      },
+      "engineering_qualification": {
+        "status": "accepted",
+        "qualified_digest": "sha256:2480229a217b44b038f67162c2df954fdf1c2790e68997a3effd2f97cc352226",
+        "platform": "linux/arm64",
+        "build_lock_sha256": "488785a4ab7ccf6a2070df4abfa44020a2e07472b40554db1c56446e577f0cf7",
+        "accepted_revision": "1f95119469e92a52081e17fa839b318f1b1d9985",
+        "qualification_revision": "a56d6b01a5f4da646925dc7a09b9145b707f7565",
+        "engineering_ci_run": "52892246173",
+        "hosted_signing_run": "52893432587",
+        "owner_acceptance_date": "2026-12-30",
+        "authenticated_build_provenance": false,
+        "release_authorized": false,
+        "outstanding_release_controls": [
+          "distribution_and_licensing_clearance",
+          "authenticated_build_provenance",
+          "controlled_registry_release_qualification"
+        ]
       }
     }
   ]
