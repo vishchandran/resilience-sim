@@ -44,12 +44,30 @@ main() {
     [[ "$(docker image inspect "$image" \
         --format '{{.Os}}/{{.Architecture}}')" == "linux/arm64" ]]
 
-    docker run --rm \
+    (
+        container_id=""
+
+        cleanup_acquisition() {
+            local rc=$?
+            trap - EXIT
+            if [[ -n "$container_id" ]]; then
+                if ! docker rm -f "$container_id" >/dev/null; then
+                    echo "ERROR: Acquisition container cleanup failed" >&2
+                    rc=1
+                fi
+            fi
+            exit "$rc"
+        }
+
+        trap cleanup_acquisition EXIT
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+
+        container_id=$(docker create \
         --platform linux/arm64 \
         --user 0:0 \
         --security-opt no-new-privileges:true \
         --cap-drop ALL \
-        --mount "type=bind,source=$output,target=/evidence" \
         --entrypoint /bin/sh \
         "$image" \
         -eu -c '
@@ -58,6 +76,8 @@ main() {
             version="$3"
 
             test "$(apk --print-arch)" = aarch64
+
+            mkdir -m 700 /evidence
 
             printf "%s\n" "$repository" \
                 > /tmp/sec004-repositories
@@ -86,9 +106,40 @@ main() {
                 > repository.txt
 
             apk --print-arch > architecture.txt
-        ' sec004 "$repository" "$package" "$version"
+        ' sec004 "$repository" "$package" "$version") || exit 1
 
-    test -s "$output/package.sha256"
+        [[ "$container_id" =~ ^[a-f0-9]{64}$ ]] || exit 1
+
+        docker start -a "$container_id" || exit 1
+
+        container_exit=$(docker inspect "$container_id" \
+            --format '{{.State.ExitCode}}') || exit 1
+
+        [[ "$container_exit" == "0" ]] || exit 1
+
+        for evidence_file in \
+            "$package-$version.apk" \
+            package.sha256 \
+            repository.txt \
+            architecture.txt
+        do
+            docker cp \
+                "$container_id:/evidence/$evidence_file" \
+                "$output/$evidence_file" || exit 1
+
+            test -f "$output/$evidence_file" || exit 1
+            test ! -L "$output/$evidence_file" || exit 1
+            test -s "$output/$evidence_file" || exit 1
+            chmod 600 "$output/$evidence_file" || exit 1
+        done
+    ) || return 1
+
+    test -s "$output/package.sha256" || return 1
+
+    (
+        cd "$output" || exit 1
+        shasum -a 256 -c package.sha256 || exit 1
+    ) || return 1
 
     printf '%s\n' "$image" > "$output/base-image.txt"
 
