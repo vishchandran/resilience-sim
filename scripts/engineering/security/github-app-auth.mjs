@@ -35,11 +35,29 @@ export function createAppJWT(appId, privateKey) {
   return `${message}.${signature}`;
 }
 
-export function validatePermissions(permissions) {
-  const expected = {
+export function tokenPermissions(profile = 'controlled') {
+  assert.ok(
+    ['controlled', 'attempt-registration'].includes(profile),
+    'Unsupported token profile'
+  );
+
+  if (profile === 'attempt-registration') {
+    return { issues: 'write' };
+  }
+
+  return {
     contents: 'write',
     issues: 'write',
-    pull_requests: 'write',
+    pull_requests: 'write'
+  };
+}
+
+export function validatePermissions(
+  permissions,
+  profile = 'controlled'
+) {
+  const expected = {
+    ...tokenPermissions(profile),
     metadata: 'read'
   };
 
@@ -87,7 +105,10 @@ async function request(endpoint, token, options = {}) {
     : response.json();
 }
 
-export async function createInstallationToken() {
+export async function createInstallationToken(
+  profile = 'controlled'
+) {
+  const requestedPermissions = tokenPermissions(profile);
   const appId = process.env.SEC004_APP_ID;
   const privateKey = process.env.SEC004_APP_PRIVATE_KEY;
 
@@ -122,6 +143,14 @@ export async function createInstallationToken() {
 
   validatePermissions(installation.permissions);
 
+  if (profile === 'attempt-registration') {
+    assert.equal(
+      installation.id,
+      194606053,
+      'Unexpected SEC-004 installation'
+    );
+  }
+
   const credentials = await request(
     `/app/installations/${installation.id}/access_tokens`,
     jwt,
@@ -129,11 +158,7 @@ export async function createInstallationToken() {
       method: 'POST',
       body: {
         repositories: ['resilience-sim'],
-        permissions: {
-          contents: 'write',
-          issues: 'write',
-          pull_requests: 'write'
-        }
+        permissions: requestedPermissions
       }
     }
   );
@@ -141,7 +166,7 @@ export async function createInstallationToken() {
   assert.ok(credentials.token);
 
   try {
-    validatePermissions(credentials.permissions);
+    validatePermissions(credentials.permissions, profile);
 
     const repositories = await request(
       '/installation/repositories?per_page=100',
@@ -166,7 +191,8 @@ export async function createInstallationToken() {
       installationId: installation.id,
       expiresAt: credentials.expires_at,
       repository: REPO,
-      permissions: credentials.permissions
+      permissions: credentials.permissions,
+      profile
     };
 
   } catch (error) {

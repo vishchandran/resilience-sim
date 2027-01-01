@@ -4,6 +4,17 @@ on:
   schedule:
     - cron: '0 7 * * *'
   workflow_dispatch:
+    inputs:
+      preparation_only:
+        description: "Read-only operational preparation test"
+        required: false
+        type: boolean
+        default: false
+      qualification_builds:
+        description: "Build affected images during feature-branch acceptance"
+        required: false
+        type: boolean
+        default: false
   workflow_run:
     workflows:
       - Published Image Vulnerability Monitoring
@@ -22,6 +33,132 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  operational-preparation:
+    name: Operational Preparation Acceptance
+    if: >-
+      github.repository == 'vishchandran/resilience-sim' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/feat/sec004-operational-automation' &&
+      inputs.preparation_only == true
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout test source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate test environment
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "aarch64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --version
+          docker buildx version
+
+      - name: Execute security regression
+        run: node --test tests/unit/security/*.test.mjs
+
+      - name: Execute isolated engineering acceptance
+        env:
+          SEC004_OPERATIONAL_MODE: ${{ inputs.qualification_builds && 'qualify' || 'prepare' }}
+          SEC004_PACKAGE_REPOSITORY: https://dl-cdn.alpinelinux.org/alpine/v3.25/main
+        run: |
+          set -euo pipefail
+          bash scripts/engineering/security/run-remediation.sh
+
+          mapfile -t RUNS < <(
+            find security-reports/runs -mindepth 1 -maxdepth 1 -type d
+          )
+
+          test "${#RUNS[@]}" -eq 1
+          RUN="${RUNS[0]}"
+
+          test -s "$RUN/operational-remediation-plan.json"
+          test ! -e "$RUN/execution-completion.json"
+          test ! -e "$RUN/candidate.patch"
+          test ! -e "$RUN/regression"
+          test ! -e security-reports/.remediation-lock
+
+          if [[ "$SEC004_OPERATIONAL_MODE" == "qualify" ]]; then
+            test -s "$RUN/locked-build/build-execution.json"
+
+            jq -e '
+              .buildExecution == "PASS" and
+              .cleanupVerification == "PASS" and
+              (.images | length) > 0 and
+              .prAuthorized == false and
+              .mergeAuthorized == false and
+              .publicationAuthorized == false and
+              .deploymentAuthorized == false and
+              .issueClosureAuthorized == false
+            ' "$RUN/locked-build/build-execution.json"
+
+            while IFS= read -r tag; do
+              if docker image inspect "$tag" >/dev/null 2>&1; then
+                echo "ERROR: Temporary image retained: $tag"
+                exit 1
+              fi
+            done < <(
+              jq -r '.images[].tag' \
+                "$RUN/locked-build/build-execution.json"
+            )
+
+            echo "PASS: Hosted affected-image build acceptance"
+            echo "PASS: Temporary image cleanup independently checked"
+            test -s "$RUN/locked-security/security-qualification.json"
+            test -s "$RUN/locked-security/target-verification.json"
+            test -s "$RUN/locked-functional/functional-qualification.json"
+            test -s "$RUN/application-functional.log"
+
+            jq -e '
+              .securityQualification == "PASS" and
+              .targetedVulnerabilityVerification == "PASS" and
+              .prAuthorized == false and
+              .publicationAuthorized == false
+            ' "$RUN/locked-security/target-verification.json"
+
+            jq -e '
+              .candidateBoundSQLiteRegression == "PASS" and
+              .prAuthorized == false and
+              .publicationAuthorized == false
+            ' "$RUN/locked-functional/functional-qualification.json"
+
+            for marker in \
+              "PASS: Reference service functional regression" \
+              "PASS: PostgreSQL functional regression — 10/10" \
+              "PASS: All 17 CIAM integration scenarios completed" \
+              "PASS: All 12 gateway interoperability scenarios" \
+              "PASS: Managed PostgreSQL application regression" \
+              "PASS: Regression application image cleanup"
+            do
+              grep -Fq "$marker" "$RUN/application-functional.log"
+            done
+
+            echo "PASS: Scoped hosted security and functional qualification"
+            echo "Enterprise capacity and recovery qualification: PENDING"
+          else
+            test ! -e "$RUN/locked-build"
+            echo "PASS: Preparation-only acceptance"
+            echo "Runtime qualification: NOT PERFORMED"
+          fi
+
+          echo "Repository writes: DISABLED"
+
+      - name: Retain preparation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sec004-preparation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/
+          retention-days: 90
+          if-no-files-found: warn
+
   assess:
     name: Assess and Validate Security Remediation
     if: >-
@@ -37,8 +174,47 @@ jobs:
       - name: Checkout approved source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Validate operational remediation policy
+        shell: bash
+        run: |
+          mkdir -p security-reports
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          import {
+            readMigrationCheckpoint,
+            validateMigrationCheckpoint
+          } from "./scripts/engineering/security/remediation-attempt-ledger.mjs";
+
+          const policy = validateMigrationCheckpoint(
+            readMigrationCheckpoint()
+          );
+
+          fs.writeFileSync(
+            "security-reports/sec004-operational-preflight.json",
+            JSON.stringify({
+              schema_version: 1,
+              ...policy,
+              mode: "READ_ONLY",
+              liveRegistration: false,
+              rebuildAuthorized: false,
+              publicationAuthorized: false,
+              deploymentAuthorized: false
+            }, null, 2) + "\n"
+          );
+
+          console.log("PASS: Accepted operational remediation policy");
+          console.log("Live registration: DISABLED");
+          JS
+
+      - name: Report accepted engineering qualification
+        run: |
+          mkdir -p security-reports
+          node scripts/engineering/security/report-accepted-qualification.mjs \
+            security-reports/sec004-accepted-qualification.json
 
       - name: Validate execution environment
         run: |

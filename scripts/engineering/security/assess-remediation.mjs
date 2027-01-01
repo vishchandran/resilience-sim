@@ -102,7 +102,29 @@ function key(finding) {
 
 const assessments = [];
 
+const officialOnly = process.argv[2] === "--official-only";
+let affectedBases = null;
+
+if (officialOnly) {
+  assert.equal(process.argv.length, 4);
+
+  const report = JSON.parse(fs.readFileSync(
+    process.argv[3], "utf8"
+  ));
+
+  assert.equal(report.schema_version, 1);
+  assert.equal(report.coverageComplete, true);
+
+  affectedBases = new Set(
+    report.plan.packageCandidates.map(item => item.baseId)
+  );
+}
+
 for (const item of discovery.results) {
+  if (officialOnly && !affectedBases.has(item.id)) {
+    console.log(`Skipping unaffected base: ${item.id}`);
+    continue;
+  }
   console.log(`Assessing ${item.id}`);
 
   try {
@@ -149,6 +171,54 @@ for (const item of discovery.results) {
     ]);
 
     assert.equal(platform, 'linux/arm64');
+
+    // Assess the official image before modifying packages.
+    const officialIdentity = execute("docker", [
+      "image", "inspect", "--format", "{{.Id}}", upstream
+    ]);
+
+    assert.match(officialIdentity, /^sha256:[a-f0-9]{64}$/);
+
+    const official = scan(
+      upstream,
+      `${item.id}-official`
+    );
+
+    const officialAssessment = {
+      reference: upstream,
+      imageIdentity: officialIdentity,
+      platform,
+      findings: official.findings,
+      findingCount: official.findings.length,
+      publicationGate: official.publicationGate,
+      packageModificationPerformed: false,
+      runtimeQualificationRequired: true,
+      materialInputsVerified: false,
+      prAuthorized: false,
+      publicationAuthorized: false
+    };
+
+    console.log(JSON.stringify({
+      id: item.id,
+      officialImageFindings: officialAssessment.findingCount,
+      officialImageGate: officialAssessment.publicationGate
+    }, null, 2));
+
+    if (officialOnly) {
+      assessments.push({
+        id: item.id,
+        status: "OFFICIAL_IMAGE_ASSESSED",
+        upstream,
+        officialAssessment,
+        packageModificationPerformed: false,
+        runtimeQualificationRequired: true,
+        rebuildAuthorized: false,
+        prAuthorized: false,
+        publicationAuthorized: false
+      });
+
+      continue;
+    }
 
     const dockerfile =
       `${directory}/${item.id}.assessment.Dockerfile`;
@@ -207,6 +277,8 @@ for (const item of discovery.results) {
       status: 'ASSESSED',
       upstream,
       affectedIssues: item.affectedIssues,
+      officialAssessment,
+      candidateAssessmentType: "MUTABLE_PACKAGE_UPGRADE",
       baselineFindings: baseline.findings.length,
       candidateFindings: candidate.findings.length,
       resolved,
@@ -239,10 +311,13 @@ for (const item of discovery.results) {
 }
 
 fs.writeFileSync(
-  `${directory}/remediation-assessment.json`,
+  `${directory}/${officialOnly
+    ? "official-image-assessment.json"
+    : "remediation-assessment.json"}`,
   JSON.stringify({
     schema_version: 1,
     assessed_at: new Date().toISOString(),
+    assessmentMode: officialOnly ? "OFFICIAL_ONLY" : "LEGACY",
     assessments
   }, null, 2) + '\n'
 );

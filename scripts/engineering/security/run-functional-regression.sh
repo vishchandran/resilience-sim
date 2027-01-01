@@ -33,6 +33,15 @@ console.log(image.reference);
 JS
 )
 
+if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "qualify" ]]; then
+  : "${SEC004_PYTHON_CANDIDATE:?Candidate identity required}"
+  [[ "$SEC004_PYTHON_CANDIDATE" =~ ^sha256:[a-f0-9]{64}$ ]]
+  test "$(docker image inspect "$SEC004_PYTHON_CANDIDATE" \
+    --format '{{.Id}} {{.Os}}/{{.Architecture}}')" \
+    = "$SEC004_PYTHON_CANDIDATE linux/arm64"
+  BASE="$SEC004_PYTHON_CANDIDATE"
+fi
+
 docker run --rm \
   --platform linux/arm64 \
   --memory 512m \

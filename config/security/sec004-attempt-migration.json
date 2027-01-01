@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "repository": "vishchandran/resilience-sim",
+  "workflow_id": 459631248,
+  "installation_id": 194606053,
+  "automation_actor_id": 370834923,
+  "baseline_revision": "2829aea836e58918f1d2503025b46d226bdfca5a",
+  "checkpoint_date": "2026-12-31",
+  "status": "ACCEPTED_FOR_CONTROLLED_TESTING",
+  "historical_workflow_runs": [
+    {
+      "id": 50367409430,
+      "run_attempt": 1,
+      "head_sha": "8da5a4011cf4db334b968902f74814ff91336270",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-18T19:04:54Z"
+    },
+    {
+      "id": 50369033508,
+      "run_attempt": 1,
+      "head_sha": "53c562cb95deae12b0cb617e994957d0cbdc261e",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T19:13:49Z"
+    },
+    {
+      "id": 50370158130,
+      "run_attempt": 1,
+      "head_sha": "93ae4b27f040a2e5579cef8f9c03bc078710494b",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T19:19:59Z"
+    },
+    {
+      "id": 50488341423,
+      "run_attempt": 1,
+      "head_sha": "6aaabd30ac7adf40355d5bab533665a5015ffa02",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-19T12:38:17Z"
+    },
+    {
+      "id": 50489988196,
+      "run_attempt": 1,
+      "head_sha": "6aaabd30ac7adf40355d5bab533665a5015ffa02",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-19T12:55:52Z"
+    },
+    {
+      "id": 50626860402,
+      "run_attempt": 1,
+      "head_sha": "6aaabd30ac7adf40355d5bab533665a5015ffa02",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-20T12:45:04Z"
+    },
+    {
+      "id": 50628529598,
+      "run_attempt": 1,
+      "head_sha": "6aaabd30ac7adf40355d5bab533665a5015ffa02",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-20T13:01:40Z"
+    },
+    {
+      "id": 50706281456,
+      "run_attempt": 1,
+      "head_sha": "152dc274f501c6449aa1414842fc37b1c4e77a99",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-21T01:15:42Z"
+    },
+    {
+      "id": 50710326660,
+      "run_attempt": 1,
+      "head_sha": "5587cab097fd6634a50edac8368ad995ea15d1d4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-21T01:52:23Z"
+    },
+    {
+      "id": 50839818947,
+      "run_attempt": 1,
+      "head_sha": "9d9c8c395481eed9c36b262b4a439ea08f60d919",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-21T15:56:19Z"
+    },
+    {
+      "id": 50847691774,
+      "run_attempt": 1,
+      "head_sha": "9d9c8c395481eed9c36b262b4a439ea08f60d919",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-21T16:35:24Z"
+    },
+    {
+      "id": 50859663036,
+      "run_attempt": 1,
+      "head_sha": "2698f7ddb631159ab0679269404370cb0eaf7c57",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-21T17:36:25Z"
+    },
+    {
+      "id": 51082389856,
+      "run_attempt": 1,
+      "head_sha": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-22T14:28:19Z"
+    },
+    {
+      "id": 51086513918,
+      "run_attempt": 1,
+      "head_sha": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-22T14:46:44Z"
+    },
+    {
+      "id": 51352645387,
+      "run_attempt": 1,
+      "head_sha": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-23T14:11:33Z"
+    },
+    {
+      "id": 51358260781,
+      "run_attempt": 1,
+      "head_sha": "728aefd2c2e2dec7ed21a858550be285a8909b62",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-23T14:38:16Z"
+    },
+    {
+      "id": 51462827555,
+      "run_attempt": 1,
+      "head_sha": "8ca0c5ad2225ecde469f6c4146e45026511d0d30",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-23T23:23:21Z"
+    },
+    {
+      "id": 51602258773,
+      "run_attempt": 1,
+      "head_sha": "5c3da736075de7ff5b2765eb0276dad3a5cd5ed4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T14:13:39Z"
+    },
+    {
+      "id": 51606311051,
+      "run_attempt": 1,
+      "head_sha": "5c3da736075de7ff5b2765eb0276dad3a5cd5ed4",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-24T14:37:35Z"
+    },
+    {
+      "id": 51797545632,
+      "run_attempt": 1,
+      "head_sha": "d549214651b5711ce9f5198f8cd70e441e76d700",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-25T14:10:40Z"
+    },
+    {
+      "id": 51799924454,
+      "run_attempt": 1,
+      "head_sha": "d549214651b5711ce9f5198f8cd70e441e76d700",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-25T14:30:04Z"
+    },
+    {
+      "id": 51955258009,
+      "run_attempt": 1,
+      "head_sha": "840598e6f2ca5a16aad01b9bf1c1a962a6f0df09",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T13:35:39Z"
+    },
+    {
+      "id": 51957573915,
+      "run_attempt": 1,
+      "head_sha": "840598e6f2ca5a16aad01b9bf1c1a962a6f0df09",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-26T13:56:39Z"
+    },
+    {
+      "id": 52118076474,
+      "run_attempt": 1,
+      "head_sha": "80c08a4318a3401659804fedc59d69de9a6ed572",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-27T13:49:02Z"
+    },
+    {
+      "id": 52120820892,
+      "run_attempt": 1,
+      "head_sha": "80c08a4318a3401659804fedc59d69de9a6ed572",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-27T14:11:51Z"
+    },
+    {
+      "id": 52343610041,
+      "run_attempt": 1,
+      "head_sha": "14a0172724431eaac06a8d62fcbfd37faa100853",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-28T17:05:40Z"
+    },
+    {
+      "id": 52347738243,
+      "run_attempt": 1,
+      "head_sha": "14a0172724431eaac06a8d62fcbfd37faa100853",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T17:28:38Z"
+    },
+    {
+      "id": 52550925677,
+      "run_attempt": 1,
+      "head_sha": "1434f8f21c8a6be5cc155a65c6a08254ca349511",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-29T15:19:38Z"
+    },
+    {
+      "id": 52554109330,
+      "run_attempt": 1,
+      "head_sha": "1434f8f21c8a6be5cc155a65c6a08254ca349511",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-29T15:36:24Z"
+    },
+    {
+      "id": 52588772040,
+      "run_attempt": 1,
+      "head_sha": "37b69152cc48829bc434196daa3e78ffda69dcfe",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T18:44:15Z"
+    },
+    {
+      "id": 52771855295,
+      "run_attempt": 1,
+      "head_sha": "37b69152cc48829bc434196daa3e78ffda69dcfe",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-30T14:38:11Z"
+    },
+    {
+      "id": 52774265378,
+      "run_attempt": 1,
+      "head_sha": "37b69152cc48829bc434196daa3e78ffda69dcfe",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T14:51:49Z"
+    },
+    {
+      "id": 52984763344,
+      "run_attempt": 1,
+      "head_sha": "2829aea836e58918f1d2503025b46d226bdfca5a",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-31T14:48:26Z"
+    },
+    {
+      "id": 52986857676,
+      "run_attempt": 1,
+      "head_sha": "2829aea836e58918f1d2503025b46d226bdfca5a",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-31T15:02:50Z"
+    }
+  ],
+  "historical_ledger_count": 0,
+  "evidence": {
+    "workflow_history_sha256": "sha256:ab52c5f8645e244ba2a82060579f209798e03e1a7d4b52e84ef699ff5c44102a",
+    "issue_inventory_sha256": "sha256:ae4dd63bc1bd051d7a9f06cde896b15bc5f8f80ef63fbc8cecf2910dc5f88814",
+    "reconciliation_sha256": "sha256:81d2619c3bd24946f65cd97d88b63fe18bf93885c968411de25e384ffeb6cd28"
+  },
+  "controls": {
+    "historical_runs_are_registered_attempts": false,
+    "historical_completeness_verified": false,
+    "missing_evidence_requires_review": true,
+    "activation_authorized": false,
+    "registration_authorized": false,
+    "rebuild_authorized": false,
+    "publication_authorized": false,
+    "deployment_authorized": false,
+    "issue_closure_authorized": false
+  },
+  "owner_acceptance": {
+    "role": "Program Owner",
+    "date": "2026-12-31",
+    "reference": "SEC-004 Step 4.5F.10M",
+    "scope": "IMPLEMENTATION_AND_CONTROLLED_TESTING",
+    "migration_approach_accepted": true,
+    "retry_policy_accepted": true,
+    "historical_completeness_accepted_as_verified": false,
+    "live_activation_authorized": false
+  },
+  "retry_policy": {
+    "maximum_attempts_per_material_fingerprint": 2,
+    "maximum_automatic_retries": 1,
+    "retryable_failure_classes": [
+      "TRANSIENT_INFRASTRUCTURE"
+    ],
+    "missing_evidence_requires_review": true,
+    "existing_pr_prevents_duplicate_attempt": true,
+    "human_merge_approval_required": true
+  }
+}

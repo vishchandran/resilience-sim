@@ -51,8 +51,10 @@ if [[ -n "${SECURITY_SCAN_DB:-}" ]]; then
 else
 
   docker run --user "$(id -u):$(id -g)" --rm \
+    --tmpfs /cache:rw,nosuid,nodev,mode=1777 \
     -v "$ARCHIVE:/scan/image.tar:ro" \
     "$SCANNER" image --input /scan/image.tar \
+    --cache-dir /cache \
     --scanners vuln \
     --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
     --format json --exit-code 0 \
