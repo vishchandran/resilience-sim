@@ -176,3 +176,137 @@ if (process.argv[1] &&
     import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
 }
+
+export function evaluateScopedEligibility(evidence) {
+  const result = {
+    schema_version: 1,
+    decision: 'HOLD_FOR_REVIEW',
+    reasons: [],
+    coverageValidated: false,
+    engineeringQualificationPassed: false,
+    prAuthorized: false,
+    humanApprovalRequired: true,
+    mergeAuthorized: false,
+    publicationAuthorized: false,
+    deploymentAuthorized: false,
+    issueClosureAuthorized: false
+  };
+
+  const reject = reason => {
+    result.reasons.push(reason);
+    return result;
+  };
+
+  if (!evidence ||
+      evidence.schema_version !== 1 ||
+      evidence.platform !== 'linux/arm64') {
+    return reject('Invalid scoped evidence schema');
+  }
+
+  const expected = [
+    'python-runtime',
+    'reference-service',
+    'validation-probe',
+    'postgresql'
+  ];
+
+  const validIdentity = value =>
+    typeof value === 'string' &&
+    /^sha256:[a-f0-9]{64}$/.test(value);
+
+  const coverage = evidence.coverage;
+  const affected = evidence.affectedComponents;
+
+  if (!Array.isArray(coverage) ||
+      coverage.length !== expected.length ||
+      coverage.some(item => !item || typeof item !== 'object') ||
+      new Set(coverage.map(item => item.component)).size !==
+        expected.length ||
+      !expected.every(name =>
+        coverage.some(item => item.component === name))) {
+    return reject('Required managed image coverage incomplete');
+  }
+
+  if (!Array.isArray(affected) ||
+      affected.length === 0 ||
+      new Set(affected).size !== affected.length ||
+      !affected.every(name => expected.includes(name))) {
+    return reject('Invalid affected component scope');
+  }
+
+  for (const item of coverage) {
+    if (!validIdentity(item.identity)) {
+      return reject(`Invalid identity: ${item.component}`);
+    }
+
+    if (item.scanVerified !== true ||
+        item.findings !== 0) {
+      return reject(`Security evidence incomplete: ${item.component}`);
+    }
+
+    if (affected.includes(item.component)) {
+      if (item.disposition !== 'AFFECTED_QUALIFIED' ||
+          item.candidateIdentityVerified !== true ||
+          item.functionalRegression !== 'PASS') {
+        return reject(`Affected qualification incomplete: ${item.component}`);
+      }
+    } else if (item.component === 'postgresql') {
+      if (item.disposition !== 'REGRESSION_DEPENDENCY' ||
+          item.dependencyIdentityVerified !== true ||
+          item.functionalRegression !== 'PASS') {
+        return reject('PostgreSQL dependency qualification incomplete');
+      }
+    } else {
+      if (item.disposition !== 'RETAINED_UNCHANGED' ||
+          item.unchangedIdentityVerified !== true ||
+          item.buildDefinitionUnchanged !== true) {
+        return reject(`Retained image verification incomplete: ${item.component}`);
+      }
+    }
+  }
+
+  result.coverageValidated = true;
+
+  for (const key of [
+    'securityQualification',
+    'targetedVulnerabilityVerification',
+    'candidateBoundFunctionalRegression',
+    'applicationRegression',
+    'integrationRegression',
+    'cleanupVerification'
+  ]) {
+    if (evidence[key] !== 'PASS') {
+      result.reasons.push(`${key}: not validated`);
+    }
+  }
+
+  if (result.reasons.length > 0) {
+    return result;
+  }
+
+  result.engineeringQualificationPassed = true;
+
+  for (const key of [
+    'currentScanVerified',
+    'fullUpgradeInputsPinned',
+    'repositorySnapshotVerified',
+    'durableAvailabilityVerified',
+    'materialBuildDefinitionVerified',
+    'sourcePatchVerified',
+    'attemptHistoryVerified',
+    'duplicatePRCheckPassed'
+  ]) {
+    if (evidence[key] !== true) {
+      result.reasons.push(`${key}: not verified`);
+    }
+  }
+
+  if (result.reasons.length === 0) {
+    result.decision = 'SCOPED_QUALIFICATION_READY_FOR_PR_REVIEW';
+    result.reasons.push(
+      'Controlled execution authorization remains mandatory'
+    );
+  }
+
+  return result;
+}
