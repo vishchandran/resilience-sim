@@ -172,7 +172,7 @@ JS
         "$TAG" \
         -ec '
             test "$(uname -m)" = aarch64
-            apk info -v "$1" | grep -Fx "$1-$2"
+            awk -v name="$1" -v version="$2" '\''BEGIN { RS=""; FS="\n"; matches=0 } { p=""; v=""; for (i=1; i<=NF; i++) { if ($i ~ /^P:/) p=substr($i,3); if ($i ~ /^V:/) v=substr($i,3); } if (p==name && v==version) matches++ } END { exit(matches==1 ? 0 : 1) }'\'' /lib/apk/db/installed
         ' sec004 "$PACKAGE" "$VERSION" \
         > "$OUTPUT/$component-package-validation.log" 2>&1
 

@@ -156,7 +156,7 @@ export function prepareLockedBuild({
       `    echo '${pkg.sha256}  /tmp/sec004-packages/${pkg.filename}' | sha256sum -c - \\`,
       `    && apk verify /tmp/sec004-packages/${pkg.filename} \\`,
       `    && apk add --no-network /tmp/sec004-packages/${pkg.filename} \\`,
-      `    && apk info -v ${pkg.name} | grep -Fx '${pkg.name}-${pkg.version}'`
+      `    && awk -v name='${pkg.name}' -v version='${pkg.version}' 'BEGIN { RS=""; FS="\\n"; matches=0 } { p=""; v=""; for (i=1; i<=NF; i++) { if ($i ~ /^P:/) p=substr($i,3); if ($i ~ /^V:/) v=substr($i,3); } if (p==name && v==version) matches++ } END { exit(matches==1 ? 0 : 1) }' /lib/apk/db/installed`
     ].join('\n');
 
     const candidate = original
