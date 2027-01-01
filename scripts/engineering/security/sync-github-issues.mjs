@@ -137,14 +137,24 @@ const snapshot = read(
   `${run}/database-snapshot.json`
 );
 
-const databaseAge =
+const databaseContentAge =
   Date.now() - Date.parse(snapshot.metadata.UpdatedAt);
+const localSnapshotAge =
+  Date.now() - Date.parse(snapshot.metadata.DownloadedAt);
+const providerDeadline = Date.parse(snapshot.metadata.NextUpdate);
 
-assert.ok(Number.isFinite(databaseAge));
-assert.ok(databaseAge >= -300000);
-assert.ok(databaseAge <= 86400000);
+assert.ok(Number.isFinite(databaseContentAge));
+assert.ok(Number.isFinite(localSnapshotAge));
+assert.ok(Number.isFinite(providerDeadline));
+assert.ok(databaseContentAge >= -300000);
+assert.ok(localSnapshotAge >= -300000);
+assert.ok(localSnapshotAge <= 86400000);
 
-console.log('PASS: Successful and recent execution evidence');
+if (Date.now() > providerDeadline) {
+  console.warn('WARNING: Provider database update deadline exceeded during issue reconciliation');
+}
+
+console.log('PASS: Successful execution evidence with recent local snapshot');
 
 const findings = [];
 

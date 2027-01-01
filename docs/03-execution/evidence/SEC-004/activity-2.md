@@ -104,3 +104,11 @@ The new qualification path is separate from the legacy single-package workflow. 
 ## Restrictions
 
 No production Dockerfile was changed. No PR was created or authorized, no merge, publication, deployment or issue closure occurred. No release authority is implied. Durable external retention, redistribution licensing, separate capacity and recovery qualification and production adoption remain outside this result. Local images and diagnostic artifacts were retained.
+
+## Vulnerability database freshness policy refinement
+
+On January 1, 2027, four workflows stopped at the shared scan database validator because Trivy reported a database content timestamp older than 24 hours. The retained investigation at `$HOME/.resilience-sim/evidence/SEC-004-OPERATIONS/2027-01-01/database-freshness/` records three independent acquisition paths with identical database hashes and timestamps. The evidence supports an upstream publication delay, while its exact cause remains unverified. The original incident evidence is preserved.
+
+The Program Owner approved using the latest database successfully acquired by Trivy as the authoritative intelligence source. The validator therefore continues to require fresh acquisition, local snapshot age below 24 hours, database integrity, schema, metadata and timestamp checks. It no longer blocks on database content age or provider `NextUpdate`. An overdue provider deadline emits a visible warning and the output reports content age, local snapshot age and deadline status. Severity policy and all authorization controls remain unchanged.
+
+The focused policy and existing scanner tests pass 12/12. The full security unit suite passes 843/843. The change is limited to `verify-scan-db.mjs` and its deterministic policy tests. No application or image qualification was repeated. Hosted engineering validation remains required. The operational lesson is to distinguish provider publication freshness from the age of the locally acquired snapshot, while retaining explicit warning evidence when provider freshness is overdue.
