@@ -128,7 +128,7 @@ test('generates only affected candidate definitions', t => {
     assert.ok(content.includes('apk add --no-network'));
     assert.ok(content.includes('USER 10001:10001'));
     assert.ok(content.includes('EXPOSE 8080'));
-    assert.ok(!content.includes('apk upgrade --no-cache'));
+    assert.ok(content.includes('apk upgrade --no-cache'));
     assert.ok(!content.includes('--allow-untrusted'));
 
     const original = fs.readFileSync(

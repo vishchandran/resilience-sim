@@ -161,9 +161,9 @@ export function prepareLockedBuild({
 
     const candidate = original
       .replace(bases[0][0], `FROM ${lock.baseImage}`)
-      .replace(upgrade, install);
+      .replace(upgrade, upgrade + '\n' + install);
 
-    assert.ok(!candidate.includes(upgrade));
+    assert.ok(candidate.includes(upgrade));
     assert.ok(!candidate.includes('--allow-untrusted'));
 
     candidates.push({
@@ -209,6 +209,7 @@ export function prepareLockedBuild({
     candidates: candidates.map(({ content, ...rest }) => rest),
     packageBytesVerified: true,
     offlinePackageInstallation: true,
+    fullUpgradeInputsPinned: false,
     runtimeQualificationRequired: true,
     repositorySnapshotVerified: false,
     durableAvailabilityVerified: false,
