@@ -122,3 +122,104 @@ export function selectRemediation(input) {
   result.reason = 'No compliant eligible candidate';
   return result;
 }
+
+export function routeRemediationPreparation(report, assessment) {
+  assert.equal(report.schema_version, 1);
+  assert.equal(assessment.schema_version, 1);
+  assert.equal(assessment.assessmentMode, 'OFFICIAL_ONLY');
+  assert.equal(typeof report.coverageComplete, 'boolean');
+  assert.ok(Array.isArray(assessment.assessments));
+  assert.ok(Array.isArray(report.plan.packageCandidates));
+  assert.ok(Array.isArray(report.plan.unresolved));
+
+  const result = {
+    schema_version: 1,
+    decision: 'HOLD_FOR_REVIEW',
+    candidates: [],
+    runtimeQualificationRequired: true,
+    executionAuthorized: false,
+    rebuildAuthorized: false,
+    prAuthorized: false,
+    mergeAuthorized: false,
+    publicationAuthorized: false,
+    deploymentAuthorized: false,
+    issueClosureAuthorized: false
+  };
+
+  if (!report.coverageComplete ||
+      report.plan.unresolved.length > 0) {
+    result.reason = 'INCOMPLETE_REMEDIATION_COVERAGE';
+    return result;
+  }
+
+  if (report.plan.decision === 'MONITOR') {
+    result.decision = 'MONITOR';
+    result.runtimeQualificationRequired = false;
+    return result;
+  }
+
+  if (report.plan.decision !==
+      'ASSESS_REMEDIATION_CANDIDATES') {
+    result.reason = 'NO_VERIFIED_CANDIDATE';
+    return result;
+  }
+
+  for (const candidate of report.plan.packageCandidates) {
+    const matches = assessment.assessments.filter(
+      item => item.id === candidate.baseId
+    );
+
+    assert.equal(matches.length, 1);
+
+    const record = matches[0];
+
+    assert.equal(record.status, 'OFFICIAL_IMAGE_ASSESSED');
+
+    const official = record.officialAssessment;
+
+    assert.equal(official.reference, candidate.baseReference);
+    assert.equal(official.platform, 'linux/arm64');
+    assert.match(official.imageIdentity, /^sha256:[a-f0-9]{64}$/);
+    assert.equal(official.packageModificationPerformed, false);
+    assert.ok(Array.isArray(official.findings));
+    assert.equal(official.findingCount, official.findings.length);
+
+    assert.equal(
+      official.publicationGate,
+      official.findingCount === 0 ? 'PASS' : 'BLOCKED'
+    );
+
+    const targetedFindings = official.findings.filter(
+      finding =>
+        finding.package === candidate.packageName &&
+        candidate.vulnerabilities.includes(finding.id)
+    );
+
+    let route = 'HOLD_FOR_REVIEW';
+
+    if (official.findingCount === 0) {
+      route = 'QUALIFY_OFFICIAL_IMAGE';
+    } else if (targetedFindings.length > 0) {
+      route = 'ASSESS_PACKAGE_REBUILD';
+    }
+
+    result.candidates.push({
+      baseId: candidate.baseId,
+      baseReference: candidate.baseReference,
+      components: candidate.components,
+      packageName: candidate.packageName,
+      packageVersion: candidate.packageVersion,
+      officialFindingCount: official.findingCount,
+      targetedFindingCount: targetedFindings.length,
+      route,
+      materialInputsVerified: false,
+      qualificationRequired: true
+    });
+  }
+
+  result.decision = result.candidates.length > 0
+    ? 'PREPARATION_ROUTED'
+    : 'HOLD_FOR_REVIEW';
+
+  return result;
+}

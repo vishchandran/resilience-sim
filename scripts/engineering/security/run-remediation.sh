@@ -239,7 +239,64 @@ if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "prepare" ]]; then
     "$RUN/operational-remediation-plan.json" \
     WORKFLOW_PLANNING
 
-  echo "Preparation plan retained for strategy verification"
+  echo "=== Assess affected official upstream images ==="
+
+  node "$SECURITY/assess-remediation.mjs" \
+    --official-only \
+    "$RUN/operational-remediation-plan.json" \
+    > "$RUN/official-assessment.log" 2>&1
+
+  cp "$EVIDENCE/official-image-assessment.json" "$RUN/"
+
+  node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
+  echo "=== Route operational remediation strategy ==="
+
+  node --input-type=module - "$RUN" "$SECURITY" <<'ROUTING_JS'
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import assert from "node:assert/strict";
+
+const [run, security] = process.argv.slice(2);
+
+const { routeRemediationPreparation } = await import(
+  pathToFileURL(path.resolve(
+    security, "select-remediation.mjs"
+  )).href
+);
+
+const read = name => JSON.parse(
+  fs.readFileSync(path.join(run, name), "utf8")
+);
+
+const result = routeRemediationPreparation(
+  read("operational-remediation-plan.json"),
+  read("official-image-assessment.json")
+);
+
+for (const key of [
+  "executionAuthorized",
+  "rebuildAuthorized",
+  "prAuthorized",
+  "mergeAuthorized",
+  "publicationAuthorized",
+  "deploymentAuthorized",
+  "issueClosureAuthorized"
+]) {
+  assert.equal(result[key], false, key);
+}
+
+fs.writeFileSync(
+  path.join(run, "remediation-strategy.json"),
+  JSON.stringify(result, null, 2) + "\n",
+  { flag: "wx" }
+);
+
+console.log(JSON.stringify(result, null, 2));
+ROUTING_JS
+
+  echo "Preparation strategy retained for qualification"
   echo "Runtime builds: ZERO"
   echo "PR authorization: FALSE"
   echo "Evidence: $RUN"
