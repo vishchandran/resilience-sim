@@ -494,6 +494,53 @@ CANDIDATE_JS
       infra/build/postgresql \
       > "$RUN/postgresql-regression-build.log" 2>&1
 
+    echo "=== Scan PostgreSQL regression dependency ==="
+
+    mkdir -p "$RUN/regression-dependencies"
+
+    POSTGRES_ID=$(docker image inspect "$POSTGRES_TAG" \
+      --format '{{.Id}}')
+
+    test "$(docker image inspect "$POSTGRES_ID" \
+      --format '{{.Id}} {{.Os}}/{{.Architecture}}')" \
+      = "$POSTGRES_ID linux/arm64"
+
+    node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
+    POSTGRES_GATE=0
+
+    bash "$SECURITY/release-gate.sh" \
+      "$POSTGRES_ID" \
+      "$RUN/regression-dependencies/postgresql.json" \
+      > "$RUN/regression-dependencies/postgresql-scan.log" 2>&1 \
+      || POSTGRES_GATE=$?
+
+    node --input-type=module - \
+      "$RUN/regression-dependencies/postgresql.json" \
+      "$POSTGRES_ID" "$POSTGRES_GATE" <<'POSTGRES_SCAN_JS'
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const [file, identity, gate] = process.argv.slice(2);
+const report = JSON.parse(fs.readFileSync(file, "utf8"));
+
+assert.equal(report.SchemaVersion, 2);
+assert.equal(report.Metadata?.ImageID, identity);
+assert.ok(Array.isArray(report.Results));
+
+const findings = report.Results.reduce(
+  (total, item) => total + (item.Vulnerabilities || []).length,
+  0
+);
+
+assert.equal(Number(gate), findings ? 1 : 0);
+assert.equal(findings, 0, "PostgreSQL security qualification failed");
+
+console.log("PASS: PostgreSQL regression dependency security scan");
+POSTGRES_SCAN_JS
+
+    node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
     SEC004_PYTHON_CANDIDATE="$PYTHON_CANDIDATE" \
     POSTGRES_VALIDATION_IMAGE="$POSTGRES_TAG" \
       bash "$SECURITY/run-functional-regression.sh" \
