@@ -60,7 +60,7 @@ cleanup() {
     result=1
   fi
 
-  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" != "prepare" ]]; then
+  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" == "legacy" ]]; then
     node --input-type=module - "$RUN" <<'JS'
 import fs from 'node:fs';
 
@@ -95,11 +95,11 @@ JS
     fi
   fi
 
-  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" != "prepare" ]]; then
+  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" == "legacy" ]]; then
     node "$SECURITY/reconcile-rebuild-completion.mjs" "$RUN" || result=1
   fi
 
-  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" != "prepare" ]]; then
+  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" == "legacy" ]]; then
     node --input-type=module - "$RUN" <<'JS'
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -141,6 +141,50 @@ JS
 
   rm -f "$LOCK/owner" || result=1
   rmdir "$LOCK" || result=1
+
+  if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "qualify" &&
+        "$result" -eq 0 ]]; then
+
+    node --input-type=module - "$RUN" <<'QUALIFICATION_CLEANUP_JS'
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const directory = process.argv[2];
+
+const file = path.join(
+  directory, 'locked-build/build-execution.json'
+);
+
+const record = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+assert.equal(record.buildExecution, 'PASS');
+assert.equal(record.cleanupVerification, 'PENDING');
+
+for (const key of [
+  'prAuthorized',
+  'mergeAuthorized',
+  'publicationAuthorized',
+  'deploymentAuthorized',
+  'issueClosureAuthorized'
+]) {
+  assert.equal(record[key], false, key);
+}
+
+record.cleanupVerification = 'PASS';
+
+fs.writeFileSync(
+  file,
+  JSON.stringify(record, null, 2) + '\n'
+);
+
+console.log('PASS: Qualification cleanup completed');
+QUALIFICATION_CLEANUP_JS
+
+    if [[ "$?" -ne 0 ]]; then
+      result=1
+    fi
+  fi
 
   if [[ "$result" -ne 0 ]]; then
     rm -f "$RUN/execution-completion.json"
@@ -196,6 +240,10 @@ case "${SEC004_OPERATIONAL_MODE:-legacy}" in
   prepare)
     echo "Preparation-only execution; runtime builds prohibited"
     ;;
+  qualify)
+    echo "Explicit engineering qualification mode"
+    echo "Repository writes and publication prohibited"
+    ;;
   controlled)
     echo "HOLD: Operational execution authorization not integrated"
     echo "No assessment or runtime builds permitted in controlled mode"
@@ -228,7 +276,7 @@ cp "$EVIDENCE/patch-discovery.json" "$RUN/"
 
 echo "PASS: Patch discovery"
 
-if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "prepare" ]]; then
+if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "prepare" || "${SEC004_OPERATIONAL_MODE:-legacy}" == "qualify" ]]; then
   echo "=== Preparation-only published image assessment ==="
 
   bash "$SECURITY/scan-published.sh" "$RUN/published"
@@ -368,6 +416,27 @@ PACKAGE_JS
       exit 78
       ;;
   esac
+
+  if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "qualify" ]]; then
+    if [[ "$PACKAGE_ROUTE" != "PREPARE" ||
+          ! -s "$RUN/package-preparation/package-lock.json" ]]; then
+      echo "HOLD: No verified package candidate available for qualification"
+      exit 78
+    fi
+
+    echo "=== Execute affected-image engineering builds ==="
+
+    bash "$SECURITY/build-locked-candidates.sh" \
+      "$RUN/package-preparation" \
+      "$RUN/locked-build" \
+      "$RUN_ID"
+
+    echo "PASS: Affected-image builds and smoke validation"
+    echo "Full runtime qualification: PENDING"
+    echo "PR authorization: FALSE"
+    echo "Evidence: $RUN"
+    exit 0
+  fi
 
   echo "Preparation strategy retained for qualification"
   echo "Runtime builds: ZERO"

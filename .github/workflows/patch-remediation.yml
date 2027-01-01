@@ -10,6 +10,11 @@ on:
         required: false
         type: boolean
         default: false
+      qualification_builds:
+        description: "Build affected images during feature-branch acceptance"
+        required: false
+        type: boolean
+        default: false
   workflow_run:
     workflows:
       - Published Image Vulnerability Monitoring
@@ -59,9 +64,9 @@ jobs:
       - name: Execute security regression
         run: node --test tests/unit/security/*.test.mjs
 
-      - name: Execute preparation-only lifecycle
+      - name: Execute isolated engineering acceptance
         env:
-          SEC004_OPERATIONAL_MODE: prepare
+          SEC004_OPERATIONAL_MODE: ${{ inputs.qualification_builds && 'qualify' || 'prepare' }}
           SEC004_PACKAGE_REPOSITORY: https://dl-cdn.alpinelinux.org/alpine/v3.25/main
         run: |
           set -euo pipefail
@@ -80,8 +85,39 @@ jobs:
           test ! -e "$RUN/regression"
           test ! -e security-reports/.remediation-lock
 
-          echo "PASS: Preparation-only acceptance"
-          echo "Runtime qualification: NOT PERFORMED"
+          if [[ "$SEC004_OPERATIONAL_MODE" == "qualify" ]]; then
+            test -s "$RUN/locked-build/build-execution.json"
+
+            jq -e '
+              .buildExecution == "PASS" and
+              .cleanupVerification == "PASS" and
+              (.images | length) > 0 and
+              .prAuthorized == false and
+              .mergeAuthorized == false and
+              .publicationAuthorized == false and
+              .deploymentAuthorized == false and
+              .issueClosureAuthorized == false
+            ' "$RUN/locked-build/build-execution.json"
+
+            while IFS= read -r tag; do
+              if docker image inspect "$tag" >/dev/null 2>&1; then
+                echo "ERROR: Temporary image retained: $tag"
+                exit 1
+              fi
+            done < <(
+              jq -r '.images[].tag' \
+                "$RUN/locked-build/build-execution.json"
+            )
+
+            echo "PASS: Hosted affected-image build acceptance"
+            echo "PASS: Temporary image cleanup independently checked"
+            echo "Full runtime qualification: PENDING"
+          else
+            test ! -e "$RUN/locked-build"
+            echo "PASS: Preparation-only acceptance"
+            echo "Runtime qualification: NOT PERFORMED"
+          fi
+
           echo "Repository writes: DISABLED"
 
       - name: Retain preparation evidence
