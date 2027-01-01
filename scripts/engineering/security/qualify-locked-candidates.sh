@@ -131,7 +131,7 @@ do
 
     node --input-type=module - \
         "$PUBLISHED/$component.json" \
-        "${BASELINE_ID%% *}" <<'JS'
+        "${BASELINE_ID%% *}" "$OUTPUT/$component-baseline-proof.json" <<'JS'
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -139,7 +139,9 @@ const report = JSON.parse(
   fs.readFileSync(process.argv[2])
 );
 
-assert.equal(report.Metadata.ImageID, process.argv[3]);
+import { localProof } from './scripts/engineering/security/local-scan-identity.mjs';
+const proof = localProof(process.argv[3], report.Metadata.ImageID);
+if (proof) fs.writeFileSync(process.argv[4], JSON.stringify(proof), {flag:'wx'});
 JS
 
     cp "$PUBLISHED/$component.json" \
@@ -174,7 +176,9 @@ const report = JSON.parse(fs.readFileSync(file));
 
 assert.equal(report.SchemaVersion, 2);
 assert.equal(report.ArtifactType, 'container_image');
-assert.equal(report.Metadata.ImageID, identity);
+import { localProof } from './scripts/engineering/security/local-scan-identity.mjs';
+const proof = localProof(identity, report.Metadata.ImageID);
+if (proof) fs.writeFileSync(file+'.proof', JSON.stringify(proof), {flag:'wx'});
 assert.ok(Array.isArray(report.Results));
 assert.ok(report.Results.length > 0);
 

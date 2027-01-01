@@ -1,3 +1,4 @@
+import { checkScan } from './local-scan-identity.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -75,11 +76,14 @@ const results = build.images.map(image => {
     /^sha256:[a-f0-9]{64}$/
   );
 
-  assert.equal(candidate.Metadata.ImageID, image.identity);
+  const proofFile = path.join(output, component+'-candidate.json.proof');
+  const proof = fs.existsSync(proofFile) ? read(proofFile) : undefined;
+  checkScan(image.identity, candidate.Metadata.ImageID, proof);
 
   return {
     ...compare(component, baseline, candidate),
     baselineIdentity: baseline.Metadata.ImageID,
+    candidateProof: proof,
     candidateIdentity: image.identity,
     identityType: 'local-image-id'
   };

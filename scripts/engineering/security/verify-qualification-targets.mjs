@@ -1,3 +1,4 @@
+import { checkScan } from './local-scan-identity.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -84,8 +85,6 @@ export function verifyTargets(plan, lock, build, scans, security) {
 
     assert.ok(image);
 
-    assert.equal(rebuilt.Metadata.ImageID, image.identity);
-
     actualIdentities.push(baseline.Metadata.ImageID);
 
     const comparison = compare(component, baseline, rebuilt);
@@ -95,6 +94,7 @@ export function verifyTargets(plan, lock, build, scans, security) {
     );
 
     assert.ok(recorded);
+    checkScan(image.identity, rebuilt.Metadata.ImageID, recorded.candidateProof);
 
     for (const [key, value] of Object.entries(comparison)) {
       assert.equal(recorded[key], value, key);
