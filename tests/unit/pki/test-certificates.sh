@@ -84,7 +84,7 @@ do
 done <<< "$IDENTITIES"
 
 EXPECTED_IDENTITIES="$(printf '%s\n' "$IDENTITIES" | awk 'NF {n++} END {print n+0}')"
-test "$EXPECTED_IDENTITIES" -eq 7
+test "$EXPECTED_IDENTITIES" -eq 9
 
 ROOT_CA="$PKI/trust/root-ca.crt"
 ISSUER="$PKI/trust/issuing-ca.crt"
@@ -191,7 +191,7 @@ test "$(sort -u "$WORK/key-hashes.txt" | wc -l | tr -d ' ')" = "$EXPECTED_IDENTI
 
 test "$(sort -u "$WORK/serials.txt" | wc -l | tr -d ' ')" = "$((EXPECTED_IDENTITIES + 2))"
 
-pass PKI-07 "Seven unique instance keys and nine unique serials"
+pass PKI-07 "Nine unique instance keys and eleven unique serials"
 
 python3 - "$PKI" "$EXPECTED_IDENTITIES" <<'PY'
 import pathlib
