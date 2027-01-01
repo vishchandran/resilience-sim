@@ -111,7 +111,37 @@ jobs:
 
             echo "PASS: Hosted affected-image build acceptance"
             echo "PASS: Temporary image cleanup independently checked"
-            echo "Full runtime qualification: PENDING"
+            test -s "$RUN/locked-security/security-qualification.json"
+            test -s "$RUN/locked-security/target-verification.json"
+            test -s "$RUN/locked-functional/functional-qualification.json"
+            test -s "$RUN/application-functional.log"
+
+            jq -e '
+              .securityQualification == "PASS" and
+              .targetedVulnerabilityVerification == "PASS" and
+              .prAuthorized == false and
+              .publicationAuthorized == false
+            ' "$RUN/locked-security/target-verification.json"
+
+            jq -e '
+              .candidateBoundSQLiteRegression == "PASS" and
+              .prAuthorized == false and
+              .publicationAuthorized == false
+            ' "$RUN/locked-functional/functional-qualification.json"
+
+            for marker in \
+              "PASS: Reference service functional regression" \
+              "PASS: PostgreSQL functional regression — 10/10" \
+              "PASS: All 17 CIAM integration scenarios completed" \
+              "PASS: All 12 gateway interoperability scenarios" \
+              "PASS: Managed PostgreSQL application regression" \
+              "PASS: Regression application image cleanup"
+            do
+              grep -Fq "$marker" "$RUN/application-functional.log"
+            done
+
+            echo "PASS: Scoped hosted security and functional qualification"
+            echo "Enterprise capacity and recovery qualification: PENDING"
           else
             test ! -e "$RUN/locked-build"
             echo "PASS: Preparation-only acceptance"

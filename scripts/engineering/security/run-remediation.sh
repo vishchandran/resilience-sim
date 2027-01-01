@@ -432,7 +432,79 @@ PACKAGE_JS
       "$RUN_ID"
 
     echo "PASS: Affected-image builds and smoke validation"
-    echo "Full runtime qualification: PENDING"
+
+    echo "=== Execute candidate security qualification ==="
+
+    bash "$SECURITY/qualify-locked-candidates.sh" \
+      "$RUN/locked-build" \
+      "$RUN/published" \
+      "$RUN/locked-security"
+
+    echo "PASS: Candidate security qualification"
+
+    echo "=== Verify targeted vulnerability resolution ==="
+
+    node "$SECURITY/verify-qualification-targets.mjs" \
+      "$RUN/operational-remediation-plan.json" \
+      "$RUN/package-preparation/package-lock.json" \
+      "$RUN/locked-build/build-execution.json" \
+      "$RUN/locked-security"
+
+    echo "PASS: Targeted vulnerability verification"
+
+    echo "=== Execute candidate-bound functional regression ==="
+
+    bash "$SECURITY/qualify-locked-functional.sh" \
+      "$RUN/locked-build/build-execution.json" \
+      "$RUN/locked-security/target-verification.json" \
+      "$RUN/locked-functional"
+
+    echo "PASS: Candidate-bound SQLite functional regression"
+    echo "=== Execute existing application regression ==="
+
+    PYTHON_CANDIDATE=$(node --input-type=module - \
+      "$RUN/locked-build/build-execution.json" <<'CANDIDATE_JS'
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const build = JSON.parse(fs.readFileSync(process.argv[2]));
+const images = build.images.filter(
+  item => item.component === 'python-runtime'
+);
+
+assert.equal(images.length, 1);
+assert.match(images[0].identity, /^sha256:[a-f0-9]{64}$/);
+console.log(images[0].identity);
+CANDIDATE_JS
+    )
+
+    echo "=== Materialize PostgreSQL regression dependency ==="
+
+    POSTGRES_TAG="resilience-sim/postgresql:$RUN_ID-baseline"
+
+    if docker image inspect "$POSTGRES_TAG" >/dev/null 2>&1; then
+      echo "BLOCKED: Regression dependency tag already exists"
+      exit 76
+    fi
+
+    docker buildx build \
+      --platform linux/arm64 \
+      --load \
+      --tag "$POSTGRES_TAG" \
+      infra/build/postgresql \
+      > "$RUN/postgresql-regression-build.log" 2>&1
+
+    SEC004_PYTHON_CANDIDATE="$PYTHON_CANDIDATE" \
+    POSTGRES_VALIDATION_IMAGE="$POSTGRES_TAG" \
+      bash "$SECURITY/run-functional-regression.sh" \
+        "$ROOT" "$RUN/application-functional.log"
+
+    echo "PASS: Existing application regression"
+
+    node "$SECURITY/verify-scan-db.mjs" "$CACHE"
+
+    echo "Scoped functional qualification completed"
+    echo "Enterprise capacity and recovery qualification: PENDING"
     echo "PR authorization: FALSE"
     echo "Evidence: $RUN"
     exit 0
