@@ -296,6 +296,79 @@ fs.writeFileSync(
 console.log(JSON.stringify(result, null, 2));
 ROUTING_JS
 
+  echo "=== Determine package preparation eligibility ==="
+
+  PACKAGE_ROUTE=$(node --input-type=module - "$RUN" <<'PACKAGE_JS'
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+
+const run = process.argv[2];
+
+const read = name => JSON.parse(
+  fs.readFileSync(path.join(run, name), "utf8")
+);
+
+const strategy = read("remediation-strategy.json");
+const plan = read("operational-remediation-plan.json");
+
+assert.equal(strategy.schema_version, 1);
+assert.equal(strategy.rebuildAuthorized, false);
+assert.equal(strategy.prAuthorized, false);
+assert.equal(strategy.publicationAuthorized, false);
+
+let route = "SKIP";
+
+if (strategy.decision === "PREPARATION_ROUTED") {
+  const candidates = strategy.candidates;
+
+  if (candidates.some(item =>
+      item.route === "ASSESS_PACKAGE_REBUILD")) {
+
+    if (candidates.length !== 1 ||
+        plan.plan.packageCandidates.length !== 1 ||
+        plan.coverageComplete !== true ||
+        plan.plan.unresolved.length !== 0) {
+      route = "HOLD";
+    } else {
+      route = "PREPARE";
+    }
+  }
+}
+
+console.log(route);
+PACKAGE_JS
+  )
+
+  case "$PACKAGE_ROUTE" in
+    PREPARE)
+      echo "Package preparation required"
+
+      PACKAGE_REPOSITORY="${SEC004_PACKAGE_REPOSITORY:-}"
+
+      if [[ -z "$PACKAGE_REPOSITORY" ]]; then
+        echo "HOLD: Verified package repository not configured"
+      else
+        bash "$SECURITY/prepare-package-remediation.sh" \
+          "$RUN/operational-remediation-plan.json" \
+          "$PACKAGE_REPOSITORY" \
+          "$RUN/package-preparation"
+
+        echo "PASS: Package preparation completed"
+      fi
+      ;;
+    SKIP)
+      echo "Package preparation not required"
+      ;;
+    HOLD)
+      echo "HOLD: Package candidate scope requires review"
+      ;;
+    *)
+      echo "ERROR: Invalid package preparation route"
+      exit 78
+      ;;
+  esac
+
   echo "Preparation strategy retained for qualification"
   echo "Runtime builds: ZERO"
   echo "PR authorization: FALSE"
