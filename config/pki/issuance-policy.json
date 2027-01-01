@@ -50,6 +50,18 @@
       "service": "customer-ui",
       "region": "ca",
       "usage": "serverAuth"
+    },
+    {
+      "id": "compliance-01.ca.dev.resilience.internal",
+      "service": "compliance",
+      "region": "ca",
+      "usage": "serverAuth,clientAuth"
+    },
+    {
+      "id": "wire-01.ca.dev.resilience.internal",
+      "service": "wire",
+      "region": "ca",
+      "usage": "clientAuth"
     }
   ]
 }
