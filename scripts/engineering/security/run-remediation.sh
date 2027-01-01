@@ -60,7 +60,7 @@ cleanup() {
     result=1
   fi
 
-  if [[ "$result" -eq 0 ]]; then
+  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" != "prepare" ]]; then
     node --input-type=module - "$RUN" <<'JS'
 import fs from 'node:fs';
 
@@ -95,7 +95,11 @@ JS
     fi
   fi
 
-  if [[ "$result" -eq 0 ]]; then
+  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" != "prepare" ]]; then
+    node "$SECURITY/reconcile-rebuild-completion.mjs" "$RUN" || result=1
+  fi
+
+  if [[ "$result" -eq 0 && "${SEC004_OPERATIONAL_MODE:-legacy}" != "prepare" ]]; then
     node --input-type=module - "$RUN" <<'JS'
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -183,6 +187,26 @@ CACHE=$(mktemp -d "${TMPDIR:-/tmp}/sec004-db.XXXXXX")
 
 echo "=== SEC-004 remediation execution: $RUN_ID ==="
 
+echo "=== Operational automation activation boundary ==="
+
+case "${SEC004_OPERATIONAL_MODE:-legacy}" in
+  legacy)
+    echo "Existing approved remediation lifecycle retained"
+    ;;
+  prepare)
+    echo "Preparation-only execution; runtime builds prohibited"
+    ;;
+  controlled)
+    echo "HOLD: Operational execution authorization not integrated"
+    echo "No assessment or runtime builds permitted in controlled mode"
+    exit 78
+    ;;
+  *)
+    echo "BLOCKED: Invalid SEC004 operational execution mode"
+    exit 78
+    ;;
+esac
+
 echo "=== Stage 1: Initialize vulnerability database ==="
 
 bash "$SECURITY/prepare-scan-db.sh" "$CACHE" \
@@ -203,6 +227,24 @@ node "$SECURITY/discover-patches.mjs" \
 cp "$EVIDENCE/patch-discovery.json" "$RUN/"
 
 echo "PASS: Patch discovery"
+
+if [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "prepare" ]]; then
+  echo "=== Preparation-only published image assessment ==="
+
+  bash "$SECURITY/scan-published.sh" "$RUN/published"
+
+  node "$SECURITY/report-operational-remediation.mjs" \
+    "$RUN/patch-discovery.json" \
+    "$RUN/published" \
+    "$RUN/operational-remediation-plan.json" \
+    WORKFLOW_PLANNING
+
+  echo "Preparation plan retained for strategy verification"
+  echo "Runtime builds: ZERO"
+  echo "PR authorization: FALSE"
+  echo "Evidence: $RUN"
+  exit 0
+fi
 
 echo "=== Stage 3: Assess candidate images ==="
 
@@ -239,6 +281,16 @@ echo "=== Scan published immutable images ==="
 
 bash "$SECURITY/scan-published.sh" "$RUN/published"
 
+echo "=== Operational remediation planning ==="
+
+node "$SECURITY/report-operational-remediation.mjs" \
+  "$RUN/patch-discovery.json" \
+  "$RUN/published" \
+  "$RUN/operational-remediation-plan.json" \
+  WORKFLOW_PLANNING
+
+echo "Operational plan retained for controlled review"
+
 echo "=== Stage 6: Isolated build workspace ==="
 
 WORKTREE=$(mktemp -d "${TMPDIR:-/tmp}/sec004-build.XXXXXX")
@@ -248,32 +300,88 @@ git worktree add --detach "$WORKTREE" HEAD
 
 mkdir -p "$RUN/regression"
 
+reuse_unchanged_candidate() {
+  local component="$1"
+  local variant="$2"
+
+  [[ "$variant" == "candidate" ]] || return 1
+
+  # Dockerfile equality alone cannot establish package identity.
+  # Preserve legacy regression until verified material-input
+  # reuse is integrated into the controlled execution path.
+  [[ "${SEC004_OPERATIONAL_MODE:-legacy}" == "controlled" ]] || return 1
+
+  local decision
+  decision=$(node --input-type=module - \
+    "$RUN/affected-build-plan.json" "$component" <<'JS'
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const plan = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const component = process.argv[3];
+assert.equal(plan.schema_version, 1);
+assert.equal(plan.platform, "linux/arm64");
+const rebuild = plan.rebuild.includes(component);
+const retain = plan.retain.includes(component);
+assert.notEqual(rebuild, retain);
+console.log(retain ? "REUSE" : "BUILD");
+JS
+  ) || exit 76
+
+  [[ "$decision" == "REUSE" ]] || return 1
+
+  local baseline="resilience-sim/$component:$RUN_ID-baseline"
+  local candidate="resilience-sim/$component:$RUN_ID-candidate"
+  local identity
+
+  identity=$(docker image inspect "$baseline" \
+    --format '{{.Id}} {{.Os}}/{{.Architecture}}') || exit 76
+
+  [[ "$identity" == sha256:*" linux/arm64" ]] || exit 76
+
+  docker tag "$baseline" "$candidate" || exit 76
+
+  [[ "$(docker image inspect "$candidate" \
+    --format '{{.Id}} {{.Os}}/{{.Architecture}}')" == "$identity" ]] \
+    || exit 76
+
+  printf "REUSED_UNCHANGED_BASELINE %s\n" "$identity" \
+    > "$RUN/regression/$component-candidate-build.log" || exit 76
+
+  echo "Reused unchanged baseline: $component"
+  return 0
+}
+
 build_images() {
   local variant="$1"
 
-  echo "Building reference service: $variant"
+  if ! reuse_unchanged_candidate "reference-service" "$variant"; then
+    echo "Building reference service: $variant"
 
-  docker buildx build \
-    --no-cache \
-    --platform linux/arm64 \
-    --file infra/build/python/Dockerfile \
-    --build-context bootstrap=infra/build/python/dependencies \
-    --tag "resilience-sim/reference-service:$RUN_ID-$variant" \
-    --load services/reference-service \
-    > "$RUN/regression/reference-service-$variant-build.log" 2>&1
+    docker buildx build \
+      --no-cache \
+      --platform linux/arm64 \
+      --file infra/build/python/Dockerfile \
+      --build-context bootstrap=infra/build/python/dependencies \
+      --tag "resilience-sim/reference-service:$RUN_ID-$variant" \
+      --load services/reference-service \
+      > "$RUN/regression/reference-service-$variant-build.log" 2>&1
+  fi
 
   bash scripts/engineering/validate-image.sh \
     "resilience-sim/reference-service:$RUN_ID-$variant"
 
-  echo "Building Python runtime: $variant"
+  if ! reuse_unchanged_candidate "python-runtime" "$variant"; then
+    echo "Building Python runtime: $variant"
 
-  docker buildx build \
-    --no-cache \
-    --platform linux/arm64 \
-    --load \
-    -t "resilience-sim/python-runtime:$RUN_ID-$variant" \
-    infra/build/python-runtime \
-    > "$RUN/regression/python-runtime-$variant-build.log" 2>&1
+    docker buildx build \
+      --no-cache \
+      --platform linux/arm64 \
+      --load \
+      -t "resilience-sim/python-runtime:$RUN_ID-$variant" \
+      infra/build/python-runtime \
+      > "$RUN/regression/python-runtime-$variant-build.log" 2>&1
+  fi
 
   docker run --rm \
     --network none \
@@ -284,15 +392,17 @@ build_images() {
     "resilience-sim/python-runtime:$RUN_ID-$variant" \
     -c 'import platform; assert platform.machine() == "aarch64"; print("PASS: Python runtime execution")'
 
-  echo "Building validation probe: $variant"
+  if ! reuse_unchanged_candidate "validation-probe" "$variant"; then
+    echo "Building validation probe: $variant"
 
-  docker buildx build \
-    --no-cache \
-    --platform linux/arm64 \
-    --load \
-    -t "resilience-sim/validation-probe:$RUN_ID-$variant" \
-    infra/build/validation \
-    > "$RUN/regression/validation-probe-$variant-build.log" 2>&1
+    docker buildx build \
+      --no-cache \
+      --platform linux/arm64 \
+      --load \
+      -t "resilience-sim/validation-probe:$RUN_ID-$variant" \
+      infra/build/validation \
+      > "$RUN/regression/validation-probe-$variant-build.log" 2>&1
+  fi
 
   docker run --rm \
     --network none \
@@ -303,15 +413,17 @@ build_images() {
     "resilience-sim/validation-probe:$RUN_ID-$variant" \
     -ec 'test "$(uname -m)" = aarch64; echo "PASS: Validation probe execution"'
 
-  echo "Building managed PostgreSQL: $variant"
+  if ! reuse_unchanged_candidate "postgresql" "$variant"; then
+    echo "Building managed PostgreSQL: $variant"
 
-  docker buildx build \
-    --no-cache \
-    --platform linux/arm64 \
-    --load \
-    -t "resilience-sim/postgresql:$RUN_ID-$variant" \
-    infra/build/postgresql \
-    > "$RUN/regression/postgresql-$variant-build.log" 2>&1
+    docker buildx build \
+      --no-cache \
+      --platform linux/arm64 \
+      --load \
+      -t "resilience-sim/postgresql:$RUN_ID-$variant" \
+      infra/build/postgresql \
+      > "$RUN/regression/postgresql-$variant-build.log" 2>&1
+  fi
 
   test "$(docker image inspect \
     "resilience-sim/postgresql:$RUN_ID-$variant" \
@@ -437,6 +549,59 @@ for (const proposal of report.proposals) {
 JS
 
 node scripts/engineering/validation/base-images.mjs
+
+echo "=== Determine affected candidate build scope ==="
+
+node --input-type=module - "$RUN" "$ROOT" <<'JS'
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+
+const run = process.argv[2];
+const root = process.argv[3];
+
+const { planAffectedBuilds } = await import(
+  pathToFileURL(path.join(root,
+    "scripts/engineering/security/plan-affected-builds.mjs")).href
+);
+
+const mapping = {
+  "infra/build/python/Dockerfile": "reference-service",
+  "infra/build/python-runtime/Dockerfile": "python-runtime",
+  "infra/build/validation/Dockerfile": "validation-probe",
+  "infra/build/postgresql/Dockerfile": "postgresql"
+};
+
+const affected = new Set();
+
+for (const [file, component] of Object.entries(mapping)) {
+  const baseline = fs.readFileSync(path.join(root, file));
+  const candidate = fs.readFileSync(file);
+  if (!baseline.equals(candidate)) affected.add(component);
+}
+
+const plan = planAffectedBuilds({
+  schema_version: 1,
+  platform: "linux/arm64",
+  components: Object.values(mapping).map(name => ({
+    name,
+    buildDependencies: [],
+    regressionChecks: ["full-functional-regression"]
+  })),
+  affected: [...affected]
+});
+
+assert.equal(plan.executionAuthorized, false);
+assert.equal(plan.publicationAuthorized, false);
+
+fs.writeFileSync(
+  path.join(run, "affected-build-plan.json"),
+  JSON.stringify(plan, null, 2) + "\n"
+);
+
+console.log(JSON.stringify(plan, null, 2));
+JS
 
 echo "=== Stage 9: Build and scan candidate images ==="
 

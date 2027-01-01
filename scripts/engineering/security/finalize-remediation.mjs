@@ -1,3 +1,4 @@
+import { assessRebuildQualification } from './assess-rebuild-qualification.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -128,12 +129,54 @@ for (const variant of ['baseline', 'candidate']) {
 evidence.functionalRegression = 'PASS';
 evidence.fullFunctionalRegressionRequired = false;
 
+const rebuildQualification =
+  lifecycle.decision === 'PROPOSE_REBUILD'
+    ? assessRebuildQualification({
+        schema_version: 1,
+        decision: lifecycle.decision,
+        comparisons: lifecycle.results.map(record => {
+          const comparison =
+            record.overall ??
+            record.publishedToCandidate ??
+            record.publishedToRemediation;
+
+          if (!comparison) {
+            throw new Error('Missing overall rebuild comparison');
+          }
+
+          return {
+            component:
+              record.component ?? record.id ?? record.image,
+            baseline: comparison.baseline,
+            candidate: comparison.candidate,
+            resolved: comparison.resolved,
+            introduced: comparison.introduced,
+            publicationGate: comparison.publicationGate
+          };
+        }),
+        validations: evidence.validations ?? evidence,
+        fullFunctionalRegressionRequired:
+          evidence.fullFunctionalRegressionRequired
+      })
+    : null;
+
+if (rebuildQualification) {
+  evidence.rebuildQualification = rebuildQualification;
+  console.log(
+    'SEC-004 rebuild qualification: ' +
+    JSON.stringify(rebuildQualification)
+  );
+}
+
 write('eligibility-evidence.json', evidence);
+
 
 const eligibility = lifecycle.decision === 'PROPOSE_REBUILD'
   ? {
       schema_version: 1,
-      decision: 'REBUILD_REVIEW_REQUIRED',
+      decision: rebuildQualification?.qualificationPassed === true
+        ? 'REBUILD_QUALIFIED_PENDING_PATCH_VERIFICATION'
+        : 'REBUILD_REVIEW_REQUIRED',
       reasons: [
         'Existing configuration provides security improvement'
       ],
