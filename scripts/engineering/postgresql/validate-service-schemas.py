@@ -18,8 +18,8 @@ SERVICES = {
     "gmt": 5,
     "wire": 6,
     "compliance": 4,
-    "fraud-risk": 5,
-    "fx-pricing": 5,
+    "fraud-risk": 7,
+    "fx-pricing": 6,
     "reconciliation": 5,
     "gmt-network": 4,
     "wire-network": 6

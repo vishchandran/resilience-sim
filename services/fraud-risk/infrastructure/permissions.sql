@@ -14,4 +14,8 @@ GRANT SELECT, INSERT ON public.inbox_events TO fraud_risk_app;
 GRANT SELECT, INSERT, UPDATE ON public.risk_profiles TO fraud_risk_app;
 GRANT SELECT, INSERT ON public.outbox_events TO fraud_risk_app;
 GRANT UPDATE (published_at, attempt_count) ON public.outbox_events TO fraud_risk_app;
+GRANT SELECT, INSERT ON TABLE compliance_evidence TO fraud_risk_app;
+
+GRANT SELECT, INSERT ON TABLE risk_event_receipts TO fraud_risk_app;
+
 COMMIT;

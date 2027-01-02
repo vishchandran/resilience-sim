@@ -405,6 +405,37 @@ jobs:
             "$RUNNER_TEMP/gateway-venv/bin/python" \
             -m pytest tests/unit/gateway -q
 
+
+      - name: Execute isolated screening and FX unit tests
+        if: steps.impact.outputs.scope == 'full'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for SERVICE in compliance fraud-risk fx-pricing
+          do
+            echo "=== Unit tests: $SERVICE ==="
+
+            python -m venv "$RUNNER_TEMP/$SERVICE-venv"
+            PY="$RUNNER_TEMP/$SERVICE-venv/bin/python"
+
+            "$PY" -m pip --isolated install \
+              --index-url https://pypi.org/simple \
+              --require-hashes --only-binary=:all: \
+              -r infra/build/python/dependencies/requirements.txt
+
+            "$PY" -m pip --isolated install \
+              --index-url https://pypi.org/simple \
+              --require-hashes --only-binary=:all: \
+              -r "services/$SERVICE/requirements.txt" \
+              -r tests/dependencies/requirements.txt
+
+            "$PY" -m pip check
+
+            PYTHONPATH="services/$SERVICE" \
+              "$PY" -m pytest "tests/unit/$SERVICE" -q
+          done
+
   source-security:
     name: Source Security
     runs-on: ubuntu-latest
