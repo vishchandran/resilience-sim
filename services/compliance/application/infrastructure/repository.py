@@ -162,6 +162,7 @@ def screen_and_record(connection, request, facts):
                 return _replay(existing, fingerprint, evidence_fingerprint)
 
             payload = {
+                "enhanced_screening": result.enhanced_screening,
                 "decision_id": decision_id,
                 "operation_id": str(request.operation_id),
                 "transaction_id": str(request.transaction_id),
