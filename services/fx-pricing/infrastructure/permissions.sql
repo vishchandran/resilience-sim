@@ -14,4 +14,5 @@ GRANT SELECT, INSERT ON public.quotes TO fx_pricing_app;
 GRANT SELECT, INSERT ON public.inbox_events TO fx_pricing_app;
 GRANT SELECT, INSERT ON public.outbox_events TO fx_pricing_app;
 GRANT UPDATE (published_at, attempt_count) ON public.outbox_events TO fx_pricing_app;
+GRANT SELECT, INSERT ON public.quote_confirmations TO fx_pricing_app;
 COMMIT;
